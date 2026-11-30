@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FiArrowLeft, FiCheck, FiInfo } from "react-icons/fi";
+import { FiArrowLeft, FiCheck} from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { calcularDistribuicao, type DistributionRuleInput } from "@/domain/finance/distribution";
 import { parseMoneyToCents } from "@/domain/finance/money";
