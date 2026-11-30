@@ -11,6 +11,7 @@ import { atualizarRegraDistribuicao, criarRegraDistribuicao, listarRegrasDistrib
 import type { Alocacao, Auditoria, Movimento, RegraDistribuicao, TipoCalculoDistribuicao } from "@/lib/persistence/entities";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
+import { retirarDaCaixinha } from "@/lib/persistence/caixinhas/retirar";
 
 type FormState={id?:string;nome:string;tipoCalculo:TipoCalculoDistribuicao;valor:string};
 const vazio:FormState={nome:"",tipoCalculo:"percentual_receita_bruta",valor:""};
@@ -30,6 +31,11 @@ export function CaixinhaDetalhe(){
  const [erro,setErro]=useState<string|null>(null);
  const [carregando,setCarregando]=useState(true);
  const [salvando,setSalvando]=useState(false);
+ const [retiradaAberta,setRetiradaAberta]=useState(false);
+ const [valorRetirada,setValorRetirada]=useState("");
+ const [dataRetirada,setDataRetirada]=useState(new Date().toLocaleDateString("en-CA"));
+ const [retirando,setRetirando]=useState(false);
+ const [erroRetirada,setErroRetirada]=useState<string|null>(null);
 
  const carregar=useCallback(async()=>{
   const db=getDatabase(); await db.open();
@@ -61,6 +67,18 @@ export function CaixinhaDetalhe(){
    setForm(null); await carregar();
   }catch{setErro("Não foi possível salvar a regra.");}finally{setSalvando(false);}
  }
+ async function confirmarRetirada(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault(); if(!item) return; setErroRetirada(null);
+  try{
+   const valorCentavos=parseMoneyToCents(valorRetirada.trim());
+   if(!Number.isSafeInteger(valorCentavos)||valorCentavos<=0){setErroRetirada("Informe um valor maior que zero.");return;}
+   if(valorCentavos>item.saldoAtualCentavos){setErroRetirada("O valor não pode superar o saldo disponível desta caixinha.");return;}
+   setRetirando(true); const db=getDatabase(); await db.open();
+   await retirarDaCaixinha(db,{caixinhaId:id,valorCentavos,dataMovimento:dataRetirada,idempotencyKey:crypto.randomUUID()});
+   setRetiradaAberta(false);setValorRetirada("");await carregar();
+  }catch(error){setErroRetirada(error instanceof Error?error.message:"Não foi possível retirar o valor da caixinha.");}
+  finally{setRetirando(false);}
+ }
  async function alternar(regra:RegraDistribuicao){
   try{const db=getDatabase();await db.open();await atualizarRegraDistribuicao(db,regra.id,{ativa:!regra.ativa});await carregar();}catch{setErro("Não foi possível atualizar a regra.");}
  }
@@ -74,11 +92,11 @@ export function CaixinhaDetalhe(){
   <section className="balance-card caixinhas-total"><div className="balance-topline"><p className="balance-label">Saldo atual</p></div><strong className="balance-value">{formatMoneyFromCents(item.saldoAtualCentavos)}</strong></section>
   {erro&&<p className="caixinhas-error" role="alert">{erro}</p>}
   <section className="caixinha-historico" aria-labelledby="caixinha-historico-title">
-   <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2></div>
+   <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2><button className="button-secondary caixinhas-retirar-button" type="button" onClick={()=>{setErroRetirada(null);setValorRetirada("");setDataRetirada(new Date().toLocaleDateString("en-CA"));setRetiradaAberta(true);}} disabled={!item.caixinha.ativa||item.saldoAtualCentavos<=0}>Retirar valor</button></div>
    {historico.length===0?<p className="caixinha-historico__empty">As movimentações desta caixinha aparecerão aqui.</p>:<ol className="caixinha-historico__lista">{historico.map(({alocacao,movimento,auditorias:logs})=>{
     const entrada=alocacao.tipo==="credito_receita"||alocacao.tipo==="transferencia_entrada"||(alocacao.tipo==="ajuste"&&alocacao.valorCentavos>0);
     const transferencia=movimento.tipo==="transferencia_caixinhas";
-    const titulo=transferencia?(entrada?"Transferência recebida":"Transferência enviada"):alocacao.tipo==="credito_receita"?"Entrada de receita":alocacao.tipo==="debito_despesa"?"Saída para despesa":alocacao.tipo==="ajuste"?"Ajuste de saldo":entrada?"Entrada":"Saída";
+    const titulo=movimento.tipo==="retirada_caixinha"?"Retirada para saldo não alocado":transferencia?(entrada?"Transferência recebida":"Transferência enviada"):alocacao.tipo==="credito_receita"?"Entrada de receita":alocacao.tipo==="debito_despesa"?"Saída para despesa":alocacao.tipo==="ajuste"?"Ajuste de saldo":entrada?"Entrada":"Saída";
     const cancelado=movimento.status==="cancelado";
     return <li className="caixinha-historico__item" key={alocacao.id}><span className={cancelado?"caixinha-historico__icone caixinha-historico__icone--cancelado":entrada?"caixinha-historico__icone caixinha-historico__icone--entrada":"caixinha-historico__icone"}>{transferencia?<FiRepeat/>:entrada?<FiArrowDownLeft/>:<FiArrowUpRight/>}</span><div className="caixinha-historico__conteudo"><strong>{titulo}</strong><span>{movimento.descricao}</span><small>{new Date(movimento.dataMovimento+"T12:00:00").toLocaleDateString("pt-BR")} · {new Date(alocacao.createdAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</small>{logs.filter((log)=>log.acao==="editado"||log.acao==="cancelado").map((log)=><small className="caixinha-historico__alteracao" key={log.id}>{log.acao==="editado"?"Movimentação editada":"Movimentação cancelada"} · {new Date(log.createdAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</small>)}{cancelado&&<em>Cancelada</em>}</div><strong className={entrada?"caixinha-historico__valor caixinha-historico__valor--entrada":"caixinha-historico__valor"}>{entrada?"+":"−"}{formatMoneyFromCents(Math.abs(alocacao.valorCentavos))}</strong></li>})}</ol>}
   </section>
@@ -86,6 +104,7 @@ export function CaixinhaDetalhe(){
   <p className="caixinhas-note">As regras criadas aqui já pertencem a esta caixinha e serão usadas como sugestões nas próximas receitas.</p>
   {regras.length===0?<section className="caixinhas-empty surface-card"><strong>Nenhuma regra nesta caixinha.</strong><p>Adicione uma regra para automatizar sugestões de distribuição.</p></section>:<section className="caixinhas-lista caixinhas-bento">{regras.map(regra=><article className={regra.ativa?"caixinha-card":"caixinha-card caixinha-card--inactive"} key={regra.id}><div className="caixinha-card__main"><div><strong>{regra.ordem}. {regra.nome}</strong><span className="caixinha-card__value">{descricao(regra)}</span><span className={regra.ativa?"caixinha-card__status":"caixinha-card__status caixinha-card__status--inactive"}>{regra.ativa?"Ativa":"Inativa"}</span></div></div><div className="caixinha-card__actions"><button type="button" onClick={()=>setForm({id:regra.id,nome:regra.nome,tipoCalculo:regra.tipoCalculo,valor:regra.tipoCalculo==="valor_fixo"?(regra.valorFixoCentavos/100).toFixed(2).replace(".",","):(regra.percentual/100).toString().replace(".",",")})} aria-label={"Editar "+regra.nome}><FiEdit3/></button><button className="button-secondary" type="button" onClick={()=>void alternar(regra)}>{regra.ativa?"Desativar":"Ativar"}</button></div></article>)}</section>}
  </main>
+ {retiradaAberta&&<div className="caixinhas-modal-backdrop"><section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="retirada-caixinha-title"><p className="caixinhas-modal__eyebrow">LIBERAÇÃO DE SALDO</p><h2 id="retirada-caixinha-title">Retirar da caixinha</h2><p className="caixinhas-note">O valor será devolvido ao saldo não alocado. O saldo bancário e as regras de distribuição não serão alterados.</p><form onSubmit={confirmarRetirada}><div className="caixinhas-note"><strong>Saldo disponível</strong><br/>{formatMoneyFromCents(item.saldoAtualCentavos)}</div><label className="field-group"><span className="field-label">Valor da retirada</span><input className="text-input" inputMode="decimal" autoFocus value={valorRetirada} onChange={e=>setValorRetirada(e.target.value)} placeholder="0,00" required/></label><label className="field-group"><span className="field-label">Data</span><input className="text-input" type="date" value={dataRetirada} onChange={e=>setDataRetirada(e.target.value)} required/></label>{erroRetirada&&<p className="caixinhas-error" role="alert">{erroRetirada}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setRetiradaAberta(false)} disabled={retirando}>Cancelar</button><button className="button-primary" type="submit" disabled={retirando}>{retirando?"Retirando...":"Confirmar retirada"}</button></div></form></section></div>}
  {form&&<div className="caixinhas-modal-backdrop"><section className="caixinhas-modal" role="dialog" aria-modal="true"><p className="caixinhas-modal__eyebrow">DISTRIBUIÇÃO</p><h2>{form.id?"Editar regra":"Nova regra"}</h2><form onSubmit={salvar}><label className="field-group"><span className="field-label">Nome</span><input className="text-input" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})}/></label><label className="field-group"><span className="field-label">Como calcular</span><select className="text-input" value={form.tipoCalculo} onChange={e=>setForm({...form,tipoCalculo:e.target.value as TipoCalculoDistribuicao})}><option value="valor_fixo">Valor fixo</option><option value="percentual_receita_bruta">% da receita bruta</option><option value="percentual_saldo_restante">% do saldo restante</option></select></label><label className="field-group"><span className="field-label">{form.tipoCalculo==="valor_fixo"?"Valor":"Percentual"}</span><input className="text-input" inputMode="decimal" value={form.valor} onChange={e=>setForm({...form,valor:e.target.value})} placeholder={form.tipoCalculo==="valor_fixo"?"0,00":"0"}/></label><div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setForm(null)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}><FiCheck/> {salvando?"Salvando...":"Salvar regra"}</button></div></form></section></div>}
  <BottomNavigation active="/caixinhas"/>
  </>;
