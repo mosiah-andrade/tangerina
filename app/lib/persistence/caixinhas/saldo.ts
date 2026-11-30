@@ -33,6 +33,7 @@ export function calcularSaldoCaixinhaPorAlocacoes(
         return saldo + alocacao.valorCentavos;
       case "debito_despesa":
       case "transferencia_saida":
+      case "retirada_manual":
         return saldo - alocacao.valorCentavos;
       case "ajuste":
         return saldo + alocacao.valorCentavos;
