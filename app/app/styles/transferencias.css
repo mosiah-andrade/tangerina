@@ -1,0 +1,508 @@
+/* T28 — central de transferências */
+.transferencias-page{max-width:980px;padding-bottom:calc(var(--navigation-height) + var(--space-10))}
+.transferencias-back{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;color:var(--emerald);font-size:22px;text-decoration:none}
+.transferencias-intro{margin:var(--space-8) 0 var(--space-8)}
+.transferencias-intro>span{display:block;max-width:540px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.65}
+.transferencias-actions h2,.transferencias-history-heading h2{margin:0;color:var(--emerald);font-family:var(--font-brand);font-size:26px;font-weight:600}
+.transferencias-actions{display:grid;gap:12px}
+.transferencias-actions>h2{margin-bottom:4px}
+.transferencia-action-card{display:flex;align-items:center;gap:15px;min-width:0;padding:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 24px rgba(6,38,26,.04);transition:border-color var(--motion-fast) var(--motion-easing),transform var(--motion-fast) var(--motion-easing)}
+a.transferencia-action-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.transferencia-action-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:var(--mint);color:var(--emerald)}
+.transferencia-action-copy{display:grid;gap:5px;min-width:0;flex:1}
+.transferencia-action-copy strong{color:var(--emerald);font-size:14px}
+.transferencia-action-copy small{color:var(--muted);font-size:11px;line-height:1.5}
+.transferencia-action-copy em{display:flex;align-items:center;gap:5px;margin-top:3px;color:var(--gold-dark);font-size:11px;font-style:normal;font-weight:700}
+.transferencia-action-arrow{flex:0 0 auto;color:var(--emerald)}
+.transferencia-action-card--disabled{background:rgba(255,255,255,.48);opacity:.72}
+.transferencia-coming-soon{flex:0 0 auto;padding:6px 9px;border-radius:999px;background:var(--cream);color:var(--muted);font-size:9px;font-weight:700}
+.transferencias-history{margin-top:var(--space-10)}
+.transferencias-history-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.transferencias-history-heading p{margin:0 0 4px;color:var(--gold-dark);font-size:9px;font-weight:700;letter-spacing:.12em}
+.transferencias-history-heading>span{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:999px;color:var(--emerald);font-size:11px;font-weight:700}
+.transferencias-list{display:grid;gap:9px}
+.transferencia-history-item{display:flex;align-items:center;gap:12px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:var(--radius-md);background:rgba(255,255,255,.72)}
+.transferencia-history-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:13px;background:var(--mint);color:var(--emerald)}
+.transferencia-history-main{display:grid;gap:4px;min-width:0;flex:1}
+.transferencia-history-main>strong{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:var(--emerald);font-size:12px}
+.transferencia-history-main>span{overflow-wrap:anywhere;color:var(--muted);font-size:10px;line-height:1.45}
+.transferencia-status{color:var(--color-success);font-size:9px;font-weight:700}
+.transferencia-status--cancelled{color:var(--color-danger)}
+.transferencia-history-value{flex:0 0 auto;color:var(--charcoal);font-size:13px;font-weight:700;white-space:nowrap}
+.transferencias-empty,.transferencias-state{display:grid;justify-items:center;gap:10px;padding:34px 22px;border:1px dashed rgba(11,60,42,.2);border-radius:var(--radius-lg);background:rgba(226,236,233,.28);color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
+.transferencias-empty>span{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff;color:var(--emerald)}
+.transferencias-empty strong{color:var(--emerald);font-size:13px}
+.transferencias-empty p{max-width:320px;margin:0}
+@media(min-width:700px){.transferencias-page{max-width:980px;padding:var(--space-8) var(--space-8) var(--space-12)}.transferencias-intro{margin-top:var(--space-5)}.transferencias-actions{grid-template-columns:1fr 1fr;align-items:stretch}.transferencias-actions>h2{grid-column:1/-1}.transferencia-action-card{align-items:flex-start;min-height:154px}.transferencia-action-arrow{margin-left:auto}.transferencia-history-item{padding:17px 20px}}
+@media(max-width:440px){.transferencia-history-item{align-items:flex-start;flex-wrap:wrap}.transferencia-history-value{margin-left:50px}.transferencia-coming-soon{font-size:8px;padding:5px 7px}}
+
+/* T28 — composição bento da central */
+@media (min-width: 900px) {
+  .transferencias-page {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.45fr);
+    align-content: start;
+    align-items: start;
+    gap: 0 24px;
+    width: 100%;
+    max-width: none;
+    min-height: 100svh;
+    padding: 32px clamp(28px, 3.2vw, 56px) 56px;
+  }
+
+  .transferencias-page > .app-header,
+  .transferencias-page > .transferencias-intro {
+    grid-column: 1 / -1;
+  }
+
+  .transferencias-page > .transferencias-intro {
+    margin: 28px 0 30px;
+  }
+
+  .transferencias-actions {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-content: start;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.48);
+    box-shadow: 0 10px 30px rgba(6, 38, 26, 0.035);
+  }
+
+  .transferencias-actions > h2 {
+    grid-column: 1;
+    margin-bottom: 6px;
+  }
+
+  .transferencia-action-card {
+    min-height: 150px;
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .transferencias-history {
+    grid-column: 2;
+    grid-row: 3;
+    min-width: 0;
+    margin-top: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.48);
+    box-shadow: 0 10px 30px rgba(6, 38, 26, 0.035);
+  }
+
+  .transferencias-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .transferencia-history-item {
+    min-height: 112px;
+    padding: 16px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  .transferencias-empty,
+  .transferencias-state {
+    min-height: 220px;
+    align-content: center;
+    border-radius: 17px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .transferencias-page {
+    grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1.55fr);
+    column-gap: 30px;
+    padding-inline: clamp(48px, 4vw, 76px);
+  }
+
+  .transferencias-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 899px) {
+  .transferencias-page {
+    max-width: 100%;
+  }
+}
+
+/* T28 — visão de dashboard: ação principal e histórico tabular */
+.transferencias-page {
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 28px clamp(18px, 3vw, 48px) calc(var(--navigation-height) + var(--space-12));
+}
+.transferencias-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 30px 0 30px;
+}
+.transferencias-intro > div > p {
+  margin: 0 0 9px;
+  color: var(--gold-dark);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+.transferencias-intro h1 {
+  margin: 0;
+  color: var(--emerald);
+  font-family: var(--font-brand);
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.transferencias-intro > div > span {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.transferencias-new-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid var(--emerald);
+  border-radius: 12px;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgba(6, 38, 26, .12);
+  transition: transform .16s ease, background .16s ease;
+}
+.transferencias-new-button:hover {
+  transform: translateY(-1px);
+  background: var(--emerald-dark);
+}
+.transferencias-history {
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .58);
+  box-shadow: 0 10px 30px rgba(6, 38, 26, .035);
+}
+.transferencias-history-heading {
+  margin-bottom: 20px;
+}
+.transferencias-history-heading h2 {
+  font-size: 25px;
+}
+.transferencias-history-heading > span {
+  min-width: auto;
+  padding: 0 11px;
+  background: var(--silk);
+  font-size: 10px;
+}
+.transferencias-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .78);
+}
+.transferencias-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.transferencias-table th {
+  padding: 14px 16px;
+  background: rgba(226, 236, 233, .38);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.transferencias-table td {
+  padding: 16px;
+  border-top: 1px solid rgba(11, 60, 42, .08);
+  color: var(--charcoal);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.transferencias-table tbody tr {
+  transition: background .15s ease;
+}
+.transferencias-table tbody tr:hover {
+  background: rgba(226, 236, 233, .2);
+}
+.transferencias-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--emerald);
+  font-weight: 700;
+}
+.transferencias-table-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--mint);
+  color: var(--emerald);
+}
+.transferencias-table-arrow {
+  width: 34px;
+  color: var(--gold-dark) !important;
+  text-align: center;
+}
+.transferencias-table-value {
+  color: var(--emerald) !important;
+  font-weight: 700;
+  text-align: right !important;
+}
+.transferencias-empty,
+.transferencias-state {
+  min-height: 230px;
+  align-content: center;
+}
+@media (min-width: 1200px) {
+  .transferencias-page {
+    padding-inline: clamp(36px, 4vw, 72px);
+  }
+}
+@media (max-width: 700px) {
+  .transferencias-page {
+    padding: 20px 16px calc(var(--navigation-height) + 32px);
+  }
+  .transferencias-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin: 25px 0 22px;
+  }
+  .transferencias-new-button {
+    width: 100%;
+  }
+  .transferencias-history {
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+  .transferencias-history-heading h2 {
+    font-size: 22px;
+  }
+}
+
+
+
+/* Ações discretas por linha do histórico */
+.transferencias-row-actions { width: 48px; text-align: center; }
+.transferencias-row-menu { position: relative; display: inline-flex; }
+.transferencias-more-button {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid transparent; border-radius: 9px;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.transferencias-more-button:hover,
+.transferencias-more-button[aria-expanded="true"] {
+  border-color: var(--line); background: var(--silk); color: var(--emerald);
+}
+.transferencias-menu {
+  position: absolute; z-index: 30; top: calc(100% + 5px); right: 0;
+  display: grid; min-width: 190px; padding: 5px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; box-shadow: 0 12px 30px rgba(6,38,26,.14);
+}
+.transferencias-menu button {
+  padding: 10px 11px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--charcoal); text-align: left;
+  font: inherit; font-size: 11px; cursor: pointer;
+}
+.transferencias-menu button:hover { background: var(--silk); color: var(--emerald); }
+.transferencias-menu button:last-child:hover { color: var(--color-danger); }
+
+
+/* T28 — confirmação de cancelamento no padrão visual dos modais */
+.transferencias-confirmation {
+  max-width: 440px;
+}
+.transferencias-confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 15px;
+  background: var(--mint);
+  color: var(--emerald);
+}
+.transferencias-confirmation-description {
+  margin: 12px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.transferencias-confirmation-description strong {
+  color: var(--emerald);
+  font-weight: 700;
+}
+.transferencias-confirm-danger {
+  border-color: var(--color-danger) !important;
+  background: var(--color-danger) !important;
+}
+.transferencias-confirm-danger:hover {
+  filter: brightness(.94);
+}
+
+
+/* Mantém as ações da confirmação lado a lado inclusive em telas estreitas. */
+.transferencias-confirmation .caixinhas-modal__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+}
+.transferencias-confirmation .caixinhas-modal__actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+
+/* Centraliza o conteúdo textual do modal de confirmação. */
+.transferencias-confirmation {
+  text-align: center;
+}
+.transferencias-confirmation .transferencias-confirmation-icon {
+  margin-inline: auto;
+}
+.transferencias-confirmation .caixinhas-modal__eyebrow {
+  text-align: center;
+}
+.transferencias-confirmation h2,
+.transferencias-confirmation .transferencias-confirmation-description {
+  text-align: center;
+}
+
+
+/* Alinha ao centro somente os rótulos dos botões, sem centralizar o modal. */
+.transferencias-confirmation {
+  text-align: left;
+}
+.transferencias-confirmation .transferencias-confirmation-icon {
+  margin-inline: 0;
+}
+.transferencias-confirmation .caixinhas-modal__eyebrow,
+.transferencias-confirmation h2,
+.transferencias-confirmation .transferencias-confirmation-description {
+  text-align: left;
+}
+.transferencias-confirmation .caixinhas-modal__actions button {
+  text-align: center;
+}
+
+
+/* Centralização real do conteúdo dos botões (inclusive quando usam flex). */
+.transferencias-confirmation .caixinhas-modal__actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+/* Refinamento visual da central de transferências */
+.transferencias-page {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.transferencias-page > .app-header {
+  min-height: 42px;
+}
+.transferencias-intro {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(11, 60, 42, .1);
+  border-radius: 22px;
+  background: linear-gradient(115deg, rgba(226, 236, 233, .55), rgba(253, 252, 248, .92) 62%);
+}
+.transferencias-intro > div > span {
+  max-width: 520px;
+  line-height: 1.65;
+}
+.transferencias-new-button {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 13px;
+  box-shadow: 0 8px 18px rgba(6, 38, 26, .13);
+}
+.transferencias-new-button:focus-visible,
+.transferencias-more-button:focus-visible,
+.transferencias-menu button:focus-visible {
+  outline: 3px solid rgba(197, 155, 39, .45);
+  outline-offset: 3px;
+}
+.transferencias-history {
+  border-color: rgba(11, 60, 42, .12);
+  box-shadow: 0 14px 38px rgba(6, 38, 26, .045);
+}
+.transferencias-table th {
+  padding-block: 16px;
+  letter-spacing: .09em;
+}
+.transferencias-table td {
+  padding-block: 17px;
+}
+.transferencias-table tbody tr:hover td {
+  background: rgba(226, 236, 233, .22);
+}
+.transferencia-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 10px;
+  border: 1px solid rgba(36, 119, 83, .14);
+  border-radius: 999px;
+  background: rgba(36, 119, 83, .07);
+}
+.transferencia-status--cancelled {
+  border-color: rgba(170, 62, 62, .14);
+  background: rgba(170, 62, 62, .07);
+}
+@media (max-width: 700px) {
+  .transferencias-intro {
+    padding: 20px 17px;
+    border-radius: 17px;
+  }
+  .transferencias-new-button {
+    min-height: 46px;
+  }
+  .transferencias-history {
+    background: rgba(255, 255, 255, .72);
+  }
+  .transferencias-table {
+    min-width: 690px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transferencias-new-button,
+  .transferencias-table tbody tr,
+  .transferencia-tudo {
+    transition: none;
+  }
+}
