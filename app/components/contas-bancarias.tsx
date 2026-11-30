@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
+import { FiArrowLeftRight, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { TransferirEntreContasModal } from "@/components/transferir-entre-contas-modal";
 import { SeedLoading } from "@/components/seed-loading";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -20,6 +21,7 @@ export function ContasBancarias() {
   const [erro, setErro] = useState<string | null>(null);
   const [recarregando, setRecarregando] = useState(false);
   const [mostrarNovaConta, setMostrarNovaConta] = useState(false);
+  const [mostrarTransferencia, setMostrarTransferencia] = useState(false);
   const [nomeNovaConta, setNomeNovaConta] = useState("");
   const [instituicaoNovaConta, setInstituicaoNovaConta] = useState("");
   const [saldoNovaConta, setSaldoNovaConta] = useState("0,00");
@@ -246,13 +248,27 @@ export function ContasBancarias() {
           </>
         )}
 
-        <button className="button-primary contas-add" type="button" onClick={() => setMostrarNovaConta(true)}>
-          <span>Adicionar conta</span>
-          <FiPlus size={19} aria-hidden="true" />
-        </button>
+        <div className="contas-actions">
+          <button className="button-secondary contas-transfer-trigger" type="button" onClick={() => setMostrarTransferencia(true)} disabled={!contas || contas.filter(({ conta }) => conta.ativa && conta.tipo === "bancaria").length < 2}>
+            <FiArrowLeftRight size={17} aria-hidden="true" />
+            <span>Transferir</span>
+          </button>
+          <button className="button-primary contas-add" type="button" onClick={() => setMostrarNovaConta(true)}>
+            <span>Adicionar conta</span>
+            <FiPlus size={19} aria-hidden="true" />
+          </button>
+        </div>
       </main>
 
       <BottomNavigation active="/contas" />
+
+      {mostrarTransferencia && contas && (
+        <TransferirEntreContasModal
+          contas={contas}
+          onClose={() => setMostrarTransferencia(false)}
+          onTransferida={() => void carregarContas()}
+        />
+      )}
 
       {mostrarNovaConta && (
         <div className="caixinhas-modal-backdrop" role="presentation">
