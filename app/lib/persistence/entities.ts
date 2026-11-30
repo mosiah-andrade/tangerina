@@ -49,7 +49,8 @@ export type TipoMovimento =
   | "transferencia_contas"
   | "transferencia_caixinhas"
   | "saque_carteira"
-  | "ajuste_conciliacao";
+  | "ajuste_conciliacao"
+  | "retirada_caixinha";
 
 export type StatusMovimento = "rascunho" | "confirmado" | "cancelado";
 
@@ -85,6 +86,7 @@ export type TipoAlocacao =
   | "debito_despesa"
   | "transferencia_entrada"
   | "transferencia_saida"
+  | "retirada_manual"
   | "ajuste";
 
 export interface Alocacao extends EntidadeCriada {
