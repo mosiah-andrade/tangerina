@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiArrowLeftRight, FiX } from "react-icons/fi";
+import { FiRepeat, FiX } from "react-icons/fi";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -133,7 +133,7 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
             <div className="caixinhas-modal__actions">
               <button className="button-secondary" type="button" onClick={onClose} disabled={salvando}>Cancelar</button>
               <button className="button-primary" type="submit" disabled={!podeConfirmar}>
-                <FiArrowLeftRight aria-hidden="true" />
+                <FiRepeat aria-hidden="true" />
                 {salvando ? "Transferindo..." : "Confirmar transferência"}
               </button>
             </div>
