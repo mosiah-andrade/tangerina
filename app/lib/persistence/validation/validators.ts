@@ -295,6 +295,7 @@ export function validarMovimento(valor: unknown): ValidationResult {
       "transferencia_caixinhas",
       "saque_carteira",
       "ajuste_conciliacao",
+      "retirada_caixinha",
     ]),
     ...validarEnum(valor.status, "status", [
       "rascunho",
@@ -353,6 +354,7 @@ export function validarAlocacao(valor: unknown): ValidationResult {
       "debito_despesa",
       "transferencia_entrada",
       "transferencia_saida",
+      "retirada_manual",
       "ajuste",
     ]),
     ...validarCentavos(valor.valorCentavos, "valorCentavos"),
