@@ -326,3 +326,8 @@
  .caixinhas-bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
  .caixinha-card{grid-template-columns:minmax(0,1fr) auto;min-height:180px!important}
 }
+
+/* T52 — ação de retirada manual */
+.caixinhas-retirar-button{flex:0 0 auto;white-space:nowrap}
+.caixinhas-modal .caixinhas-note strong{color:var(--color-emerald)}
+@media(max-width:420px){.caixinhas-retirar-button{font-size:11px;padding-inline:10px}}
