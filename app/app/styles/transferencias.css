@@ -425,3 +425,84 @@ a.transferencia-action-card:hover{transform:translateY(-2px);border-color:var(--
   justify-content: center;
   text-align: center;
 }
+
+
+/* Refinamento visual da central de transferências */
+.transferencias-page {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.transferencias-page > .app-header {
+  min-height: 42px;
+}
+.transferencias-intro {
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid rgba(11, 60, 42, .1);
+  border-radius: 22px;
+  background: linear-gradient(115deg, rgba(226, 236, 233, .55), rgba(253, 252, 248, .92) 62%);
+}
+.transferencias-intro > div > span {
+  max-width: 520px;
+  line-height: 1.65;
+}
+.transferencias-new-button {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 13px;
+  box-shadow: 0 8px 18px rgba(6, 38, 26, .13);
+}
+.transferencias-new-button:focus-visible,
+.transferencias-more-button:focus-visible,
+.transferencias-menu button:focus-visible {
+  outline: 3px solid rgba(197, 155, 39, .45);
+  outline-offset: 3px;
+}
+.transferencias-history {
+  border-color: rgba(11, 60, 42, .12);
+  box-shadow: 0 14px 38px rgba(6, 38, 26, .045);
+}
+.transferencias-table th {
+  padding-block: 16px;
+  letter-spacing: .09em;
+}
+.transferencias-table td {
+  padding-block: 17px;
+}
+.transferencias-table tbody tr:hover td {
+  background: rgba(226, 236, 233, .22);
+}
+.transferencia-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 10px;
+  border: 1px solid rgba(36, 119, 83, .14);
+  border-radius: 999px;
+  background: rgba(36, 119, 83, .07);
+}
+.transferencia-status--cancelled {
+  border-color: rgba(170, 62, 62, .14);
+  background: rgba(170, 62, 62, .07);
+}
+@media (max-width: 700px) {
+  .transferencias-intro {
+    padding: 20px 17px;
+    border-radius: 17px;
+  }
+  .transferencias-new-button {
+    min-height: 46px;
+  }
+  .transferencias-history {
+    background: rgba(255, 255, 255, .72);
+  }
+  .transferencias-table {
+    min-width: 690px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transferencias-new-button,
+  .transferencias-table tbody tr,
+  .transferencia-tudo {
+    transition: none;
+  }
+}
