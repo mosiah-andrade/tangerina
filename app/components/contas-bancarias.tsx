@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { FiArrowLeftRight, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
+import { FiRepeat, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { TransferirEntreContasModal } from "@/components/transferir-entre-contas-modal";
 import { SeedLoading } from "@/components/seed-loading";
@@ -250,7 +250,7 @@ export function ContasBancarias() {
 
         <div className="contas-actions">
           <button className="button-secondary contas-transfer-trigger" type="button" onClick={() => setMostrarTransferencia(true)} disabled={!contas || contas.filter(({ conta }) => conta.ativa && conta.tipo === "bancaria").length < 2}>
-            <FiArrowLeftRight size={17} aria-hidden="true" />
+            <FiRepeat size={17} aria-hidden="true" />
             <span>Transferir</span>
           </button>
           <button className="button-primary contas-add" type="button" onClick={() => setMostrarNovaConta(true)}>
