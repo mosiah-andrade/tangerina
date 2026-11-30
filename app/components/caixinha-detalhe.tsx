@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { FiArrowLeft, FiCheck, FiEdit3, FiPlus } from "react-icons/fi";
+import { FiArrowLeft, FiCheck, FiEdit3, FiPlus, FiClock, FiArrowDownLeft, FiArrowUpRight, FiRepeat } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { getDatabase } from "@/lib/persistence/database";
 import { listarCaixinhasComSaldo, type CaixinhaComSaldo } from "@/lib/persistence/caixinhas/listar";
 import { atualizarRegraDistribuicao, criarRegraDistribuicao, listarRegrasDistribuicao } from "@/lib/persistence/distribuicao/regras";
-import type { RegraDistribuicao, TipoCalculoDistribuicao } from "@/lib/persistence/entities";
+import type { Alocacao, Auditoria, Movimento, RegraDistribuicao, TipoCalculoDistribuicao } from "@/lib/persistence/entities";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 
@@ -24,7 +24,7 @@ function descricao(regra:RegraDistribuicao){
 export function CaixinhaDetalhe(){
  const params=useParams<{id:string}>(); const id=Array.isArray(params.id)?params.id[0]:params.id;
  const [item,setItem]=useState<CaixinhaComSaldo|null>(null);
- const [regras,setRegras]=useState<RegraDistribuicao[]>([]);
+ const [regras,setRegras]=useState<RegraDistribuicao[]>([]);\n const [historico,setHistorico]=useState<Array<{alocacao:Alocacao;movimento:Movimento;auditorias:Auditoria[]}>>([]);
  const [form,setForm]=useState<FormState|null>(null);
  const [erro,setErro]=useState<string|null>(null);
  const [carregando,setCarregando]=useState(true);
@@ -64,7 +64,7 @@ export function CaixinhaDetalhe(){
   <section className="dashboard-greeting caixinhas-intro"><p>CAIXINHA</p><h1>{item.caixinha.nome}</h1><span>{item.caixinha.descricao??"Organize suas regras e acompanhe este valor."}</span></section>
   <section className="balance-card caixinhas-total"><div className="balance-topline"><p className="balance-label">Saldo atual</p></div><strong className="balance-value">{formatMoneyFromCents(item.saldoAtualCentavos)}</strong></section>
   {erro&&<p className="caixinhas-error" role="alert">{erro}</p>}
-  <div className="caixinhas-section-heading"><h2>Regras de distribuição</h2><button className="button-secondary caixinhas-add-small" type="button" onClick={()=>setForm(vazio)}><FiPlus/> Adicionar</button></div>
+  <section className="caixinha-historico" aria-labelledby="caixinha-historico-title">\n   <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2></div>\n   {historico.length===0?<p className="caixinha-historico__empty">As movimentações desta caixinha aparecerão aqui.</p>:<ol className="caixinha-historico__lista">{historico.map(({alocacao,movimento,auditorias:logs})=>{\n    const entrada=alocacao.tipo==="credito_receita"||alocacao.tipo==="transferencia_entrada"||(alocacao.tipo==="ajuste"&&alocacao.valorCentavos>0);\n    const transferencia=movimento.tipo==="transferencia_caixinhas";\n    const titulo=transferencia?"Transferência entre caixinhas":alocacao.tipo==="credito_receita"?"Entrada de receita":alocacao.tipo==="debito_despesa"?"Saída para despesa":alocacao.tipo==="ajuste"?"Ajuste de saldo":entrada?"Entrada":"Saída";\n    const cancelado=movimento.status==="cancelado";\n    return <li className="caixinha-historico__item" key={alocacao.id}><span className={cancelado?"caixinha-historico__icone caixinha-historico__icone--cancelado":entrada?"caixinha-historico__icone caixinha-historico__icone--entrada":"caixinha-historico__icone"}>{transferencia?<FiRepeat/>:entrada?<FiArrowDownLeft/>:<FiArrowUpRight/>}</span><div className="caixinha-historico__conteudo"><strong>{titulo}</strong><span>{movimento.descricao}</span><small>{new Date(movimento.dataMovimento+"T12:00:00").toLocaleDateString("pt-BR")} · {new Date(alocacao.createdAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</small>{logs.filter((log)=>log.acao==="editado"||log.acao==="cancelado").map((log)=><small className="caixinha-historico__alteracao" key={log.id}>{log.acao==="editado"?"Movimentação editada":"Movimentação cancelada"} · {new Date(log.createdAt).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</small>)}{cancelado&&<em>Cancelada</em>}</div><strong className={entrada?"caixinha-historico__valor caixinha-historico__valor--entrada":"caixinha-historico__valor"}>{entrada?"+":"−"}{formatMoneyFromCents(Math.abs(alocacao.valorCentavos))}</strong></li>})}</ol>}\n  </section>\n  <div className="caixinhas-section-heading"><h2>Regras de distribuição</h2><button className="button-secondary caixinhas-add-small" type="button" onClick={()=>setForm(vazio)}><FiPlus/> Adicionar</button></div>
   <p className="caixinhas-note">As regras criadas aqui já pertencem a esta caixinha e serão usadas como sugestões nas próximas receitas.</p>
   {regras.length===0?<section className="caixinhas-empty surface-card"><strong>Nenhuma regra nesta caixinha.</strong><p>Adicione uma regra para automatizar sugestões de distribuição.</p></section>:<section className="caixinhas-lista caixinhas-bento">{regras.map(regra=><article className={regra.ativa?"caixinha-card":"caixinha-card caixinha-card--inactive"} key={regra.id}><div className="caixinha-card__main"><div><strong>{regra.ordem}. {regra.nome}</strong><span className="caixinha-card__value">{descricao(regra)}</span><span className={regra.ativa?"caixinha-card__status":"caixinha-card__status caixinha-card__status--inactive"}>{regra.ativa?"Ativa":"Inativa"}</span></div></div><div className="caixinha-card__actions"><button type="button" onClick={()=>setForm({id:regra.id,nome:regra.nome,tipoCalculo:regra.tipoCalculo,valor:regra.tipoCalculo==="valor_fixo"?(regra.valorFixoCentavos/100).toFixed(2).replace(".",","):(regra.percentual/100).toString().replace(".",",")})} aria-label={"Editar "+regra.nome}><FiEdit3/></button><button className="button-secondary" type="button" onClick={()=>void alternar(regra)}>{regra.ativa?"Desativar":"Ativar"}</button></div></article>)}</section>}
  </main>
