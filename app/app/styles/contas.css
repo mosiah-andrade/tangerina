@@ -268,3 +268,78 @@
   }
 }
 
+
+
+/* T29 — transferência entre contas bancárias */
+.contas-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+.contas-actions .contas-add {
+  margin-top: 0;
+}
+.contas-transfer-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  margin-top: 0;
+}
+.contas-transfer-trigger:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+.contas-transfer-modal {
+  max-height: min(88dvh, 760px);
+  overflow-y: auto;
+}
+.contas-transfer-intro {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.contas-transfer-preview,
+.contas-transfer-empty {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.contas-transfer-preview > strong,
+.contas-transfer-empty > strong {
+  color: var(--emerald);
+  font-size: 12px;
+}
+.contas-transfer-preview > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.contas-transfer-preview b {
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+}
+.contas-transfer-preview p,
+.contas-transfer-empty p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.contas-transfer-error {
+  color: var(--color-danger);
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 380px) {
+  .contas-actions {
+    grid-template-columns: 1fr;
+  }
+}
