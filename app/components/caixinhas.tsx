@@ -245,7 +245,7 @@ export function Caixinhas() {
           <label className="field-group">
             <span className="field-label">Valor da transferência</span>
             <input className="text-input transferencia-valor" inputMode="decimal" value={valorTransferencia} onChange={(event) => setValorTransferencia(event.target.value)} required />
-            {origemSelecionada && origemSelecionada.saldoAtualCentavos > 0 && <button className="transferencia-tudo" type="button" onClick={() => setValorTransferencia((origemSelecionada.saldoAtualCentavos / 100).toFixed(2).replace(".", ","))}>Transferir todo o saldo disponível</button>}
+            {origemSelecionada && origemSelecionada.saldoAtualCentavos > 0 && <button className="transferencia-tudo" type="button" aria-label="Preencher o valor com todo o saldo disponível" onClick={() => setValorTransferencia((origemSelecionada.saldoAtualCentavos / 100).toFixed(2).replace(".", ","))}><span>Usar todo o saldo disponível</span><span aria-hidden="true">↗</span></button>}
           </label>
           <label className="field-group">
             <span className="field-label">Data</span>
