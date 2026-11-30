@@ -53,7 +53,8 @@ test("retira valor parcial e libera a mesma quantia para o saldo não alocado", 
     assert.equal(await db.contas.count(), 0);
     assert.equal(await db.movimentos.where("tipo").equals("receita").count(), 0);
     assert.equal(await db.movimentos.where("tipo").equals("despesa").count(), 0);
-    assert.equal(await db.auditorias.where("entidadeId").equals(result.movimentoId).count(), 1);
+    const auditorias = await db.auditorias.toArray();
+    assert.equal(auditorias.filter((auditoria) => auditoria.entidadeId === result.movimentoId).length, 1);
   } finally {
     await db.delete();
   }
