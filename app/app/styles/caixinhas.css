@@ -221,3 +221,44 @@
 .transferencia-tudo:hover{color:var(--color-gold-dark)}
 .transferencia-valor{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
 @media(max-width:520px){.caixinhas-heading-actions{gap:6px}.caixinhas-heading-actions button{padding-inline:10px;font-size:12px}}
+
+
+/* T28 — ação de preenchimento com aparência inequívoca de controle */
+.transferencia-tudo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  min-height: 38px;
+  margin-top: 3px;
+  padding: 0 13px;
+  border: 1px solid rgba(11, 60, 42, .2);
+  border-radius: 10px;
+  background: rgba(226, 236, 233, .55);
+  color: var(--color-emerald);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.transferencia-tudo span:last-child {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(11, 60, 42, .08);
+  font-size: 13px;
+}
+.transferencia-tudo:hover {
+  border-color: var(--color-gold);
+  background: var(--color-cream);
+  color: var(--color-emerald-dark);
+  transform: translateY(-1px);
+}
+.transferencia-tudo:focus-visible {
+  outline: 3px solid rgba(197, 155, 39, .42);
+  outline-offset: 3px;
+}
