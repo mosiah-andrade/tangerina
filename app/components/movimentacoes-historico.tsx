@@ -91,7 +91,7 @@ function iconeTipo(tipo: TipoMovimento) {
   return <FiActivity aria-hidden="true" />;
 }
 
-function sinalValor(tipo: TipoMovimento) {
+function origemDetalhe(item: MovimentoDetalhado) {\n  const { movimento } = item;\n  if (movimento.tipo === "receita") return "Origem externa";\n  if (movimento.tipo === "retirada_caixinha") return item.caixinha ?? "Caixinha";\n  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_saida")?.nome ?? "Caixinha de origem";\n  return item.contaOrigem ?? "—";\n}\n\nfunction destinoDetalhe(item: MovimentoDetalhado) {\n  const { movimento } = item;\n  if (movimento.tipo === "despesa") return "Consumo / saída";\n  if (movimento.tipo === "retirada_caixinha") return "Saldo não alocado";\n  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_entrada")?.nome ?? "Caixinha de destino";\n  return item.contaDestino ?? "—";\n}\n\nfunction sinalValor(tipo: TipoMovimento) {
   if (tipo === "receita") return "+";
   if (tipo === "despesa") return "−";
   return "";
@@ -227,7 +227,7 @@ export function MovimentacoesHistorico() {
         <section className="movimentacoes-toolbar" aria-label="Buscar movimentações">
           <label className="movimentacoes-search">
             <FiSearch aria-hidden="true" />
-            <input value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar por descrição, conta ou caixinha" />
+            <input aria-label="Buscar por descrição, conta ou caixinha" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar por descrição, conta ou caixinha" />
           </label>
           <button className="movimentacoes-filter-toggle" type="button" onClick={() => setFiltrosAbertos((aberto) => !aberto)} aria-expanded={filtrosAbertos}>
             <FiFilter aria-hidden="true" /> Filtros
