@@ -170,7 +170,7 @@ const milestones = [
   ["T52","Implementar retirada manual de caixinha","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #62, merge confirmado em 30/11/2026). Implementada retirada parcial ou total de caixinha ativa, com retorno ao saldo não alocado, sem alterar conta/carteira e sem gerar receita, despesa ou distribuição automática. Operação transacional e idempotente, com validação de valor, data, saldo disponível e estado da caixinha; movimento, alocação e auditoria registrados. Interface com modal de retirada e atualização do histórico. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.","Financeiro",3],
   ["T29","Implementar transferências entre contas bancárias","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #63, merge confirmado em 01/12/2026). Implementada transferência entre contas bancárias com débito na origem e crédito no destino na mesma operação atômica. Valida contas ativas e distintas, saldo disponível, valor e data; inclui idempotência, auditoria, modal responsivo e prévia dos saldos. Não gera receita/despesa nem altera caixinhas. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.","Financeiro",4],
   ["T30","Criar histórico unificado de movimentos","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #64, merge confirmado em 01/12/2026). Implementado histórico unificado com busca, filtros por tipo/status/período, detalhes de origem/destino, valores, efeitos e auditoria, além de acesso pelo dashboard e menu Mais. Interface revisada com botão de detalhes alinhado ao design system, modal opaco e rolagem responsiva. Validação: testes automatizados e visuais aprovados pelo usuário.","UI",4],
-  ["T31","Testar invariantes de saldo","Comparar saldos antes/depois de despesas, transferências, edição e cancelamento.","Qualidade",5]
+  ["T31","Testar invariantes de saldo","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #65, merge confirmado em 01/12/2026). Adicionados seis cenários automatizados para invariantes de despesas, transferências entre contas e caixinhas, edição/cancelamento de transferências e retirada manual. Validação local: 155/155 testes aprovados, typecheck, ESLint sem avisos e build de produção concluídos com sucesso.","Qualidade",5]
  ]},
  {id:"M6",title:"Contas a pagar, recorrências e metas",desc:"Apoiar planejamento financeiro sem automatizações arriscadas.",weeks:"Semanas 8–9",hours:24,outcome:"Saída: compromissos futuros e metas visíveis, com baixa manual e histórico preservado.",tasks:[
   ["T32","Criar cadastro de contas a pagar","Valor, descrição, vencimento, categoria e status pendente/pago/cancelado.","Funcionalidade",4],
@@ -216,6 +216,8 @@ completed.T28 = true;
 completed.T29 = true;
 // T30 concluída, validada e integrada à main (PR #64).
 completed.T30 = true;
+// T31 concluída, validada e integrada à main (PR #65).
+completed.T31 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
