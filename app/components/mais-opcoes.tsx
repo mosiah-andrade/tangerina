@@ -4,6 +4,7 @@ import {
   FiCreditCard,
   FiDatabase,
   FiSettings,
+  FiActivity,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
