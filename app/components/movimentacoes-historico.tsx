@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
-import type { Movimento, TipoMovimento } from "@/lib/persistence/entities";
+import type { Alocacao, Auditoria, Caixinha, Conta, EfeitoSaldo, Movimento, TipoMovimento } from "@/lib/persistence/entities";
 import { construirHistoricoMovimentos, type MovimentoDetalhado } from "@/lib/persistence/movimentos/historico";
 import {
   FiActivity,
@@ -123,11 +123,11 @@ export function MovimentacoesHistorico() {
         ]);
         const resultado = construirHistoricoMovimentos({
           movimentos: movimentos as Movimento[],
-          contas: contas as import("@/lib/persistence/entities").Conta[],
-          caixinhas: caixinhas as import("@/lib/persistence/entities").Caixinha[],
-          alocacoes: alocacoes as import("@/lib/persistence/entities").Alocacao[],
-          efeitos: efeitos as import("@/lib/persistence/entities").EfeitoSaldo[],
-          auditorias: auditorias as import("@/lib/persistence/entities").Auditoria[],
+          contas: contas as Conta[],
+          caixinhas: caixinhas as Caixinha[],
+          alocacoes: alocacoes as Alocacao[],
+          efeitos: efeitos as EfeitoSaldo[],
+          auditorias: auditorias as Auditoria[],
         });
         if (ativo) setItens(resultado);
       } catch {
