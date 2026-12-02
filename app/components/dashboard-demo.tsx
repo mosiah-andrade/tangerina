@@ -139,6 +139,9 @@ export function DashboardDemo() {
 
         <div className="section-title">
           <span>Movimentar dinheiro</span>
+          <Link href="/movimentacoes" aria-label="Ver histórico de movimentações">
+            <FiClock size={14} aria-hidden="true" /> Histórico
+          </Link>
         </div>
 
         <nav className="quick-actions" aria-label="Acesso rápido">
