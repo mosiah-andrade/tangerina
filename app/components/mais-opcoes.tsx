@@ -12,6 +12,13 @@ import { DemoDataControls } from "@/components/demo-data-controls";
 
 const opcoes = [
   {
+    href: "/movimentacoes",
+    label: "Histórico de movimentações",
+    description: "Consulte receitas, despesas e transferências em um só lugar.",
+    Icon: FiActivity,
+    disponivel: true,
+  },
+  {
     href: "/contas",
     label: "Contas bancárias",
     description: "Gerencie onde seu dinheiro está guardado.",
