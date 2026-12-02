@@ -10,7 +10,6 @@ import {
   FiActivity,
   FiArrowDownLeft,
   FiArrowUpRight,
-  FiCalendar,
   FiClock,
   FiFilter,
   FiRepeat,
