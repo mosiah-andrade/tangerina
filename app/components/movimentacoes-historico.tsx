@@ -74,22 +74,6 @@ function iconeTipo(tipo: TipoMovimento) {
   return <FiActivity aria-hidden="true" />;
 }
 
-function origemDetalhe(item: MovimentoDetalhado) {
-  const { movimento } = item;
-  if (movimento.tipo === "receita") return "Origem externa";
-  if (movimento.tipo === "retirada_caixinha") return item.caixinha ?? "Caixinha";
-  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_saida")?.nome ?? "Caixinha de origem";
-  return item.contaOrigem ?? "—";
-}
-
-function destinoDetalhe(item: MovimentoDetalhado) {
-  const { movimento } = item;
-  if (movimento.tipo === "despesa") return "Consumo / saída";
-  if (movimento.tipo === "retirada_caixinha") return "Saldo não alocado";
-  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_entrada")?.nome ?? "Caixinha de destino";
-  return item.contaDestino ?? "—";
-}
-
 function sinalValor(tipo: TipoMovimento) {
   if (tipo === "receita") return "+";
   if (tipo === "despesa") return "−";
