@@ -4,12 +4,20 @@ import {
   FiCreditCard,
   FiDatabase,
   FiSettings,
+  FiActivity,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { DemoDataControls } from "@/components/demo-data-controls";
 
 const opcoes = [
+  {
+    href: "/movimentacoes",
+    label: "Histórico de movimentações",
+    description: "Consulte receitas, despesas e transferências em um só lugar.",
+    Icon: FiActivity,
+    disponivel: true,
+  },
   {
     href: "/contas",
     label: "Contas bancárias",
