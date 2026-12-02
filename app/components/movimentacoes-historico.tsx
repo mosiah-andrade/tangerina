@@ -12,6 +12,7 @@ import {
   FiArrowUpRight,
   FiClock,
   FiFilter,
+  FiEye,
   FiRepeat,
   FiSearch,
   FiTarget,
@@ -250,7 +251,7 @@ export function MovimentacoesHistorico() {
                       <strong className={`movimentacao-value is-${tipoClass}`}>
                         {sinalValor(movimento.tipo)}{formatMoneyFromCents(movimento.valorCentavos)}
                       </strong>
-                      <button type="button" className="movimentacao-details-button" onClick={() => setSelecionado(item)}>Detalhes</button>
+                      <button type="button" className="button-secondary movimentacao-details-button" onClick={() => setSelecionado(item)}><FiEye size={14} aria-hidden="true" /> Detalhes</button>
                     </article>
                   );
                 })}
@@ -262,7 +263,7 @@ export function MovimentacoesHistorico() {
       {selecionado ? (
         <div className="movimentacoes-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelecionado(null); }}>
           <section className="movimentacoes-modal" role="dialog" aria-modal="true" aria-labelledby="movimentacoes-modal-title">
-            <button className="movimentacoes-modal-close" type="button" onClick={() => setSelecionado(null)} aria-label="Fechar detalhes"><FiX /></button>
+            <button className="movimentacoes-modal-close" type="button" onClick={() => setSelecionado(null)} aria-label="Fechar detalhes"><FiX size={17} /></button>
             <p className="movimentacoes-modal-eyebrow">DETALHES DO REGISTRO</p>
             <h2 id="movimentacoes-modal-title">{selecionado.movimento.descricao}</h2>
             <div className="movimentacoes-detail-total">
