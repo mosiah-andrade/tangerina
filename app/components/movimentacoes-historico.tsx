@@ -4,15 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
-import type {
-  Alocacao,
-  Auditoria,
-  Caixinha,
-  Conta,
-  EfeitoSaldo,
-  Movimento,
-  TipoMovimento,
-} from "@/lib/persistence/entities";
+import type { Movimento, TipoMovimento } from "@/lib/persistence/entities";
+import { construirHistoricoMovimentos, type MovimentoDetalhado } from "@/lib/persistence/movimentos/historico";
 import {
   FiActivity,
   FiArrowDownLeft,
@@ -28,16 +21,6 @@ import {
 
 type FiltroTipo = "todos" | TipoMovimento;
 type FiltroStatus = "todos" | Movimento["status"];
-
-type MovimentoDetalhado = {
-  movimento: Movimento;
-  contaOrigem?: string;
-  contaDestino?: string;
-  caixinha?: string;
-  alocacoes: Array<{ nome: string; tipo: Alocacao["tipo"]; valorCentavos: number }>;
-  efeitos: Array<{ nome: string; tipoAlvo: EfeitoSaldo["tipoAlvo"]; valorCentavosAssinado: number }>;
-  auditorias: Auditoria[];
-};
 
 const tipos: Array<{ value: FiltroTipo; label: string }> = [
   { value: "todos", label: "Todos os tipos" },
@@ -91,7 +74,23 @@ function iconeTipo(tipo: TipoMovimento) {
   return <FiActivity aria-hidden="true" />;
 }
 
-function origemDetalhe(item: MovimentoDetalhado) {\n  const { movimento } = item;\n  if (movimento.tipo === "receita") return "Origem externa";\n  if (movimento.tipo === "retirada_caixinha") return item.caixinha ?? "Caixinha";\n  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_saida")?.nome ?? "Caixinha de origem";\n  return item.contaOrigem ?? "—";\n}\n\nfunction destinoDetalhe(item: MovimentoDetalhado) {\n  const { movimento } = item;\n  if (movimento.tipo === "despesa") return "Consumo / saída";\n  if (movimento.tipo === "retirada_caixinha") return "Saldo não alocado";\n  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_entrada")?.nome ?? "Caixinha de destino";\n  return item.contaDestino ?? "—";\n}\n\nfunction sinalValor(tipo: TipoMovimento) {
+function origemDetalhe(item: MovimentoDetalhado) {
+  const { movimento } = item;
+  if (movimento.tipo === "receita") return "Origem externa";
+  if (movimento.tipo === "retirada_caixinha") return item.caixinha ?? "Caixinha";
+  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_saida")?.nome ?? "Caixinha de origem";
+  return item.contaOrigem ?? "—";
+}
+
+function destinoDetalhe(item: MovimentoDetalhado) {
+  const { movimento } = item;
+  if (movimento.tipo === "despesa") return "Consumo / saída";
+  if (movimento.tipo === "retirada_caixinha") return "Saldo não alocado";
+  if (movimento.tipo === "transferencia_caixinhas") return item.alocacoes.find((a) => a.tipo === "transferencia_entrada")?.nome ?? "Caixinha de destino";
+  return item.contaDestino ?? "—";
+}
+
+function sinalValor(tipo: TipoMovimento) {
   if (tipo === "receita") return "+";
   if (tipo === "despesa") return "−";
   return "";
@@ -122,58 +121,14 @@ export function MovimentacoesHistorico() {
           db.efeitosSaldo.toArray(),
           db.auditorias.toArray(),
         ]);
-        const nomesContas = new Map((contas as Conta[]).map((conta) => [conta.id, conta.nome]));
-        const nomesCaixinhas = new Map((caixinhas as Caixinha[]).map((caixinha) => [caixinha.id, caixinha.nome]));
-        const alocacoesPorMovimento = new Map<string, Alocacao[]>();
-        const efeitosPorMovimento = new Map<string, EfeitoSaldo[]>();
-        const auditoriasPorMovimento = new Map<string, Auditoria[]>();
-
-        for (const alocacao of alocacoes as Alocacao[]) {
-          const grupo = alocacoesPorMovimento.get(alocacao.movimentoId) ?? [];
-          grupo.push(alocacao);
-          alocacoesPorMovimento.set(alocacao.movimentoId, grupo);
-        }
-        for (const efeito of efeitos as EfeitoSaldo[]) {
-          const grupo = efeitosPorMovimento.get(efeito.movimentoId) ?? [];
-          grupo.push(efeito);
-          efeitosPorMovimento.set(efeito.movimentoId, grupo);
-        }
-        for (const auditoria of auditorias as Auditoria[]) {
-          if (auditoria.entidadeTipo !== "movimentos") continue;
-          const grupo = auditoriasPorMovimento.get(auditoria.entidadeId) ?? [];
-          grupo.push(auditoria);
-          auditoriasPorMovimento.set(auditoria.entidadeId, grupo);
-        }
-
-        const resultado = (movimentos as Movimento[])
-          .map((movimento): MovimentoDetalhado => {
-            const alocacoesMovimento = alocacoesPorMovimento.get(movimento.id) ?? [];
-            const efeitosMovimento = efeitosPorMovimento.get(movimento.id) ?? [];
-            return {
-              movimento,
-              contaOrigem: movimento.contaOrigemId ? nomesContas.get(movimento.contaOrigemId) : undefined,
-              contaDestino: movimento.contaDestinoId ? nomesContas.get(movimento.contaDestinoId) : undefined,
-              caixinha: movimento.caixinhaId ? nomesCaixinhas.get(movimento.caixinhaId) : undefined,
-              alocacoes: alocacoesMovimento.map((alocacao) => ({
-                nome: nomesCaixinhas.get(alocacao.caixinhaId) ?? "Caixinha indisponível",
-                tipo: alocacao.tipo,
-                valorCentavos: alocacao.valorCentavos,
-              })),
-              efeitos: efeitosMovimento.map((efeito) => ({
-                nome: efeito.tipoAlvo === "conta"
-                  ? nomesContas.get(efeito.alvoId) ?? "Conta indisponível"
-                  : nomesCaixinhas.get(efeito.alvoId) ?? "Caixinha indisponível",
-                tipoAlvo: efeito.tipoAlvo,
-                valorCentavosAssinado: efeito.valorCentavosAssinado,
-              })),
-              auditorias: (auditoriasPorMovimento.get(movimento.id) ?? [])
-                .sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
-            };
-          })
-          .sort((a, b) =>
-            b.movimento.dataMovimento.localeCompare(a.movimento.dataMovimento) ||
-            b.movimento.createdAt.localeCompare(a.movimento.createdAt),
-          );
+        const resultado = construirHistoricoMovimentos({
+          movimentos: movimentos as Movimento[],
+          contas: contas as import("@/lib/persistence/entities").Conta[],
+          caixinhas: caixinhas as import("@/lib/persistence/entities").Caixinha[],
+          alocacoes: alocacoes as import("@/lib/persistence/entities").Alocacao[],
+          efeitos: efeitos as import("@/lib/persistence/entities").EfeitoSaldo[],
+          auditorias: auditorias as import("@/lib/persistence/entities").Auditoria[],
+        });
         if (ativo) setItens(resultado);
       } catch {
         if (ativo) setErro("Não foi possível carregar seu histórico. Tente atualizar a página.");
