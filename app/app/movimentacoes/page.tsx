@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { MovimentacoesHistorico } from "@/components/movimentacoes-historico";
 
 export default function MovimentacoesPage() {
-  redirect("/receitas");
+  return <MovimentacoesHistorico />;
 }
