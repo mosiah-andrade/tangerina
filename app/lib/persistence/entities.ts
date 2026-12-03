@@ -124,8 +124,16 @@ export type RegraDistribuicao =
       valorFixoCentavos?: never;
     });
 
-export type FrequenciaRecorrencia = "semanal" | "mensal" | "anual" | "personalizada";
-export type UnidadeRecorrenciaPersonalizada = "dias" | "semanas" | "meses" | "anos";
+export type FrequenciaRecorrencia =
+  | "semanal"
+  | "mensal"
+  | "anual"
+  | "personalizada";
+export type UnidadeRecorrenciaPersonalizada =
+  | "dias"
+  | "semanas"
+  | "meses"
+  | "anos";
 
 export interface ConfiguracaoRepeticao {
   ativa: boolean;
