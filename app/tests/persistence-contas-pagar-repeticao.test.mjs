@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import "fake-indexeddb/auto";
+
+async function banco() {
+  globalThis.window = { indexedDB: globalThis.indexedDB };
+  const { getDatabase } = await import("../lib/persistence/database.ts");
+  const db = getDatabase(); await db.delete(); await db.open(); return db;
+}
+const referencia = "2026-12-02";
+const base = {
+  descricao: "Aluguel", categoria: "Moradia", valorCentavos: 180000,
+  dataVencimento: "2026-12-31",
+};
+
+test("repetition is stored on the payable account and creates independent future payables", async () => {
+  const db = await banco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const origem = await criarContaPagar(db, { ...base, repeticao: { ativa: true, frequencia: "mensal" } });
+    assert.equal(origem.repeticao?.ativa, true);
+    const futuras = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
+    assert.equal(futuras.length, 0); // create uses the local current date; the sync below uses a fixed reference.
+    await sincronizarContasComRepeticao(db, referencia);
+    const contas = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
+    assert.deepEqual(contas.map(c => c.dataVencimento), [
+      "2027-01-31","2027-02-28","2027-03-31","2027-04-30","2027-05-31",
+      "2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31",
+      "2027-11-30","2027-12-31",
+    ]);
+    assert.ok(contas.every(c => c.status === "pendente"));
+    assert.equal(await db.movimentos.count(), 0);
+    assert.equal(await db.efeitosSaldo.count(), 0);
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
+
+test("synchronization is idempotent and rolling horizon adds only new dates", async () => {
+  const db = await banco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const origem = await db.contasPagar.add({
+      id: crypto.randomUUID(), chaveOcorrencia: "root", ...base,
+      status: "pendente", repeticao: { ativa: true, frequencia: "mensal" },
+      createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+    }).then(id => db.contasPagar.get(id));
+    assert.ok(origem);
+    assert.equal(await sincronizarContasComRepeticao(db, referencia), 12);
+    assert.equal(await sincronizarContasComRepeticao(db, referencia), 0);
+    assert.equal(await sincronizarContasComRepeticao(db, "2027-01-02"), 1);
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
+
+test("weekly, annual and custom repetitions use the source account date", async () => {
+  const db = await banco();
+  try {
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const agora = new Date().toISOString();
+    const configs = [
+      { id: crypto.randomUUID(), dataVencimento: "2026-12-10", repeticao: { ativa: true, frequencia: "semanal" } },
+      { id: crypto.randomUUID(), dataVencimento: "2026-12-02", repeticao: { ativa: true, frequencia: "anual" } },
+      { id: crypto.randomUUID(), dataVencimento: "2026-12-02", repeticao: { ativa: true, frequencia: "personalizada", intervaloPersonalizado: 2, unidadePersonalizada: "semanas" } },
+    ];
+    for (const x of configs) await db.contasPagar.add({
+      id:x.id,chaveOcorrencia:`root:${x.id}`,descricao:"Teste",categoria:"Outros",valorCentavos:1000,
+      dataVencimento:x.dataVencimento,status:"pendente",repeticao:x.repeticao,createdAt:agora,updatedAt:agora,
+    });
+    await sincronizarContasComRepeticao(db, referencia);
+    const weekly = await db.contasPagar.where("contaOrigemRepeticaoId").equals(configs[0].id).toArray();
+    const annual = await db.contasPagar.where("contaOrigemRepeticaoId").equals(configs[1].id).toArray();
+    const custom = await db.contasPagar.where("contaOrigemRepeticaoId").equals(configs[2].id).toArray();
+    assert.equal(weekly[0].dataVencimento, "2026-12-17");
+    assert.equal(annual[0].dataVencimento, "2027-12-02");
+    assert.equal(custom[0].dataVencimento, "2026-12-16");
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
+
+test("ending or disabling repetition cancels future pending occurrences but preserves paid records", async () => {
+  const db = await banco();
+  try {
+    const { sincronizarContasComRepeticao, atualizarRepeticaoContaPagar } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const agora = new Date().toISOString();
+    const origem = { id:crypto.randomUUID(),chaveOcorrencia:"root",...base,status:"pendente",
+      repeticao:{ativa:true,frequencia:"mensal"},createdAt:agora,updatedAt:agora };
+    await db.contasPagar.add(origem);
+    await sincronizarContasComRepeticao(db, referencia);
+    const futuras = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
+    await db.contasPagar.update(futuras[0].id,{status:"paga"});
+    await atualizarRepeticaoContaPagar(db,origem,{ativa:false,frequencia:"mensal"},referencia);
+    assert.equal((await db.contasPagar.get(futuras[0].id))?.status,"paga");
+    assert.ok((await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray())
+      .filter(c=>c.dataVencimento>referencia && c.status!=="paga").every(c=>c.status==="cancelada"));
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
