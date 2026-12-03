@@ -45,11 +45,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Print formatted T33 files
-        run: |
-          npx prettier lib/persistence/database.ts
-          npx prettier lib/persistence/entities.ts
-
       - name: Run unit tests
         run: npm run test
 
