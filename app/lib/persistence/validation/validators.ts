@@ -463,6 +463,20 @@ export function validarRecorrencia(valor: unknown): ValidationResult {
   return finalizarValidacao(erros);
 }
 
+function validarConfiguracaoRepeticao(valor: unknown, campo: string): ValidationIssue[] {
+  if (!validarObjeto(valor)) return [criarErro(campo, "INVALID_OBJECT", "A configuração de repetição deve ser um objeto.")];
+  const erros: ValidationIssue[] = [
+    ...validarBooleano(valor.ativa, `${campo}.ativa`),
+    ...validarEnum(valor.frequencia, `${campo}.frequencia`, ["semanal","mensal","anual","personalizada"]),
+    ...validarCampoOpcional(valor, "dataFim", validarDataISO),
+  ];
+  if (valor.frequencia === "personalizada") {
+    erros.push(...validarNumeroInteiro(valor.intervaloPersonalizado, `${campo}.intervaloPersonalizado`, 1, 365));
+    erros.push(...validarEnum(valor.unidadePersonalizada, `${campo}.unidadePersonalizada`, ["dias","semanas","meses","anos"]));
+  }
+  return erros;
+}
+
 export function validarContaPagar(valor: unknown): ValidationResult {
   if (!validarObjeto(valor)) {
     return validarRegistro(valor);
@@ -470,7 +484,8 @@ export function validarContaPagar(valor: unknown): ValidationResult {
 
   const erros: ValidationIssue[] = [
     ...validarEntidadeBase(valor),
-    ...validarCampoOpcional(valor, "recorrenciaId", validarUUID),
+    ...validarCampoOpcional(valor, "contaOrigemRepeticaoId", validarUUID),
+    ...validarCampoOpcional(valor, "repeticao", (item, campo) => validarConfiguracaoRepeticao(item, campo)),
     ...validarString(valor.chaveOcorrencia, "chaveOcorrencia"),
     ...validarString(valor.descricao, "descricao"),
     ...validarString(valor.categoria, "categoria"),
