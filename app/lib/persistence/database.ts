@@ -79,6 +79,7 @@ export class TangerinaDatabase extends Dexie {
         efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
         alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
         regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+        recorrencias: "id,ativa,contaId",
         contasPagar: "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
         metas: "id,caixinhaId,ativa",
         aportesMeta: "id,metaId,movimentoId,data",
@@ -125,6 +126,23 @@ export class TangerinaDatabase extends Dexie {
         }
         await transacao.table("recorrencias").clear();
       });
+
+    // Versão intermediária: mantém a tabela antiga disponível durante a migração.
+    // A versão seguinte a remove depois que seus dados já foram incorporados às contas.
+    this.version(5).stores({
+      contas: "id,tipo,ativa",
+      caixinhas: "id,ativa",
+      movimentos:
+        "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+      efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+      alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+      regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+      contasPagar: "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
+      metas: "id,caixinhaId,ativa",
+      aportesMeta: "id,metaId,movimentoId,data",
+      auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+      metadados: "chave",
+    });
   }
 }
 
