@@ -125,16 +125,10 @@ export type RegraDistribuicao =
     });
 
 export type FrequenciaRecorrencia =
-  | "semanal"
-  | "mensal"
-  | "anual"
-  | "personalizada";
+  "semanal" | "mensal" | "anual" | "personalizada";
 
 export type UnidadeRecorrenciaPersonalizada =
-  | "dias"
-  | "semanas"
-  | "meses"
-  | "anos";
+  "dias" | "semanas" | "meses" | "anos";
 
 export interface ConfiguracaoRepeticao {
   ativa: boolean;
