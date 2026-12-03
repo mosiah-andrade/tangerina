@@ -125,9 +125,7 @@ export class TangerinaDatabase extends Dexie {
           const repeticao = {
             ativa,
             frequencia,
-            ...(intervaloPersonalizado
-              ? { intervaloPersonalizado }
-              : {}),
+            ...(intervaloPersonalizado ? { intervaloPersonalizado } : {}),
             ...(unidadePersonalizada ? { unidadePersonalizada } : {}),
             ...(regra.dataFim ? { dataFim: regra.dataFim } : {}),
           };
