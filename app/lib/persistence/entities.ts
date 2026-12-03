@@ -146,6 +146,7 @@ export interface ContaPagar extends EntidadeBase {
   recorrenciaId?: Id;
   chaveOcorrencia: string;
   descricao: string;
+  categoria: string;
   valorCentavos: Centavos;
   dataVencimento: DataISO;
   status: StatusContaPagar;
