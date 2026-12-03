@@ -2,6 +2,7 @@ import type { Auditoria, ContaPagar, JsonValue } from "../entities.ts";
 import type { TangerinaDatabase } from "../database.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
+import { atualizarRepeticaoContaPagar } from "./repeticao.ts";
 
 export async function cancelarContaPagar(
   db: TangerinaDatabase,
@@ -11,7 +12,7 @@ export async function cancelarContaPagar(
     ...obterTabelasDaValidacao("contasPagar", db),
     ...obterTabelasDaValidacao("auditorias", db),
   ];
-  return executarTransacaoPersistencia(db, tabelas, async () => {
+  const resultado = await executarTransacaoPersistencia(db, tabelas, async () => {
     const anterior = await db.contasPagar.get(id);
     if (!anterior || anterior.status !== "pendente") return undefined;
     const cancelada: ContaPagar = {
@@ -34,4 +35,13 @@ export async function cancelarContaPagar(
     await db.auditorias.add(auditoria);
     return cancelada;
   });
+  if (resultado?.repeticao?.ativa) {
+    await atualizarRepeticaoContaPagar(
+      db,
+      resultado,
+      { ...resultado.repeticao, ativa: false },
+      new Date().toISOString().slice(0, 10),
+    );
+  }
+  return resultado;
 }
