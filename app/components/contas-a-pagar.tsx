@@ -135,7 +135,8 @@ export function ContasAPagar() {
         dataVencimento: vencimento,
       };
       if (editandoId) {
-        await editarContaPagar(db, editandoId, dados);
+        const atualizada = await editarContaPagar(db, editandoId, dados);
+        if (!atualizada) throw new Error("Esta conta não está mais pendente e não pode ser editada.");
       } else {
         await criarContaPagar(db, dados);
       }
