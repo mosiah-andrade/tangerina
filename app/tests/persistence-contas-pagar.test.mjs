@@ -40,6 +40,21 @@ test("creates a pending payable account and its audit without financial effects"
   }
 });
 
+test("rejects a payable account without category", async () => {
+  const { validarContaPagar } = await import("../lib/persistence/validation/validators.ts");
+  const registro = {
+    id: "550e8400-e29b-41d4-a716-446655440007",
+    chaveOcorrencia: "manual:550e8400-e29b-41d4-a716-446655440007",
+    descricao: "Conta de energia",
+    valorCentavos: 18590,
+    dataVencimento: "2026-12-10",
+    status: "pendente",
+    createdAt: "2026-12-02T12:00:00.000Z",
+    updatedAt: "2026-12-02T12:00:00.000Z",
+  };
+  assert.equal(validarContaPagar(registro).valido, false);
+});
+
 test("rejects invalid payable account data without partial writes", async () => {
   const db = await prepararBanco();
   try {
