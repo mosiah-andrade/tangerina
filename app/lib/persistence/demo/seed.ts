@@ -309,6 +309,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
     {
       id: IDS.recorrenciaInternet,
       descricao: "Internet",
+      categoria: "Serviços",
       valorCentavos: 12000,
       diaVencimento: 10,
       dataInicio: DATA_REFERENCIA,
