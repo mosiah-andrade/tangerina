@@ -10,7 +10,6 @@ export interface ResultadoResetDemonstracao {
   efeitosSaldo: number;
   alocacoes: number;
   regrasDistribuicao: number;
-  recorrencias: number;
   contasPagar: number;
   metas: number;
 }
@@ -35,7 +34,6 @@ export async function resetarDadosDemonstracao(
       db.efeitosSaldo,
       db.alocacoes,
       db.regrasDistribuicao,
-      db.recorrencias,
       db.contasPagar,
       db.metas,
       db.metadados,
@@ -48,7 +46,6 @@ export async function resetarDadosDemonstracao(
       await db.regrasDistribuicao.bulkDelete(
         dados.regrasDistribuicao.map(({ id }) => id),
       );
-      await db.recorrencias.bulkDelete(dados.recorrencias.map(({ id }) => id));
       await db.metas.bulkDelete(dados.metas.map(({ id }) => id));
       await db.caixinhas.bulkDelete(dados.caixinhas.map(({ id }) => id));
       await db.contas.bulkDelete(dados.contas.map(({ id }) => id));
@@ -68,7 +65,6 @@ export async function resetarDadosDemonstracao(
         efeitosSaldo: dados.efeitosSaldo.length,
         alocacoes: dados.alocacoes.length,
         regrasDistribuicao: dados.regrasDistribuicao.length,
-        recorrencias: dados.recorrencias.length,
         contasPagar: dados.contasPagar.length,
         metas: dados.metas.length,
       };
