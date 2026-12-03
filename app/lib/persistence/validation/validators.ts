@@ -513,7 +513,6 @@ export function validarAuditoria(valor: unknown): ValidationResult {
       "alocacoes",
       "regrasDistribuicao",
       "contasPagar",
-      "recorrencias",
       "metas",
       "aportesMeta",
     ]),
