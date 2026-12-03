@@ -173,7 +173,7 @@ const milestones = [
   ["T31","Testar invariantes de saldo","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #65, merge confirmado em 01/12/2026). Adicionados seis cenários automatizados para invariantes de despesas, transferências entre contas e caixinhas, edição/cancelamento de transferências e retirada manual. Validação local: 155/155 testes aprovados, typecheck, ESLint sem avisos e build de produção concluídos com sucesso.","Qualidade",5]
  ]},
  {id:"M6",title:"Contas a pagar, recorrências e metas",desc:"Apoiar planejamento financeiro sem automatizações arriscadas.",weeks:"Semanas 8–9",hours:24,outcome:"Saída: compromissos futuros e metas visíveis, com baixa manual e histórico preservado.",tasks:[
-  ["T32","Criar cadastro de contas a pagar","Valor, descrição, vencimento, categoria e status pendente/pago/cancelado.","Funcionalidade",4],
+  ["T32","Criar cadastro de contas a pagar","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #66, merge squash confirmado em 02/12/2026). Implementados cadastro, listagem e resumo de contas a pagar, filtros por status, edição e cancelamento de pendências, categorias e auditoria geral das alterações. As contas pendentes não alteram saldos nem geram movimentações; a baixa financeira permanece na T35. Recorrências permanecem na T33. Interface revisada com espaçamento e auditoria consolidada. Validação final automatizada e visual aprovada pelo usuário; typecheck, lint e build aprovados.","Funcionalidade",4],
   ["T33","Implementar recorrência","Semanal, mensal, anual e personalizada; definir regra para meses sem o dia escolhido.","Financeiro",5],
   ["T34","Criar visão de vencimentos","Próximas contas, vencidas e próximas; lembretes visuais, sem push no MVP.","UI",3],
   ["T35","Implementar confirmação manual de pagamento","Pagamento só altera estado e saldos quando confirmado; evitar duplicar despesa.","Financeiro",4],
@@ -218,6 +218,8 @@ completed.T29 = true;
 completed.T30 = true;
 // T31 concluída, validada e integrada à main (PR #65).
 completed.T31 = true;
+// T32 concluída, validada e integrada à main (PR #66).
+completed.T32 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
