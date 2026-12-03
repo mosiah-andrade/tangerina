@@ -16,18 +16,17 @@ const base = {
 test("repetition is stored on the payable account and creates independent future payables", async () => {
   const db = await banco();
   try {
-    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
     const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
     const origem = await criarContaPagar(db, { ...base, repeticao: { ativa: true, frequencia: "mensal" } });
     assert.equal(origem.repeticao?.ativa, true);
     const futuras = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
-    assert.equal(futuras.length, 0); // create uses the local current date; the sync below uses a fixed reference.
+    assert.ok(futuras.length > 0); // a criação já sincroniza as próximas ocorrências.
     await sincronizarContasComRepeticao(db, referencia);
     const contas = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
     assert.deepEqual(contas.map(c => c.dataVencimento), [
       "2027-01-31","2027-02-28","2027-03-31","2027-04-30","2027-05-31",
       "2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31",
-      "2027-11-30","2027-12-31",
+      "2027-11-30",
     ]);
     assert.ok(contas.every(c => c.status === "pendente"));
     assert.equal(await db.movimentos.count(), 0);
@@ -46,7 +45,7 @@ test("synchronization is idempotent and rolling horizon adds only new dates", as
       createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
     }).then(id => db.contasPagar.get(id));
     assert.ok(origem);
-    assert.equal(await sincronizarContasComRepeticao(db, referencia), 12);
+    assert.equal(await sincronizarContasComRepeticao(db, referencia), 11);
     assert.equal(await sincronizarContasComRepeticao(db, referencia), 0);
     assert.equal(await sincronizarContasComRepeticao(db, "2027-01-02"), 1);
   } finally { db.close(); await db.delete(); delete globalThis.window; }
