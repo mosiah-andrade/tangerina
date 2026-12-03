@@ -77,3 +77,135 @@
  .contas-pagar-form__actions { flex-direction:column-reverse; }
  .contas-pagar-form__actions button { width:100%; }
 }
+
+
+/* T32 — acabamento visual integrado ao design system do Tangerina */
+.contas-pagar-page {
+  width: min(100% - 2rem, 1120px);
+  max-width: 1120px;
+  padding: 2rem 0 calc(var(--navigation-height) + 3rem);
+}
+.contas-pagar-page .contas-pagar-header {
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(11, 60, 42, .1);
+}
+.contas-pagar-page .contas-pagar-header h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -.035em;
+}
+.contas-pagar-page .contas-pagar-intro {
+  min-height: 142px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(229, 192, 91, .42);
+  border-radius: 5px;
+  background: var(--color-emerald);
+  box-shadow: 0 14px 34px rgba(6, 38, 26, .1);
+}
+.contas-pagar-page .contas-pagar-intro__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 4px;
+  background: rgba(229, 192, 91, .12);
+}
+.contas-pagar-page .contas-pagar-intro strong {
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 500;
+}
+.contas-pagar-page .contas-pagar-intro p {
+  max-width: 34rem;
+  font-size: .82rem;
+}
+.contas-pagar-page .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 46px;
+  padding: .75rem 1.1rem;
+  border: 1px solid var(--color-gold-light);
+  border-radius: 3px;
+  background: var(--color-gold-light);
+  color: var(--color-emerald-dark);
+  font-size: .82rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.contas-pagar-page .button-primary:hover {
+  background: #f0d27c;
+  transform: translateY(-1px);
+}
+.contas-pagar-page .button-primary:disabled { opacity: .6; cursor: wait; }
+.contas-pagar-page .contas-pagar-resumo__card {
+  min-height: 148px;
+  align-content: center;
+  padding: 1.4rem;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(6, 38, 26, .035);
+}
+.contas-pagar-page .contas-pagar-list-section {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid rgba(11, 60, 42, .1);
+  border-radius: 4px;
+  background: rgba(255,255,255,.38);
+}
+.contas-pagar-page .contas-pagar-list-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+.contas-pagar-page .contas-pagar-filtro {
+  border-radius: 3px;
+}
+.contas-pagar-page .conta-pagar-card {
+  min-height: 92px;
+  padding: 1rem 1.15rem;
+  border-radius: 3px;
+  box-shadow: 0 5px 18px rgba(6, 38, 26, .025);
+  transition: border-color .16s ease, transform .16s ease;
+}
+.contas-pagar-page .conta-pagar-card:hover {
+  border-color: rgba(197, 155, 39, .55);
+  transform: translateY(-1px);
+}
+.contas-pagar-page .conta-pagar-card__icon {
+  border-radius: 3px;
+}
+.contas-pagar-page .contas-pagar-empty {
+  border-radius: 4px;
+  background: #fff;
+}
+.contas-pagar-page .contas-pagar-modal {
+  border-radius: 5px;
+  box-shadow: 0 24px 70px rgba(6, 38, 26, .24);
+}
+.contas-pagar-page .contas-pagar-form__actions .button-secondary {
+  border-radius: 3px;
+  cursor: pointer;
+}
+.contas-pagar-page .contas-pagar-aviso {
+  border-radius: 0 3px 3px 0;
+}
+@media (min-width: 900px) {
+  .contas-pagar-page .contas-pagar-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contas-pagar-page .contas-pagar-list-section {
+    padding: 1.75rem;
+  }
+}
+@media (max-width: 640px) {
+  .contas-pagar-page {
+    width: 100%;
+    padding: 1.25rem 1rem calc(var(--navigation-height) + 2rem);
+  }
+  .contas-pagar-page .contas-pagar-header h1 {
+    font-size: 2.7rem;
+  }
+  .contas-pagar-page .contas-pagar-intro {
+    border-radius: 4px;
+  }
+  .contas-pagar-page .contas-pagar-resumo__card {
+    min-height: 124px;
+    padding: .9rem;
+  }
+}
