@@ -72,3 +72,61 @@ test("getDatabase reports when IndexedDB is unavailable", async () => {
 
   delete globalThis.window;
 });
+
+test("migrates legacy recurrence rules into the source payable account", async () => {
+  globalThis.window = { indexedDB: globalThis.indexedDB };
+  const Dexie = (await import("dexie")).default;
+  const legado = new Dexie("tangerina-financeiro");
+  legado.version(3).stores({
+    contas: "id,tipo,ativa",
+    caixinhas: "id,ativa",
+    movimentos: "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+    efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+    alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+    regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+    recorrencias: "id,ativa,contaId",
+    contasPagar: "id,recorrenciaId,dataVencimento,status,&chaveOcorrencia",
+    metas: "id,caixinhaId,ativa",
+    aportesMeta: "id,metaId,movimentoId,data",
+    auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+    metadados: "chave",
+  });
+  await legado.open();
+  const regraId = "550e8400-e29b-41d4-a716-446655440010";
+  const raizId = "550e8400-e29b-41d4-a716-446655440011";
+  const filhaId = "550e8400-e29b-41d4-a716-446655440012";
+  const auditoriaId = "550e8400-e29b-41d4-a716-446655440013";
+  const agora = "2026-12-02T12:00:00.000Z";
+  await legado.table("recorrencias").add({
+    id: regraId, descricao: "Internet", categoria: "Serviços", valorCentavos: 12000,
+    diaVencimento: 10, dataInicio: "2026-12-10", frequencia: "mensal", ativa: true,
+    createdAt: agora, updatedAt: agora,
+  });
+  await legado.table("contasPagar").bulkAdd([
+    { id: raizId, recorrenciaId: regraId, chaveOcorrencia: `recorrencia:${regraId}:2026-12-10`, descricao: "Internet", categoria: "Serviços", valorCentavos: 12000, dataVencimento: "2026-12-10", status: "pendente", createdAt: agora, updatedAt: agora },
+    { id: filhaId, recorrenciaId: regraId, chaveOcorrencia: `recorrencia:${regraId}:2027-01-10`, descricao: "Internet", categoria: "Serviços", valorCentavos: 12000, dataVencimento: "2027-01-10", status: "pendente", createdAt: agora, updatedAt: agora },
+  ]);
+  await legado.table("auditorias").add({
+    id: auditoriaId, createdAt: agora, entidadeTipo: "recorrencias", entidadeId: regraId,
+    acao: "criado", depois: { descricao: "Internet" },
+  });
+  legado.close();
+
+  const { TangerinaDatabase } = await import("../lib/persistence/database.ts");
+  const db = new TangerinaDatabase();
+  await db.open();
+  try {
+    const raiz = await db.contasPagar.get(raizId);
+    const filha = await db.contasPagar.get(filhaId);
+    const auditoria = await db.auditorias.get(auditoriaId);
+    assert.deepEqual(raiz?.repeticao, { ativa: true, frequencia: "mensal" });
+    assert.equal(raiz?.chaveOcorrencia, `manual:${raizId}`);
+    assert.equal(filha?.contaOrigemRepeticaoId, raizId);
+    assert.equal(filha?.chaveOcorrencia, `repeticao:${raizId}:2027-01-10`);
+    assert.equal(auditoria?.entidadeTipo, "contasPagar");
+    assert.equal(auditoria?.entidadeId, raizId);
+    assert.equal(db.tables.some(table => table.name === "recorrencias"), false);
+  } finally {
+    db.close(); await db.delete(); delete globalThis.window;
+  }
+});
