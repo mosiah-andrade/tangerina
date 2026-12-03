@@ -45,8 +45,8 @@ test("synchronization is idempotent and extends the rolling horizon", async () =
     await criarRecorrenciaContaPagar(db, dados, "2026-12-02");
     assert.equal(await sincronizarRecorrenciasContasPagar(db, "2026-12-02"), 0);
     assert.equal(await db.contasPagar.count(), 12);
-    assert.equal(await sincronizarRecorrenciasContasPagar(db, "2027-01-11"), 1);
-    assert.equal(await db.contasPagar.count(), 13);
+    assert.equal(await sincronizarRecorrenciasContasPagar(db, "2027-01-11"), 2);
+    assert.equal(await db.contasPagar.count(), 14);
   } finally {
     db.close(); await db.delete(); delete globalThis.window;
   }
