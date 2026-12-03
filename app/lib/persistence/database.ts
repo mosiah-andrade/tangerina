@@ -11,7 +11,6 @@ import type {
   MetadataRecord,
   Meta,
   Movimento,
-  Recorrencia,
   RegraDistribuicao,
 } from "./entities";
 
@@ -23,7 +22,6 @@ export class TangerinaDatabase extends Dexie {
   alocacoes!: Table<Alocacao, Id>;
   regrasDistribuicao!: Table<RegraDistribuicao, Id>;
   contasPagar!: Table<ContaPagar, Id>;
-  recorrencias!: Table<Recorrencia, Id>;
   metas!: Table<Meta, Id>;
   aportesMeta!: Table<AporteMeta, Id>;
   auditorias!: Table<Auditoria, Id>;
@@ -72,7 +70,7 @@ export class TangerinaDatabase extends Dexie {
         });
       });
 
-    this.version(3)
+    this.version(4)
       .stores({
         contas: "id,tipo,ativa",
         caixinhas: "id,ativa",
@@ -81,30 +79,40 @@ export class TangerinaDatabase extends Dexie {
         efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
         alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
         regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
-        recorrencias: "id,ativa,contaId",
-        contasPagar: "id,recorrenciaId,dataVencimento,status,&chaveOcorrencia",
+        contasPagar: "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
         metas: "id,caixinhaId,ativa",
         aportesMeta: "id,metaId,movimentoId,data",
         auditorias: "id,[entidadeTipo+entidadeId],createdAt",
         metadados: "chave",
       })
       .upgrade(async (transacao) => {
-        await transacao.table("recorrencias").toCollection().modify((recorrencia) => {
-          if (typeof recorrencia.categoria !== "string" || !recorrencia.categoria.trim()) {
-            recorrencia.categoria = "Outros";
+        const regras = await transacao.table("recorrencias").toArray();
+        const tabelaContas = transacao.table("contasPagar");
+        for (const regra of regras) {
+          const ocorrencias = await tabelaContas.where("recorrenciaId").equals(regra.id).toArray();
+          ocorrencias.sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
+          const raiz = ocorrencias[0];
+          if (!raiz) continue;
+          const frequencia = regra.frequencia === "quinzenal"
+            ? "personalizada"
+            : regra.frequencia === "diaria" ? "personalizada" : regra.frequencia;
+          const config = {
+            ativa: Boolean(regra.ativa),
+            frequencia: ["semanal", "mensal", "anual", "personalizada"].includes(frequencia) ? frequencia : "mensal",
+            ...(regra.intervaloPersonalizado ? { intervaloPersonalizado: regra.intervaloPersonalizado } : {}),
+            ...(regra.unidadePersonalizada ? { unidadePersonalizada: regra.unidadePersonalizada } : {}),
+            ...(regra.dataFim ? { dataFim: regra.dataFim } : {}),
+          };
+          await tabelaContas.update(raiz.id, { repeticao: config });
+          for (const ocorrencia of ocorrencias.slice(1)) {
+            await tabelaContas.update(ocorrencia.id, {
+              contaOrigemRepeticaoId: raiz.id,
+              chaveOcorrencia: `repeticao:${raiz.id}:${ocorrencia.dataVencimento}`,
+            });
           }
-          if (recorrencia.frequencia === "quinzenal") {
-            recorrencia.frequencia = "personalizada";
-            recorrencia.intervaloPersonalizado = 2;
-            recorrencia.unidadePersonalizada = "semanas";
-          } else if (recorrencia.frequencia === "diaria") {
-            recorrencia.frequencia = "personalizada";
-            recorrencia.intervaloPersonalizado = 1;
-            recorrencia.unidadePersonalizada = "dias";
-          } else if (!["semanal", "mensal", "anual", "personalizada"].includes(recorrencia.frequencia)) {
-            recorrencia.ativa = false;
-          }
-        });
+          await tabelaContas.update(raiz.id, { chaveOcorrencia: `manual:${raiz.id}` });
+        }
+        await transacao.table("recorrencias").clear();
       });
   }
 }
