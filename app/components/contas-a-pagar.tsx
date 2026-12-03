@@ -59,7 +59,7 @@ export function ContasAPagar() {
   const [erro, setErro] = useState<string | null>(null);
   const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
-  const [auditoriaConta, setAuditoriaConta] = useState<ContaPagar | null>(null);
+  const [auditoriaAberta, setAuditoriaAberta] = useState(false);
   const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
   const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
   const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
@@ -100,8 +100,8 @@ export function ContasAPagar() {
     };
   }, []);
 
-  async function abrirHistorico(conta: ContaPagar) {
-    setAuditoriaConta(conta);
+  async function abrirAuditoria() {
+    setAuditoriaAberta(true);
     setRegistrosAuditoria([]);
     setErroAuditoria(null);
     setCarregandoAuditoria(true);
@@ -109,13 +109,13 @@ export function ContasAPagar() {
       const db = getDatabase();
       await db.open();
       const registros = await db.auditorias
-        .where("[entidadeTipo+entidadeId]")
-        .equals(["contasPagar", conta.id])
+        .where("entidadeTipo")
+        .equals("contasPagar")
         .toArray();
       registros.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       setRegistrosAuditoria(registros);
     } catch {
-      setErroAuditoria("Não foi possível carregar o histórico desta conta.");
+      setErroAuditoria("Não foi possível carregar a auditoria das contas a pagar.");
     } finally {
       setCarregandoAuditoria(false);
     }
@@ -264,7 +264,7 @@ export function ContasAPagar() {
         <section className="contas-pagar-list-section">
           <div className="contas-pagar-list-heading">
             <div><p>ACOMPANHAMENTO</p><h2>Seus compromissos</h2></div>
-            <span>{contasFiltradas.length} registros</span>
+            <div className="contas-pagar-list-heading__actions"><span>{contasFiltradas.length} registros</span><button type="button" className="button-secondary" onClick={() => void abrirAuditoria()}><FiFileText /> Auditoria geral</button></div>
           </div>
           <div className="contas-pagar-filtros" role="group" aria-label="Filtrar contas">
             {([
@@ -315,12 +315,7 @@ export function ContasAPagar() {
                       <span className={vencida ? "conta-pagar-status is-overdue" : `conta-pagar-status is-${conta.status}`}>
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
-                      <div className="conta-pagar-card__actions">
-                        <button type="button" className="button-secondary" onClick={() => void abrirHistorico(conta)}>
-                          <FiFileText /> Histórico
-                        </button>
-                      </div>
-                      {conta.status === "pendente" ? (
+                                            {conta.status === "pendente" ? (
                         <div className="conta-pagar-card__actions">
                           <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
                           <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={`Cancelar ${conta.descricao}`}><FiXCircle /> Cancelar</button>
@@ -339,34 +334,34 @@ export function ContasAPagar() {
         </p>
       </main>
 
-      {auditoriaConta ? (
+      {auditoriaAberta ? (
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setAuditoriaConta(null);
+          if (event.target === event.currentTarget) setAuditoriaAberta(false);
         }}>
           <section className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
             <header className="contas-pagar-modal__header">
               <div>
-                <p>RASTREABILIDADE DO CADASTRO</p>
-                <h2 id="contas-pagar-auditoria-title">Histórico da conta</h2>
-                <span className="contas-pagar-auditoria__subtitle">{auditoriaConta.descricao}</span>
+                <p>RASTREABILIDADE DOS REGISTROS</p>
+                <h2 id="contas-pagar-auditoria-title">Auditoria das contas</h2>
+                <span className="contas-pagar-auditoria__subtitle">Registro geral de inclusões, edições e cancelamentos</span>
               </div>
-              <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaConta(null)} aria-label="Fechar"><FiX /></button>
+              <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaAberta(false)} aria-label="Fechar"><FiX /></button>
             </header>
             {carregandoAuditoria ? (
-              <div className="contas-pagar-empty">Carregando histórico...</div>
+              <div className="contas-pagar-empty">Carregando auditoria...</div>
             ) : erroAuditoria ? (
               <div className="contas-pagar-form-error" role="alert">{erroAuditoria}</div>
             ) : registrosAuditoria.length === 0 ? (
               <div className="contas-pagar-empty">
                 <strong>Nenhum registro de auditoria encontrado.</strong>
-                <p>As próximas alterações feitas nesta conta serão exibidas aqui.</p>
+                <p>As próximas inclusões e alterações serão exibidas aqui.</p>
               </div>
             ) : (
               <ol className="contas-pagar-auditoria__lista">
                 {registrosAuditoria.map((registro) => (
                   <li className="contas-pagar-auditoria__item" key={registro.id}>
                     <div className="contas-pagar-auditoria__top">
-                      <strong>{registro.acao === "criado" ? "Conta cadastrada" : registro.acao === "editado" ? "Conta editada" : registro.acao === "cancelado" ? "Conta cancelada" : registro.acao}</strong>
+                      <div className="contas-pagar-auditoria__identity"><strong>{registro.acao === "criado" ? "Conta cadastrada" : registro.acao === "editado" ? "Conta editada" : registro.acao === "cancelado" ? "Conta cancelada" : registro.acao}</strong><span>{valorAuditoria(registro.depois, "descricao") !== "—" ? valorAuditoria(registro.depois, "descricao") : valorAuditoria(registro.antes, "descricao")}</span></div>
                       <time dateTime={registro.createdAt}>{formatarDataHora(registro.createdAt)}</time>
                     </div>
                     <dl>
