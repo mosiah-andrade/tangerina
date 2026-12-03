@@ -243,3 +243,102 @@
 
 /* Auditoria geral */
 .contas-pagar-list-heading__actions{display:flex;align-items:center;gap:.65rem}.contas-pagar-list-heading__actions .button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.5rem .75rem;white-space:nowrap}.contas-pagar-auditoria__identity{display:grid;gap:.25rem;min-width:0}.contas-pagar-auditoria__identity span{color:var(--color-muted);font-size:.72rem;overflow-wrap:anywhere}@media(max-width:520px){.contas-pagar-list-heading__actions{align-items:flex-end;flex-direction:column}}
+
+
+/* T33 — gerenciamento de recorrências */
+.recorrencias-pagar {
+  display: grid;
+  gap: 1rem;
+  margin-top: var(--space-6);
+  padding: 1.25rem;
+  border: 1px solid rgba(11,60,42,.1);
+  border-radius: 4px;
+  background: rgba(255,255,255,.38);
+}
+.recorrencias-pagar__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.recorrencias-pagar__heading p {
+  margin: 0 0 .25rem;
+  color: var(--color-gold-dark);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.recorrencias-pagar__heading h2 {
+  margin: 0;
+  color: var(--color-emerald);
+  font: 600 clamp(1.6rem,3vw,2rem)/1 var(--font-brand);
+}
+.recorrencias-pagar__heading button,
+.recorrencia-pagar-card__side button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 38px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--color-emerald);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.recorrencias-pagar__list { display: grid; gap: .65rem; }
+.recorrencia-pagar-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: #fff;
+}
+.recorrencia-pagar-card.is-inactive { opacity: .7; }
+.recorrencia-pagar-card__main {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-width: 0;
+}
+.recorrencia-pagar-card__main > span {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: var(--color-mint);
+  color: var(--color-emerald);
+}
+.recorrencia-pagar-card__main > div { display: grid; gap: .25rem; min-width: 0; }
+.recorrencia-pagar-card__main strong { color: var(--color-emerald); font-size: .86rem; overflow-wrap: anywhere; }
+.recorrencia-pagar-card__main small { display: flex; align-items: center; gap: .3rem; color: var(--color-muted); font-size: .7rem; overflow-wrap: anywhere; }
+.recorrencia-pagar-card__side {
+  display: grid;
+  justify-items: end;
+  gap: .35rem;
+  flex: 0 0 auto;
+}
+.recorrencia-pagar-card__side > strong { color: var(--color-emerald); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.recorrencia-pagar-card__side > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.recorrencia-pagar-card__side .contas-pagar-cancel { display: inline-flex; align-items: center; gap: .35rem; min-height: 38px; padding: .5rem .75rem; border: 1px solid rgba(165,59,50,.2); border-radius: 3px; background: #fff; color: var(--color-danger); font-size: .72rem; font-weight: 700; }
+.recorrencia-pagar-status { padding: .22rem .5rem; border-radius: 999px; background: #efefed; color: #777; font-size: .65rem; font-weight: 750; }
+.recorrencia-pagar-status.is-active { background: #e5f1e9; color: #276749; }
+.recorrencias-pagar__empty { margin: 0; padding: 1.25rem; border: 1px dashed rgba(11,60,42,.2); border-radius: 4px; color: var(--color-muted); font-size: .78rem; line-height: 1.55; }
+.recorrencias-pagar__custom { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.recorrencias-pagar__hint { margin: 0; padding: .75rem; border-left: 3px solid var(--color-gold); background: #f8f2df; color: #5f695f; font-size: .72rem; line-height: 1.5; }
+@media(max-width:640px) {
+  .recorrencias-pagar { padding: .9rem; }
+  .recorrencias-pagar__heading { align-items: flex-start; flex-direction: column; }
+  .recorrencias-pagar__heading button { width: 100%; }
+  .recorrencia-pagar-card { align-items: flex-start; flex-direction: column; }
+  .recorrencia-pagar-card__side { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .recorrencia-pagar-card__side > div { width: 100%; justify-content: flex-start; }
+  .recorrencias-pagar__custom { grid-template-columns: 1fr; }
+}
