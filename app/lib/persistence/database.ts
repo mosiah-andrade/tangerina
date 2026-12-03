@@ -130,6 +130,7 @@ export class TangerinaDatabase extends Dexie {
     // Versão intermediária: mantém a tabela antiga disponível durante a migração.
     // A versão seguinte a remove depois que seus dados já foram incorporados às contas.
     this.version(5).stores({
+      recorrencias: null,
       contas: "id,tipo,ativa",
       caixinhas: "id,ativa",
       movimentos:
