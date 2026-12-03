@@ -119,6 +119,7 @@ test("cancels a pending payable account without creating a movement", async () =
     assert.equal(cancelada?.status, "cancelada");
     assert.equal((await db.contasPagar.get(criada.id))?.status, "cancelada");
     const auditorias = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", criada.id]).toArray();
+    auditorias.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
     assert.equal(auditorias.at(-1)?.acao, "cancelado");
     assert.equal(await db.movimentos.count(), 0);
     assert.equal(await cancelarContaPagar(db, criada.id), undefined);
