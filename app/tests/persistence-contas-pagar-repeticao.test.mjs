@@ -93,3 +93,51 @@ test("ending or disabling repetition cancels future pending occurrences but pres
       .filter(c=>c.dataVencimento>referencia && c.status!=="paga").every(c=>c.status==="cancelada"));
   } finally { db.close(); await db.delete(); delete globalThis.window; }
 });
+
+
+test("editing the source account reconciles future dates and preserves paid occurrences", async () => {
+  const db = await banco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { editarContaPagar } = await import("../lib/persistence/contas-pagar/editar.ts");
+    const origem = await criarContaPagar(db, {
+      ...base,
+      repeticao: { ativa: true, frequencia: "mensal" },
+    });
+    const paga = await db.contasPagar
+      .where("contaOrigemRepeticaoId")
+      .equals(origem.id)
+      .and((conta) => conta.dataVencimento === "2027-01-31")
+      .first();
+    assert.ok(paga);
+    await db.contasPagar.update(paga.id, { status: "paga" });
+
+    await editarContaPagar(db, origem.id, {
+      descricao: "Aluguel reajustado",
+      categoria: "Moradia",
+      valorCentavos: 190000,
+      dataVencimento: "2026-12-15",
+      repeticao: { ativa: true, frequencia: "semanal" },
+    });
+
+    assert.equal((await db.contasPagar.get(paga.id))?.status, "paga");
+    const antiga = await db.contasPagar
+      .where("contaOrigemRepeticaoId")
+      .equals(origem.id)
+      .and((conta) => conta.dataVencimento === "2027-02-28")
+      .first();
+    assert.equal(antiga?.status, "cancelada");
+
+    const nova = await db.contasPagar
+      .where("contaOrigemRepeticaoId")
+      .equals(origem.id)
+      .and((conta) => conta.dataVencimento === "2026-12-22")
+      .first();
+    assert.equal(nova?.descricao, "Aluguel reajustado");
+    assert.equal(nova?.valorCentavos, 190000);
+  } finally {
+    db.close();
+    await db.delete();
+    delete globalThis.window;
+  }
+});
