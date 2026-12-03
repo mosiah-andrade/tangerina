@@ -157,3 +157,78 @@
   .contas-pagar-page .contas-pagar-resumo__card { min-height: 116px; padding: .9rem; }
   .contas-pagar-page .contas-pagar-list-section { padding: .9rem; }
 }
+
+
+/* Histórico de auditoria das contas a pagar */
+.contas-pagar-auditoria__subtitle {
+  display: block;
+  margin-top: .45rem;
+  color: var(--color-muted);
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+.contas-pagar-auditoria__lista {
+  display: grid;
+  gap: .8rem;
+  max-height: min(62dvh, 34rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 .25rem 0 0;
+  list-style: none;
+}
+.contas-pagar-auditoria__item {
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 4px;
+  background: #fff;
+}
+.contas-pagar-auditoria__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .75rem;
+}
+.contas-pagar-auditoria__top strong {
+  color: var(--color-emerald);
+  font-size: .85rem;
+}
+.contas-pagar-auditoria__top time {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-size: .68rem;
+}
+.contas-pagar-auditoria__item dl {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+}
+.contas-pagar-auditoria__item dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .4rem;
+  border-top: 1px solid rgba(11,60,42,.08);
+}
+.contas-pagar-auditoria__item dt {
+  color: var(--color-muted);
+  font-size: .7rem;
+}
+.contas-pagar-auditoria__item dd {
+  margin: 0;
+  color: var(--color-emerald);
+  font-size: .72rem;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.contas-pagar-auditoria__item dd span {
+  padding: 0 .25rem;
+  color: var(--color-gold-dark);
+}
+@media(max-width:520px) {
+  .contas-pagar-auditoria__top { flex-direction: column; gap: .25rem; }
+  .contas-pagar-auditoria__item dl > div { flex-direction: column; gap: .15rem; }
+  .contas-pagar-auditoria__item dd { text-align: left; }
+}
