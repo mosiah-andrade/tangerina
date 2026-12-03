@@ -274,3 +274,46 @@
 @media(max-width:520px){.contas-pagar-recorrencia{margin-left:0}.contas-pagar-recorrencia__item{align-items:flex-start;flex-wrap:wrap}.contas-pagar-recorrencia__item .conta-pagar-card__actions{width:100%;justify-content:flex-start}}
 
 .contas-pagar-recorrencia{width:100%;flex-basis:100%}
+
+
+/* T33 — correção estrutural do card agrupado: conteúdo em duas colunas e detalhes em linha própria */
+.contas-pagar-page .conta-pagar-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: .85rem;
+}
+.contas-pagar-page .conta-pagar-card__main {
+  min-width: 0;
+}
+.contas-pagar-page .conta-pagar-card__copy {
+  min-width: 0;
+}
+.contas-pagar-page .conta-pagar-card__side {
+  min-width: max-content;
+  justify-self: end;
+}
+.contas-pagar-page .contas-pagar-recorrencia {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.contas-pagar-page .contas-pagar-recorrencia__item {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .contas-pagar-page .conta-pagar-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .contas-pagar-page .conta-pagar-card__side {
+    min-width: 0;
+    width: 100%;
+    justify-self: stretch;
+  }
+  .contas-pagar-page .contas-pagar-recorrencia {
+    grid-column: 1;
+  }
+}
