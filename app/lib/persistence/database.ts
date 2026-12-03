@@ -88,8 +88,9 @@ export class TangerinaDatabase extends Dexie {
       .upgrade(async (transacao) => {
         const regras = await transacao.table("recorrencias").toArray();
         const tabelaContas = transacao.table("contasPagar");
+        const todasContas = await tabelaContas.toArray();
         for (const regra of regras) {
-          const ocorrencias = await tabelaContas.where("recorrenciaId").equals(regra.id).toArray();
+          const ocorrencias = todasContas.filter(conta => conta.recorrenciaId === regra.id);
           ocorrencias.sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
           const raiz = ocorrencias[0];
           if (!raiz) continue;
