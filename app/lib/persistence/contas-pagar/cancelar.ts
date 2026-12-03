@@ -1,4 +1,4 @@
-import type { Auditoria, ContaPagar } from "../entities.ts";
+import type { Auditoria, ContaPagar, JsonValue } from "../entities.ts";
 import type { TangerinaDatabase } from "../database.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
@@ -25,8 +25,8 @@ export async function cancelarContaPagar(
       entidadeTipo: "contasPagar",
       entidadeId: id,
       acao: "cancelado",
-      antes: anterior,
-      depois: cancelada,
+      antes: JSON.parse(JSON.stringify(anterior)) as unknown as JsonValue,
+      depois: JSON.parse(JSON.stringify(cancelada)) as unknown as JsonValue,
     };
     await validarRegistroPersistido("contasPagar", cancelada, db);
     await db.contasPagar.put(cancelada);
