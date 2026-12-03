@@ -141,6 +141,14 @@ export function ContasAPagar() {
     const valor = snapshot[campo];
     if (campo === "valorCentavos" && typeof valor === "number") return formatMoneyFromCents(valor);
     if (campo === "dataVencimento" && typeof valor === "string") return formatarData(valor);
+    if (campo === "repeticao" && typeof valor === "object" && valor !== null && !Array.isArray(valor)) {
+      const config = valor as { ativa?: boolean; frequencia?: string; intervaloPersonalizado?: number; unidadePersonalizada?: string };
+      if (!config.ativa) return "Repetição desativada";
+      const nomes: Record<string,string> = { semanal: "semanal", mensal: "mensal", anual: "anual", dias: "dia(s)", semanas: "semana(s)", meses: "mês(es)", anos: "ano(s)" };
+      return config.frequencia === "personalizada"
+        ? `A cada ${config.intervaloPersonalizado} ${nomes[config.unidadePersonalizada ?? "dias"]}`
+        : `Repetição ${nomes[config.frequencia ?? "mensal"]}`;
+    }
     return typeof valor === "string" ? valor : "—";
   }
 
