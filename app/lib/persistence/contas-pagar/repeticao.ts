@@ -61,8 +61,15 @@ export async function atualizarRepeticaoContaPagar(db:TangerinaDatabase,origem:C
     const limite=calcularFimHorizonte(referencia);
     for(const item of futuras){
       if(item.status!=="pendente"||item.dataVencimento<=referencia) continue;
-      let deveExistir=Boolean(config?.ativa)&&item.dataVencimento<=limite&&(!config?.dataFim||item.dataVencimento<=config.dataFim);
-      if(deveExistir){
+      let pertenceAgenda = false;
+      if (config?.ativa && item.dataVencimento <= limite && (!config.dataFim || item.dataVencimento <= config.dataFim)) {
+        for (let indice = 1; indice < 10000; indice++) {
+          const data = dataIndice(origem, indice);
+          if (data === item.dataVencimento) { pertenceAgenda = true; break; }
+          if (data > item.dataVencimento || data > limite) break;
+        }
+      }
+      if(pertenceAgenda){
         const alterada={...item,descricao:origem.descricao,categoria:origem.categoria,valorCentavos:origem.valorCentavos,updatedAt:new Date().toISOString()};
         await db.contasPagar.put(alterada);
       } else {
