@@ -71,6 +71,41 @@ export class TangerinaDatabase extends Dexie {
           }
         });
       });
+
+    this.version(3)
+      .stores({
+        contas: "id,tipo,ativa",
+        caixinhas: "id,ativa",
+        movimentos:
+          "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+        efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+        alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+        regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+        recorrencias: "id,ativa,contaId",
+        contasPagar: "id,recorrenciaId,dataVencimento,status,&chaveOcorrencia",
+        metas: "id,caixinhaId,ativa",
+        aportesMeta: "id,metaId,movimentoId,data",
+        auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+        metadados: "chave",
+      })
+      .upgrade(async (transacao) => {
+        await transacao.table("recorrencias").toCollection().modify((recorrencia) => {
+          if (typeof recorrencia.categoria !== "string" || !recorrencia.categoria.trim()) {
+            recorrencia.categoria = "Outros";
+          }
+          if (recorrencia.frequencia === "quinzenal") {
+            recorrencia.frequencia = "personalizada";
+            recorrencia.intervaloPersonalizado = 2;
+            recorrencia.unidadePersonalizada = "semanas";
+          } else if (recorrencia.frequencia === "diaria") {
+            recorrencia.frequencia = "personalizada";
+            recorrencia.intervaloPersonalizado = 1;
+            recorrencia.unidadePersonalizada = "dias";
+          } else if (!["semanal", "mensal", "anual", "personalizada"].includes(recorrencia.frequencia)) {
+            recorrencia.ativa = false;
+          }
+        });
+      });
   }
 }
 
