@@ -449,6 +449,7 @@ export function validarContaPagar(valor: unknown): ValidationResult {
     ...validarCampoOpcional(valor, "recorrenciaId", validarUUID),
     ...validarString(valor.chaveOcorrencia, "chaveOcorrencia"),
     ...validarString(valor.descricao, "descricao"),
+    ...validarString(valor.categoria, "categoria"),
     ...validarCentavos(valor.valorCentavos, "valorCentavos", 1),
     ...validarDataISO(valor.dataVencimento, "dataVencimento"),
     ...validarEnum(valor.status, "status", ["pendente", "paga", "cancelada"]),

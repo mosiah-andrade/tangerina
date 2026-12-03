@@ -9,7 +9,6 @@ import {
   FiEye,
   FiGrid,
   FiClock,
-  FiPlus,
   FiTarget,
 } from "react-icons/fi";
 import { LuArrowLeftRight, LuArrowRight, LuCalendarDays } from "react-icons/lu";
@@ -17,6 +16,8 @@ import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
+import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
+import type { ContaPagar } from "@/lib/persistence/entities";
 import {
   calcularResumoDashboard,
   type ResumoDashboard,
@@ -24,6 +25,8 @@ import {
 
 export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
+  const [proximasContas, setProximasContas] = useState<ContaPagar[]>([]);
+  const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0 });
 
   useEffect(() => {
     async function carregarResumo() {
@@ -31,13 +34,27 @@ export function DashboardDemo() {
 
       await db.open();
 
-      const [contas, caixinhas, efeitosSaldo, alocacoes] = await Promise.all([
+      const [contas, caixinhas, efeitosSaldo, alocacoes, contasPagar] = await Promise.all([
         db.contas.toArray(),
         db.caixinhas.toArray(),
         db.efeitosSaldo.toArray(),
         db.alocacoes.toArray(),
+        listarContasPagar(db),
       ]);
 
+      const pendentes = contasPagar.filter((conta) => conta.status === "pendente");
+      const agora = new Date();
+      const hojeIso = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
+      setResumoContasPagar({
+        totalPendente: pendentes.reduce((total, conta) => total + conta.valorCentavos, 0),
+        totalVencido: pendentes.filter((conta) => conta.dataVencimento < hojeIso).reduce((total, conta) => total + conta.valorCentavos, 0),
+        quantidade: pendentes.length,
+      });
+      setProximasContas(
+        [...pendentes]
+          .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento))
+          .slice(0, 2),
+      );
       setResumo(
         calcularResumoDashboard({
           contas,
@@ -168,29 +185,50 @@ export function DashboardDemo() {
         </nav>
 
         <div className="section-title">
-          <span>Próximos vencimentos</span>
-
-          <Link href="/mais">
-            Ver agenda
-            <LuArrowRight size={13} />
-          </Link>
+          <span>Contas a pagar</span>
+          <Link href="/contas-a-pagar">Ver todas <LuArrowRight size={13} /></Link>
         </div>
 
-        <section className="upcoming-card">
-          <span className="upcoming-icon">
-            <LuCalendarDays size={19} />
-          </span>
-
-          <div>
-            <strong>Nenhuma conta cadastrada</strong>
-            <p>Seus próximos vencimentos aparecerão aqui.</p>
-          </div>
-
-          <span className="upcoming-plus" aria-hidden="true">
-            <FiPlus size={17} />
-          </span>
+        <section className="upcoming-summary" aria-label="Resumo das contas a pagar">
+          <article className="upcoming-summary-card">
+            <span>Total pendente</span>
+            <strong>{formatMoneyFromCents(resumoContasPagar.totalPendente)}</strong>
+            <small>{resumoContasPagar.quantidade} {resumoContasPagar.quantidade === 1 ? "conta em aberto" : "contas em aberto"}</small>
+          </article>
+          <article className="upcoming-summary-card is-overdue">
+            <span>Valor vencido</span>
+            <strong>{formatMoneyFromCents(resumoContasPagar.totalVencido)}</strong>
+            <small>Compromissos com vencimento ultrapassado</small>
+          </article>
         </section>
 
+        <div className="upcoming-heading">
+          <strong>Próximos vencimentos</strong>
+          <span>Até 2 compromissos</span>
+        </div>
+        <section className="upcoming-list" aria-label="Próximas contas a pagar">
+          {proximasContas.length === 0 ? (
+            <Link className="upcoming-card" href="/contas-a-pagar">
+              <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
+              <div><strong>Nenhuma conta pendente</strong><p>Seus próximos compromissos aparecerão aqui.</p></div>
+              <LuArrowRight className="upcoming-link-icon" size={17} aria-hidden="true" />
+            </Link>
+          ) : proximasContas.map((conta) => {
+            const agora = new Date();
+            const hojeIso = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
+            const vencida = conta.dataVencimento < hojeIso;
+            return (
+              <Link className={vencida ? "upcoming-card is-overdue" : "upcoming-card"} href="/contas-a-pagar" key={conta.id}>
+                <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
+                <div>
+                  <strong>{conta.descricao}</strong>
+                  <p>{vencida ? "Vencida" : "Vence"} em {new Intl.DateTimeFormat("pt-BR").format(new Date(`${conta.dataVencimento}T12:00:00`))} · {conta.categoria}</p>
+                </div>
+                <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
+              </Link>
+            );
+          })}
+        </section>
         <p className="demo-note">
           {carregando
             ? "Carregando dados financeiros..."

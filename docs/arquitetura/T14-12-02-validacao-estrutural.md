@@ -55,7 +55,7 @@ Há validadores estruturais para os 12 registros persistidos:
 | Alocacao | IDs, tipo, valor, ordem, base de cálculo e percentual opcional |
 | RegraDistribuicao | IDs, nome, ordem, estado, tipo de cálculo e compatibilidade entre campos fixos/percentuais |
 | Recorrencia | IDs, descrição, valor positivo, dia 1–31, datas, frequência não vazia e estado |
-| ContaPagar | IDs, chave de ocorrência, descrição, valor, vencimento, status e referências opcionais |
+| ContaPagar | IDs, chave de ocorrência, descrição, categoria obrigatória, valor positivo, vencimento, status e referências opcionais |
 | Meta | ID, nome, valor-alvo, modo de progresso, data-alvo, caixinha opcional e estado |
 | AporteMeta | IDs, valor positivo e data |
 | Auditoria | ID, data de criação, tipo de entidade, ID da entidade, ação, snapshots JSON e motivo opcional |

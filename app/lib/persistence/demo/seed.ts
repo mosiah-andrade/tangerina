@@ -326,6 +326,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       recorrenciaId: IDS.recorrenciaInternet,
       chaveOcorrencia: "internet-2026-11",
       descricao: "Internet",
+      categoria: "Serviços",
       valorCentavos: 12000,
       dataVencimento: "2026-11-10",
       status: "pendente",

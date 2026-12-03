@@ -152,7 +152,7 @@ export type FrequenciaRecorrencia =
 
 A lista de frequências acima é provisória. Deve ser validada contra T3 antes da implementação e não é considerada definitiva nesta versão.
 
-A regra de recorrência e cada ocorrência de conta a pagar devem ser entidades distintas. Alterações na regra não devem reescrever ocorrências antigas. A chave da ocorrência deve impedir geração duplicada.
+A regra de recorrência e cada ocorrência de conta a pagar devem ser entidades distintas. Alterações na regra não devem reescrever ocorrências antigas. A chave da ocorrência deve impedir geração duplicada. Cada ocorrência mantém também uma categoria textual obrigatória, copiada no momento do cadastro/geração para permitir classificação e histórico sem depender de um catálogo de categorias.
 
 Alterar o status de uma conta a pagar para paga não deve, por si só, criar uma despesa nem aplicar efeitos financeiros. A ocorrência pode ser associada a uma despesa existente ou a uma nova despesa registrada explicitamente.
 

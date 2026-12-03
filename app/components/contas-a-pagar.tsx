@@ -1,0 +1,415 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  FiArrowLeft,
+  FiCalendar,
+  FiCheck,
+  FiClock,
+  FiEdit2,
+  FiFileText,
+  FiPlus,
+  FiTag,
+  FiXCircle,
+  FiX,
+} from "react-icons/fi";
+import { BottomNavigation } from "@/components/bottom-navigation";
+import { formatMoneyFromCents } from "@/lib/format-money";
+import { parseMoneyToCents } from "@/domain/finance/money";
+import { getDatabase } from "@/lib/persistence/database";
+import type { Auditoria, ContaPagar } from "@/lib/persistence/entities";
+import { criarContaPagar } from "@/lib/persistence/contas-pagar/criar";
+import { editarContaPagar } from "@/lib/persistence/contas-pagar/editar";
+import { cancelarContaPagar } from "@/lib/persistence/contas-pagar/cancelar";
+import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
+
+type Filtro = "todas" | "pendente" | "paga" | "cancelada";
+
+function hojeLocal(): string {
+  const agora = new Date();
+  return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
+}
+
+function formatarValor(valor: string): string {
+  const digitos = valor.replace(/\D/g, "");
+  if (!digitos) return "";
+  const centavos = Number(digitos);
+  if (!Number.isSafeInteger(centavos)) return valor;
+  return new Intl.NumberFormat("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(centavos / 100);
+}
+
+function formatarData(data: string): string {
+  const [ano, mes, dia] = data.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
+export function ContasAPagar() {
+  const [contas, setContas] = useState<ContaPagar[] | null>(null);
+  const [filtro, setFiltro] = useState<Filtro>("pendente");
+  const [modalAberto, setModalAberto] = useState(false);
+  const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [descricao, setDescricao] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [valor, setValor] = useState("");
+  const [vencimento, setVencimento] = useState(hojeLocal);
+  const [erro, setErro] = useState<string | null>(null);
+  const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
+  const [salvando, setSalvando] = useState(false);
+  const [auditoriaAberta, setAuditoriaAberta] = useState(false);
+  const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
+  const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
+  const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
+
+  const carregar = useCallback(async () => {
+    try {
+      const db = getDatabase();
+      await db.open();
+      setContas(await listarContasPagar(db));
+      setErroCarregamento(null);
+    } catch {
+      setErroCarregamento("Não foi possível acessar suas contas a pagar neste dispositivo.");
+    }
+  }, []);
+
+  useEffect(() => {
+    let ativo = true;
+
+    async function carregarInicial() {
+      try {
+        const db = getDatabase();
+        await db.open();
+        const registros = await listarContasPagar(db);
+        if (ativo) {
+          setContas(registros);
+          setErroCarregamento(null);
+        }
+      } catch {
+        if (ativo) {
+          setErroCarregamento("Não foi possível acessar suas contas a pagar neste dispositivo.");
+        }
+      }
+    }
+
+    void carregarInicial();
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
+  async function abrirAuditoria() {
+    setAuditoriaAberta(true);
+    setRegistrosAuditoria([]);
+    setErroAuditoria(null);
+    setCarregandoAuditoria(true);
+    try {
+      const db = getDatabase();
+      await db.open();
+      const registros = await db.auditorias
+        .where("entidadeTipo")
+        .equals("contasPagar")
+        .toArray();
+      registros.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      setRegistrosAuditoria(registros);
+    } catch {
+      setErroAuditoria("Não foi possível carregar a auditoria das contas a pagar.");
+    } finally {
+      setCarregandoAuditoria(false);
+    }
+  }
+
+  function formatarDataHora(data: string): string {
+    return new Intl.DateTimeFormat("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short",
+    }).format(new Date(data));
+  }
+
+  function valorAuditoria(snapshot: Auditoria["antes"] | Auditoria["depois"], campo: string): string {
+    if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) return "—";
+    const valor = snapshot[campo];
+    if (campo === "valorCentavos" && typeof valor === "number") return formatMoneyFromCents(valor);
+    if (campo === "dataVencimento" && typeof valor === "string") return formatarData(valor);
+    return typeof valor === "string" ? valor : "—";
+  }
+
+  const contasFiltradas = useMemo(() => {
+    if (!contas) return [];
+    return contas.filter((conta) => filtro === "todas" || conta.status === filtro);
+  }, [contas, filtro]);
+
+  const pendentes = useMemo(
+    () => (contas ?? []).filter((conta) => conta.status === "pendente"),
+    [contas],
+  );
+  const totalPendente = pendentes.reduce((total, conta) => total + conta.valorCentavos, 0);
+  const totalVencido = pendentes
+    .filter((conta) => conta.dataVencimento < hojeLocal())
+    .reduce((total, conta) => total + conta.valorCentavos, 0);
+
+  function abrirNovo() {
+    setEditandoId(null);
+    setDescricao("");
+    setCategoria("");
+    setValor("");
+    setVencimento(hojeLocal());
+    setErro(null);
+    setModalAberto(true);
+  }
+
+  function abrirEdicao(conta: ContaPagar) {
+    if (conta.status !== "pendente") return;
+    setEditandoId(conta.id);
+    setDescricao(conta.descricao);
+    setCategoria(conta.categoria);
+    setValor(formatarValor(String(conta.valorCentavos)));
+    setVencimento(conta.dataVencimento);
+    setErro(null);
+    setModalAberto(true);
+  }
+
+  async function salvar(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErro(null);
+    let valorCentavos: number;
+    try {
+      valorCentavos = parseMoneyToCents(valor.trim());
+      if (!descricao.trim()) throw new Error("Informe uma descrição.");
+      if (!categoria.trim()) throw new Error("Informe uma categoria.");
+      if (valorCentavos <= 0) throw new Error("Informe um valor maior que zero.");
+      if (!vencimento) throw new Error("Informe o vencimento.");
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Confira os dados informados.");
+      return;
+    }
+
+    setSalvando(true);
+    try {
+      const db = getDatabase();
+      await db.open();
+      const dados = {
+        descricao: descricao.trim(),
+        categoria: categoria.trim(),
+        valorCentavos,
+        dataVencimento: vencimento,
+      };
+      if (editandoId) {
+        const atualizada = await editarContaPagar(db, editandoId, dados);
+        if (!atualizada) throw new Error("Esta conta não está mais pendente e não pode ser editada.");
+      } else {
+        await criarContaPagar(db, dados);
+      }
+      setModalAberto(false);
+      await carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível salvar a conta.");
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  async function cancelar(conta: ContaPagar) {
+    if (conta.status !== "pendente") return;
+    if (!window.confirm(`Cancelar "${conta.descricao}"? O registro será preservado no histórico.`)) return;
+    try {
+      const db = getDatabase();
+      await db.open();
+      await cancelarContaPagar(db, conta.id);
+      await carregar();
+    } catch {
+      setErroCarregamento("Não foi possível cancelar a conta. Tente novamente.");
+    }
+  }
+
+  return (
+    <>
+      <main className="app-shell contas-pagar-page">
+        <header className="contas-pagar-header">
+          <Link className="receita-back" href="/dashboard" aria-label="Voltar ao início">
+            <FiArrowLeft />
+          </Link>
+          <div>
+            <p className="receita-eyebrow">ORGANIZE SEUS COMPROMISSOS</p>
+            <h1>Contas <em>a pagar</em></h1>
+          </div>
+        </header>
+
+        <section className="contas-pagar-intro">
+          <span className="contas-pagar-intro__icon"><FiCalendar /></span>
+          <div>
+            <strong>Seus próximos vencimentos.</strong>
+            <p>Cadastre compromissos e acompanhe o que ainda precisa ser pago.</p>
+          </div>
+          <button className="button-primary" type="button" onClick={abrirNovo}>
+            <FiPlus aria-hidden="true" /> Nova conta
+          </button>
+        </section>
+
+        <section className="contas-pagar-resumo" aria-label="Resumo de contas pendentes">
+          <article className="contas-pagar-resumo__card">
+            <span>Total pendente</span>
+            <strong>{formatMoneyFromCents(totalPendente)}</strong>
+            <small>{pendentes.length} {pendentes.length === 1 ? "compromisso" : "compromissos"}</small>
+          </article>
+          <article className="contas-pagar-resumo__card contas-pagar-resumo__card--overdue">
+            <span>Valor vencido</span>
+            <strong>{formatMoneyFromCents(totalVencido)}</strong>
+            <small>Permanece pendente até regularização manual</small>
+          </article>
+        </section>
+
+        <section className="contas-pagar-list-section">
+          <div className="contas-pagar-list-heading">
+            <div><p>ACOMPANHAMENTO</p><h2>Seus compromissos</h2></div>
+            <div className="contas-pagar-list-heading__actions"><span>{contasFiltradas.length} registros</span><button type="button" className="button-secondary" onClick={() => void abrirAuditoria()}><FiFileText /> Auditoria geral</button></div>
+          </div>
+          <div className="contas-pagar-filtros" role="group" aria-label="Filtrar contas">
+            {([
+              ["pendente", "Pendentes"],
+              ["todas", "Todas"],
+              ["paga", "Pagas"],
+              ["cancelada", "Canceladas"],
+            ] as [Filtro, string][]).map(([valorFiltro, rotulo]) => (
+              <button key={valorFiltro} type="button"
+                className={filtro === valorFiltro ? "contas-pagar-filtro is-active" : "contas-pagar-filtro"}
+                aria-pressed={filtro === valorFiltro} onClick={() => setFiltro(valorFiltro)}>
+                {rotulo}
+              </button>
+            ))}
+          </div>
+
+          {erroCarregamento ? (
+            <div className="contas-pagar-empty" role="alert">
+              <strong>Não foi possível carregar os compromissos.</strong>
+              <p>{erroCarregamento}</p>
+              <button className="button-secondary" type="button" onClick={() => void carregar()}>Tentar novamente</button>
+            </div>
+          ) : contas === null ? (
+            <div className="contas-pagar-empty" aria-live="polite">Carregando seus compromissos...</div>
+          ) : contasFiltradas.length === 0 ? (
+            <div className="contas-pagar-empty">
+              <span><FiCalendar /></span>
+              <strong>{filtro === "pendente" ? "Nenhuma conta pendente." : "Nenhum compromisso por aqui."}</strong>
+              <p>{filtro === "pendente" ? "Cadastre um compromisso para acompanhar seu próximo vencimento." : "Quando houver registros nesta categoria, eles aparecerão aqui."}</p>
+              {filtro === "pendente" ? <button className="button-primary" type="button" onClick={abrirNovo}><FiPlus /> Cadastrar conta</button> : null}
+            </div>
+          ) : (
+            <div className="contas-pagar-lista">
+              {contasFiltradas.map((conta) => {
+                const vencida = conta.status === "pendente" && conta.dataVencimento < hojeLocal();
+                return (
+                  <article className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"} key={conta.id}>
+                    <div className="conta-pagar-card__main">
+                      <span className="conta-pagar-card__icon"><FiCalendar /></span>
+                      <div className="conta-pagar-card__copy">
+                        <strong>{conta.descricao}</strong>
+                        <span><FiTag /> {conta.categoria}</span>
+                        <small><FiClock /> Vencimento: {formatarData(conta.dataVencimento)}</small>
+                      </div>
+                    </div>
+                    <div className="conta-pagar-card__side">
+                      <strong>{formatMoneyFromCents(conta.valorCentavos)}</strong>
+                      <span className={vencida ? "conta-pagar-status is-overdue" : `conta-pagar-status is-${conta.status}`}>
+                        {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
+                      </span>
+                                            {conta.status === "pendente" ? (
+                        <div className="conta-pagar-card__actions">
+                          <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
+                          <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={`Cancelar ${conta.descricao}`}><FiXCircle /> Cancelar</button>
+                        </div>
+                      ) : null}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <p className="contas-pagar-aviso">
+          Cadastrar um compromisso não altera seus saldos. O registro de pagamento será tratado em uma etapa própria, com confirmação explícita.
+        </p>
+      </main>
+
+      {auditoriaAberta ? (
+        <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setAuditoriaAberta(false);
+        }}>
+          <section className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
+            <header className="contas-pagar-modal__header">
+              <div>
+                <p>RASTREABILIDADE DOS REGISTROS</p>
+                <h2 id="contas-pagar-auditoria-title">Auditoria das contas</h2>
+                <span className="contas-pagar-auditoria__subtitle">Registro geral de inclusões, edições e cancelamentos</span>
+              </div>
+              <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaAberta(false)} aria-label="Fechar"><FiX /></button>
+            </header>
+            {carregandoAuditoria ? (
+              <div className="contas-pagar-empty">Carregando auditoria...</div>
+            ) : erroAuditoria ? (
+              <div className="contas-pagar-form-error" role="alert">{erroAuditoria}</div>
+            ) : registrosAuditoria.length === 0 ? (
+              <div className="contas-pagar-empty">
+                <strong>Nenhum registro de auditoria encontrado.</strong>
+                <p>As próximas inclusões e alterações serão exibidas aqui.</p>
+              </div>
+            ) : (
+              <ol className="contas-pagar-auditoria__lista">
+                {registrosAuditoria.map((registro) => (
+                  <li className="contas-pagar-auditoria__item" key={registro.id}>
+                    <div className="contas-pagar-auditoria__top">
+                      <div className="contas-pagar-auditoria__identity"><strong>{registro.acao === "criado" ? "Conta cadastrada" : registro.acao === "editado" ? "Conta editada" : registro.acao === "cancelado" ? "Conta cancelada" : registro.acao}</strong><span>{valorAuditoria(registro.depois, "descricao") !== "—" ? valorAuditoria(registro.depois, "descricao") : valorAuditoria(registro.antes, "descricao")}</span></div>
+                      <time dateTime={registro.createdAt}>{formatarDataHora(registro.createdAt)}</time>
+                    </div>
+                    <dl>
+                      {(["descricao", "categoria", "valorCentavos", "dataVencimento", "status"] as const).map((campo) => {
+                        const antes = valorAuditoria(registro.antes, campo);
+                        const depois = valorAuditoria(registro.depois, campo);
+                        if (antes === depois && registro.acao !== "criado") return null;
+                        const rotulos = { descricao: "Descrição", categoria: "Categoria", valorCentavos: "Valor", dataVencimento: "Vencimento", status: "Status" };
+                        return (
+                          <div key={campo}>
+                            <dt>{rotulos[campo]}</dt>
+                            <dd>{registro.acao === "criado" ? depois : <>{antes} <span aria-hidden="true">→</span> {depois}</>}</dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </div>
+      ) : null}
+
+      {modalAberto ? (
+        <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget && !salvando) setModalAberto(false);
+        }}>
+          <section className="contas-pagar-modal" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-modal-title">
+            <header className="contas-pagar-modal__header">
+              <div><p>COMPROMISSO FINANCEIRO</p><h2 id="contas-pagar-modal-title">{editandoId ? "Editar conta" : "Nova conta a pagar"}</h2></div>
+              <button type="button" className="contas-pagar-modal__close" onClick={() => setModalAberto(false)} disabled={salvando} aria-label="Fechar"><FiX /></button>
+            </header>
+            <form className="contas-pagar-form" onSubmit={salvar}>
+              <label className="field-group"><span className="field-label">Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Conta de energia" maxLength={100} required autoFocus /></label>
+              <label className="field-group"><span className="field-label">Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Moradia" maxLength={60} required /></label>
+              <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
+              <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>
+              {erro ? <p className="contas-pagar-form-error" role="alert">{erro}</p> : null}
+              <div className="contas-pagar-form__actions">
+                <button type="button" className="button-secondary" onClick={() => setModalAberto(false)} disabled={salvando}>Cancelar</button>
+                <button type="submit" className="button-primary" disabled={salvando}>{salvando ? "Salvando..." : editandoId ? "Salvar alterações" : "Cadastrar conta"} <FiCheck /></button>
+              </div>
+            </form>
+          </section>
+        </div>
+      ) : null}
+      <BottomNavigation active="/mais" />
+    </>
+  );
+}

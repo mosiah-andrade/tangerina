@@ -47,6 +47,30 @@ export class TangerinaDatabase extends Dexie {
       auditorias: "id,[entidadeTipo+entidadeId],createdAt",
       metadados: "chave",
     });
+
+    this.version(2)
+      .stores({
+        contas: "id,tipo,ativa",
+        caixinhas: "id,ativa",
+        movimentos:
+          "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+        efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+        alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+        regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+        recorrencias: "id,ativa,contaId",
+        contasPagar: "id,recorrenciaId,dataVencimento,status,&chaveOcorrencia",
+        metas: "id,caixinhaId,ativa",
+        aportesMeta: "id,metaId,movimentoId,data",
+        auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+        metadados: "chave",
+      })
+      .upgrade(async (transacao) => {
+        await transacao.table("contasPagar").toCollection().modify((conta) => {
+          if (typeof conta.categoria !== "string" || !conta.categoria.trim()) {
+            conta.categoria = "Outros";
+          }
+        });
+      });
   }
 }
 
