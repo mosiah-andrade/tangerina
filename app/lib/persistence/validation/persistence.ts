@@ -12,7 +12,6 @@ import {
   validarMetadataRecord,
   validarMeta,
   validarMovimento,
-  validarRecorrencia,
   validarRegraDistribuicao,
 } from "./validators.ts";
 import { lancarSeInvalido, resultadoInvalido } from "./errors.ts";
@@ -30,7 +29,6 @@ const validadoresEstruturais: EntityValidatorMap = {
   alocacoes: validarAlocacao,
   regrasDistribuicao: validarRegraDistribuicao,
   contasPagar: validarContaPagar,
-  recorrencias: validarRecorrencia,
   metas: validarMeta,
   aportesMeta: validarAporteMeta,
   auditorias: validarAuditoria,
@@ -58,8 +56,7 @@ export function obterTabelasDaValidacao(
       db.regrasDistribuicao,
     ],
     regrasDistribuicao: [db.regrasDistribuicao, db.caixinhas],
-    contasPagar: [db.contasPagar, db.recorrencias, db.movimentos],
-    recorrencias: [db.recorrencias, db.contas],
+    contasPagar: [db.contasPagar, db.movimentos],
     metas: [db.metas, db.caixinhas],
     aportesMeta: [db.aportesMeta, db.metas, db.movimentos],
     auditorias: [
@@ -71,7 +68,6 @@ export function obterTabelasDaValidacao(
       db.alocacoes,
       db.regrasDistribuicao,
       db.contasPagar,
-      db.recorrencias,
       db.metas,
       db.aportesMeta,
     ],
