@@ -8,6 +8,7 @@ import {
   FiCheck,
   FiClock,
   FiEdit2,
+  FiFileText,
   FiPlus,
   FiTag,
   FiXCircle,
@@ -17,7 +18,7 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
-import type { ContaPagar } from "@/lib/persistence/entities";
+import type { Auditoria, ContaPagar } from "@/lib/persistence/entities";
 import { criarContaPagar } from "@/lib/persistence/contas-pagar/criar";
 import { editarContaPagar } from "@/lib/persistence/contas-pagar/editar";
 import { cancelarContaPagar } from "@/lib/persistence/contas-pagar/cancelar";
@@ -58,6 +59,10 @@ export function ContasAPagar() {
   const [erro, setErro] = useState<string | null>(null);
   const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
+  const [auditoriaConta, setAuditoriaConta] = useState<ContaPagar | null>(null);
+  const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
+  const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
+  const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
 
   const carregar = useCallback(async () => {
     try {
@@ -94,6 +99,42 @@ export function ContasAPagar() {
       ativo = false;
     };
   }, []);
+
+  async function abrirHistorico(conta: ContaPagar) {
+    setAuditoriaConta(conta);
+    setRegistrosAuditoria([]);
+    setErroAuditoria(null);
+    setCarregandoAuditoria(true);
+    try {
+      const db = getDatabase();
+      await db.open();
+      const registros = await db.auditorias
+        .where("[entidadeTipo+entidadeId]")
+        .equals(["contasPagar", conta.id])
+        .toArray();
+      registros.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      setRegistrosAuditoria(registros);
+    } catch {
+      setErroAuditoria("Não foi possível carregar o histórico desta conta.");
+    } finally {
+      setCarregandoAuditoria(false);
+    }
+  }
+
+  function formatarDataHora(data: string): string {
+    return new Intl.DateTimeFormat("pt-BR", {
+      dateStyle: "short",
+      timeStyle: "short",
+    }).format(new Date(data));
+  }
+
+  function valorAuditoria(snapshot: Auditoria["antes"] | Auditoria["depois"], campo: string): string {
+    if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) return "—";
+    const valor = snapshot[campo];
+    if (campo === "valorCentavos" && typeof valor === "number") return formatMoneyFromCents(valor);
+    if (campo === "dataVencimento" && typeof valor === "string") return formatarData(valor);
+    return typeof valor === "string" ? valor : "—";
+  }
 
   const contasFiltradas = useMemo(() => {
     if (!contas) return [];
@@ -274,6 +315,11 @@ export function ContasAPagar() {
                       <span className={vencida ? "conta-pagar-status is-overdue" : `conta-pagar-status is-${conta.status}`}>
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
+                      <div className="conta-pagar-card__actions">
+                        <button type="button" className="button-secondary" onClick={() => void abrirHistorico(conta)}>
+                          <FiFileText /> Histórico
+                        </button>
+                      </div>
                       {conta.status === "pendente" ? (
                         <div className="conta-pagar-card__actions">
                           <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
@@ -292,6 +338,58 @@ export function ContasAPagar() {
           Cadastrar um compromisso não altera seus saldos. O registro de pagamento será tratado em uma etapa própria, com confirmação explícita.
         </p>
       </main>
+
+      {auditoriaConta ? (
+        <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setAuditoriaConta(null);
+        }}>
+          <section className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
+            <header className="contas-pagar-modal__header">
+              <div>
+                <p>RASTREABILIDADE DO CADASTRO</p>
+                <h2 id="contas-pagar-auditoria-title">Histórico da conta</h2>
+                <span className="contas-pagar-auditoria__subtitle">{auditoriaConta.descricao}</span>
+              </div>
+              <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaConta(null)} aria-label="Fechar"><FiX /></button>
+            </header>
+            {carregandoAuditoria ? (
+              <div className="contas-pagar-empty">Carregando histórico...</div>
+            ) : erroAuditoria ? (
+              <div className="contas-pagar-form-error" role="alert">{erroAuditoria}</div>
+            ) : registrosAuditoria.length === 0 ? (
+              <div className="contas-pagar-empty">
+                <strong>Nenhum registro de auditoria encontrado.</strong>
+                <p>As próximas alterações feitas nesta conta serão exibidas aqui.</p>
+              </div>
+            ) : (
+              <ol className="contas-pagar-auditoria__lista">
+                {registrosAuditoria.map((registro) => (
+                  <li className="contas-pagar-auditoria__item" key={registro.id}>
+                    <div className="contas-pagar-auditoria__top">
+                      <strong>{registro.acao === "criado" ? "Conta cadastrada" : registro.acao === "editado" ? "Conta editada" : registro.acao === "cancelado" ? "Conta cancelada" : registro.acao}</strong>
+                      <time dateTime={registro.createdAt}>{formatarDataHora(registro.createdAt)}</time>
+                    </div>
+                    <dl>
+                      {(["descricao", "categoria", "valorCentavos", "dataVencimento", "status"] as const).map((campo) => {
+                        const antes = valorAuditoria(registro.antes, campo);
+                        const depois = valorAuditoria(registro.depois, campo);
+                        if (antes === depois && registro.acao !== "criado") return null;
+                        const rotulos = { descricao: "Descrição", categoria: "Categoria", valorCentavos: "Valor", dataVencimento: "Vencimento", status: "Status" };
+                        return (
+                          <div key={campo}>
+                            <dt>{rotulos[campo]}</dt>
+                            <dd>{registro.acao === "criado" ? depois : <>{antes} <span aria-hidden="true">→</span> {depois}</>}</dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </div>
+      ) : null}
 
       {modalAberto ? (
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
