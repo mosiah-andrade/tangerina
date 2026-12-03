@@ -17,6 +17,8 @@ import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
+import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
+import type { ContaPagar } from "@/lib/persistence/entities";
 import {
   calcularResumoDashboard,
   type ResumoDashboard,
@@ -24,6 +26,7 @@ import {
 
 export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
+  const [proximasContas, setProximasContas] = useState<ContaPagar[]>([]);
 
   useEffect(() => {
     async function carregarResumo() {
@@ -31,7 +34,7 @@ export function DashboardDemo() {
 
       await db.open();
 
-      const [contas, caixinhas, efeitosSaldo, alocacoes] = await Promise.all([
+      const [contas, caixinhas, efeitosSaldo, alocacoes, contasPagar] = await Promise.all([
         db.contas.toArray(),
         db.caixinhas.toArray(),
         db.efeitosSaldo.toArray(),
@@ -170,25 +173,36 @@ export function DashboardDemo() {
         <div className="section-title">
           <span>Próximos vencimentos</span>
 
-          <Link href="/mais">
-            Ver agenda
+          <Link href="/contas-a-pagar">
+            Ver contas
             <LuArrowRight size={13} />
           </Link>
         </div>
 
-        <section className="upcoming-card">
-          <span className="upcoming-icon">
-            <LuCalendarDays size={19} />
-          </span>
-
-          <div>
-            <strong>Nenhuma conta cadastrada</strong>
-            <p>Seus próximos vencimentos aparecerão aqui.</p>
-          </div>
-
-          <span className="upcoming-plus" aria-hidden="true">
-            <FiPlus size={17} />
-          </span>
+        <section className="upcoming-list" aria-label="Próximas contas a pagar">
+          {proximasContas.length === 0 ? (
+            <Link className="upcoming-card" href="/contas-a-pagar">
+              <span className="upcoming-icon">
+                <LuCalendarDays size={19} />
+              </span>
+              <div>
+                <strong>Nenhuma conta próxima</strong>
+                <p>Seus compromissos cadastrados aparecerão aqui.</p>
+              </div>
+              <LuArrowRight className="upcoming-link-icon" size={17} aria-hidden="true" />
+            </Link>
+          ) : proximasContas.map((conta) => (
+            <Link className="upcoming-card" href="/contas-a-pagar" key={conta.id}>
+              <span className="upcoming-icon">
+                <LuCalendarDays size={19} />
+              </span>
+              <div>
+                <strong>{conta.descricao}</strong>
+                <p>Vence em {new Intl.DateTimeFormat("pt-BR").format(new Date(`${conta.dataVencimento}T12:00:00`))} · {conta.categoria}</p>
+              </div>
+              <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
+            </Link>
+          ))}
         </section>
 
         <p className="demo-note">
