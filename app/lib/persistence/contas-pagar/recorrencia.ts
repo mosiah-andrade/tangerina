@@ -80,15 +80,25 @@ export function listarDatasOcorrencias(
   recorrencia: Pick<Recorrencia, "dataInicio" | "dataFim" | "diaVencimento" | "frequencia" | "intervaloPersonalizado" | "unidadePersonalizada">,
   limite: DataISO,
   maximo = 600,
+  aPartirDe: DataISO = recorrencia.dataInicio,
 ): DataISO[] {
   const datas: DataISO[] = [];
-  for (let indice = 0; indice < maximo; indice += 1) {
+  let indice = 0;
+  // Avança o índice sem materializar anos de ocorrências já passadas.
+  while (indice < 100_000) {
+    const data = calcularDataOcorrencia(recorrencia, indice);
+    if (data >= aPartirDe) break;
+    indice += 1;
+  }
+  if (indice === 100_000) throw new Error("Não foi possível localizar o início do horizonte da recorrência.");
+
+  for (; indice < 100_000 && datas.length < maximo; indice += 1) {
     const data = calcularDataOcorrencia(recorrencia, indice);
     if (recorrencia.dataFim && data > recorrencia.dataFim) break;
     if (data > limite) break;
     datas.push(data);
   }
-  if (datas.length === maximo) {
+  if (datas.length === maximo && calcularDataOcorrencia(recorrencia, indice) <= limite) {
     throw new Error("A recorrência excede o limite seguro de ocorrências.");
   }
   return datas;
