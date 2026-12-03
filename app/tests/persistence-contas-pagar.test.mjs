@@ -176,6 +176,7 @@ test("migrates existing payable accounts without category to Outros", async () =
   await legado.table("contasPagar").add(antiga);
   legado.close();
 
+  globalThis.window = { indexedDB: globalThis.indexedDB };
   const { getDatabase } = await import("../lib/persistence/database.ts");
   const db = getDatabase();
   try {
