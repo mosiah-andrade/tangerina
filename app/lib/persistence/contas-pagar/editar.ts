@@ -1,5 +1,5 @@
 import type { TangerinaDatabase } from "../database.ts";
-import type { ContaPagar, DataISO } from "../entities.ts";
+import type { ContaPagar, DataISO, JsonValue } from "../entities.ts";
 import type { Auditoria } from "../entities.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
@@ -37,8 +37,8 @@ export async function editarContaPagar(
       entidadeTipo: "contasPagar",
       entidadeId: id,
       acao: "editado",
-      antes: anterior,
-      depois: atualizada,
+      antes: JSON.parse(JSON.stringify(anterior)) as unknown as JsonValue,
+      depois: JSON.parse(JSON.stringify(atualizada)) as unknown as JsonValue,
     };
     await validarRegistroPersistido("contasPagar", atualizada, db);
     await db.contasPagar.put(atualizada);
