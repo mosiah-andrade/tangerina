@@ -18,6 +18,7 @@ export async function cancelarContaPagar(
     const cancelada: ContaPagar = {
       ...anterior,
       status: "cancelada",
+      ...(anterior.repeticao ? { repeticao: { ...anterior.repeticao, ativa: false } } : {}),
       updatedAt: new Date().toISOString(),
     };
     const auditoria: Auditoria = {
@@ -35,7 +36,7 @@ export async function cancelarContaPagar(
     await db.auditorias.add(auditoria);
     return cancelada;
   });
-  if (resultado?.repeticao?.ativa) {
+  if (resultado?.repeticao && !resultado.repeticao.ativa) {
     await atualizarRepeticaoContaPagar(
       db,
       resultado,
