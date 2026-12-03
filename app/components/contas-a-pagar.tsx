@@ -166,6 +166,9 @@ export function ContasAPagar() {
   const totalVencido = pendentes
     .filter((conta) => conta.dataVencimento < hojeLocal())
     .reduce((total, conta) => total + conta.valorCentavos, 0);
+  const editandoOcorrenciaAutomatica = Boolean(
+    editandoId && contas?.find((conta) => conta.id === editandoId)?.contaOrigemRepeticaoId,
+  );
 
   function abrirNovo() {
     setEditandoId(null);
@@ -430,8 +433,8 @@ export function ContasAPagar() {
               <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
               <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>
               <label className="contas-pagar-repeticao-toggle">
-                <input type="checkbox" checked={repetir} onChange={(e) => setRepetir(e.target.checked)} />
-                <span><strong>Repetir esta conta</strong><small>Gerar automaticamente os próximos vencimentos</small></span>
+                <input type="checkbox" checked={repetir} disabled={editandoOcorrenciaAutomatica} onChange={(e) => setRepetir(e.target.checked)} />
+                <span><strong>Repetir esta conta</strong><small>{editandoOcorrenciaAutomatica ? "A repetição é configurada na conta original." : "Gerar automaticamente os próximos vencimentos"}</small></span>
               </label>
               {repetir ? (
                 <div className="contas-pagar-repeticao-fields">
