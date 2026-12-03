@@ -83,7 +83,7 @@
 .contas-pagar-page {
   width: 100%;
   max-width: 1120px;
-  padding: 25px 21px calc(var(--navigation-height) + 3rem);
+  padding: 0 21px calc(var(--navigation-height) + 3rem);
 }
 .contas-pagar-page .contas-pagar-header {
   align-items: center;
@@ -152,7 +152,7 @@
 }
 .contas-pagar-page .contas-pagar-form__actions .button-secondary { border-radius: 3px; }
 @media (max-width: 640px) {
-  .contas-pagar-page { padding: 18px 16px calc(var(--navigation-height) + 2rem); }
+  .contas-pagar-page { padding: 0 16px calc(var(--navigation-height) + 2rem); }
   .contas-pagar-page .contas-pagar-header h1 { font-size: 2.7rem; }
   .contas-pagar-page .contas-pagar-resumo__card { min-height: 116px; padding: .9rem; }
   .contas-pagar-page .contas-pagar-list-section { padding: .9rem; }
@@ -232,3 +232,6 @@
   .contas-pagar-auditoria__item dl > div { flex-direction: column; gap: .15rem; }
   .contas-pagar-auditoria__item dd { text-align: left; }
 }
+
+/* Auditoria geral */
+.contas-pagar-list-heading__actions{display:flex;align-items:center;gap:.65rem}.contas-pagar-list-heading__actions .button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.5rem .75rem;white-space:nowrap}.contas-pagar-auditoria__identity{display:grid;gap:.25rem;min-width:0}.contas-pagar-auditoria__identity span{color:var(--color-muted);font-size:.72rem;overflow-wrap:anywhere}@media(max-width:520px){.contas-pagar-list-heading__actions{align-items:flex-end;flex-direction:column}}
