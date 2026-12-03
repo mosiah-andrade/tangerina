@@ -127,24 +127,20 @@ export type RegraDistribuicao =
 export type FrequenciaRecorrencia = "semanal" | "mensal" | "anual" | "personalizada";
 export type UnidadeRecorrenciaPersonalizada = "dias" | "semanas" | "meses" | "anos";
 
-export interface Recorrencia extends EntidadeBase {
-  descricao: string;
-  categoria: string;
-  valorCentavos: Centavos;
-  diaVencimento: number;
-  dataInicio: DataISO;
-  dataFim?: DataISO;
+export interface ConfiguracaoRepeticao {
+  ativa: boolean;
   frequencia: FrequenciaRecorrencia;
   intervaloPersonalizado?: number;
   unidadePersonalizada?: UnidadeRecorrenciaPersonalizada;
-  ativa: boolean;
-  contaId?: Id;
+  dataFim?: DataISO;
 }
 
+/** A repetição é uma configuração opcional da própria conta a pagar. */
 export type StatusContaPagar = "pendente" | "paga" | "cancelada";
 
 export interface ContaPagar extends EntidadeBase {
-  recorrenciaId?: Id;
+  contaOrigemRepeticaoId?: Id;
+  repeticao?: ConfiguracaoRepeticao;
   chaveOcorrencia: string;
   descricao: string;
   categoria: string;
@@ -184,7 +180,6 @@ export type TipoEntidadeAuditoria =
   | "alocacoes"
   | "regrasDistribuicao"
   | "contasPagar"
-  | "recorrencias"
   | "metas"
   | "aportesMeta";
 
@@ -213,7 +208,6 @@ export interface PersistedEntities {
   alocacoes: Alocacao;
   regrasDistribuicao: RegraDistribuicao;
   contasPagar: ContaPagar;
-  recorrencias: Recorrencia;
   metas: Meta;
   aportesMeta: AporteMeta;
   auditorias: Auditoria;
