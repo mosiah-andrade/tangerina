@@ -182,7 +182,9 @@ export function DashboardDemo() {
             </span>
             <span>Transferir</span>
           </Link>
-          <div className="section-title">
+        </nav>
+
+        <div className="section-title">
           <span>Contas a pagar</span>
           <Link href="/contas-a-pagar">Ver todas <LuArrowRight size={13} /></Link>
         </div>
