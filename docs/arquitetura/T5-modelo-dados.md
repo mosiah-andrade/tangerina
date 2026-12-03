@@ -281,6 +281,8 @@ Separar a regra de recorrência das ocorrências individuais evita que uma alter
 | contaId | string opcional | Conta prevista, não débito automático |
 | createdAt, updatedAt | timestamp | Datas técnicas |
 
+A ocorrência também mantém a categoria como cópia histórica do compromisso, para permitir agrupamento e filtragem sem depender de um catálogo externo de categorias. No cadastro manual, a chave de ocorrência é gerada a partir do ID da própria conta; a geração recorrente usará chave estável por regra e período.
+
 **ContaPagar (ocorrência)**
 
 | Campo | Tipo | Regra |
