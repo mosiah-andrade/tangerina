@@ -10,11 +10,10 @@ import {
   FiEdit2,
   FiPlus,
   FiTag,
-  FiTrash2,
+  FiXCircle,
   FiX,
 } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
-import { AppBrand } from "@/components/app-brand";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -256,7 +255,7 @@ export function ContasAPagar() {
                       {conta.status === "pendente" ? (
                         <div className="conta-pagar-card__actions">
                           <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
-                          <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={`Cancelar ${conta.descricao}`}><FiTrash2 /> Cancelar</button>
+                          <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={`Cancelar ${conta.descricao}`}><FiXCircle /> Cancelar</button>
                         </div>
                       ) : null}
                     </div>
