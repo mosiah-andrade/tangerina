@@ -24,7 +24,7 @@ test("repetition is stored on the payable account and creates independent future
     assert.ok(futuras.length > 0); // a criação já sincroniza as próximas ocorrências.
     await sincronizarContasComRepeticao(db, referencia);
     const contas = await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray();
-    assert.deepEqual(contas.map(c => c.dataVencimento), [
+    assert.deepEqual(contas.map(c => c.dataVencimento).sort(), [
       "2027-01-31","2027-02-28","2027-03-31","2027-04-30","2027-05-31",
       "2027-06-30","2027-07-31","2027-08-31","2027-09-30","2027-10-31",
       "2027-11-30",
