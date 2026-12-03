@@ -30,7 +30,7 @@ test("creates a pending payable account and its audit without financial effects"
     assert.equal(conta.dataVencimento, dados.dataVencimento);
     assert.match(conta.chaveOcorrencia, new RegExp(`^manual:${conta.id}$`));
     assert.equal(await db.contasPagar.count(), 1);
-    assert.equal(await db.auditorias.where("entidadeId").equals(conta.id).count(), 1);
+    assert.equal(await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", conta.id]).count(), 1);
     assert.equal(await db.movimentos.count(), 0);
     assert.equal(await db.efeitosSaldo.count(), 0);
   } finally {
@@ -84,7 +84,7 @@ test("edits a pending payable account and records before and after snapshots", a
     assert.equal(editada?.descricao, "Energia elétrica");
     assert.equal(editada?.valorCentavos, 20_000);
     assert.equal(editada?.createdAt, criada.createdAt);
-    const auditorias = await db.auditorias.where("entidadeId").equals(criada.id).toArray();
+    const auditorias = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", criada.id]).toArray();
     assert.equal(auditorias.length, 2);
     assert.equal(auditorias[1].acao, "editado");
     assert.equal(auditorias[1].antes.valorCentavos, dados.valorCentavos);
@@ -117,7 +117,7 @@ test("cancels a pending payable account without creating a movement", async () =
     const cancelada = await cancelarContaPagar(db, criada.id);
     assert.equal(cancelada?.status, "cancelada");
     assert.equal((await db.contasPagar.get(criada.id))?.status, "cancelada");
-    const auditorias = await db.auditorias.where("entidadeId").equals(criada.id).toArray();
+    const auditorias = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", criada.id]).toArray();
     assert.equal(auditorias.at(-1)?.acao, "cancelado");
     assert.equal(await db.movimentos.count(), 0);
     assert.equal(await cancelarContaPagar(db, criada.id), undefined);
