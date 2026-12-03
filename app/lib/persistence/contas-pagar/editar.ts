@@ -4,7 +4,7 @@ import type { Auditoria } from "../entities.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
 import type { ConfiguracaoRepeticao } from "../entities.ts";
-import { atualizarRepeticaoContaPagar } from "./repeticao.ts";
+import { atualizarRepeticaoContaPagar, dataLocalHoje } from "./repeticao.ts";
 
 export interface DadosEdicaoContaPagar {
   descricao: string;
@@ -55,7 +55,7 @@ export async function editarContaPagar(
     db,
     resultado.atualizada,
     resultado.atualizada.repeticao,
-    new Date().toISOString().slice(0, 10) as DataISO,
+    dataLocalHoje(),
   );
   return resultado.atualizada;
 }
