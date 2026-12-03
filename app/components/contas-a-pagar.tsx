@@ -71,8 +71,29 @@ export function ContasAPagar() {
   }, []);
 
   useEffect(() => {
-    void carregar();
-  }, [carregar]);
+    let ativo = true;
+
+    async function carregarInicial() {
+      try {
+        const db = getDatabase();
+        await db.open();
+        const registros = await listarContasPagar(db);
+        if (ativo) {
+          setContas(registros);
+          setErroCarregamento(null);
+        }
+      } catch {
+        if (ativo) {
+          setErroCarregamento("Não foi possível acessar suas contas a pagar neste dispositivo.");
+        }
+      }
+    }
+
+    void carregarInicial();
+    return () => {
+      ativo = false;
+    };
+  }, []);
 
   const contasFiltradas = useMemo(() => {
     if (!contas) return [];
