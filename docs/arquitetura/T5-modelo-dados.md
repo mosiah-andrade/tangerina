@@ -291,6 +291,7 @@ A ocorrência também mantém a categoria como cópia histórica do compromisso,
 | recorrenciaId | string opcional | Regra de origem |
 | chaveOcorrencia | string | Única por regra e período para impedir duplicidade |
 | descricao | string | Cópia histórica da descrição |
+| categoria | string | Categoria copiada para manter classificação histórica |
 | valorCentavos | integer | Cópia histórica do valor previsto |
 | dataVencimento | data | Vencimento da ocorrência |
 | status | enum | pendente, paga, cancelada |
