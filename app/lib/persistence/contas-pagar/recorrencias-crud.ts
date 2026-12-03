@@ -35,8 +35,9 @@ async function gerarOcorrenciasNaTransacao(
   db: TangerinaDatabase,
   recorrencia: Recorrencia,
   limite: DataISO,
+  dataReferencia: DataISO,
 ): Promise<ContaPagar[]> {
-  const datas = listarDatasOcorrencias(recorrencia, limite);
+  const datas = listarDatasOcorrencias(recorrencia, limite, 600, dataReferencia);
   const existentes = new Set(
     (await db.contasPagar.where("recorrenciaId").equals(recorrencia.id).toArray())
       .map((conta) => conta.dataVencimento),
@@ -119,7 +120,7 @@ export async function criarRecorrenciaContaPagar(
     await validarRegistroPersistido("auditorias", auditoria, db);
     await db.auditorias.add(auditoria);
     const limite = calcularLimiteHorizonte(dataReferencia);
-    const ocorrencias = await gerarOcorrenciasNaTransacao(db, recorrencia, limite);
+    const ocorrencias = await gerarOcorrenciasNaTransacao(db, recorrencia, limite, dataReferencia);
     return { recorrencia, ocorrencias };
   });
 }
@@ -139,7 +140,7 @@ export async function sincronizarRecorrenciasContasPagar(
     const ativas = await db.recorrencias.where("ativa").equals(true).toArray();
     let total = 0;
     for (const recorrencia of ativas) {
-      total += (await gerarOcorrenciasNaTransacao(db, recorrencia, limite)).length;
+      total += (await gerarOcorrenciasNaTransacao(db, recorrencia, limite, dataReferencia)).length;
     }
     return total;
   });
@@ -162,9 +163,17 @@ export async function editarRecorrenciaContaPagar(
     if (!anterior || !anterior.ativa) return undefined;
     const atualizada: Recorrencia = {
       ...anterior,
-      ...dados,
       descricao: dados.descricao.trim(),
       categoria: dados.categoria.trim(),
+      valorCentavos: dados.valorCentavos,
+      diaVencimento: dados.diaVencimento,
+      dataInicio: dados.dataInicio,
+      ...(dados.dataFim ? { dataFim: dados.dataFim } : { dataFim: undefined }),
+      frequencia: dados.frequencia,
+      ...(dados.frequencia === "personalizada"
+        ? { intervaloPersonalizado: dados.intervaloPersonalizado, unidadePersonalizada: dados.unidadePersonalizada }
+        : { intervaloPersonalizado: undefined, unidadePersonalizada: undefined }),
+      ...(dados.contaId ? { contaId: dados.contaId } : { contaId: undefined }),
       updatedAt: new Date().toISOString(),
     };
     await validarRegistroPersistido("recorrencias", atualizada, db);
@@ -214,7 +223,7 @@ export async function editarRecorrenciaContaPagar(
     };
     await validarRegistroPersistido("auditorias", auditoriaRegra, db);
     await db.auditorias.add(auditoriaRegra);
-    await gerarOcorrenciasNaTransacao(db, atualizada, calcularLimiteHorizonte(dataReferencia));
+    await gerarOcorrenciasNaTransacao(db, atualizada, calcularLimiteHorizonte(dataReferencia), dataReferencia);
     return atualizada;
   });
 }
