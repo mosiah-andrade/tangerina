@@ -272,3 +272,5 @@
 .contas-pagar-recorrencia__item .conta-pagar-status{font-size:.62rem}
 .contas-pagar-recorrencia__item .conta-pagar-card__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35rem}
 @media(max-width:520px){.contas-pagar-recorrencia{margin-left:0}.contas-pagar-recorrencia__item{align-items:flex-start;flex-wrap:wrap}.contas-pagar-recorrencia__item .conta-pagar-card__actions{width:100%;justify-content:flex-start}}
+
+.contas-pagar-recorrencia{width:100%;flex-basis:100%}
