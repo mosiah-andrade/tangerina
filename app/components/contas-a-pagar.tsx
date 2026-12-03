@@ -374,6 +374,9 @@ export function ContasAPagar() {
                 const conta = origem;
                 const vencida = conta.status === "pendente" && conta.dataVencimento < hojeLocal();
                 const total = totalOcorrenciasDefinidas(conta);
+                const todasOcorrencias = [conta, ...ocorrencias];
+                const concluidas = todasOcorrencias.filter((item) => item.status === "paga").length;
+                const progresso = total ? Math.min(100, Math.round((concluidas / total) * 100)) : null;
                 const ocorrenciasVisiveis = visiveis.filter((item) => item.id !== conta.id);
                 return (
                   <article className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"} key={conta.id}>
@@ -384,7 +387,15 @@ export function ContasAPagar() {
                         <span><FiTag /> {conta.categoria}</span>
                         <small><FiClock /> Vencimento: {formatarData(conta.dataVencimento)}</small>
                         {recorrente ? <small><FiRepeat /> Repetição ativa</small> : null}
-                        {recorrente ? <small>{total ? "Ocorrência 1 de " + total : "1ª ocorrência · sem data final"}</small> : null}
+                        {recorrente ? <small>{total ? concluidas + " de " + total + " parcelas pagas" : concluidas + " ocorrências pagas · sem data final"}</small> : null}
+                        {recorrente && total ? (
+                          <div className="contas-pagar-progresso" role="group" aria-label={`Progresso da recorrência: ${concluidas} de ${total} parcelas pagas`}>
+                            <div className="contas-pagar-progresso__trilho" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={concluidas} aria-label="Parcelas pagas">
+                              <span style={{ width: progresso + "%" }} />
+                            </div>
+                            <small>{progresso}% concluído</small>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                     <div className="conta-pagar-card__side">
