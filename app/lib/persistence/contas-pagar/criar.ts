@@ -1,0 +1,49 @@
+import type { TangerinaDatabase } from "../database.ts";
+import type { Auditoria, ContaPagar, DataISO } from "../entities.ts";
+import { executarTransacaoPersistencia } from "../transactions.ts";
+import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
+
+export interface DadosNovaContaPagar {
+  descricao: string;
+  categoria: string;
+  valorCentavos: number;
+  dataVencimento: DataISO;
+}
+
+export async function criarContaPagar(
+  db: TangerinaDatabase,
+  dados: DadosNovaContaPagar,
+): Promise<ContaPagar> {
+  const agora = new Date().toISOString();
+  const id = crypto.randomUUID();
+  const conta: ContaPagar = {
+    id,
+    chaveOcorrencia: `manual:${id}`,
+    descricao: dados.descricao.trim(),
+    categoria: dados.categoria.trim(),
+    valorCentavos: dados.valorCentavos,
+    dataVencimento: dados.dataVencimento,
+    status: "pendente",
+    createdAt: agora,
+    updatedAt: agora,
+  };
+  const auditoria: Auditoria = {
+    id: crypto.randomUUID(),
+    createdAt: agora,
+    entidadeTipo: "contasPagar",
+    entidadeId: id,
+    acao: "criado",
+    depois: conta,
+  };
+  const tabelas = [
+    ...obterTabelasDaValidacao("contasPagar", db),
+    ...obterTabelasDaValidacao("auditorias", db),
+  ];
+  await executarTransacaoPersistencia(db, tabelas, async () => {
+    await validarRegistroPersistido("contasPagar", conta, db);
+    await db.contasPagar.add(conta);
+    await validarRegistroPersistido("auditorias", auditoria, db);
+    await db.auditorias.add(auditoria);
+  });
+  return conta;
+}
