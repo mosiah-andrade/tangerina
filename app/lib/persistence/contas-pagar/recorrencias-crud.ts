@@ -180,7 +180,7 @@ export async function editarRecorrenciaContaPagar(
     await db.recorrencias.put(atualizada);
 
     const limite = calcularLimiteHorizonte(dataReferencia);
-    const datasPlanejadas = new Set(listarDatasOcorrencias(atualizada, limite));
+    const datasPlanejadas = new Set(listarDatasOcorrencias(atualizada, limite, 600, dataReferencia));
     const futuras = await db.contasPagar.where("recorrenciaId").equals(id).toArray();
     for (const conta of futuras) {
       if (conta.status !== "pendente" || conta.dataVencimento < dataReferencia) continue;
