@@ -80,10 +80,18 @@
 
 
 /* Ajustes finais da página: preservar o espaçamento padrão das demais telas */
-.contas-pagar-page {
+/* Esta tela não herda o recuo superior global do .app-shell. */
+.app-shell.contas-pagar-page {
   width: 100%;
   max-width: 1120px;
-  padding: 0 21px calc(var(--navigation-height) + 3rem);
+  margin-top: 0;
+  padding-top: 0 !important;
+  padding-right: 21px;
+  padding-bottom: calc(var(--navigation-height) + 3rem);
+  padding-left: 21px;
+}
+.app-shell.contas-pagar-page > .contas-pagar-header {
+  margin-top: 0;
 }
 .contas-pagar-page .contas-pagar-header {
   align-items: center;
@@ -152,7 +160,7 @@
 }
 .contas-pagar-page .contas-pagar-form__actions .button-secondary { border-radius: 3px; }
 @media (max-width: 640px) {
-  .contas-pagar-page { padding: 0 16px calc(var(--navigation-height) + 2rem); }
+  .app-shell.contas-pagar-page { padding-top: 0 !important; padding-right: 16px; padding-bottom: calc(var(--navigation-height) + 2rem); padding-left: 16px; }
   .contas-pagar-page .contas-pagar-header h1 { font-size: 2.7rem; }
   .contas-pagar-page .contas-pagar-resumo__card { min-height: 116px; padding: .9rem; }
   .contas-pagar-page .contas-pagar-list-section { padding: .9rem; }
