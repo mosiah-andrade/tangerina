@@ -10,6 +10,7 @@ import {
   FiEdit2,
   FiFileText,
   FiPlus,
+  FiRepeat,
   FiTag,
   FiXCircle,
   FiX,
@@ -335,6 +336,7 @@ export function ContasAPagar() {
                         <strong>{conta.descricao}</strong>
                         <span><FiTag /> {conta.categoria}</span>
                         <small><FiClock /> Vencimento: {formatarData(conta.dataVencimento)}</small>
+                        {conta.repeticao?.ativa ? <small><FiRepeat /> Repetição ativa</small> : conta.contaOrigemRepeticaoId ? <small><FiRepeat /> Ocorrência automática</small> : null}
                       </div>
                     </div>
                     <div className="conta-pagar-card__side">
