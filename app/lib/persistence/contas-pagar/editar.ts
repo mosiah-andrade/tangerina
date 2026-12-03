@@ -3,12 +3,15 @@ import type { ContaPagar, DataISO, JsonValue } from "../entities.ts";
 import type { Auditoria } from "../entities.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
+import type { ConfiguracaoRepeticao } from "../entities.ts";
+import { atualizarRepeticaoContaPagar, dataLocalHoje } from "./repeticao.ts";
 
 export interface DadosEdicaoContaPagar {
   descricao: string;
   categoria: string;
   valorCentavos: number;
   dataVencimento: DataISO;
+  repeticao?: ConfiguracaoRepeticao;
 }
 
 export async function editarContaPagar(
@@ -20,7 +23,7 @@ export async function editarContaPagar(
     ...obterTabelasDaValidacao("contasPagar", db),
     ...obterTabelasDaValidacao("auditorias", db),
   ];
-  return executarTransacaoPersistencia(db, tabelas, async () => {
+  const resultado = await executarTransacaoPersistencia(db, tabelas, async () => {
     const anterior = await db.contasPagar.get(id);
     if (!anterior || anterior.status !== "pendente") return undefined;
     const atualizada: ContaPagar = {
@@ -29,6 +32,7 @@ export async function editarContaPagar(
       categoria: dados.categoria.trim(),
       valorCentavos: dados.valorCentavos,
       dataVencimento: dados.dataVencimento,
+      ...(dados.repeticao ? { repeticao: dados.repeticao } : { repeticao: undefined }),
       updatedAt: new Date().toISOString(),
     };
     const auditoria: Auditoria = {
@@ -44,6 +48,14 @@ export async function editarContaPagar(
     await db.contasPagar.put(atualizada);
     await validarRegistroPersistido("auditorias", auditoria, db);
     await db.auditorias.add(auditoria);
-    return atualizada;
+    return { anterior, atualizada };
   });
+  if (!resultado) return undefined;
+  await atualizarRepeticaoContaPagar(
+    db,
+    resultado.atualizada,
+    resultado.atualizada.repeticao,
+    dataLocalHoje(),
+  );
+  return resultado.atualizada;
 }

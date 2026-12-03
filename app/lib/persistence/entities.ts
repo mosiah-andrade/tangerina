@@ -124,26 +124,26 @@ export type RegraDistribuicao =
       valorFixoCentavos?: never;
     });
 
-/**
- * O catálogo definitivo de frequências continua pendente de validação
- * documental. Por isso, o contrato de persistência não restringe o valor
- * a um enum ainda não aprovado.
- */
-export interface Recorrencia extends EntidadeBase {
-  descricao: string;
-  valorCentavos: Centavos;
-  diaVencimento: number;
-  dataInicio: DataISO;
-  dataFim?: DataISO;
-  frequencia: string;
+export type FrequenciaRecorrencia =
+  "semanal" | "mensal" | "anual" | "personalizada";
+
+export type UnidadeRecorrenciaPersonalizada =
+  "dias" | "semanas" | "meses" | "anos";
+
+export interface ConfiguracaoRepeticao {
   ativa: boolean;
-  contaId?: Id;
+  frequencia: FrequenciaRecorrencia;
+  intervaloPersonalizado?: number;
+  unidadePersonalizada?: UnidadeRecorrenciaPersonalizada;
+  dataFim?: DataISO;
 }
 
+/** A repetição é uma configuração opcional da própria conta a pagar. */
 export type StatusContaPagar = "pendente" | "paga" | "cancelada";
 
 export interface ContaPagar extends EntidadeBase {
-  recorrenciaId?: Id;
+  contaOrigemRepeticaoId?: Id;
+  repeticao?: ConfiguracaoRepeticao;
   chaveOcorrencia: string;
   descricao: string;
   categoria: string;
@@ -183,7 +183,6 @@ export type TipoEntidadeAuditoria =
   | "alocacoes"
   | "regrasDistribuicao"
   | "contasPagar"
-  | "recorrencias"
   | "metas"
   | "aportesMeta";
 
@@ -212,7 +211,6 @@ export interface PersistedEntities {
   alocacoes: Alocacao;
   regrasDistribuicao: RegraDistribuicao;
   contasPagar: ContaPagar;
-  recorrencias: Recorrencia;
   metas: Meta;
   aportesMeta: AporteMeta;
   auditorias: Auditoria;

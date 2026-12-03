@@ -10,6 +10,7 @@ import {
   FiEdit2,
   FiFileText,
   FiPlus,
+  FiRepeat,
   FiTag,
   FiXCircle,
   FiX,
@@ -18,11 +19,12 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
-import type { Auditoria, ContaPagar } from "@/lib/persistence/entities";
+import type { Auditoria, ContaPagar, FrequenciaRecorrencia, UnidadeRecorrenciaPersonalizada } from "@/lib/persistence/entities";
 import { criarContaPagar } from "@/lib/persistence/contas-pagar/criar";
 import { editarContaPagar } from "@/lib/persistence/contas-pagar/editar";
 import { cancelarContaPagar } from "@/lib/persistence/contas-pagar/cancelar";
 import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
+import { sincronizarContasComRepeticao } from "@/lib/persistence/contas-pagar/repeticao";
 
 type Filtro = "todas" | "pendente" | "paga" | "cancelada";
 
@@ -56,6 +58,11 @@ export function ContasAPagar() {
   const [categoria, setCategoria] = useState("");
   const [valor, setValor] = useState("");
   const [vencimento, setVencimento] = useState(hojeLocal);
+  const [repetir, setRepetir] = useState(false);
+  const [frequencia, setFrequencia] = useState<FrequenciaRecorrencia>("mensal");
+  const [intervalo, setIntervalo] = useState("2");
+  const [unidade, setUnidade] = useState<UnidadeRecorrenciaPersonalizada>("meses");
+  const [fimRepeticao, setFimRepeticao] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -68,6 +75,7 @@ export function ContasAPagar() {
     try {
       const db = getDatabase();
       await db.open();
+      await sincronizarContasComRepeticao(db, hojeLocal());
       setContas(await listarContasPagar(db));
       setErroCarregamento(null);
     } catch {
@@ -82,6 +90,7 @@ export function ContasAPagar() {
       try {
         const db = getDatabase();
         await db.open();
+        await sincronizarContasComRepeticao(db, hojeLocal());
         const registros = await listarContasPagar(db);
         if (ativo) {
           setContas(registros);
@@ -133,13 +142,62 @@ export function ContasAPagar() {
     const valor = snapshot[campo];
     if (campo === "valorCentavos" && typeof valor === "number") return formatMoneyFromCents(valor);
     if (campo === "dataVencimento" && typeof valor === "string") return formatarData(valor);
+    if (campo === "repeticao" && typeof valor === "object" && valor !== null && !Array.isArray(valor)) {
+      const config = valor as { ativa?: boolean; frequencia?: string; intervaloPersonalizado?: number; unidadePersonalizada?: string };
+      if (!config.ativa) return "Repetição desativada";
+      const nomes: Record<string,string> = { semanal: "semanal", mensal: "mensal", anual: "anual", dias: "dia(s)", semanas: "semana(s)", meses: "mês(es)", anos: "ano(s)" };
+      return config.frequencia === "personalizada"
+        ? `A cada ${config.intervaloPersonalizado} ${nomes[config.unidadePersonalizada ?? "dias"]}`
+        : `Repetição ${nomes[config.frequencia ?? "mensal"]}`;
+    }
     return typeof valor === "string" ? valor : "—";
   }
 
-  const contasFiltradas = useMemo(() => {
+  const gruposContas = useMemo(() => {
     if (!contas) return [];
-    return contas.filter((conta) => filtro === "todas" || conta.status === filtro);
+    return contas.filter((conta) => !conta.contaOrigemRepeticaoId).map((origem) => {
+      const ocorrencias = contas
+        .filter((conta) => conta.contaOrigemRepeticaoId === origem.id)
+        .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
+      const recorrente = Boolean(origem.repeticao?.ativa || ocorrencias.length);
+      const registros = recorrente ? [origem, ...ocorrencias] : [origem];
+      const visiveis = registros.filter((conta) => filtro === "todas" || conta.status === filtro);
+      return { origem, ocorrencias, recorrente, visiveis };
+    }).filter((grupo) => grupo.visiveis.length > 0);
   }, [contas, filtro]);
+
+  const quantidadeRegistrosFiltrados = gruposContas.reduce((total, grupo) => total + grupo.visiveis.length, 0);
+
+  function totalOcorrenciasDefinidas(conta: ContaPagar): number | null {
+    const config = conta.repeticao;
+    if (!config?.ativa || !config.dataFim) return null;
+    const [ano, mes, dia] = conta.dataVencimento.split("-").map(Number);
+    const inicio = new Date(Date.UTC(ano, mes - 1, dia));
+    const fim = new Date(config.dataFim + "T00:00:00Z");
+    if (fim < inicio) return 1;
+    let total = 1;
+    for (let indice = 1; indice < 10000; indice++) {
+      let proxima: Date;
+      if (config.frequencia === "semanal") {
+        proxima = new Date(inicio.getTime() + indice * 7 * 86400000);
+      } else if (config.frequencia === "mensal" || config.frequencia === "anual" ||
+        (config.frequencia === "personalizada" && (config.unidadePersonalizada === "meses" || config.unidadePersonalizada === "anos"))) {
+        const meses = config.frequencia === "mensal" ? indice : config.frequencia === "anual" ? indice * 12 :
+          indice * (config.intervaloPersonalizado ?? 1) * (config.unidadePersonalizada === "anos" ? 12 : 1);
+        const alvo = new Date(Date.UTC(ano, mes - 1 + meses, 1));
+        const ultimoDia = new Date(Date.UTC(alvo.getUTCFullYear(), alvo.getUTCMonth() + 1, 0)).getUTCDate();
+        proxima = new Date(Date.UTC(alvo.getUTCFullYear(), alvo.getUTCMonth(), Math.min(dia, ultimoDia)));
+      } else {
+        const dias = config.frequencia === "personalizada" && config.unidadePersonalizada === "dias"
+          ? indice * (config.intervaloPersonalizado ?? 1)
+          : indice * (config.intervaloPersonalizado ?? 1) * 7;
+        proxima = new Date(inicio.getTime() + dias * 86400000);
+      }
+      if (proxima > fim) break;
+      total++;
+    }
+    return total;
+  }
 
   const pendentes = useMemo(
     () => (contas ?? []).filter((conta) => conta.status === "pendente"),
@@ -149,6 +207,9 @@ export function ContasAPagar() {
   const totalVencido = pendentes
     .filter((conta) => conta.dataVencimento < hojeLocal())
     .reduce((total, conta) => total + conta.valorCentavos, 0);
+  const editandoOcorrenciaAutomatica = Boolean(
+    editandoId && contas?.find((conta) => conta.id === editandoId)?.contaOrigemRepeticaoId,
+  );
 
   function abrirNovo() {
     setEditandoId(null);
@@ -156,6 +217,7 @@ export function ContasAPagar() {
     setCategoria("");
     setValor("");
     setVencimento(hojeLocal());
+    setRepetir(false); setFrequencia("mensal"); setIntervalo("2"); setUnidade("meses"); setFimRepeticao("");
     setErro(null);
     setModalAberto(true);
   }
@@ -167,6 +229,11 @@ export function ContasAPagar() {
     setCategoria(conta.categoria);
     setValor(formatarValor(String(conta.valorCentavos)));
     setVencimento(conta.dataVencimento);
+    setRepetir(Boolean(conta.repeticao?.ativa));
+    setFrequencia(conta.repeticao?.frequencia ?? "mensal");
+    setIntervalo(String(conta.repeticao?.intervaloPersonalizado ?? 2));
+    setUnidade(conta.repeticao?.unidadePersonalizada ?? "meses");
+    setFimRepeticao(conta.repeticao?.dataFim ?? "");
     setErro(null);
     setModalAberto(true);
   }
@@ -195,6 +262,11 @@ export function ContasAPagar() {
         categoria: categoria.trim(),
         valorCentavos,
         dataVencimento: vencimento,
+        ...(repetir ? { repeticao: {
+          ativa: true, frequencia,
+          ...(frequencia === "personalizada" ? { intervaloPersonalizado: Number(intervalo), unidadePersonalizada: unidade } : {}),
+          ...(fimRepeticao ? { dataFim: fimRepeticao } : {}),
+        } } : {}),
       };
       if (editandoId) {
         const atualizada = await editarContaPagar(db, editandoId, dados);
@@ -264,7 +336,7 @@ export function ContasAPagar() {
         <section className="contas-pagar-list-section">
           <div className="contas-pagar-list-heading">
             <div><p>ACOMPANHAMENTO</p><h2>Seus compromissos</h2></div>
-            <div className="contas-pagar-list-heading__actions"><span>{contasFiltradas.length} registros</span><button type="button" className="button-secondary" onClick={() => void abrirAuditoria()}><FiFileText /> Auditoria geral</button></div>
+            <div className="contas-pagar-list-heading__actions"><span>{quantidadeRegistrosFiltrados} registros</span><button type="button" className="button-secondary" onClick={() => void abrirAuditoria()}><FiFileText /> Auditoria geral</button></div>
           </div>
           <div className="contas-pagar-filtros" role="group" aria-label="Filtrar contas">
             {([
@@ -289,7 +361,7 @@ export function ContasAPagar() {
             </div>
           ) : contas === null ? (
             <div className="contas-pagar-empty" aria-live="polite">Carregando seus compromissos...</div>
-          ) : contasFiltradas.length === 0 ? (
+          ) : gruposContas.length === 0 ? (
             <div className="contas-pagar-empty">
               <span><FiCalendar /></span>
               <strong>{filtro === "pendente" ? "Nenhuma conta pendente." : "Nenhum compromisso por aqui."}</strong>
@@ -298,8 +370,14 @@ export function ContasAPagar() {
             </div>
           ) : (
             <div className="contas-pagar-lista">
-              {contasFiltradas.map((conta) => {
+              {gruposContas.map(({ origem, ocorrencias, recorrente, visiveis }) => {
+                const conta = origem;
                 const vencida = conta.status === "pendente" && conta.dataVencimento < hojeLocal();
+                const total = totalOcorrenciasDefinidas(conta);
+                const todasOcorrencias = [conta, ...ocorrencias];
+                const concluidas = todasOcorrencias.filter((item) => item.status === "paga").length;
+                const progresso = total ? Math.min(100, Math.round((concluidas / total) * 100)) : null;
+                const ocorrenciasVisiveis = visiveis.filter((item) => item.id !== conta.id);
                 return (
                   <article className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"} key={conta.id}>
                     <div className="conta-pagar-card__main">
@@ -308,20 +386,41 @@ export function ContasAPagar() {
                         <strong>{conta.descricao}</strong>
                         <span><FiTag /> {conta.categoria}</span>
                         <small><FiClock /> Vencimento: {formatarData(conta.dataVencimento)}</small>
+                        {recorrente ? <small><FiRepeat /> Repetição ativa</small> : null}
+                        {recorrente ? <small>{total ? concluidas + " de " + total + " parcelas pagas" : concluidas + " ocorrências pagas · sem data final"}</small> : null}
+                        {recorrente && total ? (
+                          <div className="contas-pagar-progresso" role="group" aria-label={`Progresso da recorrência: ${concluidas} de ${total} parcelas pagas`}>
+                            <div className="contas-pagar-progresso__trilho" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={concluidas} aria-label="Parcelas pagas">
+                              <span style={{ width: progresso + "%" }} />
+                            </div>
+                            <small>{progresso}% concluído</small>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                     <div className="conta-pagar-card__side">
                       <strong>{formatMoneyFromCents(conta.valorCentavos)}</strong>
-                      <span className={vencida ? "conta-pagar-status is-overdue" : `conta-pagar-status is-${conta.status}`}>
+                      <span className={vencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + conta.status}>
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
-                                            {conta.status === "pendente" ? (
-                        <div className="conta-pagar-card__actions">
-                          <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
-                          <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={`Cancelar ${conta.descricao}`}><FiXCircle /> Cancelar</button>
-                        </div>
-                      ) : null}
+                      {conta.status === "pendente" ? <div className="conta-pagar-card__actions">
+                        <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
+                        <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={"Cancelar " + conta.descricao}><FiXCircle /> Cancelar</button>
+                      </div> : null}
                     </div>
+                    {recorrente ? <details className="contas-pagar-recorrencia">
+                      <summary>Ver próximas ocorrências ({ocorrenciasVisiveis.length})</summary>
+                      <div className="contas-pagar-recorrencia__lista">
+                        {ocorrenciasVisiveis.length === 0 ? <p>Nenhuma ocorrência corresponde ao filtro atual.</p> : ocorrenciasVisiveis.map((item, indice) => {
+                          const itemVencida = item.status === "pendente" && item.dataVencimento < hojeLocal();
+                          return <div className="contas-pagar-recorrencia__item" key={item.id}>
+                            <div><strong>{total ? "Ocorrência " + (ocorrencias.indexOf(item) + 2) + " de " + total : "Ocorrência " + (indice + 2)}</strong><small>{formatarData(item.dataVencimento)}</small></div>
+                            <div><strong>{formatMoneyFromCents(item.valorCentavos)}</strong><span className={itemVencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + item.status}>{itemVencida ? "Vencida" : item.status === "pendente" ? "Pendente" : item.status === "paga" ? "Paga" : "Cancelada"}</span></div>
+                            {item.status === "pendente" ? <div className="conta-pagar-card__actions"><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
+                          </div>;
+                        })}
+                      </div>
+                    </details> : null}
                   </article>
                 );
               })}
@@ -400,6 +499,18 @@ export function ContasAPagar() {
               <label className="field-group"><span className="field-label">Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Moradia" maxLength={60} required /></label>
               <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
               <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>
+              <label className="contas-pagar-repeticao-toggle">
+                <input type="checkbox" checked={repetir} disabled={editandoOcorrenciaAutomatica} onChange={(e) => setRepetir(e.target.checked)} />
+                <span><strong>Repetir esta conta</strong><small>{editandoOcorrenciaAutomatica ? "A repetição é configurada na conta original." : "Gerar automaticamente os próximos vencimentos"}</small></span>
+              </label>
+              {repetir ? (
+                <div className="contas-pagar-repeticao-fields">
+                  <label className="field-group"><span className="field-label">Frequência</span><select className="text-input" value={frequencia} onChange={(e) => setFrequencia(e.target.value as FrequenciaRecorrencia)}><option value="semanal">Toda semana</option><option value="mensal">Todo mês</option><option value="anual">Todo ano</option><option value="personalizada">Personalizada</option></select></label>
+                  {frequencia === "personalizada" ? <div className="contas-pagar-repeticao-custom"><label className="field-group"><span className="field-label">Repetir a cada</span><input className="text-input" type="number" min="1" max="365" value={intervalo} onChange={(e) => setIntervalo(e.target.value)} /></label><label className="field-group"><span className="field-label">Unidade</span><select className="text-input" value={unidade} onChange={(e) => setUnidade(e.target.value as UnidadeRecorrenciaPersonalizada)}><option value="dias">Dias</option><option value="semanas">Semanas</option><option value="meses">Meses</option><option value="anos">Anos</option></select></label></div> : null}
+                  <label className="field-group"><span className="field-label">Repetir até (opcional)</span><input className="text-input" type="date" min={vencimento} value={fimRepeticao} onChange={(e) => setFimRepeticao(e.target.value)} /></label>
+                  <p className="contas-pagar-repeticao-hint">As próximas contas serão criadas como compromissos independentes. Nenhuma delas altera seu saldo até a confirmação do pagamento.</p>
+                </div>
+              ) : null}
               {erro ? <p className="contas-pagar-form-error" role="alert">{erro}</p> : null}
               <div className="contas-pagar-form__actions">
                 <button type="button" className="button-secondary" onClick={() => setModalAberto(false)} disabled={salvando}>Cancelar</button>

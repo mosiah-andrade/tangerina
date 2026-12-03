@@ -11,7 +11,6 @@ export interface ResultadoCargaDemonstracao {
   efeitosSaldo: number;
   alocacoes: number;
   regrasDistribuicao: number;
-  recorrencias: number;
   contasPagar: number;
   metas: number;
 }
@@ -36,7 +35,6 @@ export async function carregarDadosDemonstracao(
       db.efeitosSaldo,
       db.alocacoes,
       db.regrasDistribuicao,
-      db.recorrencias,
       db.contasPagar,
       db.metas,
       db.metadados,
@@ -48,7 +46,6 @@ export async function carregarDadosDemonstracao(
       await db.movimentos.bulkAdd(dados.movimentos);
       await db.efeitosSaldo.bulkAdd(dados.efeitosSaldo);
       await db.alocacoes.bulkAdd(dados.alocacoes);
-      await db.recorrencias.bulkAdd(dados.recorrencias);
       await db.contasPagar.bulkAdd(dados.contasPagar);
       await db.metas.bulkAdd(dados.metas);
 
@@ -72,7 +69,6 @@ export async function carregarDadosDemonstracao(
         efeitosSaldo: dados.efeitosSaldo.length,
         alocacoes: dados.alocacoes.length,
         regrasDistribuicao: dados.regrasDistribuicao.length,
-        recorrencias: dados.recorrencias.length,
         contasPagar: dados.contasPagar.length,
         metas: dados.metas.length,
       };

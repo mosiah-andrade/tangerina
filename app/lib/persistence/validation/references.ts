@@ -14,7 +14,6 @@ const tabelasAuditoria: Record<TipoEntidadeAuditoria, TipoTabela> = {
   alocacoes: "alocacoes",
   regrasDistribuicao: "regrasDistribuicao",
   contasPagar: "contasPagar",
-  recorrencias: "recorrencias",
   metas: "metas",
   aportesMeta: "aportesMeta",
 };
@@ -143,18 +142,12 @@ export async function validarReferencias(
       );
       break;
 
-    case "recorrencias":
-      await verificarReferencia(erros, "contaId", valor.contaId, (id) =>
-        db.contas.get(id),
-      );
-      break;
-
     case "contasPagar":
       await verificarReferencia(
         erros,
-        "recorrenciaId",
-        valor.recorrenciaId,
-        (id) => db.recorrencias.get(id),
+        "contaOrigemRepeticaoId",
+        valor.contaOrigemRepeticaoId,
+        (id) => db.contasPagar.get(id),
       );
       await verificarReferencia(
         erros,
@@ -214,8 +207,6 @@ export async function validarReferencias(
             return db.regrasDistribuicao.get(id);
           case "contasPagar":
             return db.contasPagar.get(id);
-          case "recorrencias":
-            return db.recorrencias.get(id);
           case "metas":
             return db.metas.get(id);
           case "aportesMeta":

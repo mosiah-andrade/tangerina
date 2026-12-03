@@ -1,6 +1,8 @@
 import type { TangerinaDatabase } from "../database.ts";
 import type { Auditoria, ContaPagar, DataISO, JsonValue } from "../entities.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
+import type { ConfiguracaoRepeticao } from "../entities.ts";
+import { dataLocalHoje, sincronizarContasComRepeticao } from "./repeticao.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
 
 export interface DadosNovaContaPagar {
@@ -8,6 +10,7 @@ export interface DadosNovaContaPagar {
   categoria: string;
   valorCentavos: number;
   dataVencimento: DataISO;
+  repeticao?: ConfiguracaoRepeticao;
 }
 
 export async function criarContaPagar(
@@ -24,6 +27,7 @@ export async function criarContaPagar(
     valorCentavos: dados.valorCentavos,
     dataVencimento: dados.dataVencimento,
     status: "pendente",
+    ...(dados.repeticao ? { repeticao: dados.repeticao } : {}),
     createdAt: agora,
     updatedAt: agora,
   };
@@ -45,5 +49,9 @@ export async function criarContaPagar(
     await validarRegistroPersistido("auditorias", auditoria, db);
     await db.auditorias.add(auditoria);
   });
+  if (conta.repeticao?.ativa) {
+    const referencia = dataLocalHoje();
+    await sincronizarContasComRepeticao(db, referencia);
+  }
   return conta;
 }

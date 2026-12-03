@@ -35,7 +35,6 @@ test("loads the complete demonstration scenario atomically", async () => {
       efeitosSaldo: 8,
       alocacoes: 3,
       regrasDistribuicao: 3,
-      recorrencias: 1,
       contasPagar: 1,
       metas: 1,
     });
@@ -46,7 +45,6 @@ test("loads the complete demonstration scenario atomically", async () => {
     assert.equal(await db.efeitosSaldo.count(), 8);
     assert.equal(await db.alocacoes.count(), 3);
     assert.equal(await db.regrasDistribuicao.count(), 3);
-    assert.equal(await db.recorrencias.count(), 1);
     assert.equal(await db.contasPagar.count(), 1);
     assert.equal(await db.metas.count(), 1);
 
@@ -82,7 +80,6 @@ test("rolls back the demonstration load when a write fails", async () => {
     assert.equal(await db.efeitosSaldo.count(), 0);
     assert.equal(await db.alocacoes.count(), 0);
     assert.equal(await db.regrasDistribuicao.count(), 0);
-    assert.equal(await db.recorrencias.count(), 0);
     assert.equal(await db.contasPagar.count(), 0);
     assert.equal(await db.metas.count(), 0);
   } finally {
@@ -112,7 +109,6 @@ test("resets only the demonstration scenario and its metadata atomically", async
       efeitosSaldo: 8,
       alocacoes: 3,
       regrasDistribuicao: 3,
-      recorrencias: 1,
       contasPagar: 1,
       metas: 1,
     });
@@ -123,7 +119,6 @@ test("resets only the demonstration scenario and its metadata atomically", async
     assert.equal(await db.efeitosSaldo.count(), 0);
     assert.equal(await db.alocacoes.count(), 0);
     assert.equal(await db.regrasDistribuicao.count(), 0);
-    assert.equal(await db.recorrencias.count(), 0);
     assert.equal(await db.contasPagar.count(), 0);
     assert.equal(await db.metas.count(), 0);
 

@@ -22,7 +22,6 @@ test("validates references between persisted entities", async () => {
       id: "regra-1",
       caixinhaId: "caixinha-1",
     });
-    await db.recorrencias.put({ id: "recorrencia-1" });
     await db.metas.put({ id: "meta-1" });
     await db.efeitosSaldo.put({ id: "efeito-1" });
     await db.alocacoes.put({ id: "alocacao-1" });
@@ -59,10 +58,9 @@ test("validates references between persisted entities", async () => {
         },
       ],
       ["regrasDistribuicao", { caixinhaId: "caixinha-1" }],
-      ["recorrencias", { contaId: "conta-1" }],
       [
         "contasPagar",
-        { recorrenciaId: "recorrencia-1", movimentoPagamentoId: "movimento-1" },
+        { contaOrigemRepeticaoId: "conta-pagar-1", movimentoPagamentoId: "movimento-1" },
       ],
       ["metas", { caixinhaId: "caixinha-1" }],
       ["aportesMeta", { metaId: "meta-1", movimentoId: "movimento-1" }],
@@ -217,7 +215,6 @@ test("does not require optional references when they are absent", async () => {
       "movimentos",
       "efeitosSaldo",
       "alocacoes",
-      "recorrencias",
       "contasPagar",
       "metas",
       "aportesMeta",

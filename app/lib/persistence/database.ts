@@ -11,7 +11,6 @@ import type {
   MetadataRecord,
   Meta,
   Movimento,
-  Recorrencia,
   RegraDistribuicao,
 } from "./entities";
 
@@ -23,7 +22,6 @@ export class TangerinaDatabase extends Dexie {
   alocacoes!: Table<Alocacao, Id>;
   regrasDistribuicao!: Table<RegraDistribuicao, Id>;
   contasPagar!: Table<ContaPagar, Id>;
-  recorrencias!: Table<Recorrencia, Id>;
   metas!: Table<Meta, Id>;
   aportesMeta!: Table<AporteMeta, Id>;
   auditorias!: Table<Auditoria, Id>;
@@ -65,12 +63,130 @@ export class TangerinaDatabase extends Dexie {
         metadados: "chave",
       })
       .upgrade(async (transacao) => {
-        await transacao.table("contasPagar").toCollection().modify((conta) => {
-          if (typeof conta.categoria !== "string" || !conta.categoria.trim()) {
-            conta.categoria = "Outros";
-          }
-        });
+        await transacao
+          .table("contasPagar")
+          .toCollection()
+          .modify((conta) => {
+            if (
+              typeof conta.categoria !== "string" ||
+              !conta.categoria.trim()
+            ) {
+              conta.categoria = "Outros";
+            }
+          });
       });
+
+    // Mantém a tabela antiga disponível nesta versão para migrar seus dados.
+    this.version(4)
+      .stores({
+        contas: "id,tipo,ativa",
+        caixinhas: "id,ativa",
+        movimentos:
+          "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+        efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+        alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+        regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+        recorrencias: "id,ativa,contaId",
+        contasPagar:
+          "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
+        metas: "id,caixinhaId,ativa",
+        aportesMeta: "id,metaId,movimentoId,data",
+        auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+        metadados: "chave",
+      })
+      .upgrade(async (transacao) => {
+        const tabelaRecorrencias = transacao.table("recorrencias");
+        const regras = await tabelaRecorrencias.toArray();
+        const tabelaContas = transacao.table("contasPagar");
+        const todasContas = await tabelaContas.toArray();
+        const tabelaAuditorias = transacao.table("auditorias");
+        const auditorias = await tabelaAuditorias.toArray();
+
+        for (const regra of regras) {
+          const ocorrencias = todasContas
+            .filter((conta) => conta.recorrenciaId === regra.id)
+            .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
+          const raiz = ocorrencias[0];
+          if (!raiz) continue;
+
+          let frequencia = regra.frequencia;
+          let intervaloPersonalizado = regra.intervaloPersonalizado;
+          let unidadePersonalizada = regra.unidadePersonalizada;
+          let ativa = Boolean(regra.ativa);
+
+          if (frequencia === "quinzenal") {
+            frequencia = "personalizada";
+            intervaloPersonalizado = 2;
+            unidadePersonalizada = "semanas";
+          } else if (frequencia === "diaria") {
+            frequencia = "personalizada";
+            intervaloPersonalizado = 1;
+            unidadePersonalizada = "dias";
+          } else if (
+            !["semanal", "mensal", "anual", "personalizada"].includes(
+              frequencia,
+            )
+          ) {
+            frequencia = "mensal";
+            ativa = false;
+          }
+
+          const repeticao = {
+            ativa,
+            frequencia,
+            ...(intervaloPersonalizado ? { intervaloPersonalizado } : {}),
+            ...(unidadePersonalizada ? { unidadePersonalizada } : {}),
+            ...(regra.dataFim ? { dataFim: regra.dataFim } : {}),
+          };
+
+          await tabelaContas.update(raiz.id, {
+            repeticao,
+            chaveOcorrencia: `manual:${raiz.id}`,
+          });
+
+          for (const ocorrencia of ocorrencias.slice(1)) {
+            await tabelaContas.update(ocorrencia.id, {
+              contaOrigemRepeticaoId: raiz.id,
+              chaveOcorrencia: `repeticao:${raiz.id}:${ocorrencia.dataVencimento}`,
+            });
+          }
+
+          for (const auditoria of auditorias) {
+            if (
+              auditoria.entidadeTipo === "recorrencias" &&
+              auditoria.entidadeId === regra.id
+            ) {
+              await tabelaAuditorias.update(auditoria.id, {
+                entidadeTipo: "contasPagar",
+                entidadeId: raiz.id,
+                motivo:
+                  auditoria.motivo ??
+                  "Auditoria migrada da configuração antiga de recorrência para a conta a pagar.",
+              });
+            }
+          }
+        }
+
+        await tabelaRecorrencias.clear();
+      });
+
+    // Remove a tabela antiga somente depois da migração concluída.
+    this.version(5).stores({
+      recorrencias: null,
+      contas: "id,tipo,ativa",
+      caixinhas: "id,ativa",
+      movimentos:
+        "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+      efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+      alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+      regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+      contasPagar:
+        "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
+      metas: "id,caixinhaId,ativa",
+      aportesMeta: "id,metaId,movimentoId,data",
+      auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+      metadados: "chave",
+    });
   }
 }
 

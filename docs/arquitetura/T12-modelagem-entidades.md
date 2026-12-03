@@ -147,12 +147,27 @@ export type StatusContaPagar =
 export type FrequenciaRecorrencia =
   | "semanal"
   | "mensal"
-  | "anual";
+  | "anual"
+  | "personalizada";
+
+export type UnidadeRecorrenciaPersonalizada =
+  | "dias"
+  | "semanas"
+  | "meses"
+  | "anos";
+
+export interface ConfiguracaoRepeticao {
+  ativa: boolean;
+  frequencia: FrequenciaRecorrencia;
+  intervaloPersonalizado?: number;
+  unidadePersonalizada?: UnidadeRecorrenciaPersonalizada;
+  dataFim?: string;
+}
 ```
 
-A lista de frequências acima é provisória. Deve ser validada contra T3 antes da implementação e não é considerada definitiva nesta versão.
+A repetição é uma configuração opcional da própria `ContaPagar`, e não uma entidade independente. A conta original armazena a configuração; as ocorrências futuras são novas contas a pagar independentes, vinculadas à conta de origem. A chave da ocorrência deve impedir geração duplicada. Cada ocorrência mantém categoria textual obrigatória, copiada no momento da geração para preservar classificação e histórico.
 
-A regra de recorrência e cada ocorrência de conta a pagar devem ser entidades distintas. Alterações na regra não devem reescrever ocorrências antigas. A chave da ocorrência deve impedir geração duplicada. Cada ocorrência mantém também uma categoria textual obrigatória, copiada no momento do cadastro/geração para permitir classificação e histórico sem depender de um catálogo de categorias.
+A configuração aceita frequências semanal, mensal e anual, além de intervalos personalizados em dias, semanas, meses ou anos. A data final é opcional. A geração mantém um horizonte móvel de 12 meses e não deve criar movimentações financeiras nem alterar saldos.
 
 Alterar o status de uma conta a pagar para paga não deve, por si só, criar uma despesa nem aplicar efeitos financeiros. A ocorrência pode ser associada a uma despesa existente ou a uma nova despesa registrada explicitamente.
 
@@ -189,8 +204,7 @@ As relações devem utilizar IDs estáveis, respeitando o DER de T5.
 | `EfeitoSaldo` | Referencia o movimento que originou o efeito |
 | `Alocacao` | Referencia o movimento e a caixinha; pode referenciar a regra utilizada |
 | `RegraDistribuicao` | Referencia a caixinha de destino |
-| `ContaPagar` | Pode referenciar uma recorrência e uma movimentação de pagamento |
-| `Recorrencia` | Pode referenciar a conta prevista |
+| `ContaPagar` | Pode conter configuração opcional de repetição, referenciar a conta de origem de uma ocorrência e uma movimentação de pagamento |
 | `AporteMeta` | Referencia uma meta e, quando aplicável, um movimento |
 | `Auditoria` | Identifica o tipo e o ID da entidade alterada |
 
@@ -227,7 +241,7 @@ As referências obrigatórias devem apontar para registros existentes. Referênc
 ### 6.4. Consistência histórica
 
 - Editar uma regra de distribuição não altera as alocações históricas.
-- Alterar uma recorrência não reescreve ocorrências anteriores.
+- Alterar a repetição de uma conta afeta somente ocorrências futuras pendentes; contas pagas, vencidas e históricas são preservadas.
 - A associação de pagamento a uma conta a pagar não deve duplicar a despesa.
 - Aportes originados de movimentos não podem ser contabilizados novamente como aportes manuais.
 - IDs e referências históricas devem ser preservados.
