@@ -136,7 +136,7 @@ export async function sincronizarRecorrenciasContasPagar(
     ...obterTabelasDaValidacao("auditorias", db),
   ];
   return executarTransacaoPersistencia(db, tabelas, async () => {
-    const ativas = await db.recorrencias.where("ativa").equals(1).toArray();
+    const ativas = await db.recorrencias.where("ativa").equals(true).toArray();
     let total = 0;
     for (const recorrencia of ativas) {
       total += (await gerarOcorrenciasNaTransacao(db, recorrencia, limite)).length;
@@ -170,31 +170,32 @@ export async function editarRecorrenciaContaPagar(
     await validarRegistroPersistido("recorrencias", atualizada, db);
     await db.recorrencias.put(atualizada);
 
+    const limite = calcularLimiteHorizonte(dataReferencia);
+    const datasPlanejadas = new Set(listarDatasOcorrencias(atualizada, limite));
     const futuras = await db.contasPagar.where("recorrenciaId").equals(id).toArray();
     for (const conta of futuras) {
       if (conta.status !== "pendente" || conta.dataVencimento < dataReferencia) continue;
+      const dataContinua = datasPlanejadas.has(conta.dataVencimento);
+      const alterada: ContaPagar = dataContinua
+        ? {
+            ...conta,
+            descricao: atualizada.descricao,
+            categoria: atualizada.categoria,
+            valorCentavos: atualizada.valorCentavos,
+            updatedAt: new Date().toISOString(),
+          }
+        : { ...conta, status: "cancelada", updatedAt: new Date().toISOString() };
       const auditoria: Auditoria = {
         id: crypto.randomUUID(),
         createdAt: new Date().toISOString(),
         entidadeTipo: "contasPagar",
         entidadeId: conta.id,
-        acao: "editado",
+        acao: dataContinua ? "editado" : "cancelado",
         antes: clonarJson(conta),
-        depois: clonarJson({
-          ...conta,
-          descricao: atualizada.descricao,
-          categoria: atualizada.categoria,
-          valorCentavos: atualizada.valorCentavos,
-          updatedAt: new Date().toISOString(),
-        }),
-        motivo: "Atualização propagada pela edição da recorrência.",
-      };
-      const alterada = {
-        ...conta,
-        descricao: atualizada.descricao,
-        categoria: atualizada.categoria,
-        valorCentavos: atualizada.valorCentavos,
-        updatedAt: new Date().toISOString(),
+        depois: clonarJson(alterada),
+        motivo: dataContinua
+          ? "Atualização propagada pela edição da recorrência."
+          : "Ocorrência futura cancelada porque deixou de fazer parte da nova agenda.",
       };
       await validarRegistroPersistido("contasPagar", alterada, db);
       await db.contasPagar.put(alterada);
