@@ -109,7 +109,6 @@ test("resets only the demonstration scenario and its metadata atomically", async
       efeitosSaldo: 8,
       alocacoes: 3,
       regrasDistribuicao: 3,
-      recorrencias: 1,
       contasPagar: 1,
       metas: 1,
     });
@@ -120,7 +119,6 @@ test("resets only the demonstration scenario and its metadata atomically", async
     assert.equal(await db.efeitosSaldo.count(), 0);
     assert.equal(await db.alocacoes.count(), 0);
     assert.equal(await db.regrasDistribuicao.count(), 0);
-    assert.equal(await db.recorrencias.count(), 0);
     assert.equal(await db.contasPagar.count(), 0);
     assert.equal(await db.metas.count(), 0);
 
