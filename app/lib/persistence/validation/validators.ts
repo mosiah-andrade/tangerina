@@ -451,7 +451,6 @@ export function validarContaPagar(valor: unknown): ValidationResult {
     ...validarDataISO(valor.dataVencimento, "dataVencimento"),
     ...validarEnum(valor.status, "status", ["pendente", "paga", "cancelada"]),
     ...validarCampoOpcional(valor, "movimentoPagamentoId", validarUUID),
-    ...validarCampoOpcional(valor, "repeticao", validarConfiguracaoRepeticao),
   ];
 
   if (validarObjeto(valor.repeticao) && typeof valor.repeticao.dataFim === "string" &&
