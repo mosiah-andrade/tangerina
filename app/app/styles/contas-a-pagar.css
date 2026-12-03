@@ -317,3 +317,11 @@
     grid-column: 1;
   }
 }
+
+
+/* T33 — progresso das parcelas recorrentes */
+.contas-pagar-progresso{display:grid;grid-template-columns:minmax(100px,220px) auto;align-items:center;gap:.55rem;margin-top:.35rem;max-width:340px}
+.contas-pagar-progresso__trilho{height:7px;overflow:hidden;border-radius:999px;background:rgba(11,60,42,.12)}
+.contas-pagar-progresso__trilho span{display:block;height:100%;border-radius:inherit;background:#1b523e;transition:width .2s ease}
+.contas-pagar-progresso>small{font-size:.65rem;color:var(--color-muted);white-space:nowrap}
+@media(max-width:520px){.contas-pagar-progresso{grid-template-columns:minmax(80px,1fr) auto;width:100%}}
