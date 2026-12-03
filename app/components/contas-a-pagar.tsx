@@ -18,12 +18,12 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
-import type { Auditoria, ContaPagar } from "@/lib/persistence/entities";
+import type { Auditoria, ContaPagar, FrequenciaRecorrencia, UnidadeRecorrenciaPersonalizada } from "@/lib/persistence/entities";
 import { criarContaPagar } from "@/lib/persistence/contas-pagar/criar";
 import { editarContaPagar } from "@/lib/persistence/contas-pagar/editar";
 import { cancelarContaPagar } from "@/lib/persistence/contas-pagar/cancelar";
 import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
-import { RecorrenciasContasPagar } from "@/components/recorrencias-contas-pagar";
+import { sincronizarContasComRepeticao } from "@/lib/persistence/contas-pagar/repeticao";
 
 type Filtro = "todas" | "pendente" | "paga" | "cancelada";
 
@@ -57,6 +57,11 @@ export function ContasAPagar() {
   const [categoria, setCategoria] = useState("");
   const [valor, setValor] = useState("");
   const [vencimento, setVencimento] = useState(hojeLocal);
+  const [repetir, setRepetir] = useState(false);
+  const [frequencia, setFrequencia] = useState<FrequenciaRecorrencia>("mensal");
+  const [intervalo, setIntervalo] = useState("2");
+  const [unidade, setUnidade] = useState<UnidadeRecorrenciaPersonalizada>("meses");
+  const [fimRepeticao, setFimRepeticao] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
@@ -69,6 +74,7 @@ export function ContasAPagar() {
     try {
       const db = getDatabase();
       await db.open();
+      await sincronizarContasComRepeticao(db, hojeLocal());
       setContas(await listarContasPagar(db));
       setErroCarregamento(null);
     } catch {
@@ -83,6 +89,7 @@ export function ContasAPagar() {
       try {
         const db = getDatabase();
         await db.open();
+        await sincronizarContasComRepeticao(db, hojeLocal());
         const registros = await listarContasPagar(db);
         if (ativo) {
           setContas(registros);
@@ -157,6 +164,7 @@ export function ContasAPagar() {
     setCategoria("");
     setValor("");
     setVencimento(hojeLocal());
+    setRepetir(false); setFrequencia("mensal"); setIntervalo("2"); setUnidade("meses"); setFimRepeticao("");
     setErro(null);
     setModalAberto(true);
   }
@@ -168,6 +176,11 @@ export function ContasAPagar() {
     setCategoria(conta.categoria);
     setValor(formatarValor(String(conta.valorCentavos)));
     setVencimento(conta.dataVencimento);
+    setRepetir(Boolean(conta.repeticao?.ativa));
+    setFrequencia(conta.repeticao?.frequencia ?? "mensal");
+    setIntervalo(String(conta.repeticao?.intervaloPersonalizado ?? 2));
+    setUnidade(conta.repeticao?.unidadePersonalizada ?? "meses");
+    setFimRepeticao(conta.repeticao?.dataFim ?? "");
     setErro(null);
     setModalAberto(true);
   }
@@ -196,6 +209,11 @@ export function ContasAPagar() {
         categoria: categoria.trim(),
         valorCentavos,
         dataVencimento: vencimento,
+        ...(repetir ? { repeticao: {
+          ativa: true, frequencia,
+          ...(frequencia === "personalizada" ? { intervaloPersonalizado: Number(intervalo), unidadePersonalizada: unidade } : {}),
+          ...(fimRepeticao ? { dataFim: fimRepeticao } : {}),
+        } } : {}),
       };
       if (editandoId) {
         const atualizada = await editarContaPagar(db, editandoId, dados);
@@ -330,8 +348,6 @@ export function ContasAPagar() {
           )}
         </section>
 
-        <RecorrenciasContasPagar />
-
         <p className="contas-pagar-aviso">
           Cadastrar um compromisso não altera seus saldos. O registro de pagamento será tratado em uma etapa própria, com confirmação explícita.
         </p>
@@ -403,6 +419,18 @@ export function ContasAPagar() {
               <label className="field-group"><span className="field-label">Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Moradia" maxLength={60} required /></label>
               <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
               <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>
+              <label className="contas-pagar-repeticao-toggle">
+                <input type="checkbox" checked={repetir} onChange={(e) => setRepetir(e.target.checked)} />
+                <span><strong>Repetir esta conta</strong><small>Gerar automaticamente os próximos vencimentos</small></span>
+              </label>
+              {repetir ? (
+                <div className="contas-pagar-repeticao-fields">
+                  <label className="field-group"><span className="field-label">Frequência</span><select className="text-input" value={frequencia} onChange={(e) => setFrequencia(e.target.value as FrequenciaRecorrencia)}><option value="semanal">Toda semana</option><option value="mensal">Todo mês</option><option value="anual">Todo ano</option><option value="personalizada">Personalizada</option></select></label>
+                  {frequencia === "personalizada" ? <div className="contas-pagar-repeticao-custom"><label className="field-group"><span className="field-label">Repetir a cada</span><input className="text-input" type="number" min="1" max="365" value={intervalo} onChange={(e) => setIntervalo(e.target.value)} /></label><label className="field-group"><span className="field-label">Unidade</span><select className="text-input" value={unidade} onChange={(e) => setUnidade(e.target.value as UnidadeRecorrenciaPersonalizada)}><option value="dias">Dias</option><option value="semanas">Semanas</option><option value="meses">Meses</option><option value="anos">Anos</option></select></label></div> : null}
+                  <label className="field-group"><span className="field-label">Repetir até (opcional)</span><input className="text-input" type="date" min={vencimento} value={fimRepeticao} onChange={(e) => setFimRepeticao(e.target.value)} /></label>
+                  <p className="contas-pagar-repeticao-hint">As próximas contas serão criadas como compromissos independentes. Nenhuma delas altera seu saldo até a confirmação do pagamento.</p>
+                </div>
+              ) : null}
               {erro ? <p className="contas-pagar-form-error" role="alert">{erro}</p> : null}
               <div className="contas-pagar-form__actions">
                 <button type="button" className="button-secondary" onClick={() => setModalAberto(false)} disabled={salvando}>Cancelar</button>
