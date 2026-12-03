@@ -23,6 +23,7 @@ import { criarContaPagar } from "@/lib/persistence/contas-pagar/criar";
 import { editarContaPagar } from "@/lib/persistence/contas-pagar/editar";
 import { cancelarContaPagar } from "@/lib/persistence/contas-pagar/cancelar";
 import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
+import { RecorrenciasContasPagar } from "@/components/recorrencias-contas-pagar";
 
 type Filtro = "todas" | "pendente" | "paga" | "cancelada";
 
@@ -328,6 +329,8 @@ export function ContasAPagar() {
             </div>
           )}
         </section>
+
+        <RecorrenciasContasPagar />
 
         <p className="contas-pagar-aviso">
           Cadastrar um compromisso não altera seus saldos. O registro de pagamento será tratado em uma etapa própria, com confirmação explícita.
