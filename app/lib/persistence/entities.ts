@@ -144,9 +144,7 @@ export interface ConfiguracaoRepeticao {
   dataFim?: DataISO;
 }
 
-/**
- * A repetição é uma configuração opcional da própria conta a pagar.
- */
+/** A repetição é uma configuração opcional da própria conta a pagar. */
 export type StatusContaPagar = "pendente" | "paga" | "cancelada";
 
 export interface ContaPagar extends EntidadeBase {
