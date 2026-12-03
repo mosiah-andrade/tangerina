@@ -419,50 +419,6 @@ export function validarRegraDistribuicao(valor: unknown): ValidationResult {
   return finalizarValidacao(erros);
 }
 
-export function validarRecorrencia(valor: unknown): ValidationResult {
-  if (!validarObjeto(valor)) {
-    return validarRegistro(valor);
-  }
-
-  const erros: ValidationIssue[] = [
-    ...validarEntidadeBase(valor),
-    ...validarString(valor.descricao, "descricao"),
-    ...validarString(valor.categoria, "categoria"),
-    ...validarCentavos(valor.valorCentavos, "valorCentavos", 1),
-    ...validarNumeroInteiro(valor.diaVencimento, "diaVencimento", 1, 31),
-    ...validarDataISO(valor.dataInicio, "dataInicio"),
-    ...validarCampoOpcional(valor, "dataFim", validarDataISO),
-    ...validarEnum(valor.frequencia, "frequencia", [
-      "semanal", "mensal", "anual", "personalizada",
-    ]),
-    ...validarBooleano(valor.ativa, "ativa"),
-    ...validarCampoOpcional(valor, "intervaloPersonalizado", (v, campo) =>
-      validarNumeroInteiro(v, campo, 1, 365),
-    ),
-    ...validarCampoOpcional(valor, "unidadePersonalizada", (v, campo) =>
-      validarEnum(v, campo, ["dias", "semanas", "meses", "anos"]),
-    ),
-    ...validarCampoOpcional(valor, "contaId", validarUUID),
-  ];
-
-  if (valor.frequencia === "personalizada") {
-    if (valor.intervaloPersonalizado === undefined) {
-      erros.push(criarErro("intervaloPersonalizado", "REQUIRED", "Informe o intervalo da recorrência."));
-    }
-    if (valor.unidadePersonalizada === undefined) {
-      erros.push(criarErro("unidadePersonalizada", "REQUIRED", "Informe a unidade do intervalo."));
-    }
-  } else if (valor.intervaloPersonalizado !== undefined || valor.unidadePersonalizada !== undefined) {
-    erros.push(criarErro("frequencia", "INCOMPATIBLE_FIELDS", "Intervalo personalizado só pode ser usado na frequência personalizada."));
-  }
-
-  if (typeof valor.dataFim === "string" && typeof valor.dataInicio === "string" && valor.dataFim < valor.dataInicio) {
-    erros.push(criarErro("dataFim", "INVALID_RANGE", "A data final não pode ser anterior à data inicial."));
-  }
-
-  return finalizarValidacao(erros);
-}
-
 function validarConfiguracaoRepeticao(valor: unknown, campo: string): ValidationIssue[] {
   if (!validarObjeto(valor)) return [criarErro(campo, "INVALID_OBJECT", "A configuração de repetição deve ser um objeto.")];
   const erros: ValidationIssue[] = [
@@ -493,6 +449,7 @@ export function validarContaPagar(valor: unknown): ValidationResult {
     ...validarDataISO(valor.dataVencimento, "dataVencimento"),
     ...validarEnum(valor.status, "status", ["pendente", "paga", "cancelada"]),
     ...validarCampoOpcional(valor, "movimentoPagamentoId", validarUUID),
+    ...validarCampoOpcional(valor, "repeticao", validarConfiguracaoRepeticao),
   ];
 
   return finalizarValidacao(erros);
