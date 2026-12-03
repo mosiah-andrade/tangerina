@@ -6,7 +6,6 @@ import type {
   EfeitoSaldo,
   Meta,
   Movimento,
-  Recorrencia,
   RegraDistribuicao,
 } from "../entities.ts";
 
@@ -17,7 +16,6 @@ export interface DadosDemonstracao {
   efeitosSaldo: EfeitoSaldo[];
   alocacoes: Alocacao[];
   regrasDistribuicao: RegraDistribuicao[];
-  recorrencias: Recorrencia[];
   contasPagar: ContaPagar[];
   metas: Meta[];
 }
@@ -44,7 +42,6 @@ const IDS = {
   alocacaoEssenciais: "60000000-0000-4000-8000-000000000001",
   alocacaoReserva: "60000000-0000-4000-8000-000000000002",
   alocacaoObjetivos: "60000000-0000-4000-8000-000000000003",
-  recorrenciaInternet: "70000000-0000-4000-8000-000000000001",
   contaPagarInternet: "80000000-0000-4000-8000-000000000001",
   metaNotebook: "90000000-0000-4000-8000-000000000001",
 } as const;
@@ -305,25 +302,10 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
     },
   ];
 
-  const recorrencias: Recorrencia[] = [
-    {
-      id: IDS.recorrenciaInternet,
-      descricao: "Internet",
-      valorCentavos: 12000,
-      diaVencimento: 10,
-      dataInicio: DATA_REFERENCIA,
-      frequencia: "mensal",
-      ativa: true,
-      contaId: IDS.contaPrincipal,
-      createdAt: AGORA,
-      updatedAt: AGORA,
-    },
-  ];
-
   const contasPagar: ContaPagar[] = [
     {
       id: IDS.contaPagarInternet,
-      recorrenciaId: IDS.recorrenciaInternet,
+      repeticao: { ativa: true, frequencia: "mensal" },
       chaveOcorrencia: "internet-2026-11",
       descricao: "Internet",
       categoria: "Serviços",
@@ -356,7 +338,6 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
     efeitosSaldo,
     alocacoes,
     regrasDistribuicao,
-    recorrencias,
     contasPagar,
     metas,
   };
