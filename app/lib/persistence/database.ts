@@ -112,6 +112,16 @@ export class TangerinaDatabase extends Dexie {
             });
           }
           await tabelaContas.update(raiz.id, { chaveOcorrencia: `manual:${raiz.id}` });
+          const auditorias = await transacao.table("auditorias").toArray();
+          for (const auditoria of auditorias) {
+            if (auditoria.entidadeTipo === "recorrencias" && auditoria.entidadeId === regra.id) {
+              await transacao.table("auditorias").update(auditoria.id, {
+                entidadeTipo: "contasPagar",
+                entidadeId: raiz.id,
+                motivo: auditoria.motivo ?? "Auditoria migrada da configuração antiga de recorrência para a conta a pagar.",
+              });
+            }
+          }
         }
         await transacao.table("recorrencias").clear();
       });
