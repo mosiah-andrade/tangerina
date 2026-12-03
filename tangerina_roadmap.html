@@ -174,7 +174,7 @@ const milestones = [
  ]},
  {id:"M6",title:"Contas a pagar, recorrências e metas",desc:"Apoiar planejamento financeiro sem automatizações arriscadas.",weeks:"Semanas 8–9",hours:24,outcome:"Saída: compromissos futuros e metas visíveis, com baixa manual e histórico preservado.",tasks:[
   ["T32","Criar cadastro de contas a pagar","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #66, merge squash confirmado em 02/12/2026). Implementados cadastro, listagem e resumo de contas a pagar, filtros por status, edição e cancelamento de pendências, categorias e auditoria geral das alterações. As contas pendentes não alteram saldos nem geram movimentações; a baixa financeira permanece na T35. Recorrências permanecem na T33. Interface revisada com espaçamento e auditoria consolidada. Validação final automatizada e visual aprovada pelo usuário; typecheck, lint e build aprovados.","Funcionalidade",4],
-  ["T33","Implementar recorrência","Semanal, mensal, anual e personalizada; definir regra para meses sem o dia escolhido.","Financeiro",5],
+  ["T33","Implementar recorrência","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #67, merge squash confirmado em 02/12/2026). Repetição configurável na própria conta a pagar, com frequências semanal, mensal, anual e personalizada, data final opcional e geração idempotente de ocorrências independentes vinculadas à conta de origem. Lista principal agrupa visualmente as ocorrências e permite expandir vencimentos e status; quando há total definido, exibe progresso calculado pelas parcelas efetivamente pagas. Migração remove a entidade separada de recorrência. Validação automatizada da CI aprovada; interface revisada e aprovada pelo usuário.","Financeiro",5],
   ["T34","Criar visão de vencimentos","Próximas contas, vencidas e próximas; lembretes visuais, sem push no MVP.","UI",3],
   ["T35","Implementar confirmação manual de pagamento","Pagamento só altera estado e saldos quando confirmado; evitar duplicar despesa.","Financeiro",4],
   ["T36","Implementar metas financeiras","Valor-alvo, prazo opcional, caixinha associada e progresso baseado em saldo ou aportes — escolha explícita.","Funcionalidade",4],
@@ -220,6 +220,8 @@ completed.T30 = true;
 completed.T31 = true;
 // T32 concluída, validada e integrada à main (PR #66).
 completed.T32 = true;
+ // T33 concluída, validada e integrada à main (PR #67).
+completed.T33 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
