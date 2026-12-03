@@ -63,11 +63,17 @@ export class TangerinaDatabase extends Dexie {
         metadados: "chave",
       })
       .upgrade(async (transacao) => {
-        await transacao.table("contasPagar").toCollection().modify((conta) => {
-          if (typeof conta.categoria !== "string" || !conta.categoria.trim()) {
-            conta.categoria = "Outros";
-          }
-        });
+        await transacao
+          .table("contasPagar")
+          .toCollection()
+          .modify((conta) => {
+            if (
+              typeof conta.categoria !== "string" ||
+              !conta.categoria.trim()
+            ) {
+              conta.categoria = "Outros";
+            }
+          });
       });
 
     // Mantém a tabela antiga disponível nesta versão para migrar seus dados.
@@ -81,7 +87,8 @@ export class TangerinaDatabase extends Dexie {
         alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
         regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
         recorrencias: "id,ativa,contaId",
-        contasPagar: "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
+        contasPagar:
+          "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
         metas: "id,caixinhaId,ativa",
         aportesMeta: "id,metaId,movimentoId,data",
         auditorias: "id,[entidadeTipo+entidadeId],createdAt",
@@ -116,7 +123,9 @@ export class TangerinaDatabase extends Dexie {
             intervaloPersonalizado = 1;
             unidadePersonalizada = "dias";
           } else if (
-            !["semanal", "mensal", "anual", "personalizada"].includes(frequencia)
+            !["semanal", "mensal", "anual", "personalizada"].includes(
+              frequencia,
+            )
           ) {
             frequencia = "mensal";
             ativa = false;
@@ -171,7 +180,8 @@ export class TangerinaDatabase extends Dexie {
       efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
       alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
       regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
-      contasPagar: "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
+      contasPagar:
+        "id,contaOrigemRepeticaoId,dataVencimento,status,&chaveOcorrencia",
       metas: "id,caixinhaId,ativa",
       aportesMeta: "id,metaId,movimentoId,data",
       auditorias: "id,[entidadeTipo+entidadeId],createdAt",
