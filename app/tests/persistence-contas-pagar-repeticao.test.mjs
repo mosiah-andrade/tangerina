@@ -16,7 +16,6 @@ const base = {
 test("repetition is stored on the payable account and creates independent future payables", async () => {
   const db = await banco();
   try {
-    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
     const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
     const origem = await criarContaPagar(db, { ...base, repeticao: { ativa: true, frequencia: "mensal" } });
     assert.equal(origem.repeticao?.ativa, true);
