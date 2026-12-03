@@ -331,6 +331,7 @@ test("rejects distribution percentages outside the approved range", () => {
 const recorrenciaValida = {
   id: "550e8400-e29b-41d4-a716-446655440006",
   descricao: "Aluguel",
+  categoria: "Moradia",
   valorCentavos: 120000,
   diaVencimento: 10,
   dataInicio: "2026-01-01",
@@ -367,22 +368,29 @@ test("validates optional recurrence fields", () => {
   );
 });
 
-test("keeps recurrence frequency as a non-empty string", () => {
-  assert.equal(
-    validarRecorrencia({
-      ...recorrenciaValida,
-      frequencia: "quinzenal",
-    }).valido,
-    true,
-  );
+test("accepts only supported recurrence frequencies", () => {
+  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "semanal" }).valido, true);
+  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "anual" }).valido, true);
+  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "quinzenal" }).valido, false);
+});
 
-  assert.equal(
-    validarRecorrencia({
-      ...recorrenciaValida,
-      frequencia: "",
-    }).valido,
-    false,
-  );
+test("validates custom recurrence interval and unit", () => {
+  assert.equal(validarRecorrencia({
+    ...recorrenciaValida,
+    frequencia: "personalizada",
+    intervaloPersonalizado: 2,
+    unidadePersonalizada: "semanas",
+  }).valido, true);
+  assert.equal(validarRecorrencia({
+    ...recorrenciaValida,
+    frequencia: "personalizada",
+  }).valido, false);
+  assert.equal(validarRecorrencia({
+    ...recorrenciaValida,
+    frequencia: "mensal",
+    intervaloPersonalizado: 2,
+    unidadePersonalizada: "meses",
+  }).valido, false);
 });
 
 test("rejects invalid recurrence fields", () => {
