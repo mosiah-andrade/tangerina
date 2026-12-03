@@ -38,8 +38,15 @@ export function DashboardDemo() {
         db.caixinhas.toArray(),
         db.efeitosSaldo.toArray(),
         db.alocacoes.toArray(),
+        listarContasPagar(db),
       ]);
 
+      setProximasContas(
+        contasPagar
+          .filter((conta) => conta.status === "pendente")
+          .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento))
+          .slice(0, 2),
+      );
       setResumo(
         calcularResumoDashboard({
           contas,
