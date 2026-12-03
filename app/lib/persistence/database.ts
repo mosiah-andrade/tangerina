@@ -70,6 +70,7 @@ export class TangerinaDatabase extends Dexie {
         });
       });
 
+    // Mantém a tabela antiga disponível nesta versão para migrar seus dados.
     this.version(4)
       .stores({
         contas: "id,tipo,ativa",
@@ -87,48 +88,82 @@ export class TangerinaDatabase extends Dexie {
         metadados: "chave",
       })
       .upgrade(async (transacao) => {
-        const regras = await transacao.table("recorrencias").toArray();
+        const tabelaRecorrencias = transacao.table("recorrencias");
+        const regras = await tabelaRecorrencias.toArray();
         const tabelaContas = transacao.table("contasPagar");
         const todasContas = await tabelaContas.toArray();
+        const tabelaAuditorias = transacao.table("auditorias");
+        const auditorias = await tabelaAuditorias.toArray();
+
         for (const regra of regras) {
-          const ocorrencias = todasContas.filter(conta => conta.recorrenciaId === regra.id);
-          ocorrencias.sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
+          const ocorrencias = todasContas
+            .filter((conta) => conta.recorrenciaId === regra.id)
+            .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
           const raiz = ocorrencias[0];
           if (!raiz) continue;
-          const frequencia = regra.frequencia === "quinzenal"
-            ? "personalizada"
-            : regra.frequencia === "diaria" ? "personalizada" : regra.frequencia;
-          const config = {
-            ativa: Boolean(regra.ativa),
-            frequencia: ["semanal", "mensal", "anual", "personalizada"].includes(frequencia) ? frequencia : "mensal",
-            ...(regra.intervaloPersonalizado ? { intervaloPersonalizado: regra.intervaloPersonalizado } : {}),
-            ...(regra.unidadePersonalizada ? { unidadePersonalizada: regra.unidadePersonalizada } : {}),
+
+          let frequencia = regra.frequencia;
+          let intervaloPersonalizado = regra.intervaloPersonalizado;
+          let unidadePersonalizada = regra.unidadePersonalizada;
+          let ativa = Boolean(regra.ativa);
+
+          if (frequencia === "quinzenal") {
+            frequencia = "personalizada";
+            intervaloPersonalizado = 2;
+            unidadePersonalizada = "semanas";
+          } else if (frequencia === "diaria") {
+            frequencia = "personalizada";
+            intervaloPersonalizado = 1;
+            unidadePersonalizada = "dias";
+          } else if (
+            !["semanal", "mensal", "anual", "personalizada"].includes(frequencia)
+          ) {
+            frequencia = "mensal";
+            ativa = false;
+          }
+
+          const repeticao = {
+            ativa,
+            frequencia,
+            ...(intervaloPersonalizado
+              ? { intervaloPersonalizado }
+              : {}),
+            ...(unidadePersonalizada ? { unidadePersonalizada } : {}),
             ...(regra.dataFim ? { dataFim: regra.dataFim } : {}),
           };
-          await tabelaContas.update(raiz.id, { repeticao: config });
+
+          await tabelaContas.update(raiz.id, {
+            repeticao,
+            chaveOcorrencia: `manual:${raiz.id}`,
+          });
+
           for (const ocorrencia of ocorrencias.slice(1)) {
             await tabelaContas.update(ocorrencia.id, {
               contaOrigemRepeticaoId: raiz.id,
               chaveOcorrencia: `repeticao:${raiz.id}:${ocorrencia.dataVencimento}`,
             });
           }
-          await tabelaContas.update(raiz.id, { chaveOcorrencia: `manual:${raiz.id}` });
-          const auditorias = await transacao.table("auditorias").toArray();
+
           for (const auditoria of auditorias) {
-            if (auditoria.entidadeTipo === "recorrencias" && auditoria.entidadeId === regra.id) {
-              await transacao.table("auditorias").update(auditoria.id, {
+            if (
+              auditoria.entidadeTipo === "recorrencias" &&
+              auditoria.entidadeId === regra.id
+            ) {
+              await tabelaAuditorias.update(auditoria.id, {
                 entidadeTipo: "contasPagar",
                 entidadeId: raiz.id,
-                motivo: auditoria.motivo ?? "Auditoria migrada da configuração antiga de recorrência para a conta a pagar.",
+                motivo:
+                  auditoria.motivo ??
+                  "Auditoria migrada da configuração antiga de recorrência para a conta a pagar.",
               });
             }
           }
         }
-        await transacao.table("recorrencias").clear();
+
+        await tabelaRecorrencias.clear();
       });
 
-    // Versão intermediária: mantém a tabela antiga disponível durante a migração.
-    // A versão seguinte a remove depois que seus dados já foram incorporados às contas.
+    // Remove a tabela antiga somente depois da migração concluída.
     this.version(5).stores({
       recorrencias: null,
       contas: "id,tipo,ativa",
