@@ -2,7 +2,7 @@ import type { Auditoria, ContaPagar, JsonValue } from "../entities.ts";
 import type { TangerinaDatabase } from "../database.ts";
 import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
-import { atualizarRepeticaoContaPagar } from "./repeticao.ts";
+import { atualizarRepeticaoContaPagar, dataLocalHoje } from "./repeticao.ts";
 
 export async function cancelarContaPagar(
   db: TangerinaDatabase,
@@ -41,7 +41,7 @@ export async function cancelarContaPagar(
       db,
       resultado,
       { ...resultado.repeticao, ativa: false },
-      new Date().toISOString().slice(0, 10),
+      dataLocalHoje(),
     );
   }
   return resultado;
