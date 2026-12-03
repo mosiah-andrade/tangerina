@@ -429,6 +429,8 @@ function validarConfiguracaoRepeticao(valor: unknown, campo: string): Validation
   if (valor.frequencia === "personalizada") {
     erros.push(...validarNumeroInteiro(valor.intervaloPersonalizado, `${campo}.intervaloPersonalizado`, 1, 365));
     erros.push(...validarEnum(valor.unidadePersonalizada, `${campo}.unidadePersonalizada`, ["dias","semanas","meses","anos"]));
+  } else if (valor.intervaloPersonalizado !== undefined || valor.unidadePersonalizada !== undefined) {
+    erros.push(criarErro(`${campo}.frequencia`, "INCOMPATIBLE_FIELDS", "Intervalo e unidade só são permitidos na frequência personalizada."));
   }
   return erros;
 }
@@ -451,6 +453,11 @@ export function validarContaPagar(valor: unknown): ValidationResult {
     ...validarCampoOpcional(valor, "movimentoPagamentoId", validarUUID),
     ...validarCampoOpcional(valor, "repeticao", validarConfiguracaoRepeticao),
   ];
+
+  if (validarObjeto(valor.repeticao) && typeof valor.repeticao.dataFim === "string" &&
+      typeof valor.dataVencimento === "string" && valor.repeticao.dataFim < valor.dataVencimento) {
+    erros.push(criarErro("repeticao.dataFim", "INVALID_RANGE", "A data final da repetição não pode ser anterior ao primeiro vencimento."));
+  }
 
   return finalizarValidacao(erros);
 }
