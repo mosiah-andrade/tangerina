@@ -143,3 +143,50 @@ test("lists payable accounts ordered by due date", async () => {
     delete globalThis.window;
   }
 });
+
+test("migrates existing payable accounts without category to Outros", async () => {
+  const Dexie = (await import("dexie")).default;
+  await Dexie.delete("tangerina-financeiro");
+  const legado = new Dexie("tangerina-financeiro");
+  legado.version(1).stores({
+    contas: "id,tipo,ativa",
+    caixinhas: "id,ativa",
+    movimentos: "id,tipo,status,dataMovimento,contaOrigemId,contaDestinoId,&idempotencyKey",
+    efeitosSaldo: "id,movimentoId,[tipoAlvo+alvoId],alvoId",
+    alocacoes: "id,movimentoId,caixinhaId,regraDistribuicaoId",
+    regrasDistribuicao: "id,caixinhaId,[caixinhaId+ordem],ativa",
+    recorrencias: "id,ativa,contaId",
+    contasPagar: "id,recorrenciaId,dataVencimento,status,&chaveOcorrencia",
+    metas: "id,caixinhaId,ativa",
+    aportesMeta: "id,metaId,movimentoId,data",
+    auditorias: "id,[entidadeTipo+entidadeId],createdAt",
+    metadados: "chave",
+  });
+  await legado.open();
+  const antiga = {
+    id: "550e8400-e29b-41d4-a716-446655440099",
+    chaveOcorrencia: "legacy-2026-11",
+    descricao: "Conta antiga",
+    valorCentavos: 9000,
+    dataVencimento: "2026-11-10",
+    status: "pendente",
+    createdAt: "2026-11-01T12:00:00.000Z",
+    updatedAt: "2026-11-01T12:00:00.000Z",
+  };
+  await legado.table("contasPagar").add(antiga);
+  legado.close();
+
+  const { getDatabase } = await import("../lib/persistence/database.ts");
+  const db = getDatabase();
+  try {
+    await db.open();
+    const migrada = await db.contasPagar.get(antiga.id);
+    assert.equal(migrada?.categoria, "Outros");
+    assert.equal(migrada?.valorCentavos, antiga.valorCentavos);
+    assert.equal(migrada?.status, antiga.status);
+  } finally {
+    db.close();
+    await db.delete();
+    delete globalThis.window;
+  }
+});
