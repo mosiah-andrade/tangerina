@@ -124,18 +124,19 @@ export type RegraDistribuicao =
       valorFixoCentavos?: never;
     });
 
-/**
- * O catálogo definitivo de frequências continua pendente de validação
- * documental. Por isso, o contrato de persistência não restringe o valor
- * a um enum ainda não aprovado.
- */
+export type FrequenciaRecorrencia = "semanal" | "mensal" | "anual" | "personalizada";
+export type UnidadeRecorrenciaPersonalizada = "dias" | "semanas" | "meses" | "anos";
+
 export interface Recorrencia extends EntidadeBase {
   descricao: string;
+  categoria: string;
   valorCentavos: Centavos;
   diaVencimento: number;
   dataInicio: DataISO;
   dataFim?: DataISO;
-  frequencia: string;
+  frequencia: FrequenciaRecorrencia;
+  intervaloPersonalizado?: number;
+  unidadePersonalizada?: UnidadeRecorrenciaPersonalizada;
   ativa: boolean;
   contaId?: Id;
 }
