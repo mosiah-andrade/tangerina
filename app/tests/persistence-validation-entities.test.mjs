@@ -8,7 +8,6 @@ const {
   validarEfeitoSaldo,
   validarAlocacao,
   validarRegraDistribuicao,
-  validarRecorrencia,
   validarContaPagar,
   validarMeta,
   validarAporteMeta,
@@ -328,19 +327,6 @@ test("rejects distribution percentages outside the approved range", () => {
   );
 });
 
-const recorrenciaValida = {
-  id: "550e8400-e29b-41d4-a716-446655440006",
-  descricao: "Aluguel",
-  categoria: "Moradia",
-  valorCentavos: 120000,
-  diaVencimento: 10,
-  dataInicio: "2026-01-01",
-  frequencia: "mensal",
-  ativa: true,
-  createdAt: agora,
-  updatedAt: agora,
-};
-
 const contaPagarValida = {
   id: "550e8400-e29b-41d4-a716-446655440007",
   chaveOcorrencia: "aluguel-2026-11",
@@ -353,68 +339,30 @@ const contaPagarValida = {
   updatedAt: agora,
 };
 
-test("validates a complete recurrence", () => {
-  assert.equal(validarRecorrencia(recorrenciaValida).valido, true);
-});
-
-test("validates optional recurrence fields", () => {
-  assert.equal(
-    validarRecorrencia({
-      ...recorrenciaValida,
-      dataFim: "2027-01-01",
-      contaId: "550e8400-e29b-41d4-a716-446655440000",
-    }).valido,
-    true,
-  );
-});
-
-test("accepts only supported recurrence frequencies", () => {
-  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "semanal" }).valido, true);
-  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "anual" }).valido, true);
-  assert.equal(validarRecorrencia({ ...recorrenciaValida, frequencia: "quinzenal" }).valido, false);
-});
-
-test("validates custom recurrence interval and unit", () => {
-  assert.equal(validarRecorrencia({
-    ...recorrenciaValida,
-    frequencia: "personalizada",
-    intervaloPersonalizado: 2,
-    unidadePersonalizada: "semanas",
-  }).valido, true);
-  assert.equal(validarRecorrencia({
-    ...recorrenciaValida,
-    frequencia: "personalizada",
-  }).valido, false);
-  assert.equal(validarRecorrencia({
-    ...recorrenciaValida,
-    frequencia: "mensal",
-    intervaloPersonalizado: 2,
-    unidadePersonalizada: "meses",
-  }).valido, false);
-});
-
-test("rejects invalid recurrence fields", () => {
-  assert.equal(
-    validarRecorrencia({
-      ...recorrenciaValida,
-      valorCentavos: 0,
-      diaVencimento: 32,
-      dataInicio: "2026-02-30",
-      contaId: "conta-invalida",
-    }).valido,
-    false,
-  );
-});
-
 test("validates a complete payable account", () => {
   assert.equal(validarContaPagar(contaPagarValida).valido, true);
+});
+
+test("validates repetition as an optional account configuration", () => {
+  assert.equal(validarContaPagar({
+    ...contaPagarValida,
+    repeticao: { ativa: true, frequencia: "mensal" },
+  }).valido, true);
+  assert.equal(validarContaPagar({
+    ...contaPagarValida,
+    repeticao: { ativa: true, frequencia: "personalizada", intervaloPersonalizado: 2, unidadePersonalizada: "semanas" },
+  }).valido, true);
+  assert.equal(validarContaPagar({
+    ...contaPagarValida,
+    repeticao: { ativa: true, frequencia: "personalizada" },
+  }).valido, false);
 });
 
 test("validates optional payable account references", () => {
   assert.equal(
     validarContaPagar({
       ...contaPagarValida,
-      recorrenciaId: "550e8400-e29b-41d4-a716-446655440006",
+      contaOrigemRepeticaoId: "550e8400-e29b-41d4-a716-446655440006",
       movimentoPagamentoId: "550e8400-e29b-41d4-a716-446655440002",
     }).valido,
     true,
@@ -429,7 +377,7 @@ test("rejects invalid payable account fields", () => {
       valorCentavos: 0,
       dataVencimento: "2026-02-30",
       status: "aberta",
-      recorrenciaId: "recorrencia-invalida",
+      contaOrigemRepeticaoId: "recorrencia-invalida",
     }).valido,
     false,
   );
