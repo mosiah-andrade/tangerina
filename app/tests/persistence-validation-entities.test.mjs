@@ -344,6 +344,7 @@ const contaPagarValida = {
   id: "550e8400-e29b-41d4-a716-446655440007",
   chaveOcorrencia: "aluguel-2026-11",
   descricao: "Aluguel de novembro",
+  categoria: "Moradia",
   valorCentavos: 120000,
   dataVencimento: "2026-11-10",
   status: "pendente",
