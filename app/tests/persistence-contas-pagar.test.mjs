@@ -86,9 +86,10 @@ test("edits a pending payable account and records before and after snapshots", a
     assert.equal(editada?.createdAt, criada.createdAt);
     const auditorias = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", criada.id]).toArray();
     assert.equal(auditorias.length, 2);
-    assert.equal(auditorias[1].acao, "editado");
-    assert.equal(auditorias[1].antes.valorCentavos, dados.valorCentavos);
-    assert.equal(auditorias[1].depois.valorCentavos, 20_000);
+    const auditoriaEdicao = auditorias.find((auditoria) => auditoria.acao === "editado");
+    assert.ok(auditoriaEdicao, "a edição deve gerar uma auditoria própria");
+    assert.equal(auditoriaEdicao.antes.valorCentavos, dados.valorCentavos);
+    assert.equal(auditoriaEdicao.depois.valorCentavos, 20_000);
   } finally {
     db.close();
     await db.delete();
