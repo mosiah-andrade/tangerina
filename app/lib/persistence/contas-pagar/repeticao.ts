@@ -4,6 +4,10 @@ import { executarTransacaoPersistencia } from "../transactions.ts";
 import { obterTabelasDaValidacao, validarRegistroPersistido } from "../validation/persistence.ts";
 
 const DIA_MS = 86_400_000;
+export function dataLocalHoje(): DataISO {
+  const hoje = new Date();
+  return `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}-${String(hoje.getDate()).padStart(2,"0")}`;
+}
 function utc(data: DataISO) { const [a,m,d] = data.split("-").map(Number); return new Date(Date.UTC(a,m-1,d)); }
 function iso(data: Date): DataISO { return [data.getUTCFullYear(),String(data.getUTCMonth()+1).padStart(2,"0"),String(data.getUTCDate()).padStart(2,"0")].join("-"); }
 function diasMes(a:number,m:number) { return new Date(Date.UTC(a,m+1,0)).getUTCDate(); }
