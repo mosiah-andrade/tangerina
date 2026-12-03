@@ -452,27 +452,100 @@
 }
 
 
-/* Próximos vencimentos — prévia informativa, sem cadastro no dashboard */
+/* Resumo de contas a pagar no dashboard */
+.upcoming-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.upcoming-summary-card {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .68);
+}
+.upcoming-summary-card > span {
+  color: #777a73;
+  font-size: 9px;
+  font-weight: 700;
+}
+.upcoming-summary-card > strong {
+  color: var(--emerald);
+  font-size: clamp(16px, 4vw, 21px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.upcoming-summary-card > small {
+  color: #85877f;
+  font-size: 8px;
+  line-height: 1.45;
+}
+.upcoming-summary-card.is-overdue {
+  border-color: rgba(165, 59, 50, .2);
+  background: #fffaf8;
+}
+.upcoming-summary-card.is-overdue > strong { color: #a53b32; }
+.upcoming-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 9px;
+}
+.upcoming-heading strong { color: var(--emerald); font-size: 11px; }
+.upcoming-heading span { color: #85877f; font-size: 8px; }
 .upcoming-list { display: grid; gap: 8px; }
 .upcoming-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .55);
   color: inherit;
   text-decoration: none;
-  transition: border-color .16s ease, transform .16s ease;
+  transition: border-color .16s ease;
 }
-a.upcoming-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-1px);
+.upcoming-card:hover { border-color: var(--gold); }
+.upcoming-card.is-overdue { border-color: rgba(165, 59, 50, .25); background: #fffaf8; }
+.upcoming-icon {
+  display: grid;
+  flex: 0 0 37px;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  background: var(--mint);
+  color: var(--emerald);
 }
-.upcoming-card > div { min-width: 0; }
-.upcoming-card strong { overflow-wrap: anywhere; }
+.upcoming-card > div { flex: 1; min-width: 0; }
+.upcoming-card strong {
+  display: block;
+  color: var(--emerald);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.upcoming-card p {
+  margin: 5px 0 0;
+  color: #85877f;
+  font-size: 9px;
+  line-height: 1.5;
+}
 .upcoming-link-icon { flex: 0 0 auto; color: var(--gold-dark); }
 .upcoming-card .upcoming-value {
   flex: 0 0 auto;
   color: var(--emerald);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
+.upcoming-card.is-overdue .upcoming-value { color: #a53b32; }
 @media (max-width: 380px) {
-  .upcoming-card .upcoming-value { max-width: 6.5rem; overflow-wrap: anywhere; text-align: right; }
+  .upcoming-summary { gap: 7px; }
+  .upcoming-summary-card { padding: 10px; }
+  .upcoming-card .upcoming-value { max-width: 6rem; overflow-wrap: anywhere; }
 }
