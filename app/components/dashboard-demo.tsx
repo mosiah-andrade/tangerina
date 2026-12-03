@@ -9,7 +9,6 @@ import {
   FiEye,
   FiGrid,
   FiClock,
-  FiPlus,
   FiTarget,
 } from "react-icons/fi";
 import { LuArrowLeftRight, LuArrowRight, LuCalendarDays } from "react-icons/lu";
