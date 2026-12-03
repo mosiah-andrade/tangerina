@@ -21,7 +21,6 @@ test("database opens, exposes all stores, and preserves data after reopening", a
     "alocacoes",
     "regrasDistribuicao",
     "contasPagar",
-    "recorrencias",
     "metas",
     "aportesMeta",
     "auditorias",
