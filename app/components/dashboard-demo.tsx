@@ -26,7 +26,8 @@ import {
 export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
   const [proximasContas, setProximasContas] = useState<ContaPagar[]>([]);
-  const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0 });
+  const [contasVencidas, setContasVencidas] = useState<ContaPagar[]>([]);
+  const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0, quantidadeVencida: 0, quantidadeProxima: 0 });
 
   useEffect(() => {
     async function carregarResumo() {
@@ -45,16 +46,21 @@ export function DashboardDemo() {
       const pendentes = contasPagar.filter((conta) => conta.status === "pendente");
       const agora = new Date();
       const hojeIso = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
+      const vencidas = pendentes
+        .filter((conta) => conta.dataVencimento < hojeIso)
+        .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
+      const futuras = pendentes
+        .filter((conta) => conta.dataVencimento >= hojeIso)
+        .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento));
       setResumoContasPagar({
         totalPendente: pendentes.reduce((total, conta) => total + conta.valorCentavos, 0),
-        totalVencido: pendentes.filter((conta) => conta.dataVencimento < hojeIso).reduce((total, conta) => total + conta.valorCentavos, 0),
+        totalVencido: vencidas.reduce((total, conta) => total + conta.valorCentavos, 0),
         quantidade: pendentes.length,
+        quantidadeVencida: vencidas.length,
+        quantidadeProxima: futuras.length,
       });
-      setProximasContas(
-        [...pendentes]
-          .sort((a, b) => a.dataVencimento.localeCompare(b.dataVencimento))
-          .slice(0, 2),
-      );
+      setContasVencidas(vencidas.slice(0, 3));
+      setProximasContas(futuras.slice(0, 3));
       setResumo(
         calcularResumoDashboard({
           contas,
@@ -202,32 +208,67 @@ export function DashboardDemo() {
           </article>
         </section>
 
+        {contasVencidas.length > 0 ? (
+          <>
+            <div className="upcoming-heading upcoming-heading--overdue">
+              <strong><span aria-hidden="true">!</span> Precisam da sua atenção</strong>
+              <span>{resumoContasPagar.quantidadeVencida} vencida(s)</span>
+            </div>
+            <section className="upcoming-list" aria-label="Contas vencidas">
+              {contasVencidas.map((conta) => {
+                const hoje = new Date();
+                const vencimento = new Date(conta.dataVencimento + "T12:00:00");
+                const dias = Math.max(1, Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(vencimento.getFullYear(), vencimento.getMonth(), vencimento.getDate())) / 86400000));
+                return (
+                  <Link className="upcoming-card is-overdue" href="/contas-a-pagar" key={conta.id}>
+                    <span className="upcoming-icon upcoming-icon--overdue"><LuCalendarDays size={19} /></span>
+                    <div>
+                      <strong>{conta.descricao}</strong>
+                      <p>Vencida há {dias} {dias === 1 ? "dia" : "dias"} · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
+                    </div>
+                    <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
+                  </Link>
+                );
+              })}
+              {resumoContasPagar.quantidadeVencida > contasVencidas.length ? (
+                <Link className="upcoming-more" href="/contas-a-pagar">Ver todas as {resumoContasPagar.quantidadeVencida} contas vencidas <LuArrowRight size={14} /></Link>
+              ) : null}
+            </section>
+          </>
+        ) : null}
+
         <div className="upcoming-heading">
           <strong>Próximos vencimentos</strong>
-          <span>Até 2 compromissos</span>
+          <span>{resumoContasPagar.quantidadeProxima} em aberto</span>
         </div>
         <section className="upcoming-list" aria-label="Próximas contas a pagar">
           {proximasContas.length === 0 ? (
             <Link className="upcoming-card" href="/contas-a-pagar">
               <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
-              <div><strong>Nenhuma conta pendente</strong><p>Seus próximos compromissos aparecerão aqui.</p></div>
+              <div><strong>Nenhum próximo vencimento</strong><p>Novos compromissos aparecerão aqui.</p></div>
               <LuArrowRight className="upcoming-link-icon" size={17} aria-hidden="true" />
             </Link>
           ) : proximasContas.map((conta) => {
-            const agora = new Date();
-            const hojeIso = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
-            const vencida = conta.dataVencimento < hojeIso;
+            const hoje = new Date();
+            const vencimento = new Date(conta.dataVencimento + "T12:00:00");
+            const hojeUtc = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+            const vencimentoUtc = Date.UTC(vencimento.getFullYear(), vencimento.getMonth(), vencimento.getDate());
+            const dias = Math.round((vencimentoUtc - hojeUtc) / 86400000);
+            const lembrete = dias === 0 ? "Vence hoje" : dias === 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
             return (
-              <Link className={vencida ? "upcoming-card is-overdue" : "upcoming-card"} href="/contas-a-pagar" key={conta.id}>
+              <Link className={dias <= 2 ? "upcoming-card is-soon" : "upcoming-card"} href="/contas-a-pagar" key={conta.id}>
                 <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
                 <div>
                   <strong>{conta.descricao}</strong>
-                  <p>{vencida ? "Vencida" : "Vence"} em {new Intl.DateTimeFormat("pt-BR").format(new Date(`${conta.dataVencimento}T12:00:00`))} · {conta.categoria}</p>
+                  <p>{lembrete} · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
                 </div>
                 <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
               </Link>
             );
           })}
+          {resumoContasPagar.quantidadeProxima > proximasContas.length ? (
+            <Link className="upcoming-more" href="/contas-a-pagar">Ver todos os {resumoContasPagar.quantidadeProxima} próximos compromissos <LuArrowRight size={14} /></Link>
+          ) : null}
         </section>
         <p className="demo-note">
           {carregando
