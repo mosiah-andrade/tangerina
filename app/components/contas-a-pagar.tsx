@@ -404,7 +404,7 @@ export function ContasAPagar() {
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
                       {conta.status === "pendente" ? <div className="conta-pagar-card__actions">
-                        <button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
+                        <Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
                         <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={"Cancelar " + conta.descricao}><FiXCircle /> Cancelar</button>
                       </div> : null}
                     </div>
@@ -416,7 +416,7 @@ export function ContasAPagar() {
                           return <div className="contas-pagar-recorrencia__item" key={item.id}>
                             <div><strong>{total ? "Ocorrência " + (ocorrencias.indexOf(item) + 2) + " de " + total : "Ocorrência " + (indice + 2)}</strong><small>{formatarData(item.dataVencimento)}</small></div>
                             <div><strong>{formatMoneyFromCents(item.valorCentavos)}</strong><span className={itemVencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + item.status}>{itemVencida ? "Vencida" : item.status === "pendente" ? "Pendente" : item.status === "paga" ? "Paga" : "Cancelada"}</span></div>
-                            {item.status === "pendente" ? <div className="conta-pagar-card__actions"><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
+                            {item.status === "pendente" ? <div className="conta-pagar-card__actions"><Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(item.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
                           </div>;
                         })}
                       </div>
