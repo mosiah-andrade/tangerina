@@ -233,6 +233,8 @@
   color: var(--gold-dark);
 }
 .upcoming-card {
+  cursor: default;
+  transition: border-color .18s ease, background .18s ease;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -628,6 +630,10 @@
 
 .upcoming-card__content {
   min-width: 0;
+}
+.upcoming-card:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.55);
 }
 .upcoming-card__payment {
   display: inline-flex;
