@@ -67,6 +67,7 @@ export function ContasAPagar() {
   const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [auditoriaAberta, setAuditoriaAberta] = useState(false);
+  const [contaSelecionada, setContaSelecionada] = useState<ContaPagar | null>(null);
   const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
   const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
   const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
@@ -379,7 +380,20 @@ export function ContasAPagar() {
                 const progresso = total ? Math.min(100, Math.round((concluidas / total) * 100)) : null;
                 const ocorrenciasVisiveis = visiveis.filter((item) => item.id !== conta.id);
                 return (
-                  <article className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"} key={conta.id}>
+                  <article
+                    className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"}
+                    key={conta.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={"Ver detalhes de " + conta.descricao}
+                    onClick={() => setContaSelecionada(conta)}
+                    onKeyDown={(event) => {
+                      if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+                        event.preventDefault();
+                        setContaSelecionada(conta);
+                      }
+                    }}
+                  >
                     <div className="conta-pagar-card__main">
                       <span className="conta-pagar-card__icon"><FiCalendar /></span>
                       <div className="conta-pagar-card__copy">
@@ -403,17 +417,17 @@ export function ContasAPagar() {
                       <span className={vencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + conta.status}>
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
-                      {conta.status === "pendente" ? <div className="conta-pagar-card__actions">
+                      {conta.status === "pendente" ? <div className="conta-pagar-card__actions" onClick={(event) => event.stopPropagation()}>
                         <Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(conta)}><FiEdit2 /> Editar</button>
                         <button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(conta)} aria-label={"Cancelar " + conta.descricao}><FiXCircle /> Cancelar</button>
                       </div> : null}
                     </div>
-                    {recorrente ? <details className="contas-pagar-recorrencia">
+                    {recorrente ? <details className="contas-pagar-recorrencia" onClick={(event) => event.stopPropagation()}>
                       <summary>Ver próximas ocorrências ({ocorrenciasVisiveis.length})</summary>
                       <div className="contas-pagar-recorrencia__lista">
                         {ocorrenciasVisiveis.length === 0 ? <p>Nenhuma ocorrência corresponde ao filtro atual.</p> : ocorrenciasVisiveis.map((item, indice) => {
                           const itemVencida = item.status === "pendente" && item.dataVencimento < hojeLocal();
-                          return <div className="contas-pagar-recorrencia__item" key={item.id}>
+                          return <div className="contas-pagar-recorrencia__item" key={item.id} onClick={() => setContaSelecionada(item)}>
                             <div><strong>{total ? "Ocorrência " + (ocorrencias.indexOf(item) + 2) + " de " + total : "Ocorrência " + (indice + 2)}</strong><small>{formatarData(item.dataVencimento)}</small></div>
                             <div><strong>{formatMoneyFromCents(item.valorCentavos)}</strong><span className={itemVencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + item.status}>{itemVencida ? "Vencida" : item.status === "pendente" ? "Pendente" : item.status === "paga" ? "Paga" : "Cancelada"}</span></div>
                             {item.status === "pendente" ? <div className="conta-pagar-card__actions"><Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(item.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
@@ -432,6 +446,31 @@ export function ContasAPagar() {
           Cadastrar um compromisso não altera seus saldos. O registro de pagamento será tratado em uma etapa própria, com confirmação explícita.
         </p>
       </main>
+
+      {contaSelecionada ? (
+        <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setContaSelecionada(null);
+        }}>
+          <section className="contas-pagar-modal contas-pagar-detalhe" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-detalhe-title">
+            <header className="contas-pagar-modal__header">
+              <div><p>DETALHES DO COMPROMISSO</p><h2 id="contas-pagar-detalhe-title">{contaSelecionada.descricao}</h2></div>
+              <button type="button" className="contas-pagar-modal__close" onClick={() => setContaSelecionada(null)} aria-label="Fechar"><FiX /></button>
+            </header>
+            <div className="contas-pagar-detalhe__resumo">
+              <span>Valor da conta</span>
+              <strong>{formatMoneyFromCents(contaSelecionada.valorCentavos)}</strong>
+              <span className="contas-pagar-detalhe__linha">Categoria: {contaSelecionada.categoria}</span>
+              <span className="contas-pagar-detalhe__linha">Vencimento: {formatarData(contaSelecionada.dataVencimento)}</span>
+              <span className="contas-pagar-detalhe__linha">Status: {contaSelecionada.status === "pendente" ? "Pendente" : contaSelecionada.status === "paga" ? "Paga" : "Cancelada"}</span>
+            </div>
+            <div className="contas-pagar-detalhe__acoes">
+              {contaSelecionada.status === "pendente" ? <Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(contaSelecionada.id)}><FiCheck /> Registrar pagamento</Link> : null}
+              {contaSelecionada.status === "pendente" ? <button type="button" className="button-secondary" onClick={() => { const conta = contaSelecionada; setContaSelecionada(null); abrirEdicao(conta); }}><FiEdit2 /> Editar conta</button> : null}
+              <button type="button" className="button-secondary" onClick={() => setContaSelecionada(null)}>Fechar</button>
+            </div>
+          </section>
+        </div>
+      ) : null}
 
       {auditoriaAberta ? (
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
