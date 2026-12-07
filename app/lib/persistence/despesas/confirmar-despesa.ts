@@ -13,6 +13,7 @@ export type ConfirmarDespesaInput = {
   caixinhaId?: string;
   alocacoes?: Array<{ caixinhaId: string; valorCentavos: number; regraDistribuicaoId?: string }>;
   idempotencyKey: string;
+  contaPagarId?: string;
   confirmarCaixinhaNegativa?: boolean;
   confirmarCaixinhasNegativas?: string[];
 };
@@ -98,6 +99,7 @@ export async function confirmarDespesa(
       db.auditorias,
       db.caixinhas,
       db.contas,
+      ...(input.contaPagarId ? [db.contasPagar] : []),
     ],
     async () => {
       const existente = await db.movimentos
@@ -105,6 +107,11 @@ export async function confirmarDespesa(
         .equals(input.idempotencyKey)
         .first();
 
+      const contaPagar = input.contaPagarId ? await db.contasPagar.get(input.contaPagarId) : undefined;
+      if (input.contaPagarId && !contaPagar) throw new Error("Esta conta a pagar não está mais disponível.");
+      if (contaPagar && (contaPagar.valorCentavos !== input.valorCentavos || contaPagar.descricao.trim() !== input.descricao.trim() || contaPagar.categoria.trim() !== input.categoria.trim())) {
+        throw new Error("Os dados da despesa não correspondem à conta a pagar selecionada.");
+      }
       if (existente) {
         if (!mesmaDespesa(existente, input)) {
           throw new Error(
@@ -128,9 +135,13 @@ export async function confirmarDespesa(
             "Esta despesa já foi iniciada, mas sua distribuição não corresponde à revisão atual. Volte e inicie uma nova confirmação para evitar registrar uma despesa sem atualizar as caixinhas.",
           );
         }
+        if (input.contaPagarId && (contaPagar?.status !== "paga" || contaPagar.movimentoPagamentoId !== existente.id)) {
+          throw new Error("A conta a pagar não está vinculada a esta despesa.");
+        }
         return existente.id;
       }
 
+      if (contaPagar && contaPagar.status !== "pendente") throw new Error("Esta conta a pagar já foi paga ou cancelada.");
       const conta = await db.contas.get(input.contaOrigemId);
       if (!conta || !conta.ativa) {
         throw new Error("A origem do pagamento não está disponível.");
@@ -230,6 +241,21 @@ export async function confirmarDespesa(
         },
       };
       await db.auditorias.add(auditoria);
+
+      if (input.contaPagarId && contaPagar) {
+        const paga = { ...contaPagar, status: "paga" as const, movimentoPagamentoId: novoMovimentoId, updatedAt: agora };
+        await db.contasPagar.put(paga);
+        await db.auditorias.add({
+          id: crypto.randomUUID(),
+          createdAt: agora,
+          entidadeTipo: "contasPagar",
+          entidadeId: contaPagar.id,
+          acao: "editado",
+          antes: JSON.parse(JSON.stringify(contaPagar)),
+          depois: JSON.parse(JSON.stringify(paga)),
+          motivo: "Pagamento confirmado e vinculado à movimentação de despesa.",
+        });
+      }
 
       return novoMovimentoId;
     },
