@@ -255,12 +255,13 @@ export function DashboardDemo() {
             const vencimentoUtc = Date.UTC(vencimento.getFullYear(), vencimento.getMonth(), vencimento.getDate());
             const dias = Math.round((vencimentoUtc - hojeUtc) / 86400000);
             const lembrete = dias === 0 ? "Vence hoje" : dias === 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
+            const destaqueVencimento = dias === 0 ? " is-today" : dias === 1 ? " is-tomorrow" : dias === 2 ? " is-soon" : "";
             return (
-              <Link className={dias <= 2 ? "upcoming-card is-soon" : "upcoming-card"} href="/contas-a-pagar" key={conta.id}>
+              <Link className={"upcoming-card" + destaqueVencimento} href="/contas-a-pagar" key={conta.id}>
                 <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
                 <div>
                   <strong>{conta.descricao}</strong>
-                  <p>{lembrete} · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
+                  <p><span className="upcoming-deadline-label">{lembrete}</span> · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
                 </div>
                 <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
               </Link>
