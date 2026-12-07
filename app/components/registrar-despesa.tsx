@@ -38,6 +38,7 @@ export type DespesaRascunho = {
   dataMovimento: string;
   contaOrigemId: string;
   idempotencyKey: string;
+  contaPagarId?: string;
 };
 
 export function RegistrarDespesa() {
@@ -50,6 +51,7 @@ export function RegistrarDespesa() {
   const [contaOrigemId, setContaOrigemId] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [contaPagarId, setContaPagarId] = useState<string | undefined>();
 
   useEffect(() => {
     let ativo = true;
@@ -63,6 +65,16 @@ export function RegistrarDespesa() {
         const contasAtivas = await db.contas.filter((item) => item.ativa).toArray();
         if (!ativo) return;
         setContas(contasAtivas);
+        const idPagamento = new URLSearchParams(window.location.search).get("contaPagarId");
+        if (idPagamento) {
+          const contaPagar = await db.contasPagar.get(idPagamento);
+          if (!contaPagar || contaPagar.status !== "pendente") throw new Error("Esta conta não está mais pendente para pagamento.");
+          setContaPagarId(contaPagar.id);
+          setDescricao(contaPagar.descricao);
+          setCategoria(contaPagar.categoria);
+          setValor(formatarValorDigitado(String(contaPagar.valorCentavos)));
+          setData(obterDataLocalHoje());
+        }
         if (contasAtivas.length === 1) setContaOrigemId(contasAtivas[0].id);
       } catch {
         if (ativo) setErro("Não foi possível carregar as contas e caixinhas.");
@@ -90,6 +102,7 @@ export function RegistrarDespesa() {
         dataMovimento: data,
         contaOrigemId,
         idempotencyKey: crypto.randomUUID(),
+        ...(contaPagarId ? { contaPagarId } : {}),
       };
       sessionStorage.setItem("tangerina.despesa.rascunho", JSON.stringify(rascunho));
       router.push("/despesas/revisar");
@@ -99,7 +112,7 @@ export function RegistrarDespesa() {
   }
 
   return <><main className="app-shell receita-page">
-    <header className="receita-header"><Link className="receita-back" href="/dashboard" aria-label="Voltar ao início"><FiArrowLeft /></Link><div><p className="receita-eyebrow">NOVA MOVIMENTAÇÃO</p><h1>Registrar <em>despesa</em></h1></div></header>
+    <header className="receita-header"><Link className="receita-back" href="/dashboard" aria-label="Voltar ao início"><FiArrowLeft /></Link><div><p className="receita-eyebrow">{contaPagarId ? "PAGAMENTO DE COMPROMISSO" : "NOVA MOVIMENTAÇÃO"}</p><h1>Registrar <em>despesa</em></h1></div></header>
     <div className="receita-layout">
       <section className="receita-hero"><span className="receita-hero__icon"><FiDollarSign /></span><div><strong>Uma saída de dinheiro.</strong><p>Informe de onde o dinheiro saiu e confira tudo antes de confirmar.</p></div></section>
       <form className="receita-form" onSubmit={continuar}>
