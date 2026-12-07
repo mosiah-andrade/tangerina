@@ -220,14 +220,15 @@ export function DashboardDemo() {
                 const vencimento = new Date(conta.dataVencimento + "T12:00:00");
                 const dias = Math.max(1, Math.floor((Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - Date.UTC(vencimento.getFullYear(), vencimento.getMonth(), vencimento.getDate())) / 86400000));
                 return (
-                  <Link className="upcoming-card is-overdue" href="/contas-a-pagar" key={conta.id}>
+                  <article className="upcoming-card is-overdue" key={conta.id}>
                     <span className="upcoming-icon upcoming-icon--overdue"><LuCalendarDays size={19} /></span>
-                    <div>
+                    <div className="upcoming-card__content">
                       <strong>{conta.descricao}</strong>
                       <p>Vencida há {dias} {dias === 1 ? "dia" : "dias"} · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
+                      <Link className="upcoming-card__payment" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}>Registrar pagamento</Link>
                     </div>
                     <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
-                  </Link>
+                  </article>
                 );
               })}
               {resumoContasPagar.quantidadeVencida > contasVencidas.length ? (
@@ -257,14 +258,15 @@ export function DashboardDemo() {
             const lembrete = dias === 0 ? "Vence hoje" : dias === 1 ? "Vence amanhã" : "Vence em " + dias + " dias";
             const destaqueVencimento = dias === 0 ? " is-today" : dias === 1 ? " is-tomorrow" : dias === 2 ? " is-soon" : "";
             return (
-              <Link className={"upcoming-card" + destaqueVencimento} href="/contas-a-pagar" key={conta.id}>
+              <article className={"upcoming-card" + destaqueVencimento} key={conta.id}>
                 <span className="upcoming-icon"><LuCalendarDays size={19} /></span>
-                <div>
+                <div className="upcoming-card__content">
                   <strong>{conta.descricao}</strong>
                   <p><span className="upcoming-deadline-label">{lembrete}</span> · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
+                  <Link className="upcoming-card__payment" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}>Registrar pagamento</Link>
                 </div>
                 <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
-              </Link>
+              </article>
             );
           })}
           {resumoContasPagar.quantidadeProxima > proximasContas.length ? (

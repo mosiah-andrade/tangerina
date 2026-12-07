@@ -193,3 +193,83 @@ test("migrates existing payable accounts without category to Outros", async () =
     delete globalThis.window;
   }
 });
+
+
+test("confirms payable payment atomically with expense, balance effect and audit", async () => {
+  const db = await prepararBanco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { confirmarDespesa } = await import("../lib/persistence/despesas/confirmar-despesa.ts");
+    const agora = new Date().toISOString();
+    const conta = {
+      id: crypto.randomUUID(), nome: "Conta principal", tipo: "bancaria",
+      saldoInicialCentavos: 50_000, dataSaldoInicial: "2026-12-01", ativa: true,
+      createdAt: agora, updatedAt: agora,
+    };
+    await db.contas.add(conta);
+    const compromisso = await criarContaPagar(db, dados);
+    const input = {
+      descricao: compromisso.descricao, categoria: compromisso.categoria,
+      valorCentavos: compromisso.valorCentavos, dataMovimento: "2026-12-07",
+      contaOrigemId: conta.id, idempotencyKey: crypto.randomUUID(),
+      contaPagarId: compromisso.id,
+    };
+    const resultado = await confirmarDespesa(db, input);
+    const atualizado = await db.contasPagar.get(compromisso.id);
+    const movimento = await db.movimentos.get(resultado.movimentoId);
+    const efeito = await db.efeitosSaldo.where("movimentoId").equals(resultado.movimentoId).first();
+    const auditorias = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["contasPagar", compromisso.id]).toArray();
+    assert.equal(atualizado?.status, "paga");
+    assert.equal(atualizado?.movimentoPagamentoId, resultado.movimentoId);
+    assert.equal(movimento?.tipo, "despesa");
+    assert.equal(movimento?.valorCentavos, dados.valorCentavos);
+    assert.equal(efeito?.valorCentavosAssinado, -dados.valorCentavos);
+    assert.equal(auditorias.at(-1)?.acao, "editado");
+    assert.equal(auditorias.at(-1)?.depois.status, "paga");
+    assert.equal(await db.movimentos.count(), 1);
+  } finally {
+    db.close(); await db.delete(); delete globalThis.window;
+  }
+});
+
+test("does not charge twice or allow a second payment for an already paid payable", async () => {
+  const db = await prepararBanco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { confirmarDespesa } = await import("../lib/persistence/despesas/confirmar-despesa.ts");
+    const agora = new Date().toISOString();
+    const conta = { id: crypto.randomUUID(), nome: "Conta", tipo: "bancaria", saldoInicialCentavos: 50_000, dataSaldoInicial: "2026-12-01", ativa: true, createdAt: agora, updatedAt: agora };
+    await db.contas.add(conta);
+    const compromisso = await criarContaPagar(db, dados);
+    const input = { descricao: dados.descricao, categoria: dados.categoria, valorCentavos: dados.valorCentavos, dataMovimento: "2026-12-07", contaOrigemId: conta.id, idempotencyKey: crypto.randomUUID(), contaPagarId: compromisso.id };
+    const primeiro = await confirmarDespesa(db, input);
+    const repetido = await confirmarDespesa(db, input);
+    assert.equal(repetido.movimentoId, primeiro.movimentoId);
+    await assert.rejects(() => confirmarDespesa(db, { ...input, idempotencyKey: crypto.randomUUID() }), /já foi paga ou cancelada/);
+    assert.equal(await db.movimentos.count(), 1);
+    assert.equal(await db.efeitosSaldo.count(), 1);
+  } finally {
+    db.close(); await db.delete(); delete globalThis.window;
+  }
+});
+
+test("keeps payable pending when payment fails for insufficient account balance", async () => {
+  const db = await prepararBanco();
+  try {
+    const { criarContaPagar } = await import("../lib/persistence/contas-pagar/criar.ts");
+    const { confirmarDespesa } = await import("../lib/persistence/despesas/confirmar-despesa.ts");
+    const agora = new Date().toISOString();
+    const conta = { id: crypto.randomUUID(), nome: "Conta", tipo: "bancaria", saldoInicialCentavos: 100, dataSaldoInicial: "2026-12-01", ativa: true, createdAt: agora, updatedAt: agora };
+    await db.contas.add(conta);
+    const compromisso = await criarContaPagar(db, dados);
+    await assert.rejects(() => confirmarDespesa(db, {
+      descricao: dados.descricao, categoria: dados.categoria, valorCentavos: dados.valorCentavos,
+      dataMovimento: "2026-12-07", contaOrigemId: conta.id, idempotencyKey: crypto.randomUUID(), contaPagarId: compromisso.id,
+    }), /Saldo insuficiente/);
+    assert.equal((await db.contasPagar.get(compromisso.id))?.status, "pendente");
+    assert.equal(await db.movimentos.count(), 0);
+    assert.equal(await db.efeitosSaldo.count(), 0);
+  } finally {
+    db.close(); await db.delete(); delete globalThis.window;
+  }
+});

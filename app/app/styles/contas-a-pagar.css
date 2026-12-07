@@ -325,3 +325,21 @@
 .contas-pagar-progresso__trilho span{display:block;height:100%;border-radius:inherit;background:#1b523e;transition:width .2s ease}
 .contas-pagar-progresso>small{font-size:.65rem;color:var(--color-muted);white-space:nowrap}
 @media(max-width:520px){.contas-pagar-progresso{grid-template-columns:minmax(80px,1fr) auto;width:100%}}
+
+
+/* T35 — ação direta de pagamento e respiro superior */
+.app-shell.contas-pagar-page { padding-top: 0 !important; margin-top: 0 !important; }
+.contas-pagar-page .contas-pagar-header { margin-top: 0 !important; padding-top: .5rem; }
+.contas-pagar-page .conta-pagar-card { cursor: pointer; }
+.contas-pagar-page .conta-pagar-card:focus-within { outline: 2px solid rgba(197,155,39,.55); outline-offset: 2px; }
+.contas-pagar-page .conta-pagar-card__actions a.button-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-height: 32px; padding: .35rem .65rem; border-radius: 9px; font-size: .68rem;
+}
+.contas-pagar-detalhe { width: min(100%, 30rem); }
+.contas-pagar-detalhe__resumo { display:grid; gap:.45rem; padding:1rem; margin-bottom:1rem; border:1px solid var(--color-border); background:#fff; }
+.contas-pagar-detalhe__resumo strong { color:var(--color-emerald); font-size:1.6rem; font-variant-numeric:tabular-nums; }
+.contas-pagar-detalhe__resumo span,.contas-pagar-detalhe__linha { color:var(--color-muted); font-size:.78rem; }
+.contas-pagar-detalhe__acoes { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:flex-end; }
+.contas-pagar-detalhe__acoes a,.contas-pagar-detalhe__acoes button { min-height:42px; }
+@media(max-width:520px){.contas-pagar-detalhe__acoes{flex-direction:column-reverse}.contas-pagar-detalhe__acoes>*{width:100%}}

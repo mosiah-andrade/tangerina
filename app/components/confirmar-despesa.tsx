@@ -10,7 +10,7 @@ import { calcularSaldoCaixinhaPorAlocacoes } from "@/lib/persistence/caixinhas/s
 import { confirmarDespesa } from "@/lib/persistence/despesas/confirmar-despesa";
 
 type AlocacaoRevisada = { id:string; caixinhaId:string; nomeCaixinha:string; nomeRegra:string; valorCentavos:number; regraDistribuicaoId?:string };
-type RevisaoDespesa = { descricao:string; categoria:string; valorCentavos:number; dataMovimento:string; contaOrigemId:string; alocacoes:AlocacaoRevisada[]; idempotencyKey:string };
+type RevisaoDespesa = { descricao:string; categoria:string; valorCentavos:number; dataMovimento:string; contaOrigemId:string; alocacoes:AlocacaoRevisada[]; idempotencyKey:string; contaPagarId?:string };
 type AlertaCaixinha = { id:string; nome:string; atual:number; projetado:number };
 
 const KEY = "tangerina.despesa.revisao";
@@ -87,6 +87,7 @@ export function ConfirmarDespesa() {
           return Array.from(porCaixinha.values());
         })(),
         idempotencyKey:revisao.idempotencyKey,
+        ...(revisao.contaPagarId ? { contaPagarId: revisao.contaPagarId } : {}),
         confirmarCaixinhasNegativas:confirmadas,
       });
       sessionStorage.removeItem(KEY);sessionStorage.removeItem(RASCUNHO_KEY);setSucesso(true);
@@ -98,7 +99,7 @@ export function ConfirmarDespesa() {
   return <>
     <main className="app-shell receita-page revisao-page">
       <header className="receita-header"><Link className="receita-back" href="/despesas/revisar" aria-label="Voltar para revisão"><FiArrowLeft/></Link><div><p className="receita-eyebrow">CONFIRMAÇÃO</p><h1>Confirmar <em>despesa</em></h1></div></header>
-      {sucesso?<section className="revisao-main"><div className="revisao-empty"><FiCheckCircle/><div><h2>Despesa confirmada</h2><p>A saída e sua distribuição foram registradas com sucesso.</p><button className="button-primary receita-submit" onClick={()=>router.push("/dashboard")}>Ir para o início</button></div></div></section>:
+      {sucesso?<section className="revisao-main"><div className="revisao-empty"><FiCheckCircle/><div><h2>{revisao.contaPagarId ? "Pagamento registrado" : "Despesa confirmada"}</h2><p>{revisao.contaPagarId ? "A conta foi marcada como paga e a saída foi registrada com sucesso." : "A saída e sua distribuição foram registradas com sucesso."}</p><button className="button-primary receita-submit" onClick={()=>router.push("/dashboard")}>Ir para o início</button></div></div></section>:
       <div className="revisao-layout revisao-layout--confirmacao">
         <section className="revisao-main">
           <article className="revisao-receita-card"><span>DESPESA</span><strong>{revisao.descricao}</strong><b>{money(revisao.valorCentavos)}</b></article>

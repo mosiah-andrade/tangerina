@@ -233,6 +233,8 @@
   color: var(--gold-dark);
 }
 .upcoming-card {
+  cursor: default;
+  transition: border-color .18s ease, background .18s ease;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -622,5 +624,41 @@
 @media (max-width: 360px) {
   .upcoming-summary {
     grid-template-columns: 1fr;
+  }
+}
+
+
+.upcoming-card__content {
+  min-width: 0;
+}
+.upcoming-card:hover {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+.upcoming-card__payment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 9px;
+  padding: 7px 11px;
+  border: 1px solid var(--emerald);
+  background: var(--emerald);
+  color: var(--silk);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease;
+}
+.upcoming-card__payment:hover {
+  background: transparent;
+  color: var(--emerald);
+}
+.upcoming-card .upcoming-value {
+  flex: 0 0 auto;
+}
+@media (max-width: 420px) {
+  .upcoming-card__payment {
+    padding: 7px 9px;
   }
 }
