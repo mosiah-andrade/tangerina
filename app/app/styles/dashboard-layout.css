@@ -549,3 +549,18 @@
   .upcoming-summary-card { padding: 10px; }
   .upcoming-card .upcoming-value { max-width: 6rem; overflow-wrap: anywhere; }
 }
+
+
+/* T34 — hierarquia visual para vencimentos e lembretes */
+.upcoming-heading--overdue strong { display:flex; align-items:center; gap:7px; color:#a53b32; }
+.upcoming-heading--overdue strong span {
+  display:grid; place-items:center; width:16px; height:16px; border-radius:50%;
+  background:#f8e7e3; color:#a53b32; font-family:var(--font-body); font-size:10px;
+}
+.upcoming-icon--overdue { background:#f8e7e3; color:#a53b32; }
+.upcoming-card.is-soon { border-color:rgba(197,155,39,.38); background:#fffdf7; }
+.upcoming-card.is-soon .upcoming-icon { background:#f7f0df; color:#8a6a16; }
+.upcoming-more {
+  display:flex; align-items:center; justify-content:flex-end; gap:6px;
+  padding:7px 2px; color:var(--gold-dark); font-size:9px; font-weight:700;
+}
