@@ -12,7 +12,7 @@ import { calcularSaldoCaixinhaPorAlocacoes } from "@/lib/persistence/caixinhas/s
 import { criarRepositorioRegrasDistribuicao } from "@/lib/persistence/repositories";
 import type { RegraDistribuicao } from "@/lib/persistence/entities";
 
-type Rascunho = { descricao: string; categoria: string; valorCentavos: number; dataMovimento: string; contaOrigemId: string };
+type Rascunho = { descricao: string; categoria: string; valorCentavos: number; dataMovimento: string; contaOrigemId: string; idempotencyKey: string; contaPagarId?: string };
 type Linha = { id: string; regraDistribuicaoId?: string; caixinhaId: string; nomeCaixinha: string; nomeRegra: string; valorCentavos: number; sugestaoCentavos: number };
 type CaixinhaDespesa = { id: string; nome: string; saldoAtualCentavos: number };
 const KEY = "tangerina.despesa.rascunho";
