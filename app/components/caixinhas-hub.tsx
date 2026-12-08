@@ -8,13 +8,13 @@ type Aba = "caixinhas" | "metas";
 
 export function CaixinhasHub() {
   const [aba, setAba] = useState<Aba>("caixinhas");
-  return (
-    <>
-      <nav className="caixinhas-hub-tabs" aria-label="Organização financeira">
-        <button type="button" className={aba === "caixinhas" ? "is-active" : ""} aria-pressed={aba === "caixinhas"} onClick={() => setAba("caixinhas")}>Caixinhas</button>
-        <button type="button" className={aba === "metas" ? "is-active" : ""} aria-pressed={aba === "metas"} onClick={() => setAba("metas")}>Metas</button>
-      </nav>
-      {aba === "caixinhas" ? <Caixinhas /> : <MetasFinanceiras embedded />}
-    </>
+  const tabs = (
+    <nav className="caixinhas-hub-tabs" aria-label="Organização financeira">
+      <button type="button" className={aba === "caixinhas" ? "is-active" : ""} aria-pressed={aba === "caixinhas"} onClick={() => setAba("caixinhas")}>Caixinhas</button>
+      <button type="button" className={aba === "metas" ? "is-active" : ""} aria-pressed={aba === "metas"} onClick={() => setAba("metas")}>Metas</button>
+    </nav>
   );
+  return aba === "caixinhas"
+    ? <Caixinhas headerAddon={tabs} />
+    : <MetasFinanceiras embedded headerAddon={tabs} />;
 }
