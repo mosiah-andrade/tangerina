@@ -12,6 +12,10 @@ import type { Alocacao, Auditoria, Movimento, RegraDistribuicao, TipoCalculoDist
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { retirarDaCaixinha } from "@/lib/persistence/caixinhas/retirar";
+import type { Meta } from "@/lib/persistence/entities";
+import { criarMeta } from "@/lib/persistence/metas/criar";
+import { editarMeta } from "@/lib/persistence/metas/editar";
+import { obterProgressoMeta, type ProgressoMeta } from "@/lib/persistence/metas/progresso";
 
 type FormState={id?:string;nome:string;tipoCalculo:TipoCalculoDistribuicao;valor:string};
 const vazio:FormState={nome:"",tipoCalculo:"percentual_receita_bruta",valor:""};
@@ -26,6 +30,13 @@ export function CaixinhaDetalhe(){
  const params=useParams<{id:string}>(); const id=Array.isArray(params.id)?params.id[0]:params.id;
  const [item,setItem]=useState<CaixinhaComSaldo|null>(null);
  const [regras,setRegras]=useState<RegraDistribuicao[]>([]);
+ const [meta,setMeta]=useState<Meta|null>(null);
+ const [progressoMeta,setProgressoMeta]=useState<ProgressoMeta|null>(null);
+ const [metaAberta,setMetaAberta]=useState(false);
+ const [metaNome,setMetaNome]=useState("");
+ const [metaAlvo,setMetaAlvo]=useState("");
+ const [metaPrazo,setMetaPrazo]=useState("");
+ const [metaModo,setMetaModo]=useState<Meta["modoProgresso"]>("saldo_atual");
  const [historico,setHistorico]=useState<Array<{alocacao:Alocacao;movimento:Movimento;auditorias:Auditoria[]}>>([]);
  const [form,setForm]=useState<FormState|null>(null);
  const [erro,setErro]=useState<string|null>(null);
@@ -42,6 +53,9 @@ export function CaixinhaDetalhe(){
   const [caixinhas,todasRegras,alocacoes]=await Promise.all([listarCaixinhasComSaldo(db),listarRegrasDistribuicao(db),db.alocacoes.where("caixinhaId").equals(id).toArray()]);
   setItem(caixinhas.find((atual)=>atual.caixinha.id===id)??null);
   setRegras(todasRegras.filter((regra)=>regra.caixinhaId===id));
+  const metaAtual=(await db.metas.where("caixinhaId").equals(id).filter((m)=>m.ativa).first())??null;
+  setMeta(metaAtual);
+  setProgressoMeta(metaAtual?await obterProgressoMeta(db,metaAtual.id):null);
   const movimentos=await db.movimentos.bulkGet([...new Set(alocacoes.map((a)=>a.movimentoId))]);
   const ids=movimentos.filter((m):m is Movimento=>Boolean(m)).map((m)=>m.id);
   const auditorias=ids.length?(await db.auditorias.toArray()).filter((a)=>ids.includes(a.entidadeId)):[];
