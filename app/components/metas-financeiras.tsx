@@ -20,7 +20,7 @@ const inicial: Formulario = { nome: "", alvo: "", dataAlvo: "", caixinhaId: "", 
 function hojeLocal() { const d = new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); }
 function dinheiroDigitado(valor: string) { const digitos=valor.replace(/\\D/g,""); return digitos ? (Number(digitos)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) : ""; }
 
-export function MetasFinanceiras() {
+export function MetasFinanceiras({ embedded = false }: { embedded?: boolean }) {
   const [metas,setMetas]=useState<MetaComProgresso[]|null>(null);
   const [caixinhas,setCaixinhas]=useState<Caixinha[]>([]);
   const [modal,setModal]=useState(false);
@@ -48,7 +48,8 @@ export function MetasFinanceiras() {
 
   return <>
     <main className="app-shell metas-page">
-      <header className="welcome-brand" aria-label="Tangerina Financeiro"><Image src="/favicon.svg" alt="" width={56} height={56} priority className="welcome-brand__icon" unoptimized/><span className="welcome-brand__name">Tangerina</span></header>
+      {!embedded && <header className="welcome-brand" aria-label="Tangerina Financeiro"><Image src="/favicon.svg" alt="" width={56} height={56} priority className="welcome-brand__icon" unoptimized/><span className="welcome-brand__name">Tangerina</span></header>}
+      {embedded && <div className="metas-embedded-heading">{!embedded && <section className="dashboard-greeting metas-intro"><p>PLANEJAMENTO</p><h1>Suas <em>metas</em></h1><span>Transforme seus planos em objetivos acompanháveis.</span></section>}</div>}
       <section className="dashboard-greeting metas-intro"><p>PLANEJAMENTO</p><h1>Suas <em>metas</em></h1><span>Transforme seus planos em objetivos acompanháveis.</span></section>
       <section className="metas-summary"><span>Valor total dos objetivos</span><strong>{formatMoneyFromCents(totalAlvo)}</strong><small>{metas?.length??0} {(metas?.length??0)===1?"meta ativa":"metas ativas"}</small></section>
       {erro&&<p className="metas-error" role="alert">{erro}</p>}
@@ -75,6 +76,6 @@ export function MetasFinanceiras() {
       {erro&&<p className="metas-error" role="alert">{erro}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setModal(false)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando||!caixinhas.length}>{salvando?"Salvando...":"Salvar meta"}</button></div>
     </form></section></div>}
     {aporteMeta&&<div className="caixinhas-modal-backdrop" role="presentation"><section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="aporte-title"><button className="caixinhas-modal__close" type="button" onClick={()=>setAporteMeta(null)} aria-label="Fechar"><FiX/></button><p className="caixinhas-modal__eyebrow">ACOMPANHAMENTO</p><h2 id="aporte-title">Registrar aporte</h2><p>Meta: <strong>{aporteMeta.meta.nome}</strong></p><form onSubmit={salvarAporte}><label className="field-group"><span className="field-label">Valor do aporte</span><input className="text-input" inputMode="decimal" value={valorAporte} onChange={e=>setValorAporte(dinheiroDigitado(e.target.value))} required placeholder="0,00"/></label><label className="field-group"><span className="field-label">Data</span><input className="text-input" type="date" max={hojeLocal()} value={dataAporte} onChange={e=>setDataAporte(e.target.value)} required/></label><p className="caixinhas-note">Este registro atualiza somente o progresso de aportes da meta. Para alterar o saldo da caixinha, registre a movimentação financeira correspondente.</p>{erro&&<p className="metas-error" role="alert">{erro}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setAporteMeta(null)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}>{salvando?"Salvando...":"Registrar aporte"}</button></div></form></section></div>}
-    <BottomNavigation active="/mais"/>
+    {!embedded && <BottomNavigation active="/caixinhas"/>}
   </>;
 }
