@@ -116,7 +116,7 @@ test("criarMeta exige caixinha ativa e grava vínculo", async () => {
       nome: "Férias", valorAlvoCentavos: 5000, modoProgresso: "saldo_atual", caixinhaId: destino.id,
     });
     assert.equal(criada.caixinhaId, destino.id);
-    assert.equal((await db.auditorias.where("entidadeId").equals(criada.id).first())?.acao, "criado");
+    assert.equal((await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["metas", criada.id]).first())?.acao, "criado");
   } finally { await db.delete(); }
 });
 
