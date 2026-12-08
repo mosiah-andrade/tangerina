@@ -107,7 +107,7 @@ export function CaixinhaDetalhe(){
    const alvo=parseMoneyToCents(metaAlvo);
    if(!metaNome.trim()||!Number.isSafeInteger(alvo)||alvo<=0){setErro("Informe o nome e um valor-alvo válido.");return;}
    setSalvando(true);const db=getDatabase();await db.open();
-   const dados={nome:metaNome.trim(),valorAlvoCentavos:alvo,...(metaPrazo?{dataAlvo:metaPrazo}:{}),modoProgresso:"saldo_atual",caixinhaId:id};
+   const dados={nome:metaNome.trim(),valorAlvoCentavos:alvo,...(metaPrazo?{dataAlvo:metaPrazo}:{}),modoProgresso:metaModo,caixinhaId:id};
    if(meta)await editarMeta(db,meta.id,dados);else await criarMeta(db,dados);
    setMetaAberta(false);await carregar();
   }catch(error){setErro(error instanceof Error?error.message:"Não foi possível salvar a meta.");}
