@@ -9,3 +9,17 @@
 .caixinha-meta-summary__foot strong{color:var(--color-emerald);font-size:var(--text-sm)}
 .caixinha-meta-summary__remove{justify-self:start;padding:0;border:0;background:transparent;color:var(--color-muted);font-size:var(--text-xs);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .caixinha-meta-summary__remove:hover{color:#a0444d}
+
+/* Meta integrada ao cartão e ao formulário de caixinha */
+.caixinha-meta-config{display:grid;gap:var(--space-3);padding:var(--space-4);border:1px solid rgba(11,60,42,.13);border-radius:var(--radius-lg);background:rgba(226,236,233,.25)}
+.caixinha-meta-config__toggle{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.caixinha-meta-config__toggle input{width:18px;height:18px;margin-top:2px;accent-color:var(--color-emerald)}
+.caixinha-meta-config__toggle span{display:grid;gap:4px}
+.caixinha-meta-config__toggle strong{color:var(--color-emerald);font-size:var(--text-sm)}
+.caixinha-meta-config__toggle small{color:var(--color-muted);font-size:var(--text-xs);line-height:1.5}
+.caixinha-meta-config__fields{display:grid;gap:var(--space-4);padding-top:var(--space-3);border-top:1px solid rgba(11,60,42,.1)}
+.caixinha-card__meta{display:grid;gap:5px;margin-top:5px;padding:10px 12px;border:1px solid rgba(11,60,42,.1);border-radius:12px;background:rgba(226,236,233,.32)}
+.caixinha-card__meta>strong{color:var(--color-emerald);font-size:var(--text-xs)}
+.caixinha-card__meta>span:not(.meta-progress){color:var(--color-muted);font-size:11px}
+.caixinha-card__meta .meta-progress{display:block;width:100%;height:7px;overflow:hidden;border-radius:99px;background:rgba(11,60,42,.1)}
+.caixinha-card__meta .meta-progress>span{display:block;height:100%;border-radius:inherit;background:var(--color-gold)}
