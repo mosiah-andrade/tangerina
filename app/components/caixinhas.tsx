@@ -113,11 +113,23 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
     setSalvando(true); setErro(null);
     try {
       const db = getDatabase(); await db.open();
+      let caixinhaId = editando;
       if (editando) {
         await editarCaixinha(db, editando, { nome: form.nome.trim(), descricao: form.descricao.trim() || null });
       } else {
         const saldoInicialCentavos = parseMoneyToCents(form.saldo.trim());
-        await criarCaixinha(db, { nome: form.nome.trim(), descricao: form.descricao.trim() || undefined, saldoInicialCentavos, dataSaldoInicial: new Date().toISOString().slice(0, 10) });
+        const criada = await criarCaixinha(db, { nome: form.nome.trim(), descricao: form.descricao.trim() || undefined, saldoInicialCentavos, dataSaldoInicial: new Date().toISOString().slice(0, 10) });
+        caixinhaId = criada.id;
+      }
+      const metaExistente = caixinhaId ? await db.metas.where("caixinhaId").equals(caixinhaId).filter((m) => m.ativa).first() : undefined;
+      if (form.metaAtiva) {
+        const valorAlvoCentavos = parseMoneyToCents(form.metaAlvo.trim());
+        if (!form.metaNome.trim() || !Number.isSafeInteger(valorAlvoCentavos) || valorAlvoCentavos <= 0) throw new Error("Informe o nome e o valor-alvo da meta.");
+        const dados = { nome: form.metaNome.trim(), valorAlvoCentavos, ...(form.metaPrazo ? { dataAlvo: form.metaPrazo } : {}), modoProgresso: "saldo_atual" as const, caixinhaId: caixinhaId! };
+        if (metaExistente) await editarMeta(db, metaExistente.id, dados);
+        else await criarMeta(db, dados);
+      } else if (metaExistente) {
+        await arquivarMeta(db, metaExistente.id);
       }
       setMostrarForm(false); await carregar();
     } catch {
@@ -206,7 +218,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
       ) : (
         <section className="caixinhas-lista caixinhas-bento" aria-label="Caixinhas">
           {itens.map((item) => <article className={item.caixinha.ativa ? "caixinha-card" : "caixinha-card caixinha-card--inactive"} key={item.caixinha.id}>
-            <Link className="caixinha-card__main" href={`/caixinhas/${item.caixinha.id}`}><span className="caixinha-card__icon"><FiBox size={19} /></span><div><strong>{item.caixinha.nome}</strong>{item.caixinha.descricao && <p>{item.caixinha.descricao}</p>}<span className="caixinha-card__value">{formatMoneyFromCents(item.saldoAtualCentavos)}</span><span className={item.caixinha.ativa ? "caixinha-card__status" : "caixinha-card__status caixinha-card__status--inactive"}>{item.caixinha.ativa ? "Ativa" : "Arquivada"}</span><span className="caixinha-card__hint">Ver detalhes <FiArrowUpRight aria-hidden="true" /></span></div></Link>
+            <Link className="caixinha-card__main" href={`/caixinhas/${item.caixinha.id}`}><span className="caixinha-card__icon"><FiBox size={19} /></span><div><strong>{item.caixinha.nome}</strong>{item.caixinha.descricao && <p>{item.caixinha.descricao}</p>}<span className="caixinha-card__value">{formatMoneyFromCents(item.saldoAtualCentavos)}</span>{item.meta && item.progressoMeta && <span className="caixinha-card__meta"><strong>{item.meta.nome}</strong><span>{formatMoneyFromCents(item.progressoMeta.valorAtualCentavos)} de {formatMoneyFromCents(item.meta.valorAlvoCentavos)}</span><span className="meta-progress" role="progressbar" aria-label={"Progresso da meta "+item.meta.nome} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100,item.progressoMeta.percentualConcluido))}><span style={{width:Math.min(100,Math.max(0,item.progressoMeta.percentualConcluido))+"%"}}/></span></span>}<span className={item.caixinha.ativa ? "caixinha-card__status" : "caixinha-card__status caixinha-card__status--inactive"}>{item.caixinha.ativa ? "Ativa" : "Arquivada"}</span><span className="caixinha-card__hint">Ver detalhes <FiArrowUpRight aria-hidden="true" /></span></div></Link>
             <div className="caixinha-card__actions"><button type="button" onClick={() => abrirEdicao(item)} aria-label={`Editar ${item.caixinha.nome}`}><FiEdit3 /></button>{item.caixinha.ativa && <button type="button" onClick={() => void arquivar(item.caixinha.id)} aria-label={`Arquivar ${item.caixinha.nome}`}><FiArchive /></button>}</div>
           </article>)}
         </section>
@@ -222,6 +234,15 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
         <form onSubmit={salvar}>
           <label className="field-group"><span className="field-label">Nome</span><input className="text-input" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} autoFocus placeholder="Ex.: Reserva de emergência" /></label>
           <label className="field-group"><span className="field-label">Descrição <span className="field-hint">(opcional)</span></span><textarea className="text-area" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} placeholder="Para que você está organizando este valor?" /></label>
+          <section className="caixinha-meta-config">
+            <label className="caixinha-meta-config__toggle"><input type="checkbox" checked={form.metaAtiva} onChange={(e) => setForm({ ...form, metaAtiva: e.target.checked })}/><span><strong>Definir uma meta para esta caixinha</strong><small>Acompanhe o valor-alvo diretamente no resumo da caixinha.</small></span></label>
+            {form.metaAtiva && <div className="caixinha-meta-config__fields">
+              <label className="field-group"><span className="field-label">Nome do objetivo</span><input className="text-input" value={form.metaNome} onChange={(e) => setForm({ ...form, metaNome: e.target.value })} required placeholder="Ex.: Reserva de emergência"/></label>
+              <label className="field-group"><span className="field-label">Valor-alvo</span><input className="text-input" inputMode="decimal" value={form.metaAlvo} onChange={(e) => setForm({ ...form, metaAlvo: e.target.value })} required placeholder="0,00"/></label>
+              <label className="field-group"><span className="field-label">Prazo (opcional)</span><input className="text-input" type="date" value={form.metaPrazo} onChange={(e) => setForm({ ...form, metaPrazo: e.target.value })}/></label>
+              <p className="caixinhas-note">O progresso acompanha o saldo atual desta caixinha, incluindo entradas, saídas e transferências.</p>
+            </div>}
+          </section>
           {!editando && <label className="field-group"><span className="field-label">Saldo inicial</span><input className="text-input" inputMode="decimal" value={form.saldo} onChange={(e) => setForm({ ...form, saldo: e.target.value })} /><span className="field-hint">Use vírgula para os centavos.</span></label>}
           <p className="caixinhas-note">Caixinhas organizam seu patrimônio. O valor alocado não é somado novamente ao saldo das contas.</p>
           <div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={() => setMostrarForm(false)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}>{salvando ? "Salvando..." : "Salvar caixinha"}</button></div>
