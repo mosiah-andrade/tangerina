@@ -39,3 +39,14 @@
 .metas-page--embedded .metas-summary{width:min(100%,640px);margin-bottom:var(--space-8)}
 .metas-page--embedded .metas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 @media(min-width:700px){.metas-page--embedded{padding:0 var(--space-8) var(--space-12)}.metas-page--embedded .metas-summary{padding:var(--space-7)}}
+
+/* Meta como parte da própria caixinha */
+.caixinha-meta-summary{display:grid;gap:var(--space-4);margin:var(--space-8) 0;padding:var(--space-6);border:1px solid rgba(11,60,42,.13);border-radius:var(--radius-xl);background:#fff;box-shadow:0 8px 24px rgba(6,38,26,.045)}
+.caixinha-meta-summary .caixinhas-section-heading{margin:0}
+.caixinha-meta-summary__top,.caixinha-meta-summary__foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.caixinha-meta-summary__top strong{color:var(--color-emerald);font-size:var(--text-base)}
+.caixinha-meta-summary__top span,.caixinha-meta-summary__foot span{color:var(--color-muted);font-size:var(--text-xs)}
+.caixinha-meta-summary__foot strong{color:var(--color-emerald);font-size:var(--text-sm)}
+.caixinha-meta-summary .meta-progress{height:10px}
+.caixinha-meta-summary__remove{justify-self:start;padding:0;border:0;background:transparent;color:var(--color-muted);font-size:var(--text-xs);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.caixinha-meta-summary__remove:hover{color:#a0444d}
