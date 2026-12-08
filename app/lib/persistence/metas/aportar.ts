@@ -9,7 +9,7 @@ export async function registrarAporteMeta(
   if (!Number.isSafeInteger(input.valorCentavos) || input.valorCentavos <= 0) {
     throw new Error("O aporte deve ser maior que zero e estar em centavos inteiros.");
   }
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(input.data) ||
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.data) ||
       new Date(`${input.data}T00:00:00.000Z`).toISOString().slice(0, 10) !== input.data) {
     throw new Error("A data do aporte é inválida.");
   }
