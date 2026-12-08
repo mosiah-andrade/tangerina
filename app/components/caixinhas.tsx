@@ -26,7 +26,7 @@ function dataLocalISO() {
   return `${ano}-${mes}-${dia}`;
 }
 
-export function Caixinhas({ embedded = false }: { embedded?: boolean }) {
+export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolean; headerAddon?: React.ReactNode }) {
   const [itens, setItens] = useState<CaixinhaComSaldo[] | null>(null);
   const [form, setForm] = useState<FormState>(initialForm);
   const [editando, setEditando] = useState<string | null>(null);
@@ -176,6 +176,7 @@ export function Caixinhas({ embedded = false }: { embedded?: boolean }) {
         />
         <span className="welcome-brand__name">Tangerina</span>
       </header>
+      {headerAddon}
       <section className="dashboard-greeting caixinhas-intro">
         <p>ORGANIZAÇÃO</p><h1>Suas <em>caixinhas</em></h1>
         <span>Organize seu dinheiro sem duplicar seu patrimônio.</span>
