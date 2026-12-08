@@ -1,5 +1,5 @@
-import { Caixinhas } from "@/components/caixinhas";
+import { CaixinhasHub } from "@/components/caixinhas-hub";
 
 export default function CaixinhasPage() {
-  return <Caixinhas />;
+  return <CaixinhasHub />;
 }
