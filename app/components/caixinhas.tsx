@@ -13,10 +13,16 @@ import { criarCaixinha } from "@/lib/persistence/caixinhas/criar";
 import { editarCaixinha } from "@/lib/persistence/caixinhas/editar";
 import { listarCaixinhasComSaldo, type CaixinhaComSaldo } from "@/lib/persistence/caixinhas/listar";
 import { transferirEntreCaixinhas } from "@/lib/persistence/caixinhas/transferir";
+import type { Meta } from "@/lib/persistence/entities";
+import { criarMeta } from "@/lib/persistence/metas/criar";
+import { editarMeta } from "@/lib/persistence/metas/editar";
+import { arquivarMeta } from "@/lib/persistence/metas/arquivar";
+import { obterProgressoMeta, type ProgressoMeta } from "@/lib/persistence/metas/progresso";
 
-type FormState = { nome: string; descricao: string; saldo: string };
+type FormState = { nome: string; descricao: string; saldo: string; metaAtiva: boolean; metaNome: string; metaAlvo: string; metaPrazo: string };
+type CaixinhaTela = CaixinhaComSaldo & { meta?: Meta; progressoMeta?: ProgressoMeta };
 
-const initialForm: FormState = { nome: "", descricao: "", saldo: "0,00" };
+const initialForm: FormState = { nome: "", descricao: "", saldo: "0,00", metaAtiva: false, metaNome: "", metaAlvo: "", metaPrazo: "" };
 
 function dataLocalISO() {
   const hoje = new Date();
@@ -27,7 +33,7 @@ function dataLocalISO() {
 }
 
 export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolean; headerAddon?: React.ReactNode }) {
-  const [itens, setItens] = useState<CaixinhaComSaldo[] | null>(null);
+  const [itens, setItens] = useState<CaixinhaTela[] | null>(null);
   const [form, setForm] = useState<FormState>(initialForm);
   const [editando, setEditando] = useState<string | null>(null);
   const [mostrarForm, setMostrarForm] = useState(false);
@@ -45,7 +51,11 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
     const db = getDatabase();
     await db.open();
     const caixinhas = await listarCaixinhasComSaldo(db);
-    setItens(caixinhas);
+    const enriquecidas = await Promise.all(caixinhas.map(async (item): Promise<CaixinhaTela> => {
+      const meta = await db.metas.where("caixinhaId").equals(item.caixinha.id).filter((m) => m.ativa).first();
+      return meta ? { ...item, meta, progressoMeta: await obterProgressoMeta(db, meta.id) } : item;
+    }));
+    setItens(enriquecidas);
   }
 
   useEffect(() => {
@@ -64,10 +74,11 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
         const db = getDatabase();
         await db.open();
         const caixinhas = await listarCaixinhasComSaldo(db);
-
-        if (ativo) {
-          setItens(caixinhas);
-        }
+        const enriquecidas = await Promise.all(caixinhas.map(async (item): Promise<CaixinhaTela> => {
+          const meta = await db.metas.where("caixinhaId").equals(item.caixinha.id).filter((m) => m.ativa).first();
+          return meta ? { ...item, meta, progressoMeta: await obterProgressoMeta(db, meta.id) } : item;
+        }));
+        if (ativo) setItens(enriquecidas);
       } catch {
         if (ativo) {
           setErro("Não foi possível carregar suas caixinhas.");
@@ -91,8 +102,8 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
     setForm(initialForm); setEditando(null); setErro(null); setMostrarForm(true);
   }
 
-  function abrirEdicao(item: CaixinhaComSaldo) {
-    setForm({ nome: item.caixinha.nome, descricao: item.caixinha.descricao ?? "", saldo: formatMoneyFromCents(item.caixinha.saldoInicialCentavos).replace("R$ ", "") });
+  function abrirEdicao(item: CaixinhaTela) {
+    setForm({ nome: item.caixinha.nome, descricao: item.caixinha.descricao ?? "", saldo: formatMoneyFromCents(item.caixinha.saldoInicialCentavos).replace("R$ ", ""), metaAtiva: Boolean(item.meta), metaNome: item.meta?.nome ?? "", metaAlvo: item.meta ? (item.meta.valorAlvoCentavos / 100).toFixed(2).replace(".", ",") : "", metaPrazo: item.meta?.dataAlvo ?? "" });
     setEditando(item.caixinha.id); setErro(null); setMostrarForm(true);
   }
 
