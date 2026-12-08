@@ -90,17 +90,49 @@ test("meta aportes_acumulados não considera transferência entre caixinhas", as
   }
 });
 
-test("meta saldo_atual exige caixinha vinculada existente", async () => {
+test("toda meta exige caixinha vinculada, inclusive no modo aportes", async () => {
   const { db } = await prepararBanco();
   try {
-    const semCaixinha = meta("meta-sem-caixinha", "saldo_atual", undefined);
+    const semCaixinha = meta("meta-sem-caixinha", "aportes_acumulados", undefined);
     delete semCaixinha.caixinhaId;
     await db.metas.add(semCaixinha);
     await assert.rejects(
       obterProgressoMeta(db, semCaixinha.id),
-      /precisa estar vinculada/,
+      /Toda meta precisa estar vinculada/,
     );
   } finally {
     await db.delete();
   }
+});
+
+test("criarMeta exige caixinha ativa e grava vínculo", async () => {
+  const { db, destino } = await prepararBanco();
+  try {
+    const { criarMeta } = await import("../lib/persistence/metas/criar.ts");
+    await assert.rejects(criarMeta(db, {
+      nome: "Sem caixinha", valorAlvoCentavos: 5000, modoProgresso: "saldo_atual", caixinhaId: "",
+    }), /precisa estar vinculada/);
+    const criada = await criarMeta(db, {
+      nome: "Férias", valorAlvoCentavos: 5000, modoProgresso: "saldo_atual", caixinhaId: destino.id,
+    });
+    assert.equal(criada.caixinhaId, destino.id);
+    assert.equal((await db.auditorias.where("entidadeId").equals(criada.id).first())?.acao, "criado");
+  } finally { await db.delete(); }
+});
+
+test("aporte acumulado registra histórico sem alterar saldo da caixinha", async () => {
+  const { db, destino } = await prepararBanco();
+  try {
+    const { criarMeta } = await import("../lib/persistence/metas/criar.ts");
+    const { registrarAporteMeta } = await import("../lib/persistence/metas/aportar.ts");
+    const criada = await criarMeta(db, {
+      nome: "Notebook", valorAlvoCentavos: 10000, modoProgresso: "aportes_acumulados", caixinhaId: destino.id,
+    });
+    await registrarAporteMeta(db, { metaId: criada.id, valorCentavos: 2500, data: "2026-12-01" });
+    const progresso = await obterProgressoMeta(db, criada.id);
+    assert.equal(progresso.valorAtualCentavos, 2500);
+    const { calcularSaldoCaixinhaPorAlocacoes } = await import("../lib/persistence/caixinhas/saldo.ts");
+    const alocacoes = await db.alocacoes.where("caixinhaId").equals(destino.id).toArray();
+    assert.equal(calcularSaldoCaixinhaPorAlocacoes(destino, alocacoes), 2000);
+  } finally { await db.delete(); }
 });
