@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   FiArrowDownLeft, FiRepeat, FiCreditCard, FiGrid, FiHome,
-  FiPlus, FiTrendingUp, FiTrendingDown, FiTarget, FiX,
+  FiPlus, FiTrendingUp, FiTrendingDown, FiTarget, FiX, FiFlag,
 } from "react-icons/fi";
 
 const items = [
   { href: "/dashboard", label: "Início", Icon: FiHome },
   { href: "/contas", label: "Contas", Icon: FiCreditCard },
   { href: "/caixinhas", label: "Caixinhas", Icon: FiTarget },
+  { href: "/metas", label: "Metas", Icon: FiFlag },
   { href: "/mais", label: "Mais", Icon: FiGrid },
 ];
 
