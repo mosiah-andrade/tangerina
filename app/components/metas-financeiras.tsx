@@ -20,7 +20,7 @@ const inicial: Formulario = { nome: "", alvo: "", dataAlvo: "", caixinhaId: "", 
 function hojeLocal() { const d = new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); }
 function dinheiroDigitado(valor: string) { const digitos=valor.replace(/\\D/g,""); return digitos ? (Number(digitos)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) : ""; }
 
-export function MetasFinanceiras({ embedded = false }: { embedded?: boolean }) {
+export function MetasFinanceiras({ embedded = false, headerAddon }: { embedded?: boolean; headerAddon?: React.ReactNode }) {
   const [metas,setMetas]=useState<MetaComProgresso[]|null>(null);
   const [caixinhas,setCaixinhas]=useState<Caixinha[]>([]);
   const [modal,setModal]=useState(false);
