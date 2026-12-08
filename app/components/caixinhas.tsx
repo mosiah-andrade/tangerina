@@ -26,7 +26,7 @@ function dataLocalISO() {
   return `${ano}-${mes}-${dia}`;
 }
 
-export function Caixinhas() {
+export function Caixinhas({ embedded = false }: { embedded?: boolean }) {
   const [itens, setItens] = useState<CaixinhaComSaldo[] | null>(null);
   const [form, setForm] = useState<FormState>(initialForm);
   const [editando, setEditando] = useState<string | null>(null);
@@ -260,6 +260,6 @@ export function Caixinhas() {
         </form>
       </section>
     </div>}
-    <BottomNavigation active="/caixinhas" />
+    {!embedded && <BottomNavigation active="/caixinhas" />}
   </>;
 }
