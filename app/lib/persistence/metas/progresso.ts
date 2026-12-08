@@ -27,34 +27,19 @@ export async function obterProgressoMeta(
 
   let valorAtualCentavos: Centavos;
 
+  if (!meta.caixinhaId) {
+    throw new Error("Toda meta precisa estar vinculada a uma caixinha.");
+  }
+  const caixinha = await db.caixinhas.get(meta.caixinhaId);
+  if (!caixinha) throw new Error("A caixinha vinculada à meta não foi encontrada.");
+
   if (meta.modoProgresso === "saldo_atual") {
-    if (!meta.caixinhaId) {
-      throw new Error("A meta configurada para acompanhar saldo atual precisa estar vinculada a uma caixinha.");
-    }
-
-    const caixinha = await db.caixinhas.get(meta.caixinhaId);
-    if (!caixinha) {
-      throw new Error("A caixinha vinculada à meta não foi encontrada.");
-    }
-
-    const alocacoes = await db.alocacoes
-      .where("caixinhaId")
-      .equals(caixinha.id)
-      .toArray();
-
+    const alocacoes = await db.alocacoes.where("caixinhaId").equals(caixinha.id).toArray();
     valorAtualCentavos = calcularSaldoCaixinhaPorAlocacoes(caixinha, alocacoes);
   } else {
-    const aportes = await db.aportesMeta
-      .where("metaId")
-      .equals(meta.id)
-      .toArray();
-
-    valorAtualCentavos = aportes.reduce(
-      (total, aporte) => total + aporte.valorCentavos,
-      0,
-    );
+    const aportes = await db.aportesMeta.where("metaId").equals(meta.id).toArray();
+    valorAtualCentavos = aportes.reduce((total, aporte) => total + aporte.valorCentavos, 0);
   }
-
   const percentualConcluido = meta.valorAlvoCentavos > 0
     ? (valorAtualCentavos / meta.valorAlvoCentavos) * 100
     : 0;
