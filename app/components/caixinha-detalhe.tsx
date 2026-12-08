@@ -93,6 +93,30 @@ export function CaixinhaDetalhe(){
   }catch(error){setErroRetirada(error instanceof Error?error.message:"Não foi possível retirar o valor da caixinha.");}
   finally{setRetirando(false);}
  }
+ function abrirConfiguracaoMeta(){
+  setMetaNome(meta?.nome??"");
+  setMetaAlvo(meta?(meta.valorAlvoCentavos/100).toFixed(2).replace(".",","):"");
+  setMetaPrazo(meta?.dataAlvo??"");
+  setMetaModo(meta?.modoProgresso??"saldo_atual");
+  setErro(null);setMetaAberta(true);
+ }
+ async function salvarConfiguracaoMeta(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();setErro(null);
+  try{
+   const alvo=parseMoneyToCents(metaAlvo);
+   if(!metaNome.trim()||!Number.isSafeInteger(alvo)||alvo<=0){setErro("Informe o nome e um valor-alvo válido.");return;}
+   setSalvando(true);const db=getDatabase();await db.open();
+   const dados={nome:metaNome.trim(),valorAlvoCentavos:alvo,...(metaPrazo?{dataAlvo:metaPrazo}:{}),modoProgresso:metaModo,caixinhaId:id};
+   if(meta)await editarMeta(db,meta.id,dados);else await criarMeta(db,dados);
+   setMetaAberta(false);await carregar();
+  }catch(error){setErro(error instanceof Error?error.message:"Não foi possível salvar a meta.");}
+  finally{setSalvando(false);}
+ }
+ async function removerMeta(){
+  if(!meta||!window.confirm("Remover a meta desta caixinha? O histórico de aportes será preservado."))return;
+  try{const db=getDatabase();await db.open();await db.metas.update(meta.id,{ativa:false,updatedAt:new Date().toISOString()});await carregar();}
+  catch{setErro("Não foi possível remover a meta.");}
+ }
  async function alternar(regra:RegraDistribuicao){
   try{const db=getDatabase();await db.open();await atualizarRegraDistribuicao(db,regra.id,{ativa:!regra.ativa});await carregar();}catch{setErro("Não foi possível atualizar a regra.");}
  }
