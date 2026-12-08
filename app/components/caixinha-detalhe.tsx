@@ -12,6 +12,11 @@ import type { Alocacao, Auditoria, Movimento, RegraDistribuicao, TipoCalculoDist
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { retirarDaCaixinha } from "@/lib/persistence/caixinhas/retirar";
+import type { Meta } from "@/lib/persistence/entities";
+import { criarMeta } from "@/lib/persistence/metas/criar";
+import { editarMeta } from "@/lib/persistence/metas/editar";
+import { arquivarMeta } from "@/lib/persistence/metas/arquivar";
+import { obterProgressoMeta, type ProgressoMeta } from "@/lib/persistence/metas/progresso";
 
 type FormState={id?:string;nome:string;tipoCalculo:TipoCalculoDistribuicao;valor:string};
 const vazio:FormState={nome:"",tipoCalculo:"percentual_receita_bruta",valor:""};
@@ -26,6 +31,13 @@ export function CaixinhaDetalhe(){
  const params=useParams<{id:string}>(); const id=Array.isArray(params.id)?params.id[0]:params.id;
  const [item,setItem]=useState<CaixinhaComSaldo|null>(null);
  const [regras,setRegras]=useState<RegraDistribuicao[]>([]);
+ const [meta,setMeta]=useState<Meta|null>(null);
+ const [progressoMeta,setProgressoMeta]=useState<ProgressoMeta|null>(null);
+ const [metaAberta,setMetaAberta]=useState(false);
+ const [metaNome,setMetaNome]=useState("");
+ const [metaAlvo,setMetaAlvo]=useState("");
+ const [metaPrazo,setMetaPrazo]=useState("");
+ const [metaModo,setMetaModo]=useState<Meta["modoProgresso"]>("saldo_atual");
  const [historico,setHistorico]=useState<Array<{alocacao:Alocacao;movimento:Movimento;auditorias:Auditoria[]}>>([]);
  const [form,setForm]=useState<FormState|null>(null);
  const [erro,setErro]=useState<string|null>(null);
@@ -42,6 +54,9 @@ export function CaixinhaDetalhe(){
   const [caixinhas,todasRegras,alocacoes]=await Promise.all([listarCaixinhasComSaldo(db),listarRegrasDistribuicao(db),db.alocacoes.where("caixinhaId").equals(id).toArray()]);
   setItem(caixinhas.find((atual)=>atual.caixinha.id===id)??null);
   setRegras(todasRegras.filter((regra)=>regra.caixinhaId===id));
+  const metaAtual=(await db.metas.where("caixinhaId").equals(id).filter((m)=>m.ativa).first())??null;
+  setMeta(metaAtual);
+  setProgressoMeta(metaAtual?await obterProgressoMeta(db,metaAtual.id):null);
   const movimentos=await db.movimentos.bulkGet([...new Set(alocacoes.map((a)=>a.movimentoId))]);
   const ids=movimentos.filter((m):m is Movimento=>Boolean(m)).map((m)=>m.id);
   const auditorias=ids.length?(await db.auditorias.toArray()).filter((a)=>ids.includes(a.entidadeId)):[];
@@ -79,6 +94,30 @@ export function CaixinhaDetalhe(){
   }catch(error){setErroRetirada(error instanceof Error?error.message:"Não foi possível retirar o valor da caixinha.");}
   finally{setRetirando(false);}
  }
+ function abrirConfiguracaoMeta(){
+  setMetaNome(meta?.nome??"");
+  setMetaAlvo(meta?(meta.valorAlvoCentavos/100).toFixed(2).replace(".",","):"");
+  setMetaPrazo(meta?.dataAlvo??"");
+  setMetaModo(meta?.modoProgresso??"saldo_atual");
+  setErro(null);setMetaAberta(true);
+ }
+ async function salvarConfiguracaoMeta(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();setErro(null);
+  try{
+   const alvo=parseMoneyToCents(metaAlvo);
+   if(!metaNome.trim()||!Number.isSafeInteger(alvo)||alvo<=0){setErro("Informe o nome e um valor-alvo válido.");return;}
+   setSalvando(true);const db=getDatabase();await db.open();
+   const dados={nome:metaNome.trim(),valorAlvoCentavos:alvo,...(metaPrazo?{dataAlvo:metaPrazo}:{}),modoProgresso:metaModo,caixinhaId:id};
+   if(meta)await editarMeta(db,meta.id,dados);else await criarMeta(db,dados);
+   setMetaAberta(false);await carregar();
+  }catch(error){setErro(error instanceof Error?error.message:"Não foi possível salvar a meta.");}
+  finally{setSalvando(false);}
+ }
+ async function removerMeta(){
+  if(!meta||!window.confirm("Remover a meta desta caixinha? O histórico de aportes será preservado."))return;
+  try{const db=getDatabase();await db.open();await arquivarMeta(db,meta.id);await carregar();}
+  catch{setErro("Não foi possível remover a meta.");}
+ }
  async function alternar(regra:RegraDistribuicao){
   try{const db=getDatabase();await db.open();await atualizarRegraDistribuicao(db,regra.id,{ativa:!regra.ativa});await carregar();}catch{setErro("Não foi possível atualizar a regra.");}
  }
@@ -90,6 +129,10 @@ export function CaixinhaDetalhe(){
   <header className="app-header"><Link href="/caixinhas" aria-label="Voltar para caixinhas"><FiArrowLeft/></Link></header>
   <section className="dashboard-greeting caixinhas-intro"><p>CAIXINHA</p><h1>{item.caixinha.nome}</h1><span>{item.caixinha.descricao??"Organize suas regras e acompanhe este valor."}</span></section>
   <section className="balance-card caixinhas-total"><div className="balance-topline"><p className="balance-label">Saldo atual</p></div><strong className="balance-value">{formatMoneyFromCents(item.saldoAtualCentavos)}</strong></section>
+  <section className="caixinha-meta-summary" aria-labelledby="caixinha-meta-title">
+   <div className="caixinhas-section-heading"><h2 id="caixinha-meta-title">Meta da caixinha</h2><button className="button-secondary" type="button" onClick={abrirConfiguracaoMeta}>{meta?"Configurar meta":"Definir meta"}</button></div>
+   {meta&&progressoMeta?<><div className="caixinha-meta-summary__top"><strong>{meta.nome}</strong><span>{formatMoneyFromCents(progressoMeta.valorAtualCentavos)} de {formatMoneyFromCents(meta.valorAlvoCentavos)}</span></div><div className="meta-progress" role="progressbar" aria-label={"Progresso da meta "+meta.nome} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100,progressoMeta.percentualConcluido))}><span style={{width:Math.min(100,Math.max(0,progressoMeta.percentualConcluido))+"%"}}/></div><div className="caixinha-meta-summary__foot"><strong>{progressoMeta.percentualConcluido.toLocaleString("pt-BR",{maximumFractionDigits:1})}% concluído</strong><span>{progressoMeta.concluida?"Objetivo alcançado":meta.dataAlvo?"Prazo: "+new Date(meta.dataAlvo+"T12:00:00").toLocaleDateString("pt-BR"):"Sem prazo definido"}</span></div><button className="caixinha-meta-summary__remove" type="button" onClick={()=>void removerMeta()}>Remover meta</button></>:<p className="caixinha-historico__empty">Esta caixinha ainda não possui uma meta. Defina um objetivo para acompanhar o progresso aqui.</p>}
+  </section>
   {erro&&<p className="caixinhas-error" role="alert">{erro}</p>}
   <section className="caixinha-historico" aria-labelledby="caixinha-historico-title">
    <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2><button className="button-secondary caixinhas-retirar-button" type="button" onClick={()=>{setErroRetirada(null);setValorRetirada("");setDataRetirada(new Date().toLocaleDateString("en-CA"));setRetiradaAberta(true);}} disabled={!item.caixinha.ativa||item.saldoAtualCentavos<=0}>Retirar valor</button></div>
@@ -104,6 +147,7 @@ export function CaixinhaDetalhe(){
   <p className="caixinhas-note">As regras criadas aqui já pertencem a esta caixinha e serão usadas como sugestões nas próximas receitas.</p>
   {regras.length===0?<section className="caixinhas-empty surface-card"><strong>Nenhuma regra nesta caixinha.</strong><p>Adicione uma regra para automatizar sugestões de distribuição.</p></section>:<section className="caixinhas-lista caixinhas-bento">{regras.map(regra=><article className={regra.ativa?"caixinha-card":"caixinha-card caixinha-card--inactive"} key={regra.id}><div className="caixinha-card__main"><div><strong>{regra.ordem}. {regra.nome}</strong><span className="caixinha-card__value">{descricao(regra)}</span><span className={regra.ativa?"caixinha-card__status":"caixinha-card__status caixinha-card__status--inactive"}>{regra.ativa?"Ativa":"Inativa"}</span></div></div><div className="caixinha-card__actions"><button type="button" onClick={()=>setForm({id:regra.id,nome:regra.nome,tipoCalculo:regra.tipoCalculo,valor:regra.tipoCalculo==="valor_fixo"?(regra.valorFixoCentavos/100).toFixed(2).replace(".",","):(regra.percentual/100).toString().replace(".",",")})} aria-label={"Editar "+regra.nome}><FiEdit3/></button><button className="button-secondary" type="button" onClick={()=>void alternar(regra)}>{regra.ativa?"Desativar":"Ativar"}</button></div></article>)}</section>}
  </main>
+ {metaAberta&&<div className="caixinhas-modal-backdrop"><section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="meta-caixinha-title"><button className="caixinhas-modal__close" type="button" onClick={()=>setMetaAberta(false)} aria-label="Fechar">×</button><p className="caixinhas-modal__eyebrow">CONFIGURAÇÃO DA CAIXINHA</p><h2 id="meta-caixinha-title">{meta?"Editar meta":"Definir meta"}</h2><form onSubmit={salvarConfiguracaoMeta}><label className="field-group"><span className="field-label">Nome do objetivo</span><input className="text-input" value={metaNome} onChange={e=>setMetaNome(e.target.value)} required placeholder="Ex.: Reserva de emergência"/></label><label className="field-group"><span className="field-label">Valor-alvo</span><input className="text-input" inputMode="decimal" value={metaAlvo} onChange={e=>setMetaAlvo(e.target.value)} required placeholder="0,00"/></label><label className="field-group"><span className="field-label">Prazo (opcional)</span><input className="text-input" type="date" value={metaPrazo} onChange={e=>setMetaPrazo(e.target.value)}/></label><p className="caixinhas-note">O progresso acompanha automaticamente o saldo atual da caixinha, incluindo as entradas, saídas e transferências já registradas.</p>{erro&&<p className="caixinhas-error" role="alert">{erro}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setMetaAberta(false)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}>{salvando?"Salvando...":"Salvar meta"}</button></div></form></section></div>}
  {retiradaAberta&&<div className="caixinhas-modal-backdrop"><section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="retirada-caixinha-title"><p className="caixinhas-modal__eyebrow">LIBERAÇÃO DE SALDO</p><h2 id="retirada-caixinha-title">Retirar da caixinha</h2><p className="caixinhas-note">O valor será devolvido ao saldo não alocado. O saldo bancário e as regras de distribuição não serão alterados.</p><form onSubmit={confirmarRetirada}><div className="caixinhas-note"><strong>Saldo disponível</strong><br/>{formatMoneyFromCents(item.saldoAtualCentavos)}</div><label className="field-group"><span className="field-label">Valor da retirada</span><input className="text-input" inputMode="decimal" autoFocus value={valorRetirada} onChange={e=>setValorRetirada(e.target.value)} placeholder="0,00" required/></label><label className="field-group"><span className="field-label">Data</span><input className="text-input" type="date" value={dataRetirada} onChange={e=>setDataRetirada(e.target.value)} required/></label>{erroRetirada&&<p className="caixinhas-error" role="alert">{erroRetirada}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setRetiradaAberta(false)} disabled={retirando}>Cancelar</button><button className="button-primary" type="submit" disabled={retirando}>{retirando?"Retirando...":"Confirmar retirada"}</button></div></form></section></div>}
  {form&&<div className="caixinhas-modal-backdrop"><section className="caixinhas-modal" role="dialog" aria-modal="true"><p className="caixinhas-modal__eyebrow">DISTRIBUIÇÃO</p><h2>{form.id?"Editar regra":"Nova regra"}</h2><form onSubmit={salvar}><label className="field-group"><span className="field-label">Nome</span><input className="text-input" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})}/></label><label className="field-group"><span className="field-label">Como calcular</span><select className="text-input" value={form.tipoCalculo} onChange={e=>setForm({...form,tipoCalculo:e.target.value as TipoCalculoDistribuicao})}><option value="valor_fixo">Valor fixo</option><option value="percentual_receita_bruta">% da receita bruta</option><option value="percentual_saldo_restante">% do saldo restante</option></select></label><label className="field-group"><span className="field-label">{form.tipoCalculo==="valor_fixo"?"Valor":"Percentual"}</span><input className="text-input" inputMode="decimal" value={form.valor} onChange={e=>setForm({...form,valor:e.target.value})} placeholder={form.tipoCalculo==="valor_fixo"?"0,00":"0"}/></label><div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setForm(null)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}><FiCheck/> {salvando?"Salvando...":"Salvar regra"}</button></div></form></section></div>}
  <BottomNavigation active="/caixinhas"/>

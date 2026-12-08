@@ -160,7 +160,7 @@ export interface Meta extends EntidadeBase {
   valorAlvoCentavos: Centavos;
   dataAlvo?: DataISO;
   modoProgresso: ModoProgressoMeta;
-  caixinhaId?: Id;
+  caixinhaId: Id;
   ativa: boolean;
 }
 

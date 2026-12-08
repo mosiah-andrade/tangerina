@@ -1,0 +1,67 @@
+/* T36 — escala única de espaçamento superior das páginas internas */
+.app-shell {
+  padding-top: 18px;
+}
+
+.app-shell > .dashboard-greeting {
+  margin-top: 20px;
+}
+
+.app-shell.caixinhas-page {
+  padding-top: 18px;
+}
+
+.app-shell.contas-pagar-page {
+  padding-top: 12px !important;
+}
+
+.app-shell.contas-pagar-page > .contas-pagar-header {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.app-shell.movimentacoes-page {
+  padding-top: 20px;
+}
+
+.app-shell.movimentacoes-page > .app-header {
+  margin-top: 0;
+}
+
+.app-shell.transferencias-page {
+  padding-top: 20px;
+}
+
+.app-shell.transferencias-page > .transferencias-intro {
+  margin-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .app-shell {
+    padding-top: 24px;
+  }
+
+  .app-shell > .dashboard-greeting {
+    margin-top: 20px;
+  }
+
+  .app-shell.caixinhas-page {
+    padding-top: 24px;
+  }
+
+  .app-shell.contas-pagar-page {
+    padding-top: 16px !important;
+  }
+
+  .app-shell.movimentacoes-page {
+    padding-top: 24px;
+  }
+
+  .app-shell.transferencias-page {
+    padding-top: 24px;
+  }
+
+  .app-shell.transferencias-page > .transferencias-intro {
+    margin-top: 18px;
+  }
+}

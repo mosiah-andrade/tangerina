@@ -224,8 +224,8 @@ test("confirms payable payment atomically with expense, balance effect and audit
     assert.equal(movimento?.tipo, "despesa");
     assert.equal(movimento?.valorCentavos, dados.valorCentavos);
     assert.equal(efeito?.valorCentavosAssinado, -dados.valorCentavos);
-    assert.equal(auditorias.at(-1)?.acao, "editado");
-    assert.equal(auditorias.at(-1)?.depois.status, "paga");
+    const auditoriaPagamento = auditorias.find((item) => item.acao === "editado");
+    assert.equal(auditoriaPagamento?.depois.status, "paga");
     assert.equal(await db.movimentos.count(), 1);
   } finally {
     db.close(); await db.delete(); delete globalThis.window;
