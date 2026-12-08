@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { FiArchive, FiCalendar, FiEdit2, FiPlus, FiTarget, FiTrendingUp, FiX } from "react-icons/fi";
+import { FiArchive, FiCalendar, FiEdit2, FiPlus, FiTarget, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
@@ -75,6 +75,6 @@ export function MetasFinanceiras() {
       {erro&&<p className="metas-error" role="alert">{erro}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setModal(false)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando||!caixinhas.length}>{salvando?"Salvando...":"Salvar meta"}</button></div>
     </form></section></div>}
     {aporteMeta&&<div className="caixinhas-modal-backdrop" role="presentation"><section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="aporte-title"><button className="caixinhas-modal__close" type="button" onClick={()=>setAporteMeta(null)} aria-label="Fechar"><FiX/></button><p className="caixinhas-modal__eyebrow">ACOMPANHAMENTO</p><h2 id="aporte-title">Registrar aporte</h2><p>Meta: <strong>{aporteMeta.meta.nome}</strong></p><form onSubmit={salvarAporte}><label className="field-group"><span className="field-label">Valor do aporte</span><input className="text-input" inputMode="decimal" value={valorAporte} onChange={e=>setValorAporte(dinheiroDigitado(e.target.value))} required placeholder="0,00"/></label><label className="field-group"><span className="field-label">Data</span><input className="text-input" type="date" max={hojeLocal()} value={dataAporte} onChange={e=>setDataAporte(e.target.value)} required/></label><p className="caixinhas-note">Este registro atualiza somente o progresso de aportes da meta. Para alterar o saldo da caixinha, registre a movimentação financeira correspondente.</p>{erro&&<p className="metas-error" role="alert">{erro}</p>}<div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={()=>setAporteMeta(null)} disabled={salvando}>Cancelar</button><button className="button-primary" type="submit" disabled={salvando}>{salvando?"Salvando...":"Registrar aporte"}</button></div></form></section></div>}
-    <BottomNavigation active="/metas"/>
+    <BottomNavigation active="/mais"/>
   </>;
 }
