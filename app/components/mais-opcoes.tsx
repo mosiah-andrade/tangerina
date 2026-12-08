@@ -6,7 +6,6 @@ import {
   FiSettings,
   FiActivity,
   FiCalendar,
-  FiFlag,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -32,13 +31,6 @@ const opcoes = [
     label: "Contas a pagar",
     description: "Acompanhe vencimentos e compromissos financeiros.",
     Icon: FiCalendar,
-    disponivel: true,
-  },
-  {
-    href: "/metas",
-    label: "Metas financeiras",
-    description: "Defina objetivos e acompanhe o progresso pelas suas caixinhas.",
-    Icon: FiFlag,
     disponivel: true,
   },
   {
