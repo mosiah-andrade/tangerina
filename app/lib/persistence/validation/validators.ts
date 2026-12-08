@@ -475,7 +475,7 @@ export function validarMeta(valor: unknown): ValidationResult {
       "saldo_atual",
       "aportes_acumulados",
     ]),
-    ...validarCampoOpcional(valor, "caixinhaId", validarUUID),
+    ...validarUUID(valor.caixinhaId, "caixinhaId"),
     ...validarBooleano(valor.ativa, "ativa"),
   ];
 
