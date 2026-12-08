@@ -47,9 +47,8 @@ export function MetasFinanceiras({ embedded = false }: { embedded?: boolean }) {
   async function arquivar(item:MetaComProgresso){if(!window.confirm(`Arquivar a meta "${item.meta.nome}"? O histórico será preservado.`))return;try{const db=getDatabase();await db.open();await arquivarMeta(db,item.meta.id);await carregar();}catch{setErro("Não foi possível arquivar a meta.");}}
 
   return <>
-    <main className="app-shell metas-page">
+    <main className={`app-shell metas-page${embedded ? " metas-page--embedded" : ""}`}>
       {!embedded && <header className="welcome-brand" aria-label="Tangerina Financeiro"><Image src="/favicon.svg" alt="" width={56} height={56} priority className="welcome-brand__icon" unoptimized/><span className="welcome-brand__name">Tangerina</span></header>}
-      {embedded && <div className="metas-embedded-heading">{!embedded && <section className="dashboard-greeting metas-intro"><p>PLANEJAMENTO</p><h1>Suas <em>metas</em></h1><span>Transforme seus planos em objetivos acompanháveis.</span></section>}</div>}
       <section className="dashboard-greeting metas-intro"><p>PLANEJAMENTO</p><h1>Suas <em>metas</em></h1><span>Transforme seus planos em objetivos acompanháveis.</span></section>
       <section className="metas-summary"><span>Valor total dos objetivos</span><strong>{formatMoneyFromCents(totalAlvo)}</strong><small>{metas?.length??0} {(metas?.length??0)===1?"meta ativa":"metas ativas"}</small></section>
       {erro&&<p className="metas-error" role="alert">{erro}</p>}
