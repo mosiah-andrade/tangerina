@@ -93,3 +93,20 @@ test("mantém registros mesmo quando uma referência relacionada não existe mai
   assert.equal(historico.length, 1);
   assert.equal(historico[0].contaOrigem, undefined);
 });
+
+test("history ordering is deterministic for same-day movements and audits exclude unrelated entities", () => {
+  const historico = construirHistoricoMovimentos({
+    movimentos: [
+      movimento("mais-antigo", "receita", "2026-12-01", { createdAt: "2026-12-01T09:00:00.000Z" }),
+      movimento("mais-recente", "despesa", "2026-12-01", { createdAt: "2026-12-01T11:00:00.000Z" }),
+    ],
+    contas: [], caixinhas: [], alocacoes: [], efeitos: [],
+    auditorias: [
+      { id: "audit-mov", createdAt: "2026-12-01T12:00:00.000Z", entidadeTipo: "movimentos", entidadeId: "mais-recente", acao: "criado" },
+      { id: "audit-meta", createdAt: "2026-12-01T12:01:00.000Z", entidadeTipo: "metas", entidadeId: "meta-1", acao: "editado" },
+    ],
+  });
+  assert.deepEqual(historico.map(item => item.movimento.id), ["mais-recente", "mais-antigo"]);
+  assert.deepEqual(historico[0].auditorias.map(item => item.id), ["audit-mov"]);
+  assert.equal(historico[1].auditorias.length, 0);
+});
