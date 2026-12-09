@@ -136,3 +136,40 @@ test("aporte acumulado registra histórico sem alterar saldo da caixinha", async
     assert.equal(calcularSaldoCaixinhaPorAlocacoes(destino, alocacoes), 2000);
   } finally { await db.delete(); }
 });
+
+test("progress above target is complete and retains the real accumulated amount", async () => {
+  const { db, destino } = await prepararBanco();
+  try {
+    const { criarMeta } = await import("../lib/persistence/metas/criar.ts");
+    const { registrarAporteMeta } = await import("../lib/persistence/metas/aportar.ts");
+    const criada = await criarMeta(db, {
+      nome: "Reserva de emergência", valorAlvoCentavos: 5000,
+      modoProgresso: "aportes_acumulados", caixinhaId: destino.id,
+    });
+    await registrarAporteMeta(db, { metaId: criada.id, valorCentavos: 3000, data: "2026-12-01" });
+    await registrarAporteMeta(db, { metaId: criada.id, valorCentavos: 3000, data: "2026-12-02" });
+    const progresso = await obterProgressoMeta(db, criada.id);
+    assert.equal(progresso.valorAtualCentavos, 6000);
+    assert.equal(progresso.percentualConcluido, 120);
+    assert.equal(progresso.concluida, true);
+  } finally { await db.delete(); }
+});
+
+test("progress by current balance follows manual withdrawals from the linked caixinha", async () => {
+  const { db, destino } = await prepararBanco();
+  try {
+    const { criarMeta } = await import("../lib/persistence/metas/criar.ts");
+    const { retirarDaCaixinha } = await import("../lib/persistence/caixinhas/retirar.ts");
+    const criada = await criarMeta(db, {
+      nome: "Viagem", valorAlvoCentavos: 10000,
+      modoProgresso: "saldo_atual", caixinhaId: destino.id,
+    });
+    await retirarDaCaixinha(db, {
+      caixinhaId: destino.id, valorCentavos: 500, dataMovimento: "2026-12-01",
+      idempotencyKey: "t37-retirada-meta",
+    });
+    const progresso = await obterProgressoMeta(db, criada.id);
+    assert.equal(progresso.valorAtualCentavos, 1500);
+    assert.equal(progresso.concluida, false);
+  } finally { await db.delete(); }
+});
