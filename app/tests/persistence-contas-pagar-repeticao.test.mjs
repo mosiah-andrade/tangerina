@@ -140,3 +140,68 @@ test("editing the source account reconciles future dates and preserves paid occu
     delete globalThis.window;
   }
 });
+
+test("monthly repetition keeps day 29, 30 and 31 anchored across short months", async () => {
+  const db = await banco();
+  try {
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const agora = new Date().toISOString();
+    const dias = [29, 30, 31];
+    const origens = [];
+    for (const dia of dias) {
+      const id = crypto.randomUUID();
+      const dataVencimento = `2027-01-${dia}`;
+      await db.contasPagar.add({
+        id, chaveOcorrencia: `root:${id}`, ...base, dataVencimento,
+        status: "pendente", repeticao: { ativa: true, frequencia: "mensal" },
+        createdAt: agora, updatedAt: agora,
+      });
+      origens.push({ id, dia });
+    }
+    await sincronizarContasComRepeticao(db, "2027-01-01");
+    for (const origem of origens) {
+      const datas = (await db.contasPagar.where("contaOrigemRepeticaoId").equals(origem.id).toArray())
+        .map(conta => conta.dataVencimento);
+      assert.ok(datas.includes("2027-02-28"), `dia ${origem.dia} deve ajustar fevereiro ao último dia do mês`);
+      assert.ok(datas.includes(`2027-03-${origem.dia}`), `dia ${origem.dia} deve voltar ao dia original em março`);
+    }
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
+
+test("annual repetition preserves February 29 in the next leap year", async () => {
+  const db = await banco();
+  try {
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const agora = new Date().toISOString();
+    const id = crypto.randomUUID();
+    await db.contasPagar.add({
+      id, chaveOcorrencia: `root:${id}`, ...base, dataVencimento: "2024-02-29",
+      status: "pendente", repeticao: { ativa: true, frequencia: "anual" },
+      createdAt: agora, updatedAt: agora,
+    });
+    await sincronizarContasComRepeticao(db, "2027-03-01");
+    const ocorrencias = await db.contasPagar.where("contaOrigemRepeticaoId").equals(id).toArray();
+    assert.ok(ocorrencias.some(conta => conta.dataVencimento === "2028-02-29"));
+    assert.ok(ocorrencias.some(conta => conta.dataVencimento === "2029-02-28") === false,
+      "o horizonte de sincronização não deve gerar datas além de 12 meses");
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
+
+test("repetition end date is inclusive and prevents occurrences after it", async () => {
+  const db = await banco();
+  try {
+    const { sincronizarContasComRepeticao } = await import("../lib/persistence/contas-pagar/repeticao.ts");
+    const agora = new Date().toISOString();
+    const id = crypto.randomUUID();
+    await db.contasPagar.add({
+      id, chaveOcorrencia: `root:${id}`, ...base, dataVencimento: "2027-01-15",
+      status: "pendente",
+      repeticao: { ativa: true, frequencia: "mensal", dataFim: "2027-03-15" },
+      createdAt: agora, updatedAt: agora,
+    });
+    await sincronizarContasComRepeticao(db, "2027-01-01");
+    const datas = (await db.contasPagar.where("contaOrigemRepeticaoId").equals(id).toArray())
+      .map(conta => conta.dataVencimento).sort();
+    assert.deepEqual(datas, ["2027-02-15", "2027-03-15"]);
+  } finally { db.close(); await db.delete(); delete globalThis.window; }
+});
