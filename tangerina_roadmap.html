@@ -177,7 +177,7 @@ const milestones = [
   ["T33","Implementar recorrência","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #67, merge squash confirmado em 02/12/2026). Repetição configurável na própria conta a pagar, com frequências semanal, mensal, anual e personalizada, data final opcional e geração idempotente de ocorrências independentes vinculadas à conta de origem. Lista principal agrupa visualmente as ocorrências e permite expandir vencimentos e status; quando há total definido, exibe progresso calculado pelas parcelas efetivamente pagas. Migração remove a entidade separada de recorrência. Validação automatizada da CI aprovada; interface revisada e aprovada pelo usuário.","Financeiro",5],
   ["T34","Criar visão de vencimentos","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #68, merge squash em 07/12/2026; commit db3a0f5). Dashboard separa contas vencidas dos próximos vencimentos, exibe até três itens por seção e links para a lista completa, mantém totais pendentes/vencidos e destaca vencimentos de hoje, amanhã e próximos dias, sem notificações push. Cadastro e gestão permanecem em Contas a pagar. Revisão visual desktop e mobile e cenários funcionais aprovados pelo usuário; App CI e deployment Vercel concluídos com sucesso.","UI",3],
   ["T35","Implementar confirmação manual de pagamento","CONCLUÍDA E INTEGRADA À MAIN (PR #69, merge squash em 07/12/2026; commit 55e74ff). Pagamento iniciado pela lista de contas a pagar ou diretamente pelos itens da página inicial, inclusive ocorrências recorrentes. Reutiliza o fluxo de despesas com dados pré-preenchidos; somente a confirmação final cria a movimentação, aplica efeitos nos saldos, vincula movimentoPagamentoId, baixa a conta e registra auditoria na mesma transação. Proteção contra duplicidade e falha por saldo insuficiente. Dashboard com botão Registrar pagamento em cada conta vencida/próxima; cards sem cursor ou hover que sugiram clique. Espaçamento superior da página de contas a pagar reduzido e detalhes em pop-up. App CI (testes, typecheck, lint e build) e deployment Vercel aprovados; validação visual do usuário concluída.","Financeiro",4],
-  ["T36","Implementar metas financeiras","Valor-alvo, prazo opcional, caixinha associada e progresso baseado em saldo ou aportes — escolha explícita.","Funcionalidade",4],
+  ["T36","Integrar metas às caixinhas","Configurar a meta dentro da própria caixinha e exibir objetivo, saldo/progresso e prazo no resumo da caixinha. Vínculo obrigatório; cálculo por saldo atual ou aportes acumulados.","Funcionalidade",4],
   ["T37","Testar recorrência, metas e histórico","Dia 29/30/31, ano bissexto, pagamento cancelado e cálculo de progresso.","Qualidade",4]
  ]},
  {id:"M7",title:"Conciliação, relatórios e portabilidade",desc:"Ajudar a conferir números e proteger o usuário contra perda de dados.",weeks:"Semanas 10–11",hours:25,outcome:"Saída: conferir saldos, entender movimentações e exportar/importar dados com segurança.",tasks:[
@@ -226,6 +226,8 @@ completed.T33 = true;
 completed.T34 = true;
 // T35 concluída, validada e integrada à main (PR #69).
 completed.T35 = true;
+// T36 concluída e integrada à main (PR #70).
+completed.T36 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
