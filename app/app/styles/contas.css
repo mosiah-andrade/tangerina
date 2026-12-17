@@ -17,12 +17,10 @@
     transform var(--motion-fast) var(--motion-easing),
     border-color var(--motion-fast) var(--motion-easing);
 }
-
 .conta-card:hover {
   transform: translateY(-1px);
   border-color: var(--gold);
 }
-
 .conta-card:focus-visible {
   outline: var(--border-focus) solid var(--color-focus);
   outline-offset: 3px;
@@ -152,16 +150,18 @@
 }
 .contas-lista {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .conta-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 13px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.58);
-  box-shadow: 0 8px 24px rgba(6, 38, 26, 0.035);
+  gap: 14px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .conta-card__icon,
 .contas-empty__icon,
@@ -169,44 +169,56 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(11, 60, 42, 0.1);
+  border-radius: 12px;
   background: var(--mint);
   color: var(--emerald);
 }
 .conta-card__content {
   display: grid;
   min-width: 0;
-  flex: 1;
-  gap: 3px;
+  gap: 4px;
 }
 .conta-card__content p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
+  line-height: 1.3;
 }
 .conta-card__content strong {
   overflow-wrap: anywhere;
   color: var(--emerald);
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 .conta-card__content span {
+  margin-top: 3px;
   color: var(--gold-dark);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
 }
 .conta-status {
-  align-self: flex-start;
-  padding-top: 2px;
+  align-self: start;
+  justify-self: end;
+  padding: 5px 8px;
+  border: 1px solid rgba(36, 119, 83, .16);
+  border-radius: 999px;
+  background: rgba(36, 119, 83, .07);
   color: var(--color-success);
   font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: .5px;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .conta-status--inactive {
+  border-color: var(--line);
+  background: var(--soft);
   color: var(--muted);
 }
 .contas-empty,
@@ -255,20 +267,12 @@
   margin-top: 20px;
 }
 @keyframes contas-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contas-back {
-    transition: none;
-  }
-  .contas-retry__icon {
-    animation: none;
-  }
+  .contas-back { transition: none; }
+  .contas-retry__icon { animation: none; }
 }
-
-
 
 /* T29 — transferência entre contas bancárias */
 .contas-actions {
@@ -277,9 +281,7 @@
   gap: 10px;
   margin-top: 20px;
 }
-.contas-actions .contas-add {
-  margin-top: 0;
-}
+.contas-actions .contas-add { margin-top: 0; }
 .contas-transfer-trigger {
   display: inline-flex;
   align-items: center;
@@ -339,31 +341,28 @@
   line-height: 1.5;
 }
 @media (max-width: 380px) {
-  .contas-actions {
-    grid-template-columns: 1fr;
-  }
+  .contas-actions { grid-template-columns: 1fr; }
 }
-
 
 /* T38 — conciliação manual por conta */
 .conta-card-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 112px;
   align-items: stretch;
-  gap: 8px;
+  gap: 10px;
   padding: 8px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .58);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .68);
+  box-shadow: 0 5px 18px rgba(6, 38, 26, .035);
+  transition: border-color var(--motion-fast) var(--motion-easing);
 }
-.conta-card-wrap .conta-card {
-  min-width: 0;
-  padding: 8px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+.conta-card-wrap:hover {
+  border-color: rgba(197, 155, 39, .55);
 }
 .conta-card-wrap .conta-card:hover {
   transform: none;
+  border-color: transparent;
 }
 .conta-card__reconcile {
   display: inline-flex;
@@ -371,8 +370,8 @@
   justify-content: center;
   align-self: center;
   gap: 7px;
-  min-height: 38px;
-  padding: 0 12px;
+  min-height: 40px;
+  padding: 0 10px;
   border: 1px solid rgba(11, 60, 42, .16);
   border-radius: 11px;
   background: var(--silk);
@@ -380,6 +379,7 @@
   font: inherit;
   font-size: 10px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: background var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
 }
@@ -449,11 +449,16 @@
   font-size: 12px;
   line-height: 1.6;
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .conta-card-wrap {
     grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .conta-card-wrap .conta-card {
+    padding: 10px 9px;
   }
   .conta-card__reconcile {
     width: 100%;
+    min-height: 38px;
   }
 }
