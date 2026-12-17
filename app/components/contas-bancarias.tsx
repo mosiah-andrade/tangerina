@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FiRepeat, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { TransferirEntreContasModal } from "@/components/transferir-entre-contas-modal";
+import { ConciliarContaModal } from "@/components/conciliar-conta-modal";
 import { SeedLoading } from "@/components/seed-loading";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -22,6 +23,7 @@ export function ContasBancarias() {
   const [recarregando, setRecarregando] = useState(false);
   const [mostrarNovaConta, setMostrarNovaConta] = useState(false);
   const [mostrarTransferencia, setMostrarTransferencia] = useState(false);
+  const [contaParaConciliar, setContaParaConciliar] = useState<ContaComSaldo | null>(null);
   const [nomeNovaConta, setNomeNovaConta] = useState("");
   const [instituicaoNovaConta, setInstituicaoNovaConta] = useState("");
   const [saldoNovaConta, setSaldoNovaConta] = useState("0,00");
@@ -217,33 +219,22 @@ export function ContasBancarias() {
               </section>
             ) : (
               <section className="contas-lista" aria-label="Contas bancárias">
-                {contas.map(({ conta, saldoAtualCentavos }) => (
-                  <Link
-                    className="conta-card"
-                    href={`/contas/${conta.id}/editar`}
-                    key={conta.id}
-                    aria-label={`Editar ${conta.nome}`}
-                  >
-                    <span className="conta-card__icon" aria-hidden="true">
-                      <FiCreditCard size={19} />
-                    </span>
-                    <div className="conta-card__content">
-                      <p>{conta.instituicao ?? "Conta bancária"}</p>
-                      <strong>{conta.nome}</strong>
-                      <span>{formatMoneyFromCents(saldoAtualCentavos)}</span>
-                    </div>
-                    <span
-                      className={
-                        conta.ativa
-                          ? "conta-status"
-                          : "conta-status conta-status--inactive"
-                      }
-                    >
-                      {conta.ativa ? "Ativa" : "Inativa"}
-                    </span>
-                  </Link>
-                ))}
-              </section>
+                {contas.map((item) => (
+                  <div className="conta-card-wrap" key={item.conta.id}>
+                    <Link className="conta-card" href={`/contas/${item.conta.id}/editar`} aria-label={`Editar ${item.conta.nome}`}>
+                      <span className="conta-card__icon" aria-hidden="true"><FiCreditCard size={19} /></span>
+                      <div className="conta-card__content">
+                        <p>{item.conta.instituicao ?? "Conta bancária"}</p>
+                        <strong>{item.conta.nome}</strong>
+                        <span>{formatMoneyFromCents(item.saldoAtualCentavos)}</span>
+                      </div>
+                      <span className={item.conta.ativa ? "conta-status" : "conta-status conta-status--inactive"}>{item.conta.ativa ? "Ativa" : "Inativa"}</span>
+                    </Link>
+                    <button className="conta-card__reconcile" type="button" onClick={() => setContaParaConciliar(item)} disabled={!item.conta.ativa}>
+                      <FiRefreshCw size={14} aria-hidden="true" /> Conciliar
+                    </button>
+                  </div>
+                ))}              </section>
             )}
           </>
         )}
@@ -269,6 +260,8 @@ export function ContasBancarias() {
           onTransferida={() => void carregarContas()}
         />
       )}
+
+      {contaParaConciliar && <ConciliarContaModal conta={contaParaConciliar} onClose={() => setContaParaConciliar(null)} onConciliada={() => void carregarContas()} />}
 
       {mostrarNovaConta && (
         <div className="caixinhas-modal-backdrop" role="presentation">
