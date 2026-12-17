@@ -19,10 +19,10 @@ import { editarMeta } from "@/lib/persistence/metas/editar";
 import { arquivarMeta } from "@/lib/persistence/metas/arquivar";
 import { obterProgressoMeta, type ProgressoMeta } from "@/lib/persistence/metas/progresso";
 
-type FormState = { nome: string; descricao: string; saldo: string; metaAtiva: boolean; metaNome: string; metaAlvo: string; metaPrazo: string };
+type FormState = { nome: string; descricao: string; saldo: string; metaAtiva: boolean; metaNome: string; metaAlvo: string; metaPrazo: string; metaModo: Meta["modoProgresso"] };
 type CaixinhaTela = CaixinhaComSaldo & { meta?: Meta; progressoMeta?: ProgressoMeta };
 
-const initialForm: FormState = { nome: "", descricao: "", saldo: "0,00", metaAtiva: false, metaNome: "", metaAlvo: "", metaPrazo: "" };
+const initialForm: FormState = { nome: "", descricao: "", saldo: "0,00", metaAtiva: false, metaNome: "", metaAlvo: "", metaPrazo: "", metaModo: "saldo_atual" };
 
 function dataLocalISO() {
   const hoje = new Date();
@@ -103,7 +103,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
   }
 
   function abrirEdicao(item: CaixinhaTela) {
-    setForm({ nome: item.caixinha.nome, descricao: item.caixinha.descricao ?? "", saldo: formatMoneyFromCents(item.caixinha.saldoInicialCentavos).replace("R$ ", ""), metaAtiva: Boolean(item.meta), metaNome: item.meta?.nome ?? "", metaAlvo: item.meta ? (item.meta.valorAlvoCentavos / 100).toFixed(2).replace(".", ",") : "", metaPrazo: item.meta?.dataAlvo ?? "" });
+    setForm({ nome: item.caixinha.nome, descricao: item.caixinha.descricao ?? "", saldo: formatMoneyFromCents(item.caixinha.saldoInicialCentavos).replace("R$ ", ""), metaAtiva: Boolean(item.meta), metaNome: item.meta?.nome ?? "", metaAlvo: item.meta ? (item.meta.valorAlvoCentavos / 100).toFixed(2).replace(".", ",") : "", metaPrazo: item.meta?.dataAlvo ?? "", metaModo: item.meta?.modoProgresso ?? "saldo_atual" });
     setEditando(item.caixinha.id); setErro(null); setMostrarForm(true);
   }
 
@@ -125,7 +125,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
       if (form.metaAtiva) {
         const valorAlvoCentavos = parseMoneyToCents(form.metaAlvo.trim());
         if (!form.metaNome.trim() || !Number.isSafeInteger(valorAlvoCentavos) || valorAlvoCentavos <= 0) throw new Error("Informe o nome e o valor-alvo da meta.");
-        const dados = { nome: form.metaNome.trim(), valorAlvoCentavos, ...(form.metaPrazo ? { dataAlvo: form.metaPrazo } : {}), modoProgresso: "saldo_atual" as const, caixinhaId: caixinhaId! };
+        const dados = { nome: form.metaNome.trim(), valorAlvoCentavos, ...(form.metaPrazo ? { dataAlvo: form.metaPrazo } : {}), modoProgresso: form.metaModo, caixinhaId: caixinhaId! };
         if (metaExistente) await editarMeta(db, metaExistente.id, dados);
         else await criarMeta(db, dados);
       } else if (metaExistente) {
@@ -240,7 +240,8 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
               <label className="field-group"><span className="field-label">Nome do objetivo</span><input className="text-input" value={form.metaNome} onChange={(e) => setForm({ ...form, metaNome: e.target.value })} required placeholder="Ex.: Reserva de emergência"/></label>
               <label className="field-group"><span className="field-label">Valor-alvo</span><input className="text-input" inputMode="decimal" value={form.metaAlvo} onChange={(e) => setForm({ ...form, metaAlvo: e.target.value })} required placeholder="0,00"/></label>
               <label className="field-group"><span className="field-label">Prazo (opcional)</span><input className="text-input" type="date" value={form.metaPrazo} onChange={(e) => setForm({ ...form, metaPrazo: e.target.value })}/></label>
-              <p className="caixinhas-note">O progresso acompanha o saldo atual desta caixinha, incluindo entradas, saídas e transferências.</p>
+              <label className="field-group"><span className="field-label">Como acompanhar o progresso</span><select className="text-input" value={form.metaModo} onChange={(e) => setForm({ ...form, metaModo: e.target.value as Meta["modoProgresso"] })}><option value="saldo_atual">Saldo atual da caixinha</option><option value="aportes_acumulados">Total de aportes acumulados</option></select></label>
+              <p className="caixinhas-note">{form.metaModo === "saldo_atual" ? "O progresso acompanha o saldo atual, incluindo entradas, saídas e transferências." : "O progresso soma os aportes registrados para esta meta, sem diminuir quando houver retiradas."}</p>
             </div>}
           </section>
           {!editando && <label className="field-group"><span className="field-label">Saldo inicial</span><input className="text-input" inputMode="decimal" value={form.saldo} onChange={(e) => setForm({ ...form, saldo: e.target.value })} /><span className="field-hint">Use vírgula para os centavos.</span></label>}
