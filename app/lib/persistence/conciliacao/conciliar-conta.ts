@@ -25,7 +25,6 @@ function dataISOValida(valor: string): boolean {
   return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
 }
 
-
 /**
  * Compara o saldo calculado com o saldo observado e, se houver diferença,
  * registra um ajuste novo. Movimentações anteriores nunca são modificadas.
@@ -59,7 +58,6 @@ export async function conciliarConta(
         ) {
           throw new Error("Esta confirmação já foi usada em outra operação. Inicie uma nova conciliação.");
         }
-        const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
         const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
         const efeitos = await db.efeitosSaldo.where("movimentoId").equals(existente.id).toArray();
         const efeito = efeitos.find((item) =>
