@@ -88,7 +88,7 @@ export function DashboardDemo() {
   const fimAtual = String(hoje.getFullYear()) + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
   const anterior = new Date(hoje.getFullYear(), hoje.getMonth()-1, 1);
   const inicioAnterior = String(anterior.getFullYear()) + "-" + String(anterior.getMonth()+1).padStart(2,"0") + "-01";
-  const fimAnterior = String(hoje.getFullYear()) + "-" + String(hoje.getMonth()).padStart(2,"0") + "-" + String(new Date(hoje.getFullYear(),hoje.getMonth(),0).getDate()).padStart(2,"0");
+  const ultimoDiaAnterior = new Date(hoje.getFullYear(), hoje.getMonth(), 0);\n  const fimAnterior = String(ultimoDiaAnterior.getFullYear()) + "-" + String(ultimoDiaAnterior.getMonth()+1).padStart(2,"0") + "-" + String(ultimoDiaAnterior.getDate()).padStart(2,"0");
   const dataInicio = periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : dataInicioPersonalizada;
   const dataFim = periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : dataFimPersonalizada;
   const resumoCalculado = useMemo(() => dadosBase ? calcularResumoDashboard({ ...dadosBase, movimentos, dataInicio, dataFim }) : null, [dadosBase, movimentos, dataInicio, dataFim]);
