@@ -60,13 +60,15 @@ export async function conciliarConta(
           throw new Error("Esta confirmação já foi usada em outra operação. Inicie uma nova conciliação.");
         }
         const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
+        const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
         const efeitos = await db.efeitosSaldo.where("movimentoId").equals(existente.id).toArray();
         const efeito = efeitos.find((item) =>
           item.tipoAlvo === "conta" &&
           item.alvoId === input.contaId &&
           item.estado === "ativo"
         );
-        if (efeitos.length !== 1 || !efeito || Math.abs(efeito.valorCentavosAssinado) !== existente.valorCentavos) {
+        const dadosAntes = auditoriaExistente?.antes as { saldoCalculadoCentavos?: number; saldoObservadoCentavos?: number } | undefined;
+        if (efeitos.length !== 1 || !efeito || Math.abs(efeito.valorCentavosAssinado) !== existente.valorCentavos || !auditoriaExistente || dadosAntes?.saldoObservadoCentavos !== input.saldoObservadoCentavos) {
           throw new Error("A conciliação existente está inconsistente. Nenhum novo ajuste foi aplicado.");
         }
         const conta = await db.contas.get(input.contaId);
@@ -75,7 +77,7 @@ export async function conciliarConta(
         const saldoAtual = calcularSaldoConta(conta, efeitosAtuais);
         return {
           movimentoId: existente.id,
-          saldoAntesCentavos: saldoAtual - efeito.valorCentavosAssinado,
+          saldoAntesCentavos: dadosAntes?.saldoCalculadoCentavos ?? saldoAtual - efeito.valorCentavosAssinado,
           saldoObservadoCentavos: input.saldoObservadoCentavos,
           diferencaCentavos: efeito.valorCentavosAssinado,
           semDiferenca: false,
