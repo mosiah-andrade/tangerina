@@ -343,3 +343,117 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* T38 — conciliação manual por conta */
+.conta-card-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .58);
+}
+.conta-card-wrap .conta-card {
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.conta-card-wrap .conta-card:hover {
+  transform: none;
+}
+.conta-card__reconcile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(11, 60, 42, .16);
+  border-radius: 11px;
+  background: var(--silk);
+  color: var(--emerald);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
+}
+.conta-card__reconcile:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--mint);
+}
+.conta-card__reconcile:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+.contas-conciliacao-modal {
+  max-height: min(88dvh, 760px);
+  overflow-y: auto;
+}
+.contas-conciliacao-intro {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.contas-conciliacao-current,
+.contas-conciliacao-difference {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.contas-conciliacao-current span,
+.contas-conciliacao-difference span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.contas-conciliacao-current strong,
+.contas-conciliacao-difference strong {
+  color: var(--emerald);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.contas-conciliacao-difference {
+  border-color: rgba(197, 155, 39, .28);
+  background: rgba(229, 192, 91, .1);
+}
+.contas-conciliacao-difference small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.contas-conciliacao-difference.is-equal {
+  border-color: rgba(36, 119, 83, .2);
+  background: rgba(36, 119, 83, .07);
+}
+.contas-conciliacao-success {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(36, 119, 83, .2);
+  background: rgba(36, 119, 83, .07);
+  color: var(--color-success);
+}
+.contas-conciliacao-success p {
+  margin: 0;
+  color: var(--emerald);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 420px) {
+  .conta-card-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .conta-card__reconcile {
+    width: 100%;
+  }
+}
