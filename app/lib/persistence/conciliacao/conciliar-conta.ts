@@ -20,7 +20,7 @@ export type ResultadoConciliacao = {
 };
 
 function dataISOValida(valor: string): boolean {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(valor)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
   const data = new Date(`${valor}T00:00:00.000Z`);
   return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
 }
@@ -90,6 +90,9 @@ export async function conciliarConta(
       const efeitosAtuais = await db.efeitosSaldo.where("alvoId").equals(conta.id).toArray();
       const saldoAntesCentavos = calcularSaldoConta(conta, efeitosAtuais);
       const diferencaCentavos = input.saldoObservadoCentavos - saldoAntesCentavos;
+      if (!Number.isSafeInteger(diferencaCentavos)) {
+        throw new Error("A diferença entre os saldos excede o limite seguro de cálculo.");
+      }
 
       if (diferencaCentavos === 0) {
         return {
