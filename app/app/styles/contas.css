@@ -17,12 +17,10 @@
     transform var(--motion-fast) var(--motion-easing),
     border-color var(--motion-fast) var(--motion-easing);
 }
-
 .conta-card:hover {
   transform: translateY(-1px);
   border-color: var(--gold);
 }
-
 .conta-card:focus-visible {
   outline: var(--border-focus) solid var(--color-focus);
   outline-offset: 3px;
@@ -152,16 +150,18 @@
 }
 .contas-lista {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .conta-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 13px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.58);
-  box-shadow: 0 8px 24px rgba(6, 38, 26, 0.035);
+  gap: 14px;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .conta-card__icon,
 .contas-empty__icon,
@@ -169,44 +169,56 @@
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(11, 60, 42, 0.1);
+  border-radius: 12px;
   background: var(--mint);
   color: var(--emerald);
 }
 .conta-card__content {
   display: grid;
   min-width: 0;
-  flex: 1;
-  gap: 3px;
+  gap: 4px;
 }
 .conta-card__content p {
   margin: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
+  line-height: 1.3;
 }
 .conta-card__content strong {
   overflow-wrap: anywhere;
   color: var(--emerald);
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.35;
 }
 .conta-card__content span {
+  margin-top: 3px;
   color: var(--gold-dark);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
 }
 .conta-status {
-  align-self: flex-start;
-  padding-top: 2px;
+  align-self: start;
+  justify-self: end;
+  padding: 5px 8px;
+  border: 1px solid rgba(36, 119, 83, .16);
+  border-radius: 999px;
+  background: rgba(36, 119, 83, .07);
   color: var(--color-success);
   font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: .5px;
+  line-height: 1;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .conta-status--inactive {
+  border-color: var(--line);
+  background: var(--soft);
   color: var(--muted);
 }
 .contas-empty,
@@ -255,20 +267,12 @@
   margin-top: 20px;
 }
 @keyframes contas-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contas-back {
-    transition: none;
-  }
-  .contas-retry__icon {
-    animation: none;
-  }
+  .contas-back { transition: none; }
+  .contas-retry__icon { animation: none; }
 }
-
-
 
 /* T29 — transferência entre contas bancárias */
 .contas-actions {
@@ -277,9 +281,7 @@
   gap: 10px;
   margin-top: 20px;
 }
-.contas-actions .contas-add {
-  margin-top: 0;
-}
+.contas-actions .contas-add { margin-top: 0; }
 .contas-transfer-trigger {
   display: inline-flex;
   align-items: center;
@@ -339,7 +341,198 @@
   line-height: 1.5;
 }
 @media (max-width: 380px) {
-  .contas-actions {
-    grid-template-columns: 1fr;
+  .contas-actions { grid-template-columns: 1fr; }
+}
+
+/* T38 — conciliação manual por conta */
+.conta-card-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: stretch;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .68);
+  box-shadow: 0 5px 18px rgba(6, 38, 26, .035);
+  transition: border-color var(--motion-fast) var(--motion-easing);
+}
+.conta-card-wrap:hover {
+  border-color: rgba(197, 155, 39, .55);
+}
+.conta-card-wrap .conta-card:hover {
+  transform: none;
+  border-color: transparent;
+}
+.conta-card__reconcile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(11, 60, 42, .16);
+  border-radius: 11px;
+  background: var(--silk);
+  color: var(--emerald);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
+}
+.conta-card__reconcile:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--mint);
+}
+.conta-card__reconcile:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+.contas-conciliacao-modal {
+  max-height: min(88dvh, 760px);
+  overflow-y: auto;
+}
+.contas-conciliacao-intro {
+  margin: -4px 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.contas-conciliacao-current,
+.contas-conciliacao-difference {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.contas-conciliacao-current span,
+.contas-conciliacao-difference span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.contas-conciliacao-current strong,
+.contas-conciliacao-difference strong {
+  color: var(--emerald);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.contas-conciliacao-difference {
+  border-color: rgba(197, 155, 39, .28);
+  background: rgba(229, 192, 91, .1);
+}
+.contas-conciliacao-difference small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.contas-conciliacao-difference.is-equal {
+  border-color: rgba(36, 119, 83, .2);
+  background: rgba(36, 119, 83, .07);
+}
+.contas-conciliacao-success {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(36, 119, 83, .2);
+  background: rgba(36, 119, 83, .07);
+  color: var(--color-success);
+}
+.contas-conciliacao-success p {
+  margin: 0;
+  color: var(--emerald);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 480px) {
+  .conta-card-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .conta-card-wrap .conta-card {
+    padding: 10px 9px;
+  }
+  .conta-card__reconcile {
+    width: 100%;
+    min-height: 38px;
+  }
+}
+
+
+/* T38 — refinamento da hierarquia e largura dos cards */
+.contas-lista {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.conta-card-wrap {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+  padding: 12px;
+}
+.conta-card-wrap .conta-card {
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  width: 100%;
+  padding: 3px 2px 10px;
+}
+.conta-card__content {
+  gap: 4px;
+}
+.conta-card__content small.conta-status {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 5px 8px;
+  font-size: 9px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.conta-card__content small.conta-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.conta-card__reconcile {
+  justify-self: end;
+  align-self: auto;
+  min-height: 34px;
+  padding: 0 11px;
+  background: transparent;
+  border-color: rgba(11, 60, 42, .12);
+  font-size: 10px;
+}
+.conta-card__reconcile:disabled {
+  display: none;
+}
+@media (max-width: 640px) {
+  .contas-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .conta-card-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 12px;
+  }
+  .conta-card-wrap .conta-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    padding: 3px 2px 10px;
+  }
+  .conta-card__reconcile {
+    width: auto;
+    min-height: 34px;
   }
 }
