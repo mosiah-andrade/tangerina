@@ -66,6 +66,7 @@ export async function conciliarConta(
         ) {
           throw new Error("Esta confirmação já foi usada em outra operação. Inicie uma nova conciliação.");
         }
+        const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
         const efeitos = await db.efeitosSaldo.where("movimentoId").equals(existente.id).toArray();
         const efeito = efeitos.find((item) =>
           item.tipoAlvo === "conta" &&
@@ -82,7 +83,7 @@ export async function conciliarConta(
         return {
           movimentoId: existente.id,
           saldoAntesCentavos: saldoAtual - efeito.valorCentavosAssinado,
-          saldoObservadoCentavos: saldoAtual,
+          saldoObservadoCentavos: input.saldoObservadoCentavos,
           diferencaCentavos: efeito.valorCentavosAssinado,
           semDiferenca: false,
         };
