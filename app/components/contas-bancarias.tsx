@@ -227,8 +227,10 @@ export function ContasBancarias() {
                         <p>{item.conta.instituicao ?? "Conta bancária"}</p>
                         <strong>{item.conta.nome}</strong>
                         <span>{formatMoneyFromCents(item.saldoAtualCentavos)}</span>
+                        <small className={item.conta.ativa ? "conta-status" : "conta-status conta-status--inactive"}>
+                          <i aria-hidden="true" /> {item.conta.ativa ? "Conta ativa" : "Conta inativa"}
+                        </small>
                       </div>
-                      <span className={item.conta.ativa ? "conta-status" : "conta-status conta-status--inactive"}>{item.conta.ativa ? "Ativa" : "Inativa"}</span>
                     </Link>
                     <button className="conta-card__reconcile" type="button" onClick={() => setContaParaConciliar(item)} disabled={!item.conta.ativa}>
                       <FiRefreshCw size={14} aria-hidden="true" /> Conciliar
