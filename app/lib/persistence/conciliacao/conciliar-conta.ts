@@ -38,7 +38,7 @@ export async function conciliarConta(
     throw new Error("Informe um saldo bancário válido em centavos inteiros.");
   }
   if (!dataISOValida(input.dataMovimento)) throw new Error("A data da conciliação é inválida.");
-  if (!input.justificativa.trim()) throw new Error("Informe o motivo da diferença encontrada.");
+  if (!input.justificativa.trim()) throw new Error("Informe a justificativa da diferença encontrada.");
   if (input.justificativa.trim().length > 240) throw new Error("A justificativa deve ter até 240 caracteres.");
   if (!input.idempotencyKey.trim()) throw new Error("A chave de confirmação da conciliação é obrigatória.");
 
@@ -56,17 +56,20 @@ export async function conciliarConta(
           existente.dataMovimento !== input.dataMovimento ||
           existente.descricao !== `Conciliação bancária: ${input.justificativa.trim()}`
         ) {
-          throw new Error("Esta confirmação já foi usada em outra operação. Inicie uma nova conciliação.");
+          throw new Error("Esta chave de confirmação já foi utilizada em outra operação. Inicie uma nova conciliação.");
         }
         const auditoriaExistente = await db.auditorias.where("[entidadeTipo+entidadeId]").equals(["movimentos", existente.id]).first();
+        const dadosAntes = auditoriaExistente?.antes as { saldoCalculadoCentavos?: number; saldoObservadoCentavos?: number } | undefined;
+        if (dadosAntes?.saldoObservadoCentavos !== input.saldoObservadoCentavos) {
+          throw new Error("Esta chave de confirmação já foi utilizada em outra operação. Inicie uma nova conciliação.");
+        }
         const efeitos = await db.efeitosSaldo.where("movimentoId").equals(existente.id).toArray();
         const efeito = efeitos.find((item) =>
           item.tipoAlvo === "conta" &&
           item.alvoId === input.contaId &&
           item.estado === "ativo"
         );
-        const dadosAntes = auditoriaExistente?.antes as { saldoCalculadoCentavos?: number; saldoObservadoCentavos?: number } | undefined;
-        if (efeitos.length !== 1 || !efeito || Math.abs(efeito.valorCentavosAssinado) !== existente.valorCentavos || !auditoriaExistente || dadosAntes?.saldoObservadoCentavos !== input.saldoObservadoCentavos) {
+        if (efeitos.length !== 1 || !efeito || Math.abs(efeito.valorCentavosAssinado) !== existente.valorCentavos || !auditoriaExistente) {
           throw new Error("A conciliação existente está inconsistente. Nenhum novo ajuste foi aplicado.");
         }
         const conta = await db.contas.get(input.contaId);
