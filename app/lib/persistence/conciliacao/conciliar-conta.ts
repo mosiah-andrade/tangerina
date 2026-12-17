@@ -25,13 +25,6 @@ function dataISOValida(valor: string): boolean {
   return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor;
 }
 
-function mesmaConciliacao(movimento: Movimento, input: ConciliarContaInput): boolean {
-  return movimento.tipo === "ajuste_conciliacao" &&
-    movimento.contaOrigemId === input.contaId &&
-    movimento.valorCentavos === Math.abs(input.saldoObservadoCentavos - (input.saldoObservadoCentavos - movimento.valorCentavos)) &&
-    movimento.dataMovimento === input.dataMovimento &&
-    movimento.descricao === `Conciliação bancária: ${input.justificativa.trim()}`;
-}
 
 /**
  * Compara o saldo calculado com o saldo observado e, se houver diferença,
