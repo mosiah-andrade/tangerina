@@ -181,7 +181,7 @@ const milestones = [
   ["T37","Ampliar testes de regressão de recorrência, metas e histórico","CONCLUÍDA, INTEGRADA E VALIDADA EM 17/12/2026. PR #71 (merge em 09/12/2026). Testes para recorrência mensal nos dias 29/30/31 com ajuste em fevereiro e retorno ao dia original; recorrência anual em ano bissexto; data final inclusiva; progresso de meta acima de 100%; retirada manual da caixinha com cálculo por saldo atual; ordenação determinística do histórico e vínculo correto de auditorias. Testes existentes de pagamento cancelado, preservação de ocorrências pagas, idempotência e vínculo obrigatório de metas mantidos. Typecheck, lint, testes automatizados e build aprovados na main em 17/12/2026.","Qualidade",4]
  ]},
  {id:"M7",title:"Conciliação, relatórios e portabilidade",desc:"Ajudar a conferir números e proteger o usuário contra perda de dados.",weeks:"Semanas 10–11",hours:25,outcome:"Saída: conferir saldos, entender movimentações e exportar/importar dados com segurança.",tasks:[
-  ["T38","Criar conciliação manual","Informar saldo observado, comparar com saldo registrado e registrar ajuste com justificativa.","Financeiro",4],
+  ["T38","Criar conciliação manual","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #73, merge em 17/12/2026; commit dd93865). Implementada conciliação manual de contas bancárias: compara o saldo calculado com o saldo observado; se forem iguais, não cria movimento nem auditoria; se houver diferença, registra ajuste novo com justificativa, efeito no saldo e auditoria, preservando os movimentos anteriores. Proteção por chave de idempotência, rejeitando reutilização com dados diferentes. Acesso pelo card da conta; cards em duas colunas no desktop e uma no mobile, com status junto aos detalhes. Interface e fluxo validados pelo usuário. Correções finais nas validações de idempotência e justificativa incluídas antes do merge.","Financeiro",4],
   ["T39","Criar painel e indicadores essenciais","Entradas, saídas, saldo bancário, valor alocado e não alocado sem dupla contagem.","Relatórios",4],
   ["T40","Implementar filtros e consultas","Período, conta, caixinha, tipo de movimento e busca textual.","Funcionalidade",4],
   ["T41","Criar relatórios simples","Resumo por período, categorias e movimentação por caixinha; sem prometer contabilidade formal.","Relatórios",4],
@@ -230,6 +230,8 @@ completed.T35 = true;
 completed.T36 = true;
 // T37 concluída e integrada à main (PR #71).
 completed.T37 = true;
+// T38 concluída, validada e integrada à main (PR #73, merge em 17/12/2026).
+completed.T38 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
