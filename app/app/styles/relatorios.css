@@ -410,3 +410,63 @@
   .relatorio-documento__grafico-valores small{color:#718078;font-size:7pt;text-transform:capitalize}
   .relatorio-documento__grafico-valores strong{display:block;color:#176342;font-size:8pt;line-height:1.25;overflow-wrap:anywhere}
 }
+
+/* Redesign do painel de relatórios — hierarquia, gráficos e responsividade. */
+.relatorios-page{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}
+.relatorios-page .dashboard-greeting{margin-bottom:24px}
+.relatorios-page .dashboard-greeting .relatorios-exportar{margin-top:18px}
+.relatorios-periodo{grid-template-columns:minmax(180px,1fr) minmax(210px,280px);align-items:center;column-gap:18px;row-gap:10px;padding:18px 20px}
+.relatorios-periodo__heading{grid-column:1}
+.relatorios-periodo select{grid-column:2;grid-row:1/3}
+.relatorios-periodo__intervalo,.relatorios-periodo__emissao{grid-column:1}
+.relatorios-resumo{gap:14px;margin:0 0 20px}
+.relatorio-total,.relatorio-resultado{min-height:126px;align-content:space-between;padding:20px}
+.relatorio-total strong{font-size:clamp(21px,2.5vw,28px)}
+.relatorio-resultado strong{font-size:clamp(28px,3vw,36px)}
+.relatorios-analises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.relatorios-analises>.relatorio-secao{min-width:0;margin:0;padding:20px;gap:18px}
+.relatorios-analises>.relatorios-analises__destaque{grid-column:1/-1}
+.relatorios-analises .relatorio-secao__titulo h2{font-size:26px}
+.relatorios-analises .saude-financeira__grid{gap:12px}
+.relatorios-analises .saude-financeira__card{padding:16px;min-height:112px}
+.relatorios-analises .saude-financeira__patrimonio{gap:14px}
+.relatorios-analises .saude-financeira__grafico-wrap{min-width:0;padding:14px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.relatorios-analises .saude-financeira__grafico{display:block;width:100%;height:auto;overflow:visible}
+.relatorios-analises .saude-financeira__grafico line{stroke:var(--line);stroke-width:2;stroke-dasharray:5 7}
+.relatorios-analises .saude-financeira__grafico polygon{fill:#dcebe0;fill-opacity:.9;stroke:none}
+.relatorios-analises .saude-financeira__grafico polyline{fill:none;stroke:var(--emerald);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.relatorios-analises .saude-financeira__grafico circle{fill:var(--paper);stroke:var(--emerald);stroke-width:4}
+.relatorios-analises .saude-financeira__grafico text{fill:var(--muted);font-size:15px}
+.relatorios-analises .saude-financeira__grafico-valores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.relatorios-analises .saude-financeira__grafico-valores>div{display:grid;gap:3px;min-width:0;padding:9px 6px;border-radius:9px;background:var(--silk);text-align:center}
+.relatorios-analises .saude-financeira__grafico-valores span{color:var(--muted);font-size:11px;text-transform:capitalize}
+.relatorios-analises .saude-financeira__grafico-valores strong{color:var(--emerald);font-size:clamp(11px,1.2vw,14px);overflow-wrap:anywhere}
+.relatorios-analises .relatorio-historico{min-height:180px;gap:12px}
+.relatorios-analises .relatorio-historico__mes{grid-template-rows:150px auto auto}
+.relatorios-analises .relatorio-historico__barras{height:150px;gap:6px}
+.relatorios-analises .relatorio-historico__barras>span{flex-basis:18px;width:18px;border-radius:6px 6px 2px 2px}
+.relatorios-analises .relatorio-categoria{gap:9px;padding-bottom:14px}
+.relatorios-analises .relatorio-barra{height:9px;background:var(--mint)}
+.relatorios-analises .relatorio-barra span{background:linear-gradient(90deg,var(--emerald),#4f8a68)}
+.relatorios-analises .relatorio-variacao{padding:14px 16px}
+.relatorios-analises .relatorio-comparacao-categoria{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.relatorios-analises .relatorio-maior-despesa{padding-bottom:14px}
+@media(max-width:760px){
+ .relatorios-page{padding-inline:16px}
+ .relatorios-periodo{grid-template-columns:1fr}
+ .relatorios-periodo__heading,.relatorios-periodo select,.relatorios-periodo__intervalo,.relatorios-periodo__emissao{grid-column:1;grid-row:auto}
+ .relatorios-resumo{grid-template-columns:1fr 1fr}
+ .relatorios-resumo .relatorio-resultado{grid-column:1/-1}
+ .relatorios-analises{grid-template-columns:1fr;gap:14px}
+ .relatorios-analises>.relatorios-analises__destaque{grid-column:auto}
+ .relatorios-analises>.relatorio-secao{padding:16px}
+}
+@media(max-width:480px){
+ .relatorios-resumo{gap:9px}
+ .relatorio-total,.relatorio-resultado{min-height:112px;padding:14px}
+ .relatorios-analises .saude-financeira__grid{grid-template-columns:1fr}
+ .relatorios-analises .saude-financeira__card{min-height:0}
+ .relatorios-analises .saude-financeira__grafico-valores{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .relatorios-analises .relatorio-historico{gap:5px}
+ .relatorios-analises .relatorio-historico__barras{gap:3px}
+}
