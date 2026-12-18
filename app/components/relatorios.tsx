@@ -182,7 +182,7 @@ export function Relatorios() {
               </div>)}
             </div> : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
           </div>
-          <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo.</small>
+          <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>}
 
         {comparacao && <section className="relatorio-secao relatorio-tendencia" aria-label="Comparação de despesas">
