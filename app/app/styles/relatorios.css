@@ -479,3 +479,187 @@
   .relatorios-page .saude-financeira__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .relatorios-page .saude-financeira__card:last-child { grid-column: 1 / -1; }
 }
+
+
+/* Refinamento visual — leitura e hierarquia dos relatórios */
+.relatorios-page .relatorios-periodo {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 1.15fr);
+  gap: 10px 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+.relatorios-page .relatorios-periodo__heading {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.relatorios-page .relatorios-periodo select {
+  min-height: 46px;
+  padding: 10px 42px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--silk);
+  color: var(--emerald);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.relatorios-page .relatorios-periodo select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.relatorios-page .relatorios-periodo > small {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--emerald);
+  font-weight: 600;
+}
+.relatorios-page .relatorios-periodo .relatorios-datas {
+  grid-column: 1 / -1;
+}
+.relatorios-page .relatorios-detalhes-grid > .relatorio-secao {
+  align-content: start;
+  gap: 18px;
+  padding: 20px;
+  background: var(--paper);
+}
+.relatorios-page .relatorio-secao__titulo {
+  min-height: 42px;
+  gap: 12px;
+}
+.relatorios-page .relatorio-secao__titulo > svg {
+  flex: 0 0 auto;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--mint);
+  color: var(--gold-dark);
+}
+.relatorios-page .relatorios-comparacao {
+  background: linear-gradient(135deg, var(--paper), var(--silk));
+}
+.relatorios-page .relatorio-tendencia__valores {
+  gap: 10px;
+}
+.relatorios-page .relatorio-tendencia__valores > div {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.65);
+}
+.relatorios-page .relatorio-tendencia__valores > div:first-child {
+  border-top: 3px solid var(--emerald);
+}
+.relatorios-page .relatorio-tendencia__valores > div:last-child {
+  border-top: 3px solid var(--gold);
+}
+.relatorios-page .relatorio-variacao {
+  min-height: 48px;
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+}
+.relatorios-page .relatorio-comparacao-categoria {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.55);
+}
+.relatorios-page .relatorios-destaques .relatorio-lista {
+  gap: 0;
+}
+.relatorios-page .relatorio-maior-despesa {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  padding: 12px 0;
+  gap: 10px;
+}
+.relatorios-page .relatorio-maior-despesa__indice {
+  width: 30px;
+  height: 30px;
+  background: var(--silk);
+  border: 1px solid var(--line);
+}
+.relatorios-page .relatorio-maior-despesa:first-child .relatorio-maior-despesa__indice {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+.relatorios-page .relatorio-maior-despesa > strong {
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+}
+.relatorios-page .relatorios-alocacoes .relatorio-lista {
+  gap: 12px;
+}
+.relatorios-page .relatorio-caixinha {
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.62);
+}
+.relatorios-page .relatorio-caixinha > strong {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.relatorios-page .relatorio-caixinha .relatorio-linha {
+  font-size: var(--text-xs);
+}
+.relatorios-page .relatorio-caixinha .relatorio-linha--saldo {
+  margin-top: 2px;
+  padding-top: 10px;
+  font-size: var(--text-sm);
+}
+.relatorios-page .relatorios-saude {
+  padding: 22px;
+  background: var(--paper);
+}
+.relatorios-page .relatorios-saude .relatorio-secao__titulo {
+  margin-bottom: 2px;
+}
+.relatorios-page .saude-financeira__card {
+  min-height: 112px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--silk);
+}
+.relatorios-page .saude-financeira__card > strong {
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-variant-numeric: tabular-nums;
+}
+.relatorios-page .saude-financeira__card > small {
+  margin-top: auto;
+}
+.relatorios-page .saude-financeira__patrimonio {
+  margin-top: 4px;
+  padding-top: 18px;
+}
+@media (max-width: 699px) {
+  .relatorios-page .relatorios-periodo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+  .relatorios-page .relatorios-periodo > small {
+    grid-column: 1;
+  }
+  .relatorios-page .relatorios-saude { padding: 16px; }
+  .relatorios-page .relatorios-detalhes-grid > .relatorio-secao { padding: 16px; }
+  .relatorios-page .relatorios-alocacoes .relatorio-lista { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .relatorios-page .relatorio-tendencia__valores > div { padding: 11px; }
+  .relatorios-page .relatorio-tendencia__valores strong { font-size: 16px; }
+  .relatorios-page .relatorio-maior-despesa { grid-template-columns: 28px minmax(0, 1fr); }
+  .relatorios-page .relatorio-maior-despesa > strong {
+    grid-column: 2;
+    justify-self: start;
+    padding-top: 1px;
+  }
+}
