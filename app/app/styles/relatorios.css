@@ -1,359 +1,164 @@
-.relatorios-page{padding-bottom:calc(var(--navigation-height) + var(--space-8))}
-.relatorios-periodo,.relatorio-secao{display:grid;gap:var(--space-3);padding:var(--space-4);border:var(--border-width) solid var(--line);border-radius:var(--radius-lg);background:rgba(255,255,255,.58);box-shadow:var(--shadow-card)}
-.relatorios-periodo{margin-bottom:var(--space-4)}
-.relatorios-periodo__heading{display:flex;align-items:center;gap:9px;color:var(--emerald);font-size:var(--text-sm)}
-.relatorios-periodo select,.relatorios-datas input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--silk);color:var(--charcoal);font:inherit;font-size:var(--text-sm)}
-.relatorios-periodo>small{color:var(--muted);font-size:var(--text-xs)}
-.relatorios-datas{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
-.relatorios-datas label{display:grid;gap:6px;color:var(--muted);font-size:var(--text-xs)}
-.relatorios-resumo{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-5)}
-.relatorio-total,.relatorio-resultado{display:grid;gap:10px;padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:rgba(255,255,255,.62);min-width:0}
-.relatorio-total span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--text-xs)}
-.relatorio-total strong{color:var(--emerald);font-size:clamp(17px,4vw,22px);overflow-wrap:anywhere}
-.relatorio-total--entrada span,.relatorio-valor-positivo{color:var(--emerald)}
-.relatorio-total--saida span{color:var(--gold-dark)}
-.relatorio-resultado{grid-column:1/-1;background:var(--emerald);color:var(--silk);border-color:var(--emerald)}
-.relatorio-resultado span,.relatorio-resultado small{color:rgba(255,255,255,.72);font-size:var(--text-xs)}
-.relatorio-resultado strong{font-size:clamp(25px,6vw,32px);font-weight:600}
-.relatorio-secao{margin-bottom:var(--space-4);gap:var(--space-4)}
-.relatorio-secao__titulo{display:flex;align-items:center;justify-content:space-between;color:var(--gold-dark)}
-.relatorio-secao__titulo span{font-size:9px;letter-spacing:1.4px;font-weight:700}
-.relatorio-secao__titulo h2{margin:4px 0 0;color:var(--emerald);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600}
-.relatorio-lista{display:grid;gap:var(--space-4)}
-.relatorio-categoria,.relatorio-caixinha{display:grid;gap:8px;padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
-.relatorio-categoria:last-child,.relatorio-caixinha:last-child{border-bottom:0;padding-bottom:0}
-.relatorio-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--charcoal);font-size:var(--text-sm)}
-.relatorio-linha strong,.relatorio-linha span{overflow-wrap:anywhere;text-align:right}
-.relatorio-linha small,.relatorio-categoria small{color:var(--muted);font-size:var(--text-xs)}
-.relatorio-barra{height:7px;overflow:hidden;border-radius:20px;background:var(--mint)}
-.relatorio-barra span{display:block;height:100%;border-radius:inherit;background:var(--gold)}
-.relatorio-caixinha>strong{color:var(--emerald);font-size:var(--text-sm)}
-.relatorio-linha--saldo{padding-top:8px;border-top:1px solid var(--line);font-weight:700}
-.relatorio-vazio,.relatorios-vazio{margin:0;padding:var(--space-4);color:var(--muted);font-size:var(--text-sm);line-height:1.6}
-@media(min-width:700px){.relatorios-resumo{grid-template-columns:1fr 1fr 1fr}.relatorio-resultado{grid-column:auto}.relatorio-secao{padding:var(--space-5)}}
 
-
-
-/* T42 — estilos das visualizações internas, isolados da página de relatórios */
-.relatorios-page .relatorio-tendencia__valores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+/* Relatórios — folha de estilo reconstruída. */
+.relatorios-page{box-sizing:border-box;width:100%;max-width:none;min-height:100vh;padding-bottom:calc(var(--navigation-height) + 28px);color:var(--charcoal)}
+.relatorios-page .dashboard-greeting{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:22px 0 18px}
+.relatorios-page .dashboard-greeting>p{margin:0;color:var(--gold-dark);font-size:10px;font-weight:800;letter-spacing:.16em}
+.relatorios-page .dashboard-greeting h1{margin:0;color:var(--emerald);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3vw,42px);line-height:1.05}
+.relatorios-page .dashboard-greeting>span{color:var(--muted);font-size:13px}
+.relatorios-page .relatorios-exportar{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;margin-top:10px;padding:0 17px;border:0;border-radius:10px;background:var(--emerald);color:#fff;font:600 12px inherit;cursor:pointer}
+.relatorios-page .relatorios-exportar:hover{background:#1b523e}
+.relatorios-page .relatorios-periodo{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,240px) auto;align-items:center;gap:12px;margin:0 0 14px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.relatorios-page .relatorios-periodo__heading{display:flex;align-items:center;gap:8px;color:var(--emerald);font-size:12px}
+.relatorios-page .relatorios-periodo select,.relatorios-page .relatorios-datas input{box-sizing:border-box;width:100%;min-height:40px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--charcoal);font:inherit;font-size:12px}
+.relatorios-page .relatorios-periodo>small{color:var(--muted);font-size:11px}
+.relatorios-page .relatorios-datas{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+.relatorios-page .relatorios-datas label{display:grid;gap:5px;color:var(--muted);font-size:11px}
+.relatorios-page .relatorios-abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(100%,560px);margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#f1f4ef}
+.relatorios-page .relatorios-abas button{min-width:0;min-height:38px;padding:7px 12px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:600 12px inherit;cursor:pointer}
+.relatorios-page .relatorios-abas button.ativo{background:var(--emerald);color:#fff}
+.relatorios-page .relatorios-pagina-conteudo[hidden]{display:none!important}
+.relatorios-page .relatorios-pagina-conteudo{min-width:0}
+.relatorios-page .relatorios-analises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;width:100%;min-width:0}
+.relatorios-page .relatorios-resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;grid-column:1/-1;margin:0}
+.relatorios-page .relatorios-resumo>article{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0;min-height:112px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--charcoal)}
+.relatorios-page .relatorios-resumo>article>span{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:600}
+.relatorios-page .relatorios-resumo>article>strong{color:var(--emerald);font-size:clamp(18px,2vw,25px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.relatorios-page .relatorios-resumo>article>small{color:var(--muted);font-size:10px;line-height:1.35}
+.relatorios-page .relatorios-resumo .relatorio-total--saida>strong{color:#9a7621}
+.relatorios-page .relatorios-resumo .relatorio-resultado{background:#edf3ee;border-color:#d8e4da}
+.relatorios-page .relatorio-secao{display:grid;align-content:start;gap:14px;min-width:0;margin:0;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.relatorios-page .relatorio-secao__titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gold-dark)}
+.relatorios-page .relatorio-secao__titulo>div{min-width:0}
+.relatorios-page .relatorio-secao__titulo span{font-size:9px;font-weight:800;letter-spacing:.14em}
+.relatorios-page .relatorio-secao__titulo h2{margin:4px 0 0;color:var(--emerald);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2vw,25px);font-weight:600;line-height:1.1}
+.relatorios-page .relatorio-secao__titulo small{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+.relatorios-page .relatorio-nota,.relatorios-page .relatorio-secao small{color:var(--muted);font-size:10px;line-height:1.5}
+.relatorios-page .relatorios-analises__destaque,.relatorios-page .relatorios-patrimonio{grid-column:1/-1}
+.relatorios-page .saude-financeira__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.relatorios-page .saude-financeira__card{display:grid;align-content:start;gap:7px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#f8faf7}
+.relatorios-page .saude-financeira__card>span{color:var(--muted);font-size:11px}
+.relatorios-page .saude-financeira__card>strong{color:var(--emerald);font-size:clamp(17px,2vw,23px);line-height:1.15;overflow-wrap:anywhere}
+.relatorios-page .saude-financeira__patrimonio{display:grid;min-width:0}
+.relatorios-page .saude-financeira__grafico-wrap{display:grid;gap:9px;width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa}
+.relatorios-page .saude-financeira__grafico{display:block;width:100%;height:auto;max-height:260px;overflow:visible}
+.relatorios-page .saude-financeira__grafico line{stroke:#e1e8e1;stroke-width:1.2;stroke-dasharray:4 5}
+.relatorios-page .saude-financeira__grafico polygon{fill:#dcebe0;fill-opacity:.9}
+.relatorios-page .saude-financeira__grafico polyline{fill:none;stroke:#176342;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.relatorios-page .saude-financeira__grafico circle{fill:#fff;stroke:#176342;stroke-width:3}
+.relatorios-page .saude-financeira__eixo-y{fill:#758278;font-size:13px}
+.relatorios-page .saude-financeira__eixo-x{fill:#68786e;font-size:13px;text-transform:capitalize}
+.relatorios-page .saude-financeira__grafico-valores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.relatorios-page .saude-financeira__grafico-valores>div{display:grid;gap:4px;min-width:0;padding:7px 4px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center}
+.relatorios-page .saude-financeira__grafico-valores span{color:var(--muted);font-size:10px;text-transform:capitalize}
+.relatorios-page .saude-financeira__grafico-valores strong{color:var(--emerald);font-size:clamp(9px,.9vw,12px);overflow-wrap:anywhere}
+.relatorios-page .relatorio-tendencia__valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.relatorios-page .relatorio-tendencia__valores>div{display:grid;gap:5px;min-width:0}
+.relatorios-page .relatorio-tendencia__valores strong{color:var(--charcoal);font-size:clamp(17px,2vw,22px);overflow-wrap:anywhere}
+.relatorios-page .relatorio-variacao{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 13px;border-radius:9px;background:#eef3ee;color:var(--emerald)}
+.relatorios-page .relatorio-variacao--aumento{background:#f8e9e4;color:#963f32}
+.relatorios-page .relatorio-variacao--reducao{background:#e6f1e9;color:var(--emerald)}
+.relatorios-page .relatorio-variacao--sem_base{background:#f1f2ef;color:var(--muted)}
+.relatorios-page .relatorio-lista{display:grid;gap:12px}
+.relatorios-page .relatorio-categoria,.relatorios-page .relatorio-caixinha{display:grid;gap:7px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.relatorios-page .relatorio-categoria:last-child,.relatorios-page .relatorio-caixinha:last-child{padding-bottom:0;border:0}
+.relatorios-page .relatorio-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--charcoal);font-size:12px}
+.relatorios-page .relatorio-linha strong,.relatorios-page .relatorio-linha span{text-align:right;overflow-wrap:anywhere}
+.relatorios-page .relatorio-barra{height:7px;overflow:hidden;border-radius:20px;background:#e9eee8}
+.relatorios-page .relatorio-barra span{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+.relatorios-page .relatorio-vazio,.relatorios-page .relatorios-vazio{margin:0;padding:14px;color:var(--muted);font-size:12px;line-height:1.6}
+.relatorios-page .relatorio-comparacao-categoria{display:grid;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.relatorios-page .relatorio-comparacao-categoria:last-child{padding-bottom:0;border:0}
+.relatorios-page .relatorio-comparacao-categoria__valores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.relatorios-page .relatorio-comparacao-categoria__valores>span{display:grid;gap:4px;color:var(--muted);font-size:10px}
+.relatorios-page .relatorio-comparacao-categoria__valores strong{color:var(--charcoal);font-size:12px}
+.relatorios-page .relatorio-estado{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.relatorios-page .relatorio-estado--aumento{background:#f8e9e4;color:#963f32}
+.relatorios-page .relatorio-estado--reducao{background:#e6f1e9;color:var(--emerald)}
+.relatorios-page .relatorio-estado--estavel{background:#eef3ee;color:var(--emerald)}
+.relatorios-page .relatorio-estado--sem_base{background:#f1eee5;color:var(--muted)}
+.relatorios-page .relatorio-maior-despesa{display:grid;grid-template-columns:28px minmax(0,1fr) max-content;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.relatorios-page .relatorio-maior-despesa:last-child{padding:0;border:0}
+.relatorios-page .relatorio-maior-despesa__indice{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#edf3ee;color:var(--emerald);font-size:11px;font-weight:700}
+.relatorios-page .relatorio-maior-despesa>div{display:grid;gap:4px;min-width:0}
+.relatorios-page .relatorio-maior-despesa>div strong,.relatorios-page .relatorio-maior-despesa>strong{font-size:12px;overflow-wrap:anywhere}
+.relatorios-page .relatorio-legenda{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:11px}
+.relatorios-page .relatorio-legenda>span{display:inline-flex;align-items:center;gap:6px}
+.relatorios-page .relatorio-legenda i{width:9px;height:9px;border-radius:3px}
+.relatorios-page .relatorio-legenda__entrada{background:var(--emerald)}
+.relatorios-page .relatorio-legenda__saida{background:var(--gold)}
+.relatorios-page .relatorio-historico{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.relatorios-page .relatorio-historico__mes{display:grid;grid-template-rows:130px auto auto auto;gap:7px;min-width:0;text-align:center}
+.relatorios-page .relatorio-historico__barras{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:130px;border-bottom:1px solid var(--line)}
+.relatorios-page .relatorio-historico__barras>span{display:block;flex:0 1 15px;min-width:3px;max-height:100%;min-height:2px;border-radius:4px 4px 0 0}
+.relatorios-page .relatorio-historico__entrada{background:var(--emerald)}
+.relatorios-page .relatorio-historico__saida{background:var(--gold)}
+.relatorios-page .relatorio-historico__valores{display:grid;gap:3px;color:var(--muted);font-size:9px;line-height:1.3;font-variant-numeric:tabular-nums}
+.relatorios-page .relatorio-historico__valores span{white-space:nowrap}
+.relatorios-page .relatorio-historico__valores span:first-child{color:var(--emerald)}
+.relatorios-page .relatorio-historico__valores span:last-child{color:var(--gold-dark)}
+.relatorios-page .relatorio-historico__mes>small{color:var(--muted);font-size:10px;text-transform:capitalize}
+.relatorios-page .relatorio-historico__mes>strong{font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+.relatorios-page .relatorio-historico__negativo{color:#963f32}
+.relatorios-page .relatorios-bento__historico{grid-column:1/-1}
+.relatorios-page .relatorios-bento__caixinhas{grid-column:1/-1}
+@media(min-width:900px){
+ .relatorios-page{height:100vh;min-height:680px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:calc(var(--navigation-height) + 14px)}
+ .relatorios-page>.app-header,.relatorios-page>.dashboard-greeting,.relatorios-page>.relatorios-periodo,.relatorios-page>.relatorios-abas{flex:0 0 auto}
+ .relatorios-page>.dashboard-greeting{margin:12px 0}
+ .relatorios-page>.relatorios-periodo{margin-bottom:10px}
+ .relatorios-page>.relatorios-abas{margin-bottom:10px}
+ .relatorios-page>.relatorios-pagina-conteudo:not([hidden]){flex:1 1 0;min-height:0;overflow:hidden}
+ .relatorios-page>.relatorios-pagina-conteudo:not([hidden])>.relatorios-analises{height:100%;min-height:0}
+ .relatorios-page>.relatorios-pagina-conteudo:not([hidden]):has(.relatorios-resumo)>.relatorios-analises{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);gap:10px}
+ .relatorios-page .relatorios-resumo>article{min-height:88px;padding:12px 15px}
+ .relatorios-page .saude-financeira{padding:12px 15px;gap:9px}
+ .relatorios-page .saude-financeira__card{padding:9px 11px;gap:4px}
+ .relatorios-page .relatorios-patrimonio{min-height:0;overflow:hidden;padding:12px 15px;gap:8px}
+ .relatorios-page .relatorios-patrimonio .saude-financeira__patrimonio{min-height:0;overflow:hidden}
+ .relatorios-page .relatorios-patrimonio .saude-financeira__grafico-wrap{height:100%;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ .relatorios-page .relatorios-patrimonio .saude-financeira__grafico{height:100%;max-height:none;min-height:0}
+ .relatorios-page>.relatorios-pagina-conteudo:not([hidden]):has(.relatorios-bento__categorias){overflow-y:auto;overscroll-behavior:contain;padding:0 5px 12px 0}
+ .relatorios-page>.relatorios-pagina-conteudo:not([hidden]):has(.relatorios-bento__categorias)>.relatorios-analises{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+ .relatorios-page .relatorios-bento__categorias{grid-column:2;grid-row:1/span 2}
+ .relatorios-page .relatorios-bento__comparacao{grid-column:1}
+ .relatorios-page .relatorios-bento__evolucao-categoria{grid-column:1}
+ .relatorios-page .relatorios-bento__maiores{grid-column:1/-1}
 }
-.relatorios-page .relatorio-tendencia__valores > div {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  min-width: 0;
+@media(max-width:899px){
+ .relatorios-page{padding-bottom:calc(var(--navigation-height) + env(safe-area-inset-bottom) + 24px)}
+ .relatorios-page .relatorios-periodo{grid-template-columns:1fr 1fr}
+ .relatorios-page .relatorios-periodo__intervalo{grid-column:1/-1}
+ .relatorios-page .relatorios-pagina-conteudo{overflow:visible}
+ .relatorios-page .relatorios-analises{grid-template-columns:1fr}
+ .relatorios-page .relatorios-resumo,.relatorios-page .relatorios-analises__destaque,.relatorios-page .relatorios-patrimonio,.relatorios-page .relatorios-bento__historico,.relatorios-page .relatorios-bento__caixinhas{grid-column:1}
+ .relatorios-page .relatorio-historico{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+ .relatorios-page .saude-financeira__grafico-valores{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.relatorios-page .relatorio-tendencia__valores small,
-.relatorios-page .relatorio-nota {
-  display: block;
-  color: var(--muted);
-  font-size: var(--text-xs);
-  line-height: 1.5;
+@media(max-width:560px){
+ .relatorios-page .relatorios-resumo{gap:7px}
+ .relatorios-page .relatorios-resumo>article{min-height:94px;padding:10px}
+ .relatorios-page .relatorios-resumo>article>strong{font-size:clamp(14px,4vw,18px)}
+ .relatorios-page .relatorios-abas{gap:3px}
+ .relatorios-page .relatorios-abas button{padding:6px 4px;font-size:10px}
+ .relatorios-page .relatorios-periodo{grid-template-columns:1fr}
+ .relatorios-page .relatorios-periodo__intervalo{grid-column:auto}
+ .relatorios-page .saude-financeira__grid{grid-template-columns:1fr}
+ .relatorios-page .relatorio-historico{gap:8px}
+ .relatorios-page .relatorio-historico__mes{grid-template-rows:105px auto auto auto}
+ .relatorios-page .relatorio-historico__barras{height:105px}
+ .relatorios-page .relatorio-maior-despesa{grid-template-columns:26px minmax(0,1fr)}
+ .relatorios-page .relatorio-maior-despesa>strong{grid-column:2;justify-self:start}
 }
-.relatorios-page .relatorio-tendencia__valores strong {
-  display: block;
-  color: var(--charcoal);
-  font-size: clamp(16px, 2vw, 21px);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+@media(max-height:760px) and (min-width:900px){
+ .relatorios-page>.dashboard-greeting{margin:7px 0}
+ .relatorios-page>.dashboard-greeting h1{font-size:30px}
+ .relatorios-page .relatorios-periodo{padding:8px 12px}
+ .relatorios-page .relatorios-abas{margin-bottom:7px}
+ .relatorios-page .relatorios-resumo>article{min-height:70px}
+ .relatorios-page .saude-financeira__card small,.relatorios-page .relatorio-nota{display:none}
 }
-.relatorios-page .relatorio-variacao {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--mint);
-  color: var(--emerald);
-}
-.relatorios-page .relatorio-variacao strong,
-.relatorios-page .relatorio-variacao span {
-  display: inline;
-  margin: 0;
-}
-.relatorios-page .relatorio-variacao--aumento { background: #f8e9e4; color: #963f32; }
-.relatorios-page .relatorio-variacao--reducao { background: #e6f1e9; color: var(--emerald); }
-.relatorios-page .relatorio-variacao--sem_base { background: var(--mint); color: var(--muted); }
-
-.relatorios-page .relatorio-comparacao-categoria {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-  padding: 0 0 var(--space-4);
-  border-bottom: 1px solid var(--line);
-}
-.relatorios-page .relatorio-comparacao-categoria:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-.relatorios-page .relatorio-comparacao-categoria__valores {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-.relatorios-page .relatorio-comparacao-categoria__valores > span {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  color: var(--muted);
-  font-size: var(--text-xs);
-}
-.relatorios-page .relatorio-comparacao-categoria__valores strong {
-  display: block;
-  color: var(--charcoal);
-  font-size: var(--text-sm);
-  overflow-wrap: anywhere;
-}
-.relatorios-page .relatorio-estado {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.relatorios-page .relatorio-estado--aumento { background: #f8e9e4; color: #963f32; }
-.relatorios-page .relatorio-estado--reducao { background: #e6f1e9; color: var(--emerald); }
-.relatorios-page .relatorio-estado--estavel { background: var(--mint); color: var(--emerald); }
-.relatorios-page .relatorio-estado--sem_base { background: #f1eee5; color: var(--muted); }
-.relatorios-page .relatorio-comparacao-categoria__variacao {
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-}
-.relatorios-page .relatorio-comparacao-categoria__variacao > strong {
-  font-size: var(--text-sm);
-}
-.relatorios-page .relatorio-comparacao-categoria__variacao small {
-  color: var(--muted);
-  font-size: var(--text-xs);
-  font-weight: 400;
-}
-
-.relatorios-page .relatorio-maior-despesa {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) minmax(max-content, auto);
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--line);
-}
-.relatorios-page .relatorio-maior-despesa:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-.relatorios-page .relatorio-maior-despesa__indice {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--mint);
-  color: var(--emerald);
-  font-size: var(--text-xs);
-  font-weight: 700;
-}
-.relatorios-page .relatorio-maior-despesa > div {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-.relatorios-page .relatorio-maior-despesa > div strong {
-  color: var(--charcoal);
-  font-size: var(--text-sm);
-  overflow-wrap: anywhere;
-}
-.relatorios-page .relatorio-maior-despesa small {
-  color: var(--muted);
-  font-size: var(--text-xs);
-}
-.relatorios-page .relatorio-maior-despesa > strong {
-  justify-self: end;
-  text-align: right;
-  font-size: var(--text-sm);
-  overflow-wrap: anywhere;
-}
-
-.relatorios-page .relatorio-legenda {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  color: var(--muted);
-  font-size: var(--text-xs);
-}
-.relatorios-page .relatorio-legenda > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.relatorios-page .relatorio-legenda i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  flex: 0 0 9px;
-  border-radius: 3px;
-}
-.relatorios-page .relatorio-legenda__entrada { background: var(--emerald); }
-.relatorios-page .relatorio-legenda__saida { background: var(--gold); }
-
-.relatorios-page .relatorio-historico {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: end;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-.relatorios-page .relatorio-historico__mes {
-  display: grid;
-  grid-template-rows: 112px auto auto;
-  align-items: end;
-  gap: 7px;
-  min-width: 0;
-  text-align: center;
-}
-.relatorios-page .relatorio-historico__barras {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 112px;
-  min-width: 0;
-  padding: 0 2px;
-  border-bottom: 1px solid var(--line);
-}
-.relatorios-page .relatorio-historico__barras > span {
-  display: block;
-  flex: 0 1 13px;
-  width: 13px;
-  min-width: 2px;
-  min-height: 2px;
-  max-height: 100%;
-  border-radius: 4px 4px 0 0;
-}
-.relatorios-page .relatorio-historico__entrada { background: var(--emerald); }
-.relatorios-page .relatorio-historico__saida { background: var(--gold); }
-.relatorios-page .relatorio-historico__mes > small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  text-transform: capitalize;
-}
-.relatorios-page .relatorio-historico__mes > strong {
-  display: block;
-  color: var(--emerald);
-  font-size: 10px;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-.relatorios-page .relatorio-historico__mes > strong.relatorio-historico__negativo { color: #963f32; }
-
-@media (min-width: 700px) {
-  .relatorios-page .relatorio-historico__mes { grid-template-rows: 150px auto auto; }
-  .relatorios-page .relatorio-historico__barras { height: 150px; }
-  .relatorios-page .relatorio-historico__mes > strong { font-size: var(--text-xs); }
-}
-@media (max-width: 420px) {
-  .relatorios-page .relatorio-historico { gap: 4px; }
-  .relatorios-page .relatorio-historico__barras { gap: 2px; }
-  .relatorios-page .relatorio-historico__mes > strong { font-size: 9px; }
-  .relatorios-page .relatorio-maior-despesa {
-    grid-template-columns: 26px minmax(0, 1fr);
-  }
-  .relatorios-page .relatorio-maior-despesa > strong {
-    grid-column: 2;
-    justify-self: start;
-  }
-}
-
-
-/* T44 — indicadores de saúde financeira */
-.relatorios-page .saude-financeira__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-.relatorios-page .saude-financeira__card {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  min-width: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--paper);
-}
-.relatorios-page .saude-financeira__card > span {
-  color: var(--muted);
-  font-size: var(--text-xs);
-}
-.relatorios-page .saude-financeira__card > strong {
-  color: var(--emerald);
-  font-size: clamp(17px, 3.5vw, 23px);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.relatorios-page .saude-financeira__card > small,
-.relatorios-page .saude-financeira__patrimonio small {
-  color: var(--muted);
-  font-size: 10px;
-  line-height: 1.45;
-}
-.relatorios-page .saude-financeira__patrimonio {
-  display: grid;
-  gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--line);
-}
-.relatorios-page .saude-financeira__patrimonio > div:first-child {
-  display: grid;
-  gap: 4px;
-}
-.relatorios-page .saude-financeira__patrimonio > div:first-child strong {
-  color: var(--emerald);
-  font-size: var(--text-sm);
-}
-.relatorios-page .saude-financeira__historico {
-  display: grid;
-  gap: 9px;
-}
-.relatorios-page .saude-financeira__historico > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-  font-size: var(--text-xs);
-}
-.relatorios-page .saude-financeira__historico > div:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-.relatorios-page .saude-financeira__historico span { color: var(--muted); text-transform: capitalize; }
-.relatorios-page .saude-financeira__historico strong {
-  color: var(--emerald);
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 520px) {
-  .relatorios-page .saude-financeira__grid { grid-template-columns: 1fr; }
-}
-
-/* T45 — ação de exportação e documento PDF independente da tela. */
-.relatorios-page .relatorios-exportar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin-top:18px;padding:0 20px;border:1px solid #0b3c2a;border-radius:999px;background:#0b3c2a;color:#fff;font:600 13px/1.2 inherit;letter-spacing:.01em;cursor:pointer;transition:background .18s ease,transform .18s ease}
-.relatorios-page .relatorios-exportar:hover:not(:disabled){background:#1b523e;transform:translateY(-1px)}
-.relatorios-page .relatorios-exportar:focus-visible{outline:3px solid #e5c05b;outline-offset:3px}
-.relatorios-page .relatorios-exportar:disabled{opacity:.48;cursor:not-allowed}
 .relatorio-documento{display:none}
+
 @page{size:A4;margin:16mm 15mm 18mm}
 @media print{
   html,body{background:#fff!important;color:#18251f!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
