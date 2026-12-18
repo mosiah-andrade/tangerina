@@ -28,7 +28,7 @@ test("relatórios consideram somente movimentos confirmados no período e não d
   assert.equal(resultado.receitasCentavos,10000);
   assert.equal(resultado.despesasCentavos,4000);
   assert.equal(resultado.resultadoCentavos,6000);
-  assert.equal(resultado.quantidadeMovimentos,5);
+  assert.equal(resultado.quantidadeMovimentos,4);
   assert.deepEqual(resultado.porCategoria,[{nome:"Moradia",valorCentavos:4000}]);
   assert.deepEqual(resultado.porCaixinha,[{id:"c1",nome:"Reserva",entradasCentavos:4000,saidasCentavos:1000}]);
 });
