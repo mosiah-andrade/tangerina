@@ -14,8 +14,11 @@ test("calcula o resumo financeiro do cenário de demonstração", async () => {
 
   assert.deepEqual(resumo, {
     patrimonioCentavos: 775000,
+    saldoBancarioCentavos: 775000,
     emCaixinhasCentavos: 100000,
     naoAlocadoCentavos: 675000,
+    entradasPeriodoCentavos: 100000,
+    saidasPeriodoCentavos: 25000,
   });
 });
 
@@ -109,7 +112,32 @@ test("calcula saldo consolidado e não alocado sem dupla contagem das caixinhas"
 
   assert.deepEqual(resumo, {
     patrimonioCentavos: 105_000,
+    saldoBancarioCentavos: 105_000,
     emCaixinhasCentavos: 32_000,
     naoAlocadoCentavos: 73_000,
+    entradasPeriodoCentavos: 0,
+    saidasPeriodoCentavos: 0,
   });
+});
+
+
+test("soma somente receitas e despesas confirmadas dentro do período", async () => {
+  const { calcularResumoDashboard } = await import("../lib/persistence/dashboard/resumo.ts");
+  const movimento = (id, tipo, status, dataMovimento, valorCentavos) => ({
+    id, tipo, status, descricao: id, valorCentavos, dataMovimento, idempotencyKey: id,
+    createdAt: dataMovimento + "T12:00:00.000Z", updatedAt: dataMovimento + "T12:00:00.000Z",
+  });
+  const resumo = calcularResumoDashboard({
+    contas: [], caixinhas: [], efeitosSaldo: [], alocacoes: [],
+    dataInicio: "2026-12-01", dataFim: "2026-12-31",
+    movimentos: [
+      movimento("receita", "receita", "confirmado", "2026-12-10", 10000),
+      movimento("despesa", "despesa", "confirmado", "2026-12-20", 2500),
+      movimento("fora", "receita", "confirmado", "2026-11-30", 90000),
+      movimento("rascunho", "receita", "rascunho", "2026-12-12", 80000),
+      movimento("transferencia", "transferencia_contas", "confirmado", "2026-12-15", 70000),
+    ],
+  });
+  assert.equal(resumo.entradasPeriodoCentavos, 10000);
+  assert.equal(resumo.saidasPeriodoCentavos, 2500);
 });

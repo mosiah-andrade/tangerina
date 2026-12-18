@@ -662,3 +662,70 @@
     padding: 7px 9px;
   }
 }
+
+
+/* T39 — indicadores financeiros e seleção de período */
+.dashboard-period {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px 12px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.62);
+}
+.dashboard-period > label { color: var(--emerald); font-size: 10px; font-weight: 700; }
+.dashboard-period > select {
+  min-width: 132px; padding: 8px 28px 8px 10px; border: 1px solid var(--line);
+  border-radius: 3px; background: var(--silk); color: var(--emerald); font: inherit; font-size: 10px;
+}
+.dashboard-period > small { grid-column: 1 / -1; color: #85877f; font-size: 9px; }
+.dashboard-period__dates {
+  display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.dashboard-period__dates label { display: grid; gap: 5px; color: #777a73; font-size: 9px; font-weight: 700; }
+.dashboard-period__dates input {
+  width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line);
+  border-radius: 3px; background: var(--silk); color: var(--emerald); font: inherit; font-size: 10px;
+}
+.dashboard-indicators {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 4px;
+}
+.dashboard-indicator {
+  display: grid; gap: 9px; min-width: 0; padding: 14px;
+  border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,.68);
+}
+.dashboard-indicator > span {
+  display: flex; align-items: center; gap: 7px; color: #777a73; font-size: 9px; font-weight: 700;
+}
+.dashboard-indicator > strong {
+  overflow-wrap: anywhere; color: var(--emerald); font-size: clamp(17px, 4.5vw, 22px); font-variant-numeric: tabular-nums;
+}
+.dashboard-indicator > small { color: #85877f; font-size: 8px; }
+.dashboard-indicator--income > span { color: #17633e; }
+.dashboard-indicator--expense > span { color: #a34235; }
+@media (min-width: 600px) { .dashboard-indicators { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 360px) {
+  .dashboard-period { grid-template-columns: 1fr; }
+  .dashboard-period > select { width: 100%; }
+  .dashboard-period__dates { grid-template-columns: 1fr; }
+}
+
+
+/* T39 — refinamentos responsivos do dashboard */
+.dashboard-indicator--bank {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .dashboard-indicator--bank {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 899px) {
+  .dashboard-shell {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+}

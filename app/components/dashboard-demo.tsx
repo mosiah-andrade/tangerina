@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FiArrowDownLeft,
   FiArrowUpRight,
@@ -11,13 +11,13 @@ import {
   FiClock,
   FiTarget,
 } from "react-icons/fi";
-import { LuArrowLeftRight, LuArrowRight, LuCalendarDays } from "react-icons/lu";
+import { LuArrowLeftRight, LuArrowRight, LuCalendarDays, LuLandmark } from "react-icons/lu";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
-import type { ContaPagar } from "@/lib/persistence/entities";
+import type { Alocacao, Caixinha, Conta, ContaPagar, EfeitoSaldo, Movimento } from "@/lib/persistence/entities";
 import {
   calcularResumoDashboard,
   type ResumoDashboard,
@@ -25,6 +25,11 @@ import {
 
 export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
+  const [movimentos, setMovimentos] = useState<Movimento[]>([]);
+  const [dadosBase, setDadosBase] = useState<{ contas: Conta[]; caixinhas: Caixinha[]; efeitosSaldo: EfeitoSaldo[]; alocacoes: Alocacao[] } | null>(null);
+  const [periodo, setPeriodo] = useState<"mes-atual" | "mes-anterior" | "personalizado">("mes-atual");
+  const [dataInicioPersonalizada, setDataInicioPersonalizada] = useState(() => { const d = new Date(); return String(d.getFullYear()) + "-" + String(d.getMonth()+1).padStart(2,"0") + "-01"; });
+  const [dataFimPersonalizada, setDataFimPersonalizada] = useState(() => { const d = new Date(); return String(d.getFullYear()) + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); });
   const [proximasContas, setProximasContas] = useState<ContaPagar[]>([]);
   const [contasVencidas, setContasVencidas] = useState<ContaPagar[]>([]);
   const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0, quantidadeVencida: 0, quantidadeProxima: 0 });
@@ -35,13 +40,16 @@ export function DashboardDemo() {
 
       await db.open();
 
-      const [contas, caixinhas, efeitosSaldo, alocacoes, contasPagar] = await Promise.all([
+      const [contas, caixinhas, efeitosSaldo, alocacoes, contasPagar, movimentos] = await Promise.all([
         db.contas.toArray(),
         db.caixinhas.toArray(),
         db.efeitosSaldo.toArray(),
         db.alocacoes.toArray(),
         listarContasPagar(db),
+        db.movimentos.toArray(),
       ]);
+      setMovimentos(movimentos);
+      setDadosBase({ contas, caixinhas, efeitosSaldo, alocacoes });
 
       const pendentes = contasPagar.filter((conta) => conta.status === "pendente");
       const agora = new Date();
@@ -74,15 +82,28 @@ export function DashboardDemo() {
     void carregarResumo();
   }, []);
 
-  const carregando = resumo === null;
-
-  const total = resumo?.patrimonioCentavos ?? 0;
-  const caixinhas = resumo?.emCaixinhasCentavos ?? 0;
-  const naoAlocado = resumo?.naoAlocadoCentavos ?? 0;
+  const carregando = dadosBase === null;
+  const hoje = new Date();
+  const inicioAtual = String(hoje.getFullYear()) + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-01";
+  const fimAtual = String(hoje.getFullYear()) + "-" + String(hoje.getMonth()+1).padStart(2,"0") + "-" + String(hoje.getDate()).padStart(2,"0");
+  const anterior = new Date(hoje.getFullYear(), hoje.getMonth()-1, 1);
+  const inicioAnterior = String(anterior.getFullYear()) + "-" + String(anterior.getMonth()+1).padStart(2,"0") + "-01";
+  const ultimoDiaAnterior = new Date(hoje.getFullYear(), hoje.getMonth(), 0);
+  const fimAnterior = String(ultimoDiaAnterior.getFullYear()) + "-" + String(ultimoDiaAnterior.getMonth()+1).padStart(2,"0") + "-" + String(ultimoDiaAnterior.getDate()).padStart(2,"0");
+  const dataInicio = periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : dataInicioPersonalizada;
+  const dataFim = periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : dataFimPersonalizada;
+  const resumoCalculado = useMemo(() => dadosBase ? calcularResumoDashboard({ ...dadosBase, movimentos, dataInicio, dataFim }) : null, [dadosBase, movimentos, dataInicio, dataFim]);
+  const resumoAtual = resumoCalculado ?? resumo;
+  const total = resumoAtual?.patrimonioCentavos ?? 0;
+  const saldoBancario = resumoAtual?.saldoBancarioCentavos ?? 0;
+  const entradas = resumoAtual?.entradasPeriodoCentavos ?? 0;
+  const saidas = resumoAtual?.saidasPeriodoCentavos ?? 0;
+  const caixinhas = resumoAtual?.emCaixinhasCentavos ?? 0;
+  const naoAlocado = resumoAtual?.naoAlocadoCentavos ?? 0;
 
   return (
     <>
-      <main className="app-shell">
+      <main className="app-shell dashboard-shell">
         <header className="app-header">
           <AppBrand />
 
@@ -138,6 +159,26 @@ export function DashboardDemo() {
           <span className="section-kicker">VISÃO GERAL</span>
         </div>
 
+        <section className="dashboard-period" aria-label="Período dos indicadores">
+          <label htmlFor="dashboard-periodo">Movimentações</label>
+          <select id="dashboard-periodo" value={periodo} onChange={(event) => setPeriodo(event.target.value as typeof periodo)}>
+            <option value="mes-atual">Mês atual</option>
+            <option value="mes-anterior">Mês anterior</option>
+            <option value="personalizado">Personalizado</option>
+          </select>
+          {periodo === "personalizado" ? (
+            <div className="dashboard-period__dates">
+              <label>De <input type="date" value={dataInicioPersonalizada} max={dataFimPersonalizada} onChange={(event) => setDataInicioPersonalizada(event.target.value)} /></label>
+              <label>Até <input type="date" value={dataFimPersonalizada} min={dataInicioPersonalizada} onChange={(event) => setDataFimPersonalizada(event.target.value)} /></label>
+            </div>
+          ) : null}
+          <small>{new Intl.DateTimeFormat("pt-BR").format(new Date(dataInicio+"T12:00:00"))} a {new Intl.DateTimeFormat("pt-BR").format(new Date(dataFim+"T12:00:00"))}</small>
+        </section>
+        <section className="dashboard-indicators" aria-label="Indicadores do período">
+          <article className="dashboard-indicator dashboard-indicator--income"><span><FiArrowDownLeft size={17} /> Entradas</span><strong>{formatMoneyFromCents(entradas)}</strong></article>
+          <article className="dashboard-indicator dashboard-indicator--expense"><span><FiArrowUpRight size={17} /> Saídas</span><strong>{formatMoneyFromCents(saidas)}</strong></article>
+          <article className="dashboard-indicator dashboard-indicator--bank"><span><LuLandmark size={17} /> Saldo bancário</span><strong>{formatMoneyFromCents(saldoBancario)}</strong><small>Contas bancárias ativas</small></article>
+        </section>
         <section className="summary-grid" aria-label="Resumo financeiro">
           <article className="summary-card">
             <div className="summary-icon">
