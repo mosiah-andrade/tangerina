@@ -1,4 +1,4 @@
-import type { Alocacao, Caixinha, Movimento } from "../entities";
+import type { Alocacao, Caixinha, Movimento } from "../entities.ts";
 
 export interface RelatorioFinanceiro {
   receitasCentavos: number;
@@ -25,17 +25,20 @@ export function calcularRelatorioFinanceiro(
     const nome = m.categoria?.trim() || "Sem categoria";
     categorias.set(nome,(categorias.get(nome) ?? 0)+m.valorCentavos);
   }
+
   const movimentosPorId = new Map(movimentos.map(m=>[m.id,m]));
   const nomesCaixinhas = new Map(dados.caixinhas.map(c=>[c.id,c.nome]));
   const caixinhas = new Map<string,{id:string;nome:string;entradasCentavos:number;saidasCentavos:number}>();
-  for (const a of dados.alocacoes) {
-    if (!movimentosPorId.has(a.movimentoId)) continue;
-    const nome = nomesCaixinhas.get(a.caixinhaId) ?? "Caixinha indisponível";
-    const item = caixinhas.get(a.caixinhaId) ?? {id:a.caixinhaId,nome,entradasCentavos:0,saidasCentavos:0};
-    if (a.tipo === "credito_receita" || a.tipo === "transferencia_entrada") item.entradasCentavos += a.valorCentavos;
-    if (a.tipo === "debito_despesa" || a.tipo === "transferencia_saida" || a.tipo === "retirada_manual") item.saidasCentavos += a.valorCentavos;
-    caixinhas.set(a.caixinhaId,item);
+  for (const alocacao of dados.alocacoes) {
+    const movimento = movimentosPorId.get(alocacao.movimentoId);
+    if (!movimento) continue;
+    const nome = nomesCaixinhas.get(alocacao.caixinhaId) ?? "Caixinha indisponível";
+    const item = caixinhas.get(alocacao.caixinhaId) ?? {id:alocacao.caixinhaId,nome,entradasCentavos:0,saidasCentavos:0};
+    if (alocacao.tipo === "credito_receita" || alocacao.tipo === "transferencia_entrada") item.entradasCentavos += alocacao.valorCentavos;
+    if (alocacao.tipo === "debito_despesa" || alocacao.tipo === "transferencia_saida" || alocacao.tipo === "retirada_manual") item.saidasCentavos += alocacao.valorCentavos;
+    caixinhas.set(alocacao.caixinhaId,item);
   }
+
   return {
     receitasCentavos, despesasCentavos, resultadoCentavos:receitasCentavos-despesasCentavos,
     quantidadeMovimentos:movimentos.length,
