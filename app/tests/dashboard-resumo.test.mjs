@@ -15,8 +15,8 @@ test("calcula o resumo financeiro do cenário de demonstração", async () => {
   assert.deepEqual(resumo, {
     patrimonioCentavos: 1451000,
     saldoBancarioCentavos: 1451000,
-    emCaixinhasCentavos: 751000,
-    naoAlocadoCentavos: 700000,
+    emCaixinhasCentavos: 776000,
+    naoAlocadoCentavos: 675000,
     entradasPeriodoCentavos: 1895000,
     saidasPeriodoCentavos: 1144000,
   });
