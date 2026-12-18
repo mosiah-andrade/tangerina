@@ -7,6 +7,7 @@ test.describe("Navegação por teclado", () => {
 
     const primeiroFoco = page.locator(":focus");
     await expect(primeiroFoco).toBeVisible();
+    const primeiroFocoHtml = await primeiroFoco.evaluate((el) => el.outerHTML);
     await expect(primeiroFoco).not.toHaveAttribute("disabled", "");
 
     await page.keyboard.press("Tab");
@@ -15,6 +16,6 @@ test.describe("Navegação por teclado", () => {
     await expect(segundoFoco).not.toHaveJSProperty("disabled", true);
 
     await page.keyboard.press("Shift+Tab");
-    await expect(page.locator(":focus")).toHaveJSProperty("tagName", await primeiroFoco.evaluate((el) => el.tagName));
+    await expect(page.locator(":focus")).toHaveJSProperty("outerHTML", primeiroFocoHtml);
   });
 });
