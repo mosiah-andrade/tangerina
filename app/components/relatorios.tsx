@@ -127,6 +127,19 @@ export function Relatorios() {
     1,
     ...historico.flatMap(m => [m.receitasCentavos, m.despesasCentavos]),
   );
+  const patrimonio = indicadores?.evolucaoPatrimonio ?? [];
+  const patrimonioMin = Math.min(0, ...patrimonio.map(item => item.patrimonioCentavos));
+  const patrimonioMax = Math.max(1, ...patrimonio.map(item => item.patrimonioCentavos));
+  const patrimonioRange = patrimonioMax - patrimonioMin || 1;
+  const patrimonioPontos = patrimonio.map((item, index) => {
+    const x = patrimonio.length <= 1 ? 500 : 36 + index * (928 / (patrimonio.length - 1));
+    const y = 16 + (1 - (item.patrimonioCentavos - patrimonioMin) / patrimonioRange) * 164;
+    return { ...item, x, y };
+  });
+  const patrimonioLinha = patrimonioPontos.map(item => `${item.x},${item.y}`).join(" ");
+  const patrimonioArea = patrimonioPontos.length
+    ? `36,180 ${patrimonioLinha} ${patrimonioPontos[patrimonioPontos.length - 1].x},180`
+    : "";
 
   return <>
     {dataEmissao && dados && relatorio && <article className="relatorio-documento" aria-label="Documento para exportação em PDF">
@@ -154,7 +167,15 @@ export function Relatorios() {
           <div><small>Entradas / saídas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Receitas ÷ despesas</em></div>
         </div>
         <h3>Evolução do patrimônio</h3>
-        {indicadores.evolucaoPatrimonio.length ? <div className="relatorio-documento__patrimonio">{indicadores.evolucaoPatrimonio.map(item => <div key={item.mes}><span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></div>)}</div> : <p className="relatorio-documento__nota">Ainda não há histórico patrimonial para exibir.</p>}
+        {patrimonioPontos.length ? <div className="relatorio-documento__grafico">
+          <svg viewBox="0 0 1000 210" role="img" aria-label="Gráfico de linha da evolução do patrimônio">
+            {[0, 1, 2, 3].map(n => <line key={n} x1="36" x2="964" y1={16 + n * 54.6} y2={16 + n * 54.6} />)}
+            <polygon points={patrimonioArea} />
+            {patrimonioPontos.length > 1 && <polyline points={patrimonioLinha} />}
+            {patrimonioPontos.map(item => <g key={item.mes}><circle cx={item.x} cy={item.y} r="5" /><text x={item.x} y="202" textAnchor="middle">{mesLegivel(item.mes)}</text></g>)}
+          </svg>
+          <div className="relatorio-documento__grafico-valores">{patrimonioPontos.map(item => <span key={item.mes}><small>{mesLegivel(item.mes)}</small><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></span>)}</div>
+        </div> : <p className="relatorio-documento__nota">Ainda não há histórico patrimonial para exibir.</p>}
       </section>}
       {comparacao && <section className="relatorio-documento__secao">
         <div className="relatorio-documento__titulo"><span>03</span><div><small>COMPARAÇÃO DE PERÍODOS</small><h2>Tendência das despesas</h2></div></div>
