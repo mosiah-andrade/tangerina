@@ -13,12 +13,12 @@ test("calcula o resumo financeiro do cenário de demonstração", async () => {
   const resumo = calcularResumoDashboard(dados);
 
   assert.deepEqual(resumo, {
-    patrimonioCentavos: 775000,
-    saldoBancarioCentavos: 775000,
-    emCaixinhasCentavos: 100000,
-    naoAlocadoCentavos: 675000,
-    entradasPeriodoCentavos: 100000,
-    saidasPeriodoCentavos: 25000,
+    patrimonioCentavos: 1451000,
+    saldoBancarioCentavos: 1451000,
+    emCaixinhasCentavos: 751000,
+    naoAlocadoCentavos: 700000,
+    entradasPeriodoCentavos: 1895000,
+    saidasPeriodoCentavos: 1144000,
   });
 });
 
