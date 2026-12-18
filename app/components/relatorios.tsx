@@ -129,17 +129,22 @@ export function Relatorios() {
     ...historico.flatMap(m => [m.receitasCentavos, m.despesasCentavos]),
   );
   const patrimonio = indicadores?.evolucaoPatrimonio ?? [];
-  const patrimonioMin = Math.min(0, ...patrimonio.map(item => item.patrimonioCentavos));
-  const patrimonioMax = Math.max(1, ...patrimonio.map(item => item.patrimonioCentavos));
+  const patrimonioValores = patrimonio.map(item => item.patrimonioCentavos);
+  const patrimonioMinimo = patrimonioValores.length ? Math.min(...patrimonioValores) : 0;
+  const patrimonioMaximo = patrimonioValores.length ? Math.max(...patrimonioValores) : 1;
+  const patrimonioAmplitude = patrimonioMaximo - patrimonioMinimo;
+  const patrimonioMargem = patrimonioAmplitude > 0 ? Math.max(patrimonioAmplitude * 0.12, 10000) : Math.max(Math.abs(patrimonioMaximo) * 0.08, 10000);
+  const patrimonioMin = patrimonioMinimo - patrimonioMargem;
+  const patrimonioMax = patrimonioMaximo + patrimonioMargem;
   const patrimonioRange = patrimonioMax - patrimonioMin || 1;
   const patrimonioPontos = patrimonio.map((item, index) => {
-    const x = patrimonio.length <= 1 ? 545 : 130 + index * (830 / (patrimonio.length - 1));
-    const y = 24 + (1 - (item.patrimonioCentavos - patrimonioMin) / patrimonioRange) * 156;
+    const x = patrimonio.length <= 1 ? 550 : 130 + index * (830 / (patrimonio.length - 1));
+    const y = 24 + (1 - (item.patrimonioCentavos - patrimonioMin) / patrimonioRange) * 144;
     return { ...item, x, y };
   });
   const patrimonioLinha = patrimonioPontos.map(item => `${item.x},${item.y}`).join(" ");
   const patrimonioArea = patrimonioPontos.length
-    ? `36,180 ${patrimonioLinha} ${patrimonioPontos[patrimonioPontos.length - 1].x},180`
+    ? `130,180 ${patrimonioLinha} ${patrimonioPontos[patrimonioPontos.length - 1].x},180`
     : "";
 
   return <>
