@@ -10,6 +10,10 @@ function objeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
 
+function registrosValidaveis(dados: BackupData, tabela: BackupTableName): Record<string, unknown>[] {
+  return dados[tabela] as Record<string, unknown>[];
+}
+
 function exigirReferencia(existe: (id: unknown) => boolean, id: unknown, origem: string, campo: string) {
   if (id !== undefined && id !== null && id !== "" && !existe(id)) {
     throw new Error(`Referência inválida em ${origem}.${campo}: registro relacionado não encontrado.`);
@@ -58,6 +62,91 @@ export function validarBackup(entrada: unknown, schemaVersionAtual: number): Val
     }
     mapas.set(tabela, chaves);
   }
+
+
+  const exigirTexto = (registro: Record<string, unknown>, campo: string, tabela: string) => {
+    if (typeof registro[campo] !== "string" || !(registro[campo] as string).trim()) {
+      throw new Error(`Campo obrigatório ${campo} inválido em ${tabela}.`);
+    }
+  };
+  const exigirInteiro = (registro: Record<string, unknown>, campo: string, tabela: string) => {
+    if (typeof registro[campo] !== "number" || !Number.isSafeInteger(registro[campo])) {
+      throw new Error(`Campo numérico ${campo} inválido em ${tabela}.`);
+    }
+  };
+  const exigirBooleano = (registro: Record<string, unknown>, campo: string, tabela: string) => {
+    if (typeof registro[campo] !== "boolean") throw new Error(`Campo ${campo} inválido em ${tabela}.`);
+  };
+  const exigirData = (registro: Record<string, unknown>, campo: string, tabela: string) => {
+    const valor = registro[campo];
+    if (typeof valor !== "string" || Number.isNaN(Date.parse(valor))) {
+      throw new Error(`Data ${campo} inválida em ${tabela}.`);
+    }
+  };
+  const exigirEnum = (registro: Record<string, unknown>, campo: string, valores: string[], tabela: string) => {
+    if (typeof registro[campo] !== "string" || !valores.includes(registro[campo] as string)) {
+      throw new Error(`Valor ${campo} inválido em ${tabela}.`);
+    }
+  };
+
+  for (const registro of registrosValidaveis(dados, "contas")) {
+    exigirTexto(registro, "nome", "contas"); exigirEnum(registro, "tipo", ["bancaria", "carteira_fisica"], "contas");
+    exigirInteiro(registro, "saldoInicialCentavos", "contas"); exigirData(registro, "dataSaldoInicial", "contas");
+    exigirBooleano(registro, "ativa", "contas"); exigirData(registro, "createdAt", "contas"); exigirData(registro, "updatedAt", "contas");
+  }
+  for (const registro of registrosValidaveis(dados, "caixinhas")) {
+    exigirTexto(registro, "nome", "caixinhas"); exigirInteiro(registro, "saldoInicialCentavos", "caixinhas");
+    exigirData(registro, "dataSaldoInicial", "caixinhas"); exigirBooleano(registro, "ativa", "caixinhas");
+    exigirData(registro, "createdAt", "caixinhas"); exigirData(registro, "updatedAt", "caixinhas");
+  }
+  for (const registro of registrosValidaveis(dados, "movimentos")) {
+    exigirEnum(registro, "tipo", ["receita", "despesa", "transferencia_contas", "transferencia_caixinhas", "saque_carteira", "ajuste_conciliacao", "retirada_caixinha"], "movimentos");
+    exigirEnum(registro, "status", ["rascunho", "confirmado", "cancelado"], "movimentos");
+    exigirTexto(registro, "descricao", "movimentos"); exigirInteiro(registro, "valorCentavos", "movimentos");
+    exigirData(registro, "dataMovimento", "movimentos"); exigirData(registro, "createdAt", "movimentos");
+    exigirData(registro, "updatedAt", "movimentos");
+  }
+  for (const registro of registrosValidaveis(dados, "efeitosSaldo")) {
+    exigirTexto(registro, "movimentoId", "efeitosSaldo"); exigirTexto(registro, "alvoId", "efeitosSaldo");
+    exigirEnum(registro, "tipoAlvo", ["conta", "caixinha"], "efeitosSaldo");
+    exigirInteiro(registro, "valorCentavosAssinado", "efeitosSaldo");
+    exigirEnum(registro, "estado", ["ativo", "revertido"], "efeitosSaldo"); exigirData(registro, "createdAt", "efeitosSaldo");
+  }
+  for (const registro of registrosValidaveis(dados, "alocacoes")) {
+    exigirTexto(registro, "movimentoId", "alocacoes"); exigirTexto(registro, "caixinhaId", "alocacoes");
+    exigirEnum(registro, "tipo", ["credito_receita", "debito_despesa", "transferencia_entrada", "transferencia_saida", "retirada_manual", "ajuste"], "alocacoes");
+    exigirInteiro(registro, "valorCentavos", "alocacoes"); exigirData(registro, "createdAt", "alocacoes");
+  }
+  for (const registro of registrosValidaveis(dados, "regrasDistribuicao")) {
+    exigirTexto(registro, "nome", "regrasDistribuicao"); exigirTexto(registro, "caixinhaId", "regrasDistribuicao");
+    exigirInteiro(registro, "ordem", "regrasDistribuicao"); exigirBooleano(registro, "ativa", "regrasDistribuicao");
+    exigirEnum(registro, "tipoCalculo", ["valor_fixo", "percentual_receita_bruta", "percentual_saldo_restante"], "regrasDistribuicao");
+    exigirData(registro, "createdAt", "regrasDistribuicao"); exigirData(registro, "updatedAt", "regrasDistribuicao");
+    if (registro.tipoCalculo === "valor_fixo") exigirInteiro(registro, "valorFixoCentavos", "regrasDistribuicao");
+    else exigirInteiro(registro, "percentual", "regrasDistribuicao");
+  }
+  for (const registro of registrosValidaveis(dados, "contasPagar")) {
+    exigirTexto(registro, "descricao", "contasPagar"); exigirTexto(registro, "categoria", "contasPagar");
+    exigirInteiro(registro, "valorCentavos", "contasPagar"); exigirData(registro, "dataVencimento", "contasPagar");
+    exigirEnum(registro, "status", ["pendente", "paga", "cancelada"], "contasPagar");
+    exigirData(registro, "createdAt", "contasPagar"); exigirData(registro, "updatedAt", "contasPagar");
+  }
+  for (const registro of registrosValidaveis(dados, "metas")) {
+    exigirTexto(registro, "nome", "metas"); exigirInteiro(registro, "valorAlvoCentavos", "metas");
+    exigirEnum(registro, "modoProgresso", ["saldo_atual", "aportes_acumulados"], "metas");
+    exigirTexto(registro, "caixinhaId", "metas"); exigirBooleano(registro, "ativa", "metas");
+    exigirData(registro, "createdAt", "metas"); exigirData(registro, "updatedAt", "metas");
+  }
+  for (const registro of registrosValidaveis(dados, "aportesMeta")) {
+    exigirTexto(registro, "metaId", "aportesMeta"); exigirInteiro(registro, "valorCentavos", "aportesMeta");
+    exigirData(registro, "data", "aportesMeta");
+  }
+  for (const registro of registrosValidaveis(dados, "auditorias")) {
+    exigirTexto(registro, "entidadeTipo", "auditorias"); exigirTexto(registro, "entidadeId", "auditorias");
+    exigirEnum(registro, "acao", ["criado", "editado", "cancelado", "restaurado", "conciliado"], "auditorias");
+    exigirData(registro, "createdAt", "auditorias");
+  }
+  for (const registro of registrosValidaveis(dados, "metadados")) exigirTexto(registro, "chave", "metadados");
 
   const ids = (tabela: BackupTableName) => mapas.get(tabela)!;
   const registros = (tabela: BackupTableName) => dados[tabela] as Record<string, unknown>[];
