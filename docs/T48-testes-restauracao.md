@@ -18,18 +18,24 @@ O teste de integração em `app/tests/backup-restauracao-roundtrip.test.mjs`:
 
 ## Critérios de aceite
 
-- [ ] A exportação e a restauração de ponta a ponta preservam todas as 11 tabelas.
-- [ ] As contagens de registros antes e depois são idênticas em cada tabela.
-- [ ] O conteúdo e os vínculos dos registros permanecem idênticos.
-- [ ] O saldo calculado da conta permanece igual após a restauração.
-- [ ] O saldo/evolução da caixinha permanece igual, sem dupla contagem.
-- [ ] Metas, aportes, auditorias e metadados são recuperados.
-- [ ] Os testes automatizados, typecheck, lint e build são aprovados.
-- [ ] A recuperação manual com um backup real é conferida pelo usuário.
+- [x] A exportação e a restauração de ponta a ponta preservam todas as 11 tabelas.
+- [x] As contagens de registros antes e depois são idênticas em cada tabela.
+- [x] O conteúdo e os vínculos dos registros permanecem idênticos.
+- [x] O saldo calculado da conta permanece igual após a restauração.
+- [x] O saldo/evolução da caixinha permanece igual, sem dupla contagem.
+- [x] Metas, aportes, auditorias e metadados são recuperados.
+- [x] Os testes automatizados, typecheck, lint e build são aprovados.
+- [x] A recuperação manual com um backup real é conferida pelo usuário.
 
 ## Status
 
-Em desenvolvimento. A validação automatizada e manual será registrada após execução no Codespaces e conferência de um backup real.
+Concluída e validada em 18/12/2026.
+
+- `npm test`: 211 testes aprovados, 0 falhas.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: 0 erros e 1 warning conhecido em `components/relatorios.tsx:159` (`@next/next/no-img-element`).
+- `npm run build`: aprovado.
+- Validação manual: restauração com backup real concluída com sucesso pelo usuário; fluxo de seleção, prévia, confirmação e conferência após recarga verificados.
 
 ## Limites
 
