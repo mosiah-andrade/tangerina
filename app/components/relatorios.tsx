@@ -238,6 +238,7 @@ export function Relatorios() {
           <button type="button" className={abaAtiva === "historico" ? "ativo" : ""} aria-current={abaAtiva === "historico" ? "page" : undefined} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
         </nav>
         <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "visao-geral"}>
+        <div className="relatorios-analises">
         <section className="relatorios-resumo relatorios-bento__resumo" aria-label="Resumo financeiro do período">
           <article className="relatorio-total relatorio-total--entrada">
             <span><FiTrendingUp /> Entradas</span>
@@ -294,7 +295,9 @@ export function Relatorios() {
           </div>
         </section>
         </div>
+        </div>
         <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
+        <div className="relatorios-analises">
         {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-bento__comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
             <div><span>COMPARAÇÃO DE PERÍODOS</span><h2>Como estão suas despesas?</h2></div>
@@ -362,7 +365,9 @@ export function Relatorios() {
         </section>
 
         </div>
+        </div>
         <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "historico"}>
+        <div className="relatorios-analises">
         <section className="relatorio-secao relatorios-bento__historico">
           <div className="relatorio-secao__titulo">
             <div><span>ÚLTIMOS SEIS MESES</span><h2>Histórico mensal</h2></div>
@@ -401,6 +406,7 @@ export function Relatorios() {
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
+        </div>
         </div>
       </>}
     </main>
