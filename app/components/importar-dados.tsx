@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import { FiAlertTriangle, FiCheckCircle, FiFileUp, FiX } from "react-icons/fi";
+import { FiAlertTriangle, FiCheckCircle, FiFile, FiX } from "react-icons/fi";
 import { BACKUP_TABLES, type BackupTableName } from "@/lib/persistence/backup/exportar";
 import { validarBackup, restaurarBackup, type ValidacaoBackup } from "@/lib/persistence/backup/importar";
 
@@ -99,7 +99,7 @@ export function ImportarDados() {
   return (
     <section className="backup-import" aria-labelledby="backup-import-title">
       <div className="backup-import__header">
-        <span className="backup-import__icon" aria-hidden="true"><FiFileUp size={20} /></span>
+        <span className="backup-import__icon" aria-hidden="true"><FiFile size={20} /></span>
         <div>
           <strong id="backup-import-title">Restaurar backup</strong>
           <p>Selecione um arquivo JSON exportado pelo Tangerina (até 50 MB) para conferir os dados antes da restauração.</p>
@@ -112,7 +112,7 @@ export function ImportarDados() {
       </div>
 
       <label className="button-secondary backup-import__file">
-        <FiFileUp size={17} aria-hidden="true" />
+        <FiFile size={17} aria-hidden="true" />
         Selecionar arquivo JSON
         <input type="file" accept=".json,application/json" onChange={(evento) => void selecionarArquivo(evento)} disabled={importando} />
       </label>
