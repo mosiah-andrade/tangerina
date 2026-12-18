@@ -331,3 +331,32 @@
 .caixinhas-retirar-button{flex:0 0 auto;white-space:nowrap}
 .caixinhas-modal .caixinhas-note strong{color:var(--color-emerald)}
 @media(max-width:420px){.caixinhas-retirar-button{font-size:11px;padding-inline:10px}}
+
+
+/* T43 — evolução histórica da caixinha */
+.caixinha-evolucao{margin:var(--space-8) 0;padding:clamp(16px,3vw,26px);border:1px solid rgba(11,60,42,.12);border-radius:var(--radius-xl);background:#fff}
+.caixinha-evolucao .caixinhas-section-heading{margin-bottom:var(--space-5)}
+.caixinha-evolucao .caixinhas-section-heading>div{display:grid;gap:8px}
+.caixinha-evolucao .caixinhas-section-heading h2{font-size:clamp(1.7rem,4vw,2.2rem)}
+.caixinha-evolucao__filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:var(--space-5)}
+.caixinha-evolucao__filtros label{display:grid;gap:6px;color:var(--color-muted);font-size:12px;font-weight:700}
+.caixinha-evolucao__filtros input{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(11,60,42,.18);border-radius:10px;background:var(--color-silk);color:var(--color-charcoal);font:inherit}
+.caixinha-evolucao__resumo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.caixinha-evolucao__resumo article,.caixinha-evolucao__comparacao>div{display:grid;gap:7px;min-width:0;padding:14px;border:1px solid rgba(11,60,42,.1);border-radius:13px;background:var(--color-silk)}
+.caixinha-evolucao__resumo span,.caixinha-evolucao__comparacao span,.caixinha-evolucao__meta span{color:var(--color-muted);font-size:11px;line-height:1.4}
+.caixinha-evolucao__resumo strong,.caixinha-evolucao__comparacao strong,.caixinha-evolucao__meta strong{color:var(--color-emerald);font-size:clamp(15px,2.5vw,19px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.caixinha-evolucao .positivo{color:var(--color-success)}
+.caixinha-evolucao .negativo{color:#a0444d}
+.caixinha-evolucao__comparacao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.caixinha-evolucao__comparacao small,.caixinha-evolucao__meta small{color:var(--color-muted);font-size:10px;line-height:1.5}
+.caixinha-evolucao__meta{display:grid;gap:12px;margin-top:14px;padding:16px;border:1px solid rgba(197,155,39,.22);border-radius:14px;background:var(--color-cream)}
+.caixinha-evolucao__meta>div:first-child{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.caixinha-evolucao__meses{display:grid;gap:12px;margin-top:24px}
+.caixinha-evolucao__meses h3{margin:0;color:var(--color-emerald);font-family:var(--font-brand);font-size:1.5rem}
+.caixinha-evolucao__meses article{display:grid;gap:9px;padding:15px;border:1px solid rgba(11,60,42,.1);border-radius:14px}
+.caixinha-evolucao__meses article header,.caixinha-evolucao__meses article>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.caixinha-evolucao__meses article header{padding-bottom:8px;border-bottom:1px solid rgba(11,60,42,.1);color:var(--color-emerald)}
+.caixinha-evolucao__meses article>div span{color:var(--color-muted);font-size:12px}
+.caixinha-evolucao__meses article>div strong,.caixinha-evolucao__meses article header b{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:620px){.caixinha-evolucao__comparacao{grid-template-columns:1fr}.caixinha-evolucao__comparacao>div{grid-template-columns:1fr auto;align-items:center}.caixinha-evolucao__comparacao small{grid-column:1/-1}.caixinha-evolucao__meta>div:first-child{display:grid}.caixinha-evolucao__meses article{padding:12px}}
+@media(max-width:360px){.caixinha-evolucao__filtros,.caixinha-evolucao__resumo{grid-template-columns:1fr}}

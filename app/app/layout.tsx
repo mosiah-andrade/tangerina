@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AppStartup } from "@/components/app-startup";
 import "./globals.css";
 import "./styles/relatorios.css";
+import "./styles/caixinhas.css";
 
 export const metadata: Metadata = {
   title: "Tangerina Financeiro",

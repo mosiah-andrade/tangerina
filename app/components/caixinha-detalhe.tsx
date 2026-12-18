@@ -17,6 +17,7 @@ import { criarMeta } from "@/lib/persistence/metas/criar";
 import { editarMeta } from "@/lib/persistence/metas/editar";
 import { arquivarMeta } from "@/lib/persistence/metas/arquivar";
 import { obterProgressoMeta, type ProgressoMeta } from "@/lib/persistence/metas/progresso";
+import { CaixinhaEvolucao } from "@/components/caixinha-evolucao";
 
 type FormState={id?:string;nome:string;tipoCalculo:TipoCalculoDistribuicao;valor:string};
 const vazio:FormState={nome:"",tipoCalculo:"percentual_receita_bruta",valor:""};
@@ -129,6 +130,7 @@ export function CaixinhaDetalhe(){
   <header className="app-header"><Link href="/caixinhas" aria-label="Voltar para caixinhas"><FiArrowLeft/></Link></header>
   <section className="dashboard-greeting caixinhas-intro"><p>CAIXINHA</p><h1>{item.caixinha.nome}</h1><span>{item.caixinha.descricao??"Organize suas regras e acompanhe este valor."}</span></section>
   <section className="balance-card caixinhas-total"><div className="balance-topline"><p className="balance-label">Saldo atual</p></div><strong className="balance-value">{formatMoneyFromCents(item.saldoAtualCentavos)}</strong></section>
+  <CaixinhaEvolucao caixinhaId={id} />
   <section className="caixinha-meta-summary" aria-labelledby="caixinha-meta-title">
    <div className="caixinhas-section-heading"><h2 id="caixinha-meta-title">Meta da caixinha</h2><button className="button-secondary" type="button" onClick={abrirConfiguracaoMeta}>{meta?"Configurar meta":"Definir meta"}</button></div>
    {meta&&progressoMeta?<><div className="caixinha-meta-summary__top"><strong>{meta.nome}</strong><span>{formatMoneyFromCents(progressoMeta.valorAtualCentavos)} de {formatMoneyFromCents(meta.valorAlvoCentavos)}</span></div><div className="meta-progress" role="progressbar" aria-label={"Progresso da meta "+meta.nome} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100,progressoMeta.percentualConcluido))}><span style={{width:Math.min(100,Math.max(0,progressoMeta.percentualConcluido))+"%"}}/></div><div className="caixinha-meta-summary__foot"><strong>{progressoMeta.percentualConcluido.toLocaleString("pt-BR",{maximumFractionDigits:1})}% concluído</strong><span>{progressoMeta.concluida?"Objetivo alcançado":meta.dataAlvo?"Prazo: "+new Date(meta.dataAlvo+"T12:00:00").toLocaleDateString("pt-BR"):"Sem prazo definido"}</span></div><p className="caixinhas-note">Progresso calculado por {meta.modoProgresso==="saldo_atual"?"saldo atual da caixinha":"aportes acumulados"}.</p><button className="caixinha-meta-summary__remove" type="button" onClick={()=>void removerMeta()}>Remover meta</button></>:<p className="caixinha-historico__empty">Esta caixinha ainda não possui uma meta. Defina um objetivo para acompanhar o progresso aqui.</p>}
