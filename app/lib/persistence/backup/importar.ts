@@ -222,7 +222,7 @@ export async function restaurarBackup(validacao: ValidacaoBackup): Promise<void>
   ] as const;
   await db.transaction("rw", [...tabelas], async () => {
     for (const tabela of tabelas) await tabela.clear();
-    for (const [indice, nome] of BACKUP_TABLES.entries()) {
+    for (const nome of BACKUP_TABLES) {
       const linhas = backupValidado.backup.data[nome] as Record<string, unknown>[];
       if (linhas.length) await db.table(nome).bulkAdd(linhas);
     }
