@@ -34,7 +34,7 @@ export interface EvolucaoCaixinha {
 }
 
 function validarData(data: string, campo: string): void {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(data)) throw new Error(`A data ${campo} deve estar no formato AAAA-MM-DD.`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) throw new Error(`A data ${campo} é inválida.`);
   const parsed = new Date(`${data}T00:00:00.000Z`);
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== data) throw new Error(`A data ${campo} é inválida.`);
 }
@@ -87,26 +87,33 @@ export function calcularEvolucaoCaixinha(
     .reduce((total, evento) => total + evento.variacao, caixinha.saldoInicialCentavos);
   const meses = mesesEntre(inicio, fim);
   let saldo = saldoAteInicio;
-  const porMes = new Map<string, EvolucaoMensalCaixinha>();
-  for (const mes of meses) porMes.set(mes, {
-    mes, saldoInicialCentavos: saldo, entradasCentavos: 0, saidasCentavos: 0,
-    transferenciasEntradasCentavos: 0, transferenciasSaidasCentavos: 0,
-    ajustesCentavos: 0, saldoFinalCentavos: saldo,
-  });
-
+  const eventosPorMes = new Map<string, typeof eventos>();
+  for (const mes of meses) eventosPorMes.set(mes, []);
   for (const evento of eventos) {
     const data = evento.movimento.dataMovimento;
     if (data < inicio || data > fim) continue;
-    const resumo = porMes.get(chaveMes(data));
-    if (!resumo) continue;
-    const tipo = evento.alocacao.tipo;
-    if (tipo === "transferencia_entrada") resumo.transferenciasEntradasCentavos += evento.alocacao.valorCentavos;
-    else if (tipo === "transferencia_saida") resumo.transferenciasSaidasCentavos += evento.alocacao.valorCentavos;
-    else if (tipo === "ajuste") resumo.ajustesCentavos += evento.alocacao.valorCentavos;
-    else if (evento.variacao > 0) resumo.entradasCentavos += evento.variacao;
-    else resumo.saidasCentavos += Math.abs(evento.variacao);
-    saldo += evento.variacao;
+    const grupo = eventosPorMes.get(chaveMes(data));
+    if (grupo) grupo.push(evento);
+  }
+
+  const listaMeses: EvolucaoMensalCaixinha[] = [];
+  for (const mes of meses) {
+    const resumo: EvolucaoMensalCaixinha = {
+      mes, saldoInicialCentavos: saldo, entradasCentavos: 0, saidasCentavos: 0,
+      transferenciasEntradasCentavos: 0, transferenciasSaidasCentavos: 0,
+      ajustesCentavos: 0, saldoFinalCentavos: saldo,
+    };
+    for (const evento of eventosPorMes.get(mes) ?? []) {
+      const tipo = evento.alocacao.tipo;
+      if (tipo === "transferencia_entrada") resumo.transferenciasEntradasCentavos += evento.alocacao.valorCentavos;
+      else if (tipo === "transferencia_saida") resumo.transferenciasSaidasCentavos += evento.alocacao.valorCentavos;
+      else if (tipo === "ajuste") resumo.ajustesCentavos += evento.alocacao.valorCentavos;
+      else if (evento.variacao > 0) resumo.entradasCentavos += evento.variacao;
+      else resumo.saidasCentavos += Math.abs(evento.variacao);
+      saldo += evento.variacao;
+    }
     resumo.saldoFinalCentavos = saldo;
+    listaMeses.push(resumo);
   }
 
   const listaMeses = [...porMes.values()];
