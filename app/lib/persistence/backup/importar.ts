@@ -202,11 +202,12 @@ export async function restaurarBackup(validacao: ValidacaoBackup): Promise<void>
   const { getDatabase } = await import("../database.ts");
   const db = getDatabase();
   if (!db.isOpen()) await db.open();
+  const backupValidado = validarBackup(validacao.backup, db.verno);
   const tabelas = BACKUP_TABLES.map((nome) => db.table(nome));
   await db.transaction("rw", ...tabelas, async () => {
     for (const tabela of tabelas) await tabela.clear();
     for (const nome of BACKUP_TABLES) {
-      const linhas = validacao.backup.data[nome] as Record<string, unknown>[];
+      const linhas = backupValidado.backup.data[nome] as Record<string, unknown>[];
       if (linhas.length) await db.table(nome).bulkAdd(linhas as never[]);
     }
   });
