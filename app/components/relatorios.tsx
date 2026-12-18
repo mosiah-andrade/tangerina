@@ -19,7 +19,7 @@ import {
 } from "@/lib/persistence/relatorios/calcular";
 
 type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[]; contas: Conta[]; efeitosSaldo: EfeitoSaldo[] };
-type Periodo = "mes-atual" | "mes-anterior" | "personalizado";
+type Periodo = "ultimos-seis-meses" | "mes-atual" | "mes-anterior" | "personalizado";
 
 function iso(data: Date) {
   return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
@@ -60,15 +60,16 @@ export function Relatorios() {
       timeStyle: "short",
     }).format(new Date()));
   }
-  const [periodo, setPeriodo] = useState<Periodo>("mes-atual");
+  const [periodo, setPeriodo] = useState<Periodo>("ultimos-seis-meses");
   const hoje = new Date();
   const [inicioCustom, setInicioCustom] = useState(iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
   const [fimCustom, setFimCustom] = useState(iso(hoje));
+  const inicioSeisMeses = iso(new Date(hoje.getFullYear(), hoje.getMonth() - 5, 1));
   const inicioAtual = iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1));
   const fimAtual = iso(hoje);
   const inicioAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1));
   const fimAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth(), 0));
-  const inicio = periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : inicioCustom;
+  const inicio = periodo === "ultimos-seis-meses" ? inicioSeisMeses : periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : inicioCustom;
   const fim = periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : fimCustom;
 
   useEffect(() => {
@@ -130,7 +131,7 @@ export function Relatorios() {
   return <>
     {dataEmissao && dados && relatorio && <article className="relatorio-documento" aria-label="Documento para exportação em PDF">
       <header className="relatorio-documento__cabecalho">
-        <div className="relatorio-documento__marca"><span className="relatorio-documento__simbolo">t</span><span>TANGERINA <small>FINANCEIRO</small></span></div>
+        <div className="relatorio-documento__marca"><img src="/favicon.svg" alt="Tangerina" /><span>Tangerina <small>FINANCEIRO</small></span></div>
         <span className="relatorio-documento__tipo">RELATÓRIO FINANCEIRO</span>
         <h1>Análise financeira</h1>
         <p>Visão consolidada das movimentações e da saúde financeira.</p>
@@ -194,6 +195,7 @@ export function Relatorios() {
       <section className="relatorios-periodo" aria-label="Período dos relatórios">
         <div className="relatorios-periodo__heading"><FiCalendar size={17} /><strong>Período analisado</strong></div>
         <select aria-label="Selecionar período" value={periodo} onChange={e => setPeriodo(e.target.value as Periodo)}>
+          <option value="ultimos-seis-meses">Últimos seis meses</option>
           <option value="mes-atual">Mês atual</option>
           <option value="mes-anterior">Mês anterior</option>
           <option value="personalizado">Personalizado</option>
