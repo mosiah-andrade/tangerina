@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   FiChevronRight,
   FiCreditCard,
-  FiDatabase,
   FiSettings,
   FiActivity,
   FiCalendar,
@@ -11,6 +10,7 @@ import {
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { DemoDataControls } from "@/components/demo-data-controls";
+import { ExportarDados } from "@/components/exportar-dados";
 
 const opcoes = [
   {
@@ -40,13 +40,6 @@ const opcoes = [
     description: "Acompanhe vencimentos e compromissos financeiros.",
     Icon: FiCalendar,
     disponivel: true,
-  },
-  {
-    href: "#",
-    label: "Backup",
-    description: "Proteja e restaure seus dados financeiros.",
-    Icon: FiDatabase,
-    disponivel: false,
   },
   {
     href: "#",
@@ -113,6 +106,8 @@ export function MaisOpcoes() {
             );
           })}
         </section>
+
+        <ExportarDados />
 
         <section className="mais-demo-section">
           <DemoDataControls />
