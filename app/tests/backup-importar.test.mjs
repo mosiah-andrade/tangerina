@@ -73,16 +73,21 @@ test("restaura todas as tabelas no IndexedDB local", async () => {
 test("rollback preserva os dados atuais se uma gravação falhar durante a restauração", async () => {
   await import("fake-indexeddb/auto");
   globalThis.window = { indexedDB: globalThis.indexedDB };
-  const { TangerinaDatabase } = await import("../lib/persistence/database.ts");
-  const db = new TangerinaDatabase();
+  const { getDatabase } = await import("../lib/persistence/database.ts");
+  const db = getDatabase();
   await db.open();
   await db.contas.add({ id: "preservar" });
 
   const { restaurarBackup, validarBackup } = await import("../lib/persistence/backup/importar.ts");
   const validacao = validarBackup(backupValido(), 5);
-  validacao.backup.data.contas = [{ id: "duplicado" }, { id: "duplicado" }];
-  await assert.rejects(() => restaurarBackup(validacao));
+  const tabelaCaixinhas = db.caixinhas;
+  const bulkAddOriginal = tabelaCaixinhas.bulkAdd.bind(tabelaCaixinhas);
+  tabelaCaixinhas.bulkAdd = async () => { throw new Error("Falha simulada de gravação"); };
+
+  await assert.rejects(() => restaurarBackup(validacao), /Falha simulada/);
+  tabelaCaixinhas.bulkAdd = bulkAddOriginal;
   assert.deepEqual((await db.contas.toArray()).map((item) => item.id), ["preservar"]);
+  assert.equal(await db.caixinhas.count(), 0);
 
   db.close();
   await db.delete();
