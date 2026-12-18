@@ -53,7 +53,9 @@ test("reconstrói saldo inicial do período e fluxos sem misturar transferência
   assert.equal(resultado.transferenciasSaidasPeriodoCentavos, 200);
   assert.equal(resultado.variacaoPeriodoCentavos, 2_100);
   assert.equal(resultado.meses.length, 2);
+  assert.equal(resultado.meses[0].saldoInicialCentavos, 12_000);
   assert.equal(resultado.meses[0].saldoFinalCentavos, 14_500);
+  assert.equal(resultado.meses[1].saldoInicialCentavos, 14_500);
   assert.equal(resultado.meses[1].saldoFinalCentavos, 14_100);
 });
 
