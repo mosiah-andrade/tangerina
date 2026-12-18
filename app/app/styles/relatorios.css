@@ -347,3 +347,51 @@
 @media (max-width: 520px) {
   .relatorios-page .saude-financeira__grid { grid-template-columns: 1fr; }
 }
+
+/* T45 — ação de exportação e documento PDF independente da tela. */
+.relatorios-page .relatorios-exportar{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin-top:18px;padding:0 20px;border:1px solid #0b3c2a;border-radius:999px;background:#0b3c2a;color:#fff;font:600 13px/1.2 inherit;letter-spacing:.01em;cursor:pointer;transition:background .18s ease,transform .18s ease}
+.relatorios-page .relatorios-exportar:hover:not(:disabled){background:#1b523e;transform:translateY(-1px)}
+.relatorios-page .relatorios-exportar:focus-visible{outline:3px solid #e5c05b;outline-offset:3px}
+.relatorios-page .relatorios-exportar:disabled{opacity:.48;cursor:not-allowed}
+.relatorio-documento{display:none}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  html,body{background:#fff!important;color:#18251f!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body *{visibility:hidden!important}
+  .relatorio-documento,.relatorio-documento *{visibility:visible!important}
+  .relatorio-documento{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;color:#24352d;background:#fff;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.45}
+  .app-shell,.bottom-nav{display:none!important}
+  .relatorio-documento__cabecalho{padding:0 0 22px;border-bottom:3px solid #0b3c2a;margin-bottom:22px}
+  .relatorio-documento__marca{display:flex;align-items:center;gap:9px;color:#0b3c2a;font-size:15pt;font-weight:800;letter-spacing:.08em}
+  .relatorio-documento__marca small{display:block;font-size:6pt;letter-spacing:.2em;color:#9a7621}
+  .relatorio-documento__simbolo{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#0b3c2a;color:#fff;font-family:Georgia,serif;font-size:22pt;font-weight:400}
+  .relatorio-documento__tipo{display:block;margin-top:25px;color:#9a7621;font-size:7pt;font-weight:700;letter-spacing:.16em}
+  .relatorio-documento__cabecalho h1{margin:5px 0;color:#0b3c2a;font-family:Georgia,serif;font-size:29pt;font-weight:500}
+  .relatorio-documento__cabecalho>p{margin:0;color:#64736b;font-size:10pt}
+  .relatorio-documento__periodo{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px;padding:13px 15px;border-radius:8px;background:#f2f5f1}
+  .relatorio-documento__periodo div,.relatorio-documento__metricas>div{display:grid;gap:4px}
+  .relatorio-documento__periodo small,.relatorio-documento__metricas small{color:#66766d;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .relatorio-documento__periodo strong{color:#203b2d;font-size:10pt}
+  .relatorio-documento__secao{margin:0 0 21px;break-inside:avoid}
+  .relatorio-documento__titulo{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .relatorio-documento__titulo>span{display:grid;place-items:center;width:27px;height:27px;border:1px solid #d9e2da;border-radius:50%;color:#9a7621;font-size:8pt;font-weight:700}
+  .relatorio-documento__titulo small{color:#9a7621;font-size:6.5pt;font-weight:700;letter-spacing:.13em}
+  .relatorio-documento__titulo h2{margin:1px 0 0;color:#0b3c2a;font-family:Georgia,serif;font-size:17pt;font-weight:500}
+  .relatorio-documento__metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .relatorio-documento__metricas>div{padding:12px;border:1px solid #e1e8e1;border-radius:8px;background:#fbfcfa}
+  .relatorio-documento__metricas strong{color:#203b2d;font-size:15pt;overflow-wrap:anywhere}
+  .relatorio-documento__metricas strong.positivo{color:#176342}
+  .relatorio-documento__metricas strong.negativo{color:#a23e32}
+  .relatorio-documento__metricas em{color:#758178;font-size:7pt;font-style:normal}
+  .relatorio-documento__nota{margin:9px 0 0;color:#718078;font-size:8pt}
+  .relatorio-documento__secao h3{margin:15px 0 8px;color:#0b3c2a;font-size:10pt}
+  .relatorio-documento__patrimonio{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .relatorio-documento__patrimonio div{display:grid;gap:3px;padding:8px 5px;border-bottom:2px solid #d7e5da;text-align:center}
+  .relatorio-documento__patrimonio span{color:#718078;font-size:7pt;text-transform:capitalize}
+  .relatorio-documento__patrimonio strong{color:#176342;font-size:8pt}
+  .relatorio-documento table{width:100%;border-collapse:collapse;font-size:8pt}
+  .relatorio-documento th{padding:8px 7px;background:#edf3ed;color:#294d39;text-align:left;font-size:7pt;text-transform:uppercase;letter-spacing:.04em}
+  .relatorio-documento td{padding:8px 7px;border-bottom:1px solid #e6ebe6;vertical-align:top}
+  .relatorio-documento tr{break-inside:avoid}
+  .relatorio-documento__rodape{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:10px;border-top:1px solid #dfe6df;color:#78847c;font-size:7pt}
+}
