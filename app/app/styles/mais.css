@@ -168,3 +168,74 @@
 .editar-conta-submit {
   width: 100%;
 }
+
+
+/* T46 — exportação local do backup */
+.backup-export {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface, rgba(255,255,255,.72));
+  box-shadow: var(--shadow-card);
+}
+
+.backup-export__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.backup-export__header > div { display: grid; gap: .25rem; }
+.backup-export__header strong { color: var(--emerald); font-size: var(--text-sm); }
+.backup-export__header p,
+.backup-export__notice p {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.backup-export__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  border-radius: var(--radius-lg);
+  background: var(--mint);
+  color: var(--emerald);
+}
+
+.backup-export__notice {
+  display: grid;
+  gap: .3rem;
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--cream) 70%, white);
+}
+
+.backup-export__notice strong {
+  color: var(--charcoal);
+  font-size: var(--text-xs);
+}
+
+.backup-export__button { justify-self: start; }
+.backup-export__error,
+.backup-export__success {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  font-size: var(--text-xs);
+}
+.backup-export__error { color: #a0444d; }
+.backup-export__success { color: var(--emerald); }
+
+@media (max-width: 560px) {
+  .backup-export { padding: var(--space-4); }
+  .backup-export__button { width: 100%; justify-content: center; }
+}
