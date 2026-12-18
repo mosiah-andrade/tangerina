@@ -19,7 +19,7 @@ import {
 } from "@/lib/persistence/relatorios/calcular";
 
 type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[]; contas: Conta[]; efeitosSaldo: EfeitoSaldo[] };
-type Periodo = "mes-atual" | "mes-anterior" | "personalizado";
+type Periodo = "ultimos-seis-meses" | "mes-atual" | "mes-anterior" | "personalizado";
 
 function iso(data: Date) {
   return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
@@ -59,7 +59,7 @@ function caminhoSuave(pontos: { x: number; y: number }[]) {
 
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
-  const [periodo, setPeriodo] = useState<Periodo>("mes-atual");
+  const [periodo, setPeriodo] = useState<Periodo>("ultimos-seis-meses");
   const hoje = new Date();
   const [inicioCustom, setInicioCustom] = useState(iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
   const [fimCustom, setFimCustom] = useState(iso(hoje));
@@ -67,8 +67,9 @@ export function Relatorios() {
   const fimAtual = iso(hoje);
   const inicioAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1));
   const fimAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth(), 0));
-  const inicio = periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : inicioCustom;
-  const fim = periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : fimCustom;
+  const inicioSeisMeses = iso(new Date(hoje.getFullYear(), hoje.getMonth() - 5, 1));
+  const inicio = periodo === "ultimos-seis-meses" ? inicioSeisMeses : periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : inicioCustom;
+  const fim = periodo === "ultimos-seis-meses" || periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : fimCustom;
 
   useEffect(() => {
     let ativo = true;
@@ -138,6 +139,7 @@ export function Relatorios() {
       <section className="relatorios-periodo" aria-label="Período dos relatórios">
         <div className="relatorios-periodo__heading"><FiCalendar size={17} /><strong>Período analisado</strong></div>
         <select aria-label="Selecionar período" value={periodo} onChange={e => setPeriodo(e.target.value as Periodo)}>
+          <option value="ultimos-seis-meses">Últimos 6 meses</option>
           <option value="mes-atual">Mês atual</option>
           <option value="mes-anterior">Mês anterior</option>
           <option value="personalizado">Personalizado</option>
@@ -167,7 +169,7 @@ export function Relatorios() {
           </article>
         </section>
 
-        {indicadores && <section className="relatorio-secao saude-financeira" aria-label="Indicadores de saúde financeira">
+        {indicadores && <section className="relatorio-secao saude-financeira relatorios-saude" aria-label="Indicadores de saúde financeira">
           <div className="relatorio-secao__titulo">
             <div><span>SAÚDE FINANCEIRA</span><h2>Como está seu equilíbrio financeiro?</h2></div>
             <FiTrendingUp size={20} />
@@ -247,7 +249,8 @@ export function Relatorios() {
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>}
 
-        {comparacao && <section className="relatorio-secao relatorio-tendencia" aria-label="Comparação de despesas">
+        <div className="relatorios-detalhes-grid">
+        {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
             <div><span>COMPARAÇÃO DE PERÍODOS</span><h2>Como estão suas despesas?</h2></div>
             <FiBarChart2 size={20} />
@@ -264,7 +267,7 @@ export function Relatorios() {
           <small className="relatorio-nota">Comparação com {dataLegivel(comparacao.periodoAnterior.inicio)} a {dataLegivel(comparacao.periodoAnterior.fim)}. Aumento representa maior saída; redução representa menor saída.</small>
         </section>}
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-categorias">
           <div className="relatorio-secao__titulo">
             <div><span>DETALHAMENTO</span><h2>Despesas por categoria</h2></div>
             <FiBarChart2 size={20} />
@@ -278,7 +281,7 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
-        {comparacao && <section className="relatorio-secao">
+        {comparacao && <section className="relatorio-secao relatorios-categorias-comparacao">
           <div className="relatorio-secao__titulo">
             <div><span>EVOLUÇÃO POR CATEGORIA</span><h2>O que mudou?</h2></div>
             <FiTrendingUp size={20} />
@@ -299,7 +302,7 @@ export function Relatorios() {
           <small className="relatorio-nota">Categorias sem despesas no período anterior não recebem percentual para evitar uma comparação enganosa.</small>
         </section>}
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-destaques">
           <div className="relatorio-secao__titulo">
             <div><span>MAIORES VALORES</span><h2>Despesas de destaque</h2></div>
             <FiTrendingDown size={20} />
@@ -313,7 +316,7 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-historico">
           <div className="relatorio-secao__titulo">
             <div><span>ÚLTIMOS SEIS MESES</span><h2>Histórico mensal</h2></div>
             <FiBarChart2 size={20} />
@@ -337,7 +340,7 @@ export function Relatorios() {
           </> : <p className="relatorio-vazio">Ainda não há histórico para exibir.</p>}
         </section>
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-alocacoes">
           <div className="relatorio-secao__titulo">
             <div><span>ALOCAÇÕES</span><h2>Movimentações por caixinha</h2></div>
             <FiBarChart2 size={20} />
@@ -351,6 +354,7 @@ export function Relatorios() {
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
+        </div>
       </>}
     </main>
     <BottomNavigation active="/mais" />
