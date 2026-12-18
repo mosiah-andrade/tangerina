@@ -115,8 +115,6 @@ export function calcularEvolucaoCaixinha(
     resumo.saldoFinalCentavos = saldo;
     listaMeses.push(resumo);
   }
-
-  const listaMeses = [...porMes.values()];
   const somar = (seletor: (mes: EvolucaoMensalCaixinha) => number) => listaMeses.reduce((total, mes) => total + seletor(mes), 0);
   let metaResumo: EvolucaoCaixinha["meta"] = null;
   if (meta && meta.caixinhaId === caixinha.id) {
