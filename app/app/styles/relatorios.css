@@ -937,3 +937,85 @@
   .relatorios-page .relatorio-historico__mes{grid-template-rows:104px auto auto auto}
   .relatorios-page .relatorio-historico__barras{height:104px}
 }
+
+
+/* Resumo superior: três indicadores com largura e altura rigorosamente iguais. */
+main.app-shell.relatorios-page .relatorios-pagina-conteudo:not([hidden]) .relatorios-analises > .relatorios-resumo.relatorios-bento__resumo{
+  display:grid !important;
+  width:100% !important;
+  max-width:none !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  grid-auto-rows:116px !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  gap:12px !important;
+  margin:0 0 12px !important;
+}
+main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article{
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:116px !important;
+  height:116px !important;
+  margin:0 !important;
+  padding:15px 17px !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  background:var(--paper) !important;
+  color:var(--charcoal) !important;
+  text-align:left !important;
+  overflow:hidden;
+}
+main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article > span{
+  display:flex !important;
+  align-items:center;
+  gap:8px;
+  color:var(--muted) !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  line-height:1.3;
+}
+main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article > strong{
+  display:block !important;
+  margin:0;
+  color:var(--emerald) !important;
+  font-size:clamp(19px,1.7vw,25px) !important;
+  font-weight:700 !important;
+  line-height:1.15 !important;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article > small{
+  display:block !important;
+  color:var(--muted) !important;
+  font-size:10px !important;
+  line-height:1.25 !important;
+}
+main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article.relatorio-resultado{
+  grid-column:auto !important;
+  background:#f7f8f3 !important;
+  border-color:var(--line) !important;
+}
+@media(max-width:760px){
+  main.app-shell.relatorios-page .relatorios-pagina-conteudo:not([hidden]) .relatorios-analises > .relatorios-resumo.relatorios-bento__resumo{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article{
+    padding:12px !important;
+  }
+}
+@media(max-width:520px){
+  main.app-shell.relatorios-page .relatorios-pagina-conteudo:not([hidden]) .relatorios-analises > .relatorios-resumo.relatorios-bento__resumo{
+    grid-template-columns:1fr !important;
+    grid-auto-rows:92px !important;
+  }
+  main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > article{
+    min-height:92px !important;
+    height:92px !important;
+  }
+}
