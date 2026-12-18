@@ -168,11 +168,11 @@ export function Relatorios() {
         </div>
         <h3>Evolução do patrimônio</h3>
         {patrimonioPontos.length ? <div className="relatorio-documento__grafico">
-          <svg viewBox="0 0 1000 210" role="img" aria-label="Gráfico de linha da evolução do patrimônio">
-            {[0, 1, 2, 3].map(n => <line key={n} x1="36" x2="964" y1={16 + n * 54.6} y2={16 + n * 54.6} />)}
-            <polygon points={patrimonioArea} />
-            {patrimonioPontos.length > 1 && <polyline points={patrimonioLinha} />}
-            {patrimonioPontos.map(item => <g key={item.mes}><circle cx={item.x} cy={item.y} r="5" /><text x={item.x} y="202" textAnchor="middle">{mesLegivel(item.mes)}</text></g>)}
+          <svg viewBox="0 0 1000 220" role="img" aria-label="Gráfico de linha da evolução do patrimônio">
+            {[0, 1, 2, 3].map(n => <line key={n} x1="36" x2="964" y1={16 + n * 48} y2={16 + n * 48} stroke="#dce5dd" strokeWidth="1" strokeDasharray="4 5" />)}
+            <polygon points={patrimonioArea} fill="#dcebe0" fillOpacity="0.9" stroke="none" />
+            {patrimonioPontos.length > 1 && <polyline points={patrimonioLinha} fill="none" stroke="#176342" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />}
+            {patrimonioPontos.map(item => <g key={item.mes}><circle cx={item.x} cy={item.y} r="6" fill="#ffffff" stroke="#176342" strokeWidth="3" /><text x={item.x} y="202" textAnchor="middle" fill="#718078" fontSize="14">{mesLegivel(item.mes)}</text></g>)}
           </svg>
           <div className="relatorio-documento__grafico-valores">{patrimonioPontos.map(item => <span key={item.mes}><small>{mesLegivel(item.mes)}</small><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></span>)}</div>
         </div> : <p className="relatorio-documento__nota">Ainda não há histórico patrimonial para exibir.</p>}
