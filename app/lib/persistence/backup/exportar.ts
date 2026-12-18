@@ -1,4 +1,4 @@
-import { getDatabase } from "../database";
+import { getDatabase } from "../database.ts";
 
 export const BACKUP_FORMAT = "tangerina-backup" as const;
 export const BACKUP_FORMAT_VERSION = 1;
