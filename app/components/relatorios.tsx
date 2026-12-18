@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
-  FiTrendingDown, FiTrendingUp,
+  FiTrendingDown, FiTrendingUp, FiPrinter,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -44,6 +44,22 @@ function textoTendencia(tendencia: "aumento" | "reducao" | "estavel" | "sem_base
 
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
+  const [dataEmissao, setDataEmissao] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!dataEmissao) return;
+    const finalizar = () => setDataEmissao(null);
+    window.addEventListener("afterprint", finalizar);
+    window.print();
+    return () => window.removeEventListener("afterprint", finalizar);
+  }, [dataEmissao]);
+
+  function solicitarImpressao() {
+    setDataEmissao(new Intl.DateTimeFormat("pt-BR", {
+      dateStyle: "long",
+      timeStyle: "short",
+    }).format(new Date()));
+  }
   const [periodo, setPeriodo] = useState<Periodo>("mes-atual");
   const hoje = new Date();
   const [inicioCustom, setInicioCustom] = useState(iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
@@ -118,6 +134,15 @@ export function Relatorios() {
         <p>ANÁLISE FINANCEIRA</p>
         <h1>Seus <em>relatórios</em></h1>
         <span>Entenda para onde seu dinheiro está indo.</span>
+        <button
+          className="relatorios-exportar"
+          type="button"
+          onClick={solicitarImpressao}
+          disabled={!dados || periodoInvalido}
+        >
+          <FiPrinter size={16} aria-hidden="true" />
+          Exportar relatório em PDF
+        </button>
       </section>
 
       <section className="relatorios-periodo" aria-label="Período dos relatórios">
@@ -131,7 +156,8 @@ export function Relatorios() {
           <label>De<input type="date" value={inicioCustom} max={fimCustom} onChange={e => setInicioCustom(e.target.value)} /></label>
           <label>Até<input type="date" value={fimCustom} min={inicioCustom} onChange={e => setFimCustom(e.target.value)} /></label>
         </div>}
-        <small>{dataLegivel(inicio)} até {dataLegivel(fim)}</small>
+        <small className="relatorios-periodo__intervalo">{dataLegivel(inicio)} até {dataLegivel(fim)}</small>
+        {dataEmissao && <small className="relatorios-periodo__emissao">Documento gerado em {dataEmissao}</small>}
       </section>
 
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
