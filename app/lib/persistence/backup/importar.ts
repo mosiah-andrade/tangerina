@@ -34,6 +34,10 @@ export function validarBackup(entrada: unknown, schemaVersionAtual: number): Val
   }
   if (!objeto(entrada.data)) throw new Error("Estrutura de dados do backup inválida.");
 
+  const chavesData = Object.keys(entrada.data);
+  if (chavesData.some((chave) => !BACKUP_TABLES.includes(chave as BackupTableName))) {
+    throw new Error("O backup contém tabelas desconhecidas para esta versão do Tangerina.");
+  }
   const dados = entrada.data as unknown as BackupData;
   const contagens = {} as Record<BackupTableName, number>;
   const mapas = new Map<string, Set<string>>();
