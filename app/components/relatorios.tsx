@@ -231,7 +231,7 @@ export function Relatorios() {
 
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
         : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
-        <section className="relatorios-resumo" aria-label="Resumo financeiro do período">
+        <section className="relatorios-resumo relatorios-bento__resumo" aria-label="Resumo financeiro do período">
           <article className="relatorio-total relatorio-total--entrada">
             <span><FiTrendingUp /> Entradas</span>
             <strong>{formatMoneyFromCents(dadosRelatorio.receitasCentavos)}</strong>
@@ -285,7 +285,7 @@ export function Relatorios() {
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>}
 
-        {comparacao && <section className="relatorio-secao relatorio-tendencia" aria-label="Comparação de despesas">
+        {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-bento__comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
             <div><span>COMPARAÇÃO DE PERÍODOS</span><h2>Como estão suas despesas?</h2></div>
             <FiBarChart2 size={20} />
@@ -302,7 +302,7 @@ export function Relatorios() {
           <small className="relatorio-nota">Comparação com {dataLegivel(comparacao.periodoAnterior.inicio)} a {dataLegivel(comparacao.periodoAnterior.fim)}. Aumento representa maior saída; redução representa menor saída.</small>
         </section>}
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-bento__categorias">
           <div className="relatorio-secao__titulo">
             <div><span>DETALHAMENTO</span><h2>Despesas por categoria</h2></div>
             <FiBarChart2 size={20} />
@@ -316,7 +316,7 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
-        {comparacao && <section className="relatorio-secao">
+        {comparacao && <section className="relatorio-secao relatorios-bento__evolucao-categoria">
           <div className="relatorio-secao__titulo">
             <div><span>EVOLUÇÃO POR CATEGORIA</span><h2>O que mudou?</h2></div>
             <FiTrendingUp size={20} />
@@ -337,7 +337,7 @@ export function Relatorios() {
           <small className="relatorio-nota">Categorias sem despesas no período anterior não recebem percentual para evitar uma comparação enganosa.</small>
         </section>}
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-bento__maiores">
           <div className="relatorio-secao__titulo">
             <div><span>MAIORES VALORES</span><h2>Despesas de destaque</h2></div>
             <FiTrendingDown size={20} />
@@ -351,7 +351,7 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-bento__historico">
           <div className="relatorio-secao__titulo">
             <div><span>ÚLTIMOS SEIS MESES</span><h2>Histórico mensal</h2></div>
             <FiBarChart2 size={20} />
@@ -375,7 +375,7 @@ export function Relatorios() {
           </> : <p className="relatorio-vazio">Ainda não há histórico para exibir.</p>}
         </section>
 
-        <section className="relatorio-secao">
+        <section className="relatorio-secao relatorios-bento__caixinhas">
           <div className="relatorio-secao__titulo">
             <div><span>ALOCAÇÕES</span><h2>Movimentações por caixinha</h2></div>
             <FiBarChart2 size={20} />
