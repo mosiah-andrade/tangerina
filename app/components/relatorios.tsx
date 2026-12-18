@@ -198,10 +198,12 @@ export function Relatorios() {
     </article>}
     <main className="app-shell relatorios-page">
       <header className="app-header"><AppBrand /></header>
-      <section className="dashboard-greeting">
-        <p>ANÁLISE FINANCEIRA</p>
-        <h1>Seus <em>relatórios</em></h1>
-        <span>Entenda para onde seu dinheiro está indo.</span>
+      <section className="dashboard-greeting relatorios-cabecalho">
+        <div className="relatorios-cabecalho__texto">
+          <p>ANÁLISE FINANCEIRA</p>
+          <h1>Seus <em>relatórios</em></h1>
+          <span>Entenda para onde seu dinheiro está indo.</span>
+        </div>
         <button
           className="relatorios-exportar"
           type="button"
