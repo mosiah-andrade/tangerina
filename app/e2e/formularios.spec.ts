@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Formulário de receita", () => {
+  test("expõe rótulos associados e campos obrigatórios", async ({ page }) => {
+    await page.goto("/receitas");
+    const form = page.locator("form.receita-form");
+    await expect(form).toBeVisible();
+
+    for (const name of ["Descrição", "Valor recebido", "Conta que recebeu", "Data da receita"]) {
+      const field = form.getByLabel(new RegExp(name, "i"));
+      await expect(field).toBeVisible();
+      await expect(field).toHaveAttribute("required", "");
+    }
+  });
+
+  test("apresenta mensagem de erro para valor zero", async ({ page }) => {
+    await page.goto("/receitas");
+    await page.getByLabel(/Descrição/i).fill("Teste automatizado");
+    await page.getByLabel(/Valor recebido/i).fill("0");
+    const submit = page.getByRole("button", { name: /Continuar para revisão/i });
+    await submit.click();
+    await expect(page.getByRole("alert")).toContainText(/valor maior que zero|conta/i);
+  });
+});
+
+test.describe("Formulário de despesa", () => {
+  test("expõe rótulos associados e campos obrigatórios", async ({ page }) => {
+    await page.goto("/despesas");
+    const form = page.locator("form.receita-form");
+    await expect(form).toBeVisible();
+
+    for (const name of ["Descrição", "Categoria", "Valor gasto", "Conta ou carteira de origem", "Data da despesa"]) {
+      const field = form.getByLabel(new RegExp(name, "i"));
+      await expect(field).toBeVisible();
+      await expect(field).toHaveAttribute("required", "");
+    }
+  });
+
+  test("apresenta erro quando a despesa não possui valor positivo", async ({ page }) => {
+    await page.goto("/despesas");
+    await page.getByLabel(/Descrição/i).fill("Teste automatizado");
+    await page.getByLabel(/Categoria/i).fill("Testes");
+    await page.getByLabel(/Valor gasto/i).fill("0");
+    await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
+    await expect(page.getByRole("alert")).toContainText(/valor maior que zero|origem do pagamento|cadastre uma conta/i);
+  });
+});
