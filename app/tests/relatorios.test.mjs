@@ -32,3 +32,107 @@ test("relatórios consideram somente movimentos confirmados no período e não d
   assert.deepEqual(resultado.porCategoria,[{nome:"Moradia",valorCentavos:4000}]);
   assert.deepEqual(resultado.porCaixinha,[{id:"c1",nome:"Reserva",entradasCentavos:4000,saidasCentavos:1000}]);
 });
+
+
+test("comparação de despesas calcula período anterior equivalente e variações por categoria", async () => {
+  const { calcularComparacaoDespesas } = await import("../lib/persistence/relatorios/calcular.ts");
+  const movimento = (id, dataMovimento, valorCentavos, categoria, tipo = "despesa", status = "confirmado") => ({
+    id, tipo, status, dataMovimento, valorCentavos, categoria, descricao: id, idempotencyKey: id,
+    createdAt: dataMovimento + "T12:00:00.000Z", updatedAt: dataMovimento + "T12:00:00.000Z",
+  });
+  const dados = { alocacoes: [], caixinhas: [], movimentos: [
+    movimento("old-home", "2026-11-01", 10000, "Moradia"),
+    movimento("old-food", "2026-11-02", 5000, "Alimentação"),
+    movimento("new-home", "2026-12-01", 12000, "Moradia"),
+    movimento("new-transport", "2026-12-02", 3000, "Transporte"),
+    movimento("draft", "2026-12-03", 90000, "Moradia", "despesa", "rascunho"),
+    movimento("transfer", "2026-12-04", 80000, undefined, "transferencia_caixinhas"),
+  ] };
+  const result = calcularComparacaoDespesas(dados, "2026-12-01", "2026-12-02");
+  assert.deepEqual(result.periodoAnterior, { inicio: "2026-11-29", fim: "2026-11-30" });
+  // O período anterior tem exatamente dois dias; despesas fora dele não entram.
+  assert.equal(result.atualCentavos, 15000);
+  assert.equal(result.anteriorCentavos, 0);
+  assert.equal(result.variacaoPercentual, null);
+  assert.equal(result.tendencia, "sem_base");
+  assert.deepEqual(result.porCategoria.map(c => c.nome), ["Moradia", "Transporte"]);
+});
+
+test("comparação identifica aumentos, reduções, estabilidade e categorias novas", async () => {
+  const { calcularComparacaoDespesas } = await import("../lib/persistence/relatorios/calcular.ts");
+  const movimento = (id, dataMovimento, valorCentavos, categoria) => ({
+    id, tipo: "despesa", status: "confirmado", dataMovimento, valorCentavos, categoria,
+    descricao: id, idempotencyKey: id, createdAt: dataMovimento, updatedAt: dataMovimento,
+  });
+  const dados = { alocacoes: [], caixinhas: [], movimentos: [
+    movimento("a1", "2026-11-30", 10000, "Aumento"),
+    movimento("r1", "2026-11-30", 10000, "Redução"),
+    movimento("s1", "2026-11-30", 5000, "Estável"),
+    movimento("a2", "2026-12-01", 15000, "Aumento"),
+    movimento("r2", "2026-12-01", 5000, "Redução"),
+    movimento("s2", "2026-12-01", 5000, "Estável"),
+    movimento("n1", "2026-12-01", 2000, "Nova"),
+  ] };
+  const result = calcularComparacaoDespesas(dados, "2026-12-01", "2026-12-01");
+  const categorias = Object.fromEntries(result.porCategoria.map(c => [c.nome, c]));
+  assert.equal(categorias.Aumento.variacaoCentavos, 5000);
+  assert.equal(categorias.Aumento.variacaoPercentual, 50);
+  assert.equal(categorias.Aumento.tendencia, "aumento");
+  assert.equal(categorias.Redução.variacaoCentavos, -5000);
+  assert.equal(categorias.Redução.variacaoPercentual, -50);
+  assert.equal(categorias.Redução.tendencia, "reducao");
+  assert.equal(categorias.Estável.tendencia, "estavel");
+  assert.equal(categorias.Nova.anteriorCentavos, 0);
+  assert.equal(categorias.Nova.variacaoPercentual, null);
+  assert.equal(categorias.Nova.tendencia, "sem_base");
+});
+
+test("comparação de períodos vazios e bases zeradas não divide por zero", async () => {
+  const { calcularComparacaoDespesas } = await import("../lib/persistence/relatorios/calcular.ts");
+  const result = calcularComparacaoDespesas({ movimentos: [], alocacoes: [], caixinhas: [] }, "2026-12-01", "2026-12-31");
+  assert.equal(result.atualCentavos, 0);
+  assert.equal(result.anteriorCentavos, 0);
+  assert.equal(result.variacaoCentavos, 0);
+  assert.equal(result.variacaoPercentual, null);
+  assert.equal(result.tendencia, "sem_base");
+  assert.deepEqual(result.porCategoria, []);
+});
+
+test("maiores despesas lista apenas despesas confirmadas e respeita limite", async () => {
+  const { calcularMaioresDespesas } = await import("../lib/persistence/relatorios/calcular.ts");
+  const movimento = (id, tipo, status, valorCentavos) => ({
+    id, tipo, status, dataMovimento: "2026-12-10", valorCentavos, categoria: "Geral",
+    descricao: id, idempotencyKey: id, createdAt: "2026-12-10", updatedAt: "2026-12-10",
+  });
+  const dados = { movimentos: [
+    movimento("menor", "despesa", "confirmado", 1000),
+    movimento("maior", "despesa", "confirmado", 9000),
+    movimento("medio", "despesa", "confirmado", 5000),
+    movimento("rascunho", "despesa", "rascunho", 99000),
+    movimento("receita", "receita", "confirmado", 80000),
+  ] };
+  assert.deepEqual(calcularMaioresDespesas(dados, "2026-12-01", "2026-12-31", 2).map(item => item.id), ["maior", "medio"]);
+  assert.deepEqual(calcularMaioresDespesas(dados, "2026-12-01", "2026-12-31", 0), []);
+});
+
+test("histórico mensal agrega receitas e despesas e inclui meses sem movimentação", async () => {
+  const { calcularHistoricoMensal } = await import("../lib/persistence/relatorios/calcular.ts");
+  const movimento = (id, tipo, dataMovimento, valorCentavos, status = "confirmado") => ({
+    id, tipo, status, dataMovimento, valorCentavos, descricao: id, idempotencyKey: id,
+    createdAt: dataMovimento, updatedAt: dataMovimento,
+  });
+  const dados = { movimentos: [
+    movimento("r1", "receita", "2026-01-05", 20000),
+    movimento("d1", "despesa", "2026-01-10", 5000),
+    movimento("d2", "despesa", "2026-03-15", 3000),
+    movimento("draft", "despesa", "2026-02-10", 90000, "rascunho"),
+    movimento("transfer", "transferencia_contas", "2026-03-20", 70000),
+  ] };
+  const result = calcularHistoricoMensal(dados, "2026-01-01", "2026-03-31");
+  assert.deepEqual(result, [
+    { mes: "2026-01", receitasCentavos: 20000, despesasCentavos: 5000, resultadoCentavos: 15000, quantidadeMovimentos: 2 },
+    { mes: "2026-02", receitasCentavos: 0, despesasCentavos: 0, resultadoCentavos: 0, quantidadeMovimentos: 0 },
+    { mes: "2026-03", receitasCentavos: 0, despesasCentavos: 3000, resultadoCentavos: -3000, quantidadeMovimentos: 1 },
+  ]);
+  assert.deepEqual(calcularHistoricoMensal(dados, "2026-04-10", "2026-04-01"), []);
+});

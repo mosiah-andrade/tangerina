@@ -1,35 +1,56 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { FiBarChart2, FiCalendar, FiTrendingDown, FiTrendingUp } from "react-icons/fi";
+import {
+  FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
+  FiTrendingDown, FiTrendingUp,
+} from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import type { Alocacao, Caixinha, Movimento } from "@/lib/persistence/entities";
-import { calcularRelatorioFinanceiro } from "@/lib/persistence/relatorios/calcular";
+import {
+  calcularComparacaoDespesas,
+  calcularHistoricoMensal,
+  calcularMaioresDespesas,
+  calcularRelatorioFinanceiro,
+} from "@/lib/persistence/relatorios/calcular";
 
 type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[] };
 type Periodo = "mes-atual" | "mes-anterior" | "personalizado";
 
 function iso(data: Date) {
-  return `${data.getFullYear()}-${String(data.getMonth()+1).padStart(2,"0")}-${String(data.getDate()).padStart(2,"0")}`;
+  return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
 }
 function dataLegivel(valor: string) {
   if (!valor) return "—";
-  return new Intl.DateTimeFormat("pt-BR").format(new Date(valor+"T12:00:00"));
+  return new Intl.DateTimeFormat("pt-BR").format(new Date(valor + "T12:00:00"));
+}
+function mesLegivel(valor: string) {
+  const [ano, mes] = valor.split("-").map(Number);
+  return new Intl.DateTimeFormat("pt-BR", { month: "short" }).format(new Date(ano, mes - 1, 1)).replace(".", "");
+}
+function percentualLegivel(valor: number | null) {
+  return valor === null ? "Sem base anterior" : `${valor > 0 ? "+" : ""}${valor.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+}
+function textoTendencia(tendencia: "aumento" | "reducao" | "estavel" | "sem_base") {
+  if (tendencia === "aumento") return "Aumento";
+  if (tendencia === "reducao") return "Redução";
+  if (tendencia === "estavel") return "Estável";
+  return "Sem base";
 }
 
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
   const [periodo, setPeriodo] = useState<Periodo>("mes-atual");
   const hoje = new Date();
-  const [inicioCustom, setInicioCustom] = useState(iso(new Date(hoje.getFullYear(),hoje.getMonth(),1)));
+  const [inicioCustom, setInicioCustom] = useState(iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1)));
   const [fimCustom, setFimCustom] = useState(iso(hoje));
-  const inicioAtual = iso(new Date(hoje.getFullYear(),hoje.getMonth(),1));
+  const inicioAtual = iso(new Date(hoje.getFullYear(), hoje.getMonth(), 1));
   const fimAtual = iso(hoje);
-  const inicioAnterior = iso(new Date(hoje.getFullYear(),hoje.getMonth()-1,1));
-  const fimAnterior = iso(new Date(hoje.getFullYear(),hoje.getMonth(),0));
+  const inicioAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1));
+  const fimAnterior = iso(new Date(hoje.getFullYear(), hoje.getMonth(), 0));
   const inicio = periodo === "mes-atual" ? inicioAtual : periodo === "mes-anterior" ? inicioAnterior : inicioCustom;
   const fim = periodo === "mes-atual" ? fimAtual : periodo === "mes-anterior" ? fimAnterior : fimCustom;
 
@@ -47,12 +68,36 @@ export function Relatorios() {
     return () => { ativo = false; };
   }, []);
 
-  const relatorio = useMemo(() => dados ? calcularRelatorioFinanceiro(dados, inicio, fim) : null, [dados,inicio,fim]);
-  const dadosRelatorio = relatorio ?? { receitasCentavos:0, despesasCentavos:0, resultadoCentavos:0, quantidadeMovimentos:0, porCategoria:[], porCaixinha:[] };
-
-  const maiorCategoria = Math.max(1,...dadosRelatorio.porCategoria.map(c=>c.valorCentavos));
-  const caixinhasOrdenadas = dadosRelatorio.porCaixinha;
   const periodoInvalido = !inicio || !fim || inicio > fim;
+  const relatorio = useMemo(
+    () => dados && !periodoInvalido ? calcularRelatorioFinanceiro(dados, inicio, fim) : null,
+    [dados, inicio, fim, periodoInvalido],
+  );
+  const comparacao = useMemo(
+    () => dados && !periodoInvalido ? calcularComparacaoDespesas(dados, inicio, fim) : null,
+    [dados, inicio, fim, periodoInvalido],
+  );
+  const maioresDespesas = useMemo(
+    () => dados && !periodoInvalido ? calcularMaioresDespesas(dados, inicio, fim, 5) : [],
+    [dados, inicio, fim, periodoInvalido],
+  );
+  const historico = useMemo(() => {
+    if (!dados || periodoInvalido) return [];
+    const [ano, mes, dia] = fim.split("-").map(Number);
+    const ultimoDia = new Date(ano, mes - 1, dia);
+    const inicioHistorico = iso(new Date(ultimoDia.getFullYear(), ultimoDia.getMonth() - 5, 1));
+    return calcularHistoricoMensal(dados, inicioHistorico, fim);
+  }, [dados, fim, periodoInvalido]);
+
+  const dadosRelatorio = relatorio ?? {
+    receitasCentavos: 0, despesasCentavos: 0, resultadoCentavos: 0,
+    quantidadeMovimentos: 0, porCategoria: [], porCaixinha: [],
+  };
+  const maiorCategoria = Math.max(1, ...dadosRelatorio.porCategoria.map(c => c.valorCentavos));
+  const maiorHistorico = Math.max(
+    1,
+    ...historico.flatMap(m => [m.receitasCentavos, m.despesasCentavos]),
+  );
 
   return <>
     <main className="app-shell relatorios-page">
@@ -64,47 +109,143 @@ export function Relatorios() {
       </section>
 
       <section className="relatorios-periodo" aria-label="Período dos relatórios">
-        <div className="relatorios-periodo__heading"><FiCalendar size={17}/><strong>Período analisado</strong></div>
-        <select aria-label="Selecionar período" value={periodo} onChange={e=>setPeriodo(e.target.value as Periodo)}>
-          <option value="mes-atual">Mês atual</option><option value="mes-anterior">Mês anterior</option><option value="personalizado">Personalizado</option>
+        <div className="relatorios-periodo__heading"><FiCalendar size={17} /><strong>Período analisado</strong></div>
+        <select aria-label="Selecionar período" value={periodo} onChange={e => setPeriodo(e.target.value as Periodo)}>
+          <option value="mes-atual">Mês atual</option>
+          <option value="mes-anterior">Mês anterior</option>
+          <option value="personalizado">Personalizado</option>
         </select>
         {periodo === "personalizado" && <div className="relatorios-datas">
-          <label>De<input type="date" value={inicioCustom} max={fimCustom} onChange={e=>setInicioCustom(e.target.value)}/></label>
-          <label>Até<input type="date" value={fimCustom} min={inicioCustom} onChange={e=>setFimCustom(e.target.value)}/></label>
+          <label>De<input type="date" value={inicioCustom} max={fimCustom} onChange={e => setInicioCustom(e.target.value)} /></label>
+          <label>Até<input type="date" value={fimCustom} min={inicioCustom} onChange={e => setFimCustom(e.target.value)} /></label>
         </div>}
         <small>{dataLegivel(inicio)} até {dataLegivel(fim)}</small>
       </section>
 
-      {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p> : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
+      {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
+        : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
         <section className="relatorios-resumo" aria-label="Resumo financeiro do período">
-          <article className="relatorio-total relatorio-total--entrada"><span><FiTrendingUp/> Entradas</span><strong>{formatMoneyFromCents(dadosRelatorio.receitasCentavos)}</strong></article>
-          <article className="relatorio-total relatorio-total--saida"><span><FiTrendingDown/> Saídas</span><strong>{formatMoneyFromCents(dadosRelatorio.despesasCentavos)}</strong></article>
-          <article className="relatorio-resultado"><span>Resultado do período</span><strong>{formatMoneyFromCents(dadosRelatorio.resultadoCentavos)}</strong><small>{dadosRelatorio.quantidadeMovimentos} movimentações confirmadas consideradas</small></article>
+          <article className="relatorio-total relatorio-total--entrada">
+            <span><FiTrendingUp /> Entradas</span>
+            <strong>{formatMoneyFromCents(dadosRelatorio.receitasCentavos)}</strong>
+          </article>
+          <article className="relatorio-total relatorio-total--saida">
+            <span><FiTrendingDown /> Saídas</span>
+            <strong>{formatMoneyFromCents(dadosRelatorio.despesasCentavos)}</strong>
+          </article>
+          <article className="relatorio-resultado">
+            <span>Resultado do período</span>
+            <strong>{formatMoneyFromCents(dadosRelatorio.resultadoCentavos)}</strong>
+            <small>{dadosRelatorio.quantidadeMovimentos} movimentações confirmadas consideradas</small>
+          </article>
         </section>
 
+        {comparacao && <section className="relatorio-secao relatorio-tendencia" aria-label="Comparação de despesas">
+          <div className="relatorio-secao__titulo">
+            <div><span>COMPARAÇÃO DE PERÍODOS</span><h2>Como estão suas despesas?</h2></div>
+            <FiBarChart2 size={20} />
+          </div>
+          <div className="relatorio-tendencia__valores">
+            <div><small>Período atual</small><strong>{formatMoneyFromCents(comparacao.atualCentavos)}</strong></div>
+            <div><small>Período anterior</small><strong>{formatMoneyFromCents(comparacao.anteriorCentavos)}</strong></div>
+          </div>
+          <div className={`relatorio-variacao relatorio-variacao--${comparacao.tendencia}`}>
+            {comparacao.tendencia === "aumento" ? <FiArrowUpRight /> : comparacao.tendencia === "reducao" ? <FiArrowDownRight /> : null}
+            <strong>{percentualLegivel(comparacao.variacaoPercentual)}</strong>
+            <span>{textoTendencia(comparacao.tendencia)} nas despesas</span>
+          </div>
+          <small className="relatorio-nota">Comparação com {dataLegivel(comparacao.periodoAnterior.inicio)} a {dataLegivel(comparacao.periodoAnterior.fim)}. Aumento representa maior saída; redução representa menor saída.</small>
+        </section>}
+
         <section className="relatorio-secao">
-          <div className="relatorio-secao__titulo"><div><span>DETALHAMENTO</span><h2>Despesas por categoria</h2></div><FiBarChart2 size={20}/></div>
+          <div className="relatorio-secao__titulo">
+            <div><span>DETALHAMENTO</span><h2>Despesas por categoria</h2></div>
+            <FiBarChart2 size={20} />
+          </div>
           {dadosRelatorio.porCategoria.length ? <div className="relatorio-lista">
-            {dadosRelatorio.porCategoria.map(c=><div className="relatorio-categoria" key={c.nome}>
+            {dadosRelatorio.porCategoria.map(c => <div className="relatorio-categoria" key={c.nome}>
               <div className="relatorio-linha"><strong>{c.nome}</strong><span>{formatMoneyFromCents(c.valorCentavos)}</span></div>
-              <div className="relatorio-barra"><span style={{width:`${c.valorCentavos/maiorCategoria*100}%`}}/></div>
-              <small>{dadosRelatorio.despesasCentavos ? (c.valorCentavos/dadosRelatorio.despesasCentavos*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) : "0"}% das despesas</small>
+              <div className="relatorio-barra"><span style={{ width: `${c.valorCentavos / maiorCategoria * 100}%` }} /></div>
+              <small>{dadosRelatorio.despesasCentavos ? (c.valorCentavos / dadosRelatorio.despesasCentavos * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "0"}% das despesas</small>
+            </div>)}
+          </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
+        </section>
+
+        {comparacao && <section className="relatorio-secao">
+          <div className="relatorio-secao__titulo">
+            <div><span>EVOLUÇÃO POR CATEGORIA</span><h2>O que mudou?</h2></div>
+            <FiTrendingUp size={20} />
+          </div>
+          {comparacao.porCategoria.length ? <div className="relatorio-lista">
+            {comparacao.porCategoria.slice(0, 8).map(c => <article className="relatorio-comparacao-categoria" key={c.nome}>
+              <div className="relatorio-linha"><strong>{c.nome}</strong><span className={`relatorio-estado relatorio-estado--${c.tendencia}`}>{textoTendencia(c.tendencia)}</span></div>
+              <div className="relatorio-comparacao-categoria__valores">
+                <span>Atual <strong>{formatMoneyFromCents(c.atualCentavos)}</strong></span>
+                <span>Anterior <strong>{formatMoneyFromCents(c.anteriorCentavos)}</strong></span>
+              </div>
+              <div className="relatorio-linha relatorio-comparacao-categoria__variacao">
+                <small>Variação</small>
+                <strong>{c.variacaoCentavos > 0 ? "+" : ""}{formatMoneyFromCents(c.variacaoCentavos)} <small>({percentualLegivel(c.variacaoPercentual)})</small></strong>
+              </div>
+            </article>)}
+          </div> : <p className="relatorio-vazio">Sem despesas nos dois períodos comparados.</p>}
+          <small className="relatorio-nota">Categorias sem despesas no período anterior não recebem percentual para evitar uma comparação enganosa.</small>
+        </section>}
+
+        <section className="relatorio-secao">
+          <div className="relatorio-secao__titulo">
+            <div><span>MAIORES VALORES</span><h2>Despesas de destaque</h2></div>
+            <FiTrendingDown size={20} />
+          </div>
+          {maioresDespesas.length ? <div className="relatorio-lista">
+            {maioresDespesas.map((despesa, index) => <div className="relatorio-maior-despesa" key={despesa.id}>
+              <span className="relatorio-maior-despesa__indice">{index + 1}</span>
+              <div><strong>{despesa.descricao}</strong><small>{despesa.categoria} · {dataLegivel(despesa.dataMovimento)}</small></div>
+              <strong>{formatMoneyFromCents(despesa.valorCentavos)}</strong>
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
         <section className="relatorio-secao">
-          <div className="relatorio-secao__titulo"><div><span>ALOCAÇÕES</span><h2>Movimentações por caixinha</h2></div><FiBarChart2 size={20}/></div>
-          {caixinhasOrdenadas.length ? <div className="relatorio-lista">
-            {caixinhasOrdenadas.map((c,i)=><div className="relatorio-caixinha" key={c.nome+"-"+i}>
-              <strong>{c.nome}</strong><div className="relatorio-linha"><small>Entradas</small><span className="relatorio-valor-positivo">{formatMoneyFromCents(c.entradasCentavos)}</span></div>
+          <div className="relatorio-secao__titulo">
+            <div><span>ÚLTIMOS SEIS MESES</span><h2>Histórico mensal</h2></div>
+            <FiBarChart2 size={20} />
+          </div>
+          {historico.length ? <>
+            <div className="relatorio-legenda">
+              <span><i className="relatorio-legenda__entrada" /> Entradas</span>
+              <span><i className="relatorio-legenda__saida" /> Saídas</span>
+            </div>
+            <div className="relatorio-historico">
+              {historico.map(m => <div className="relatorio-historico__mes" key={m.mes}>
+                <div className="relatorio-historico__barras">
+                  <span className="relatorio-historico__entrada" style={{ height: `${m.receitasCentavos / maiorHistorico * 100}%` }} title={`Entradas: ${formatMoneyFromCents(m.receitasCentavos)}`} />
+                  <span className="relatorio-historico__saida" style={{ height: `${m.despesasCentavos / maiorHistorico * 100}%` }} title={`Saídas: ${formatMoneyFromCents(m.despesasCentavos)}`} />
+                </div>
+                <small>{mesLegivel(m.mes)}</small>
+                <strong className={m.resultadoCentavos < 0 ? "relatorio-historico__negativo" : ""}>{formatMoneyFromCents(m.resultadoCentavos)}</strong>
+              </div>)}
+            </div>
+            <small className="relatorio-nota">Resultado mensal = entradas confirmadas menos saídas confirmadas. Transferências internas não entram no cálculo.</small>
+          </> : <p className="relatorio-vazio">Ainda não há histórico para exibir.</p>}
+        </section>
+
+        <section className="relatorio-secao">
+          <div className="relatorio-secao__titulo">
+            <div><span>ALOCAÇÕES</span><h2>Movimentações por caixinha</h2></div>
+            <FiBarChart2 size={20} />
+          </div>
+          {dadosRelatorio.porCaixinha.length ? <div className="relatorio-lista">
+            {dadosRelatorio.porCaixinha.map((c, i) => <div className="relatorio-caixinha" key={c.nome + "-" + i}>
+              <strong>{c.nome}</strong>
+              <div className="relatorio-linha"><small>Entradas</small><span className="relatorio-valor-positivo">{formatMoneyFromCents(c.entradasCentavos)}</span></div>
               <div className="relatorio-linha"><small>Saídas</small><span>{formatMoneyFromCents(c.saidasCentavos)}</span></div>
-              <div className="relatorio-linha relatorio-linha--saldo"><small>Variação líquida</small><strong>{formatMoneyFromCents(c.entradasCentavos-c.saidasCentavos)}</strong></div>
+              <div className="relatorio-linha relatorio-linha--saldo"><small>Variação líquida</small><strong>{formatMoneyFromCents(c.entradasCentavos - c.saidasCentavos)}</strong></div>
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
       </>}
     </main>
-    <BottomNavigation active="/mais"/>
+    <BottomNavigation active="/mais" />
   </>;
 }

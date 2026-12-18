@@ -31,3 +31,245 @@
 .relatorio-linha--saldo{padding-top:8px;border-top:1px solid var(--line);font-weight:700}
 .relatorio-vazio,.relatorios-vazio{margin:0;padding:var(--space-4);color:var(--muted);font-size:var(--text-sm);line-height:1.6}
 @media(min-width:700px){.relatorios-resumo{grid-template-columns:1fr 1fr 1fr}.relatorio-resultado{grid-column:auto}.relatorio-secao{padding:var(--space-5)}}
+
+
+
+/* T42 — estilos das visualizações internas, isolados da página de relatórios */
+.relatorios-page .relatorio-tendencia__valores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.relatorios-page .relatorio-tendencia__valores > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.relatorios-page .relatorio-tendencia__valores small,
+.relatorios-page .relatorio-nota {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+.relatorios-page .relatorio-tendencia__valores strong {
+  display: block;
+  color: var(--charcoal);
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.relatorios-page .relatorio-variacao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--mint);
+  color: var(--emerald);
+}
+.relatorios-page .relatorio-variacao strong,
+.relatorios-page .relatorio-variacao span {
+  display: inline;
+  margin: 0;
+}
+.relatorios-page .relatorio-variacao--aumento { background: #f8e9e4; color: #963f32; }
+.relatorios-page .relatorio-variacao--reducao { background: #e6f1e9; color: var(--emerald); }
+.relatorios-page .relatorio-variacao--sem_base { background: var(--mint); color: var(--muted); }
+
+.relatorios-page .relatorio-comparacao-categoria {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.relatorios-page .relatorio-comparacao-categoria:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.relatorios-page .relatorio-comparacao-categoria__valores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.relatorios-page .relatorio-comparacao-categoria__valores > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.relatorios-page .relatorio-comparacao-categoria__valores strong {
+  display: block;
+  color: var(--charcoal);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.relatorios-page .relatorio-estado {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.relatorios-page .relatorio-estado--aumento { background: #f8e9e4; color: #963f32; }
+.relatorios-page .relatorio-estado--reducao { background: #e6f1e9; color: var(--emerald); }
+.relatorios-page .relatorio-estado--estavel { background: var(--mint); color: var(--emerald); }
+.relatorios-page .relatorio-estado--sem_base { background: #f1eee5; color: var(--muted); }
+.relatorios-page .relatorio-comparacao-categoria__variacao {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.relatorios-page .relatorio-comparacao-categoria__variacao > strong {
+  font-size: var(--text-sm);
+}
+.relatorios-page .relatorio-comparacao-categoria__variacao small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.relatorios-page .relatorio-maior-despesa {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(max-content, auto);
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.relatorios-page .relatorio-maior-despesa:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.relatorios-page .relatorio-maior-despesa__indice {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--emerald);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.relatorios-page .relatorio-maior-despesa > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.relatorios-page .relatorio-maior-despesa > div strong {
+  color: var(--charcoal);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.relatorios-page .relatorio-maior-despesa small {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.relatorios-page .relatorio-maior-despesa > strong {
+  justify-self: end;
+  text-align: right;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.relatorios-page .relatorio-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.relatorios-page .relatorio-legenda > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.relatorios-page .relatorio-legenda i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 3px;
+}
+.relatorios-page .relatorio-legenda__entrada { background: var(--emerald); }
+.relatorios-page .relatorio-legenda__saida { background: var(--gold); }
+
+.relatorios-page .relatorio-historico {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.relatorios-page .relatorio-historico__mes {
+  display: grid;
+  grid-template-rows: 112px auto auto;
+  align-items: end;
+  gap: 7px;
+  min-width: 0;
+  text-align: center;
+}
+.relatorios-page .relatorio-historico__barras {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 112px;
+  min-width: 0;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line);
+}
+.relatorios-page .relatorio-historico__barras > span {
+  display: block;
+  flex: 0 1 13px;
+  width: 13px;
+  min-width: 2px;
+  min-height: 2px;
+  max-height: 100%;
+  border-radius: 4px 4px 0 0;
+}
+.relatorios-page .relatorio-historico__entrada { background: var(--emerald); }
+.relatorios-page .relatorio-historico__saida { background: var(--gold); }
+.relatorios-page .relatorio-historico__mes > small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: capitalize;
+}
+.relatorios-page .relatorio-historico__mes > strong {
+  display: block;
+  color: var(--emerald);
+  font-size: 10px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.relatorios-page .relatorio-historico__mes > strong.relatorio-historico__negativo { color: #963f32; }
+
+@media (min-width: 700px) {
+  .relatorios-page .relatorio-historico__mes { grid-template-rows: 150px auto auto; }
+  .relatorios-page .relatorio-historico__barras { height: 150px; }
+  .relatorios-page .relatorio-historico__mes > strong { font-size: var(--text-xs); }
+}
+@media (max-width: 420px) {
+  .relatorios-page .relatorio-historico { gap: 4px; }
+  .relatorios-page .relatorio-historico__barras { gap: 2px; }
+  .relatorios-page .relatorio-historico__mes > strong { font-size: 9px; }
+  .relatorios-page .relatorio-maior-despesa {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+  .relatorios-page .relatorio-maior-despesa > strong {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
