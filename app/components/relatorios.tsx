@@ -128,6 +128,52 @@ export function Relatorios() {
   );
 
   return <>
+    {dataEmissao && dados && relatorio && <article className="relatorio-documento" aria-label="Documento para exportação em PDF">
+      <header className="relatorio-documento__cabecalho">
+        <div className="relatorio-documento__marca"><span className="relatorio-documento__simbolo">t</span><span>TANGERINA <small>FINANCEIRO</small></span></div>
+        <span className="relatorio-documento__tipo">RELATÓRIO FINANCEIRO</span>
+        <h1>Análise financeira</h1>
+        <p>Visão consolidada das movimentações e da saúde financeira.</p>
+        <div className="relatorio-documento__periodo"><div><small>PERÍODO ANALISADO</small><strong>{dataLegivel(inicio)} — {dataLegivel(fim)}</strong></div><div><small>EMITIDO EM</small><strong>{dataEmissao}</strong></div></div>
+      </header>
+      <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>01</span><div><small>RESUMO DO PERÍODO</small><h2>Visão geral</h2></div></div>
+        <div className="relatorio-documento__metricas">
+          <div><small>Entradas</small><strong className="positivo">{formatMoneyFromCents(dadosRelatorio.receitasCentavos)}</strong></div>
+          <div><small>Saídas</small><strong>{formatMoneyFromCents(dadosRelatorio.despesasCentavos)}</strong></div>
+          <div><small>Resultado</small><strong className={dadosRelatorio.resultadoCentavos < 0 ? "negativo" : "positivo"}>{formatMoneyFromCents(dadosRelatorio.resultadoCentavos)}</strong></div>
+        </div>
+        <p className="relatorio-documento__nota">{dadosRelatorio.quantidadeMovimentos} movimentações confirmadas consideradas no período.</p>
+      </section>
+      {indicadores && <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>02</span><div><small>SAÚDE FINANCEIRA</small><h2>Indicadores essenciais</h2></div></div>
+        <div className="relatorio-documento__metricas relatorio-documento__metricas--tres">
+          <div><small>Renda comprometida</small><strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong><em>Despesas ÷ receitas</em></div>
+          <div><small>Renda poupada</small><strong>{percentualSaude(indicadores.poupancaPercentual)}</strong><em>Resultado ÷ receitas</em></div>
+          <div><small>Entradas / saídas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Receitas ÷ despesas</em></div>
+        </div>
+        <h3>Evolução do patrimônio</h3>
+        {indicadores.evolucaoPatrimonio.length ? <div className="relatorio-documento__patrimonio">{indicadores.evolucaoPatrimonio.map(item => <div key={item.mes}><span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></div>)}</div> : <p className="relatorio-documento__nota">Ainda não há histórico patrimonial para exibir.</p>}
+      </section>}
+      {comparacao && <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>03</span><div><small>COMPARAÇÃO DE PERÍODOS</small><h2>Tendência das despesas</h2></div></div>
+        <div className="relatorio-documento__metricas"><div><small>Período atual</small><strong>{formatMoneyFromCents(comparacao.atualCentavos)}</strong></div><div><small>Período anterior</small><strong>{formatMoneyFromCents(comparacao.anteriorCentavos)}</strong></div><div><small>Variação</small><strong className={comparacao.tendencia === "aumento" ? "negativo" : comparacao.tendencia === "reducao" ? "positivo" : ""}>{percentualLegivel(comparacao.variacaoPercentual)}</strong><em>{textoTendencia(comparacao.tendencia)} nas despesas</em></div></div>
+        {comparacao.porCategoria.length > 0 && <table><thead><tr><th>Categoria</th><th>Atual</th><th>Anterior</th><th>Variação</th></tr></thead><tbody>{comparacao.porCategoria.slice(0,10).map(c=><tr key={c.nome}><td>{c.nome}</td><td>{formatMoneyFromCents(c.atualCentavos)}</td><td>{formatMoneyFromCents(c.anteriorCentavos)}</td><td>{percentualLegivel(c.variacaoPercentual)}</td></tr>)}</tbody></table>}
+      </section>}
+      <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>04</span><div><small>DETALHAMENTO</small><h2>Despesas por categoria</h2></div></div>
+        {dadosRelatorio.porCategoria.length ? <table><thead><tr><th>Categoria</th><th>Valor</th><th>Participação</th></tr></thead><tbody>{dadosRelatorio.porCategoria.map(c=><tr key={c.nome}><td>{c.nome}</td><td>{formatMoneyFromCents(c.valorCentavos)}</td><td>{dadosRelatorio.despesasCentavos ? (c.valorCentavos / dadosRelatorio.despesasCentavos * 100).toLocaleString("pt-BR",{maximumFractionDigits:1}) : "0"}%</td></tr>)}</tbody></table> : <p className="relatorio-documento__nota">Nenhuma despesa confirmada neste período.</p>}
+      </section>
+      <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>05</span><div><small>DESTAQUES</small><h2>Maiores despesas</h2></div></div>
+        {maioresDespesas.length ? <table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th></tr></thead><tbody>{maioresDespesas.map((item,index)=><tr key={item.id}><td>{index+1}. {item.descricao}</td><td>{item.categoria}</td><td>{dataLegivel(item.dataMovimento)}</td><td>{formatMoneyFromCents(item.valorCentavos)}</td></tr>)}</tbody></table> : <p className="relatorio-documento__nota">Nenhuma despesa confirmada neste período.</p>}
+      </section>
+      <section className="relatorio-documento__secao">
+        <div className="relatorio-documento__titulo"><span>06</span><div><small>ALOCAÇÕES</small><h2>Movimentações por caixinha</h2></div></div>
+        {dadosRelatorio.porCaixinha.length ? <table><thead><tr><th>Caixinha</th><th>Entradas</th><th>Saídas</th><th>Variação líquida</th></tr></thead><tbody>{dadosRelatorio.porCaixinha.map((c,i)=><tr key={c.nome+"-"+i}><td>{c.nome}</td><td>{formatMoneyFromCents(c.entradasCentavos)}</td><td>{formatMoneyFromCents(c.saidasCentavos)}</td><td>{formatMoneyFromCents(c.entradasCentavos-c.saidasCentavos)}</td></tr>)}</tbody></table> : <p className="relatorio-documento__nota">Nenhuma movimentação de caixinha neste período.</p>}
+      </section>
+      <footer className="relatorio-documento__rodape"><span>TANGERINA FINANCEIRO</span><span>Documento gerado localmente · Dados privados do usuário</span></footer>
+    </article>}
     <main className="app-shell relatorios-page">
       <header className="app-header"><AppBrand /></header>
       <section className="dashboard-greeting">
