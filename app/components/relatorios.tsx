@@ -44,6 +44,7 @@ function textoTendencia(tendencia: "aumento" | "reducao" | "estavel" | "sem_base
 
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
+  const [abaAtiva, setAbaAtiva] = useState<"visao-geral" | "despesas" | "historico">("visao-geral");
   const [dataEmissao, setDataEmissao] = useState<string | null>(null);
 
   useEffect(() => {
@@ -231,6 +232,12 @@ export function Relatorios() {
 
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
         : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
+        <nav className="relatorios-abas" aria-label="Seções dos relatórios">
+          <button type="button" className={abaAtiva === "visao-geral" ? "ativo" : ""} aria-current={abaAtiva === "visao-geral" ? "page" : undefined} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
+          <button type="button" className={abaAtiva === "despesas" ? "ativo" : ""} aria-current={abaAtiva === "despesas" ? "page" : undefined} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
+          <button type="button" className={abaAtiva === "historico" ? "ativo" : ""} aria-current={abaAtiva === "historico" ? "page" : undefined} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
+        </nav>
+        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "visao-geral"}>
         <section className="relatorios-resumo relatorios-bento__resumo" aria-label="Resumo financeiro do período">
           <article className="relatorio-total relatorio-total--entrada">
             <span><FiTrendingUp /> Entradas</span>
@@ -274,6 +281,8 @@ export function Relatorios() {
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>
 
+        </div>
+        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
         <section className="relatorio-secao relatorios-patrimonio" aria-label="Evolução do patrimônio">
           <div className="relatorio-secao__titulo"><div><span>PATRIMÔNIO</span><h2>Evolução do patrimônio</h2><small>Saldo consolidado no fim de cada mês · contas ativas</small></div><FiTrendingUp size={20} /></div>
           <div className="saude-financeira__patrimonio">
@@ -357,6 +366,8 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
 
+        </div>
+        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "historico"}>
         <section className="relatorio-secao relatorios-bento__historico">
           <div className="relatorio-secao__titulo">
             <div><span>ÚLTIMOS SEIS MESES</span><h2>Histórico mensal</h2></div>
@@ -395,6 +406,7 @@ export function Relatorios() {
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
+        </div>
         </div>
       </>}
     </main>
