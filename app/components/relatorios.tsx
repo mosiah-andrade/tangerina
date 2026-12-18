@@ -42,6 +42,21 @@ function textoTendencia(tendencia: "aumento" | "reducao" | "estavel" | "sem_base
   return "Sem base";
 }
 
+function caminhoSuave(pontos: { x: number; y: number }[]) {
+  if (pontos.length < 2) return "";
+  let caminho = `M ${pontos[0].x} ${pontos[0].y}`;
+  for (let i = 1; i < pontos.length; i++) {
+    const anterior = pontos[i - 1];
+    const atual = pontos[i];
+    const meioX = (anterior.x + atual.x) / 2;
+    caminho += ` Q ${anterior.x} ${anterior.y} ${meioX} ${(anterior.y + atual.y) / 2}`;
+  }
+  const penultimo = pontos[pontos.length - 2];
+  const ultimo = pontos[pontos.length - 1];
+  caminho += ` Q ${penultimo.x} ${penultimo.y} ${ultimo.x} ${ultimo.y}`;
+  return caminho;
+}
+
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
   const [periodo, setPeriodo] = useState<Periodo>("mes-atual");
@@ -176,11 +191,58 @@ export function Relatorios() {
           </div>
           <div className="saude-financeira__patrimonio">
             <div><strong>Evolução do patrimônio</strong><small>Saldo consolidado no fim de cada mês · contas ativas</small></div>
-            {indicadores.evolucaoPatrimonio.length ? <div className="saude-financeira__historico">
-              {indicadores.evolucaoPatrimonio.map((item) => <div key={item.mes}>
-                <span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong>
-              </div>)}
-            </div> : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
+            {indicadores.evolucaoPatrimonio.length ? (() => {
+              const serie = indicadores.evolucaoPatrimonio;
+              const valores = serie.map(item => item.patrimonioCentavos);
+              const minimo = Math.min(...valores);
+              const maximo = Math.max(...valores);
+              const amplitude = Math.max(maximo - minimo, Math.abs(maximo) * 0.08, 10000);
+              const limiteMinimo = minimo - amplitude * 0.12;
+              const limiteMaximo = maximo + amplitude * 0.12;
+              const largura = 640;
+              const altura = 230;
+              const margem = { esquerda: 78, direita: 18, topo: 20, base: 42 };
+              const areaLargura = largura - margem.esquerda - margem.direita;
+              const areaAltura = altura - margem.topo - margem.base;
+              const pontos = serie.map((item, indice) => ({
+                ...item,
+                x: margem.esquerda + (serie.length === 1 ? areaLargura / 2 : indice / (serie.length - 1) * areaLargura),
+                y: margem.topo + (limiteMaximo - item.patrimonioCentavos) / (limiteMaximo - limiteMinimo) * areaAltura,
+              }));
+              const linha = caminhoSuave(pontos);
+              const baseY = altura - margem.base;
+              const area = pontos.length ? `${linha} L ${pontos[pontos.length - 1].x} ${baseY} L ${pontos[0].x} ${baseY} Z` : "";
+              const niveis = [0, 0.5, 1].map(fracao => ({
+                y: margem.topo + fracao * areaAltura,
+                valor: limiteMaximo - fracao * (limiteMaximo - limiteMinimo),
+              }));
+              return <div className="saude-financeira__grafico">
+                <div className="saude-financeira__grafico-destaque">
+                  <span>Patrimônio mais recente</span>
+                  <strong>{formatMoneyFromCents(serie[serie.length - 1].patrimonioCentavos)}</strong>
+                </div>
+                <svg viewBox={`0 0 ${largura} ${altura}`} role="img"
+                  aria-label={`Evolução do patrimônio nos últimos meses: ${serie.map(item => `${mesLegivel(item.mes)} ${formatMoneyFromCents(item.patrimonioCentavos)}`).join("; ")}`}
+                  preserveAspectRatio="xMidYMid meet">
+                  <defs><linearGradient id="patrimonio-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--emerald)" stopOpacity=".2" />
+                    <stop offset="100%" stopColor="var(--emerald)" stopOpacity=".015" />
+                  </linearGradient></defs>
+                  {niveis.map((nivel, indice) => <g key={indice}>
+                    <line x1={margem.esquerda} y1={nivel.y} x2={largura - margem.direita} y2={nivel.y} className="patrimonio-grade" />
+                    <text x={margem.esquerda - 10} y={nivel.y + 4} textAnchor="end" className="patrimonio-eixo">{formatMoneyFromCents(Math.round(nivel.valor))}</text>
+                  </g>)}
+                  <path d={area} fill="url(#patrimonio-area)" />
+                  <path d={linha} className="patrimonio-linha" />
+                  {pontos.map(ponto => <g key={ponto.mes}>
+                    <circle cx={ponto.x} cy={ponto.y} r="5" className="patrimonio-ponto">
+                      <title>{mesLegivel(ponto.mes)}: {formatMoneyFromCents(ponto.patrimonioCentavos)}</title>
+                    </circle>
+                    <text x={ponto.x} y={altura - 13} textAnchor="middle" className="patrimonio-mes">{mesLegivel(ponto.mes)}</text>
+                  </g>)}
+                </svg>
+              </div>;
+            })() : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
           </div>
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>}
