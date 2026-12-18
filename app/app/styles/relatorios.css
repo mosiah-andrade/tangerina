@@ -348,6 +348,15 @@
   .relatorios-page .saude-financeira__grid { grid-template-columns: 1fr; }
 }
 
+/* Cabeçalho da página: texto à esquerda e exportação na mesma linha. */
+.relatorios-page .relatorios-cabecalho{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.relatorios-page .relatorios-cabecalho__texto{min-width:0}
+.relatorios-page .relatorios-cabecalho .relatorios-exportar{flex:0 0 auto;margin:0 0 0 auto}
+@media(max-width:620px){
+  .relatorios-page .relatorios-cabecalho{align-items:flex-start;gap:12px}
+  .relatorios-page .relatorios-cabecalho .relatorios-exportar{min-height:40px;padding:0 12px;font-size:11px;white-space:nowrap}
+}
+
 /* T45 — ação de exportação e documento PDF independente da tela. */
 .relatorios-page .relatorios-exportar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:18px 0 0 auto;padding:0 20px;border:1px solid #0b3c2a;border-radius:999px;background:#0b3c2a;color:#fff;font:600 13px/1.2 inherit;letter-spacing:.01em;cursor:pointer;transition:background .18s ease,transform .18s ease}
 .relatorios-page .relatorios-exportar:hover:not(:disabled){background:#1b523e;transform:translateY(-1px)}
