@@ -369,7 +369,8 @@
   font-weight: 700;
 }
 .relatorios-page .saude-financeira__grafico {
-  max-width: 980px;
+  width: 100%;
+  max-width: none;
 }
 .relatorios-page .saude-financeira__grafico svg {
   display: block;
