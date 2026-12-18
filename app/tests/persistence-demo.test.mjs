@@ -31,9 +31,9 @@ test("loads the complete demonstration scenario atomically", async () => {
     assert.deepEqual(resultado, {
       contas: 2,
       caixinhas: 3,
-      movimentos: 3,
-      efeitosSaldo: 8,
-      alocacoes: 3,
+      movimentos: 47,
+      efeitosSaldo: 111,
+      alocacoes: 57,
       regrasDistribuicao: 3,
       contasPagar: 1,
       metas: 1,
@@ -41,9 +41,9 @@ test("loads the complete demonstration scenario atomically", async () => {
 
     assert.equal(await db.contas.count(), 2);
     assert.equal(await db.caixinhas.count(), 3);
-    assert.equal(await db.movimentos.count(), 3);
-    assert.equal(await db.efeitosSaldo.count(), 8);
-    assert.equal(await db.alocacoes.count(), 3);
+    assert.equal(await db.movimentos.count(), 47);
+    assert.equal(await db.efeitosSaldo.count(), 111);
+    assert.equal(await db.alocacoes.count(), 57);
     assert.equal(await db.regrasDistribuicao.count(), 3);
     assert.equal(await db.contasPagar.count(), 1);
     assert.equal(await db.metas.count(), 1);
@@ -105,9 +105,9 @@ test("resets only the demonstration scenario and its metadata atomically", async
     assert.deepEqual(resultado, {
       contas: 2,
       caixinhas: 3,
-      movimentos: 3,
-      efeitosSaldo: 8,
-      alocacoes: 3,
+      movimentos: 47,
+      efeitosSaldo: 111,
+      alocacoes: 57,
       regrasDistribuicao: 3,
       contasPagar: 1,
       metas: 1,
