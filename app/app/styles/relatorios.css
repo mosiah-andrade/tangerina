@@ -1019,3 +1019,83 @@ main.app-shell.relatorios-page .relatorios-resumo.relatorios-bento__resumo > art
     height:92px !important;
   }
 }
+
+
+/* Relatórios ocupam a altura da janela; somente a área da aba rola. */
+html:has(.app-shell.relatorios-page),
+body:has(.app-shell.relatorios-page){
+  height:100%;
+  min-height:100%;
+}
+body:has(.app-shell.relatorios-page){
+  overflow:hidden;
+}
+main.app-shell.relatorios-page{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100svh;
+  min-height:0;
+  max-height:100svh;
+  overflow:hidden;
+  padding-bottom:calc(var(--navigation-height) + 12px);
+}
+main.app-shell.relatorios-page>.app-header,
+main.app-shell.relatorios-page>.dashboard-greeting,
+main.app-shell.relatorios-page>.relatorios-periodo,
+main.app-shell.relatorios-page>.relatorios-abas{
+  flex:0 0 auto;
+}
+main.app-shell.relatorios-page>.dashboard-greeting{
+  margin-top:clamp(12px,2.2vh,24px);
+  margin-bottom:clamp(10px,1.8vh,18px);
+}
+main.app-shell.relatorios-page>.relatorios-periodo{
+  margin-bottom:clamp(8px,1.4vh,14px);
+}
+main.app-shell.relatorios-page>.relatorios-abas{
+  margin-bottom:clamp(8px,1.4vh,14px);
+}
+main.app-shell.relatorios-page>.relatorios-pagina-conteudo:not([hidden]){
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding:0 2px 12px 0;
+}
+main.app-shell.relatorios-page .relatorios-analises{
+  align-content:start;
+  gap:clamp(8px,1.2vh,12px);
+}
+main.app-shell.relatorios-page .relatorios-analises>.relatorio-secao{
+  margin:0;
+}
+@media(max-width:760px){
+  main.app-shell.relatorios-page{
+    padding-bottom:calc(var(--navigation-height) + env(safe-area-inset-bottom) + 8px);
+  }
+  main.app-shell.relatorios-page>.dashboard-greeting{
+    margin-top:12px;
+    margin-bottom:12px;
+  }
+  main.app-shell.relatorios-page>.relatorios-pagina-conteudo:not([hidden]){
+    scrollbar-width:thin;
+  }
+}
+@media print{
+  html:has(.app-shell.relatorios-page),
+  body:has(.app-shell.relatorios-page){height:auto;overflow:visible}
+  main.app-shell.relatorios-page{
+    height:auto;
+    min-height:0;
+    max-height:none;
+    overflow:visible;
+    display:block;
+  }
+  main.app-shell.relatorios-page>.relatorios-pagina-conteudo:not([hidden]){
+    overflow:visible;
+  }
+}
