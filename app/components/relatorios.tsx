@@ -84,11 +84,11 @@ export function Relatorios() {
 
         <section className="relatorio-secao">
           <div className="relatorio-secao__titulo"><div><span>DETALHAMENTO</span><h2>Despesas por categoria</h2></div><FiBarChart2 size={20}/></div>
-          {relatorio.porCategoria.length ? <div className="relatorio-lista">
-            {relatorio.porCategoria.map(c=><div className="relatorio-categoria" key={c.nome}>
-              <div className="relatorio-linha"><strong>{c.nome}</strong><span>{formatMoneyFromCents(c.valor)}</span></div>
-              <div className="relatorio-barra"><span style={{width:`${c.valor/maiorCategoria*100}%`}}/></div>
-              <small>{relatorio.despesas ? (c.valor/relatorio.despesas*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) : "0"}% das despesas</small>
+          {dadosRelatorio.porCategoria.length ? <div className="relatorio-lista">
+            {dadosRelatorio.porCategoria.map(c=><div className="relatorio-categoria" key={c.nome}>
+              <div className="relatorio-linha"><strong>{c.nome}</strong><span>{formatMoneyFromCents(c.valorCentavos)}</span></div>
+              <div className="relatorio-barra"><span style={{width:`${c.valorCentavos/maiorCategoria*100}%`}}/></div>
+              <small>{dadosRelatorio.despesasCentavos ? (c.valorCentavos/dadosRelatorio.despesasCentavos*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) : "0"}% das despesas</small>
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma despesa confirmada neste período.</p>}
         </section>
