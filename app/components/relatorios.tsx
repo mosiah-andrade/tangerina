@@ -133,8 +133,8 @@ export function Relatorios() {
   const patrimonioMax = Math.max(1, ...patrimonio.map(item => item.patrimonioCentavos));
   const patrimonioRange = patrimonioMax - patrimonioMin || 1;
   const patrimonioPontos = patrimonio.map((item, index) => {
-    const x = patrimonio.length <= 1 ? 500 : 36 + index * (928 / (patrimonio.length - 1));
-    const y = 16 + (1 - (item.patrimonioCentavos - patrimonioMin) / patrimonioRange) * 164;
+    const x = patrimonio.length <= 1 ? 545 : 130 + index * (830 / (patrimonio.length - 1));
+    const y = 24 + (1 - (item.patrimonioCentavos - patrimonioMin) / patrimonioRange) * 156;
     return { ...item, x, y };
   });
   const patrimonioLinha = patrimonioPontos.map(item => `${item.x},${item.y}`).join(" ");
@@ -284,11 +284,15 @@ export function Relatorios() {
           <div className="relatorio-secao__titulo"><div><span>PATRIMÔNIO</span><h2>Evolução do patrimônio</h2><small>Saldo consolidado no fim de cada mês · contas ativas</small></div><FiTrendingUp size={20} /></div>
           <div className="saude-financeira__patrimonio">
             {patrimonioPontos.length ? <div className="saude-financeira__grafico-wrap">
-              <svg className="saude-financeira__grafico" viewBox="0 0 1000 230" role="img" aria-label="Gráfico da evolução mensal do patrimônio">
-                {[0,1,2,3].map(n => <line key={n} x1="36" x2="964" y1={20+n*52} y2={20+n*52} />)}
+              <svg className="saude-financeira__grafico" viewBox="0 0 1000 220" role="img" aria-label="Gráfico da evolução mensal do patrimônio">
+                {[0,1,2,3].map(n => {
+                  const valor = patrimonioMin + patrimonioRange * (3 - n) / 3;
+                  const y = 24 + n * 52;
+                  return <g key={n}><line x1="122" x2="970" y1={y} y2={y} /><text className="saude-financeira__eixo-y" x="108" y={y + 4} textAnchor="end">{formatMoneyFromCents(Math.round(valor))}</text></g>;
+                })}
                 <polygon points={patrimonioArea} />
                 {patrimonioPontos.length>1 && <polyline points={patrimonioLinha} />}
-                {patrimonioPontos.map(item=><g key={item.mes}><circle cx={item.x} cy={item.y} r="6"><title>{mesLegivel(item.mes)}: {formatMoneyFromCents(item.patrimonioCentavos)}</title></circle><text x={item.x} y="218" textAnchor="middle">{mesLegivel(item.mes)}</text></g>)}
+                {patrimonioPontos.map(item=><g key={item.mes}><circle cx={item.x} cy={item.y} r="6"><title>{mesLegivel(item.mes)}: {formatMoneyFromCents(item.patrimonioCentavos)}</title></circle><text className="saude-financeira__eixo-x" x={item.x} y="207" textAnchor="middle">{mesLegivel(item.mes)}</text></g>)}
               </svg>
               <div className="saude-financeira__grafico-valores">{patrimonioPontos.map(item=><div key={item.mes}><span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></div>)}</div>
             </div> : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
