@@ -11,7 +11,7 @@ import {
   FiClock,
   FiTarget,
 } from "react-icons/fi";
-import { LuArrowLeftRight, LuArrowRight, LuCalendarDays } from "react-icons/lu";
+import { LuArrowLeftRight, LuArrowRight, LuCalendarDays, LuLandmark } from "react-icons/lu";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
@@ -103,7 +103,7 @@ export function DashboardDemo() {
 
   return (
     <>
-      <main className="app-shell">
+      <main className="app-shell dashboard-shell">
         <header className="app-header">
           <AppBrand />
 
@@ -177,7 +177,7 @@ export function DashboardDemo() {
         <section className="dashboard-indicators" aria-label="Indicadores do período">
           <article className="dashboard-indicator dashboard-indicator--income"><span><FiArrowDownLeft size={17} /> Entradas</span><strong>{formatMoneyFromCents(entradas)}</strong></article>
           <article className="dashboard-indicator dashboard-indicator--expense"><span><FiArrowUpRight size={17} /> Saídas</span><strong>{formatMoneyFromCents(saidas)}</strong></article>
-          <article className="dashboard-indicator"><span><FiGrid size={17} /> Saldo bancário</span><strong>{formatMoneyFromCents(saldoBancario)}</strong><small>Contas bancárias ativas</small></article>
+          <article className="dashboard-indicator dashboard-indicator--bank"><span><LuLandmark size={17} /> Saldo bancário</span><strong>{formatMoneyFromCents(saldoBancario)}</strong><small>Contas bancárias ativas</small></article>
         </section>
         <section className="summary-grid" aria-label="Resumo financeiro">
           <article className="summary-card">
