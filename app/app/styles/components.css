@@ -166,6 +166,12 @@ textarea:focus-visible {
   select {
     min-height: 44px;
   }
+
+  .bottom-nav a,
+  .bottom-nav .bottom-nav-primary-action,
+  .bottom-nav-register-option {
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
