@@ -368,10 +368,14 @@
   font-size: clamp(20px, 4vw, 26px);
   font-weight: 700;
 }
+.relatorios-page .saude-financeira__grafico {
+  max-width: 980px;
+}
 .relatorios-page .saude-financeira__grafico svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 250px;
+  max-height: 250px;
   overflow: visible;
 }
 .relatorios-page .saude-financeira__grafico .patrimonio-grade {
@@ -405,4 +409,11 @@
 @media (max-width: 420px) {
   .relatorios-page .saude-financeira__grafico .patrimonio-eixo { font-size: 10px; }
   .relatorios-page .saude-financeira__grafico .patrimonio-mes { font-size: 11px; }
+}
+
+@media (max-width: 700px) {
+  .relatorios-page .saude-financeira__grafico svg {
+    height: 205px;
+    max-height: 205px;
+  }
 }
