@@ -417,3 +417,65 @@
     max-height: 205px;
   }
 }
+
+/* T44 — organização da página de relatórios */
+.relatorios-page .relatorios-periodo {
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1.4fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+.relatorios-page .relatorios-periodo__heading { grid-column: 1; }
+.relatorios-page .relatorios-periodo select { grid-column: 2; }
+.relatorios-page .relatorios-periodo > small { grid-column: 3; text-align: right; }
+.relatorios-page .relatorios-periodo .relatorios-datas { grid-column: 1 / -1; }
+.relatorios-page .relatorios-resumo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.relatorios-page .relatorio-resultado { grid-column: auto; }
+.relatorios-page .saude-financeira__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.relatorios-page .saude-financeira__patrimonio { gap: var(--space-2); }
+.relatorios-page .relatorios-detalhes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4);
+}
+.relatorios-page .relatorios-detalhes-grid > .relatorio-secao { min-width: 0; margin: 0; }
+.relatorios-page .relatorios-historico,
+.relatorios-page .relatorios-alocacoes { grid-column: 1 / -1; }
+.relatorios-page .relatorios-destaques,
+.relatorios-page .relatorios-categorias,
+.relatorios-page .relatorios-comparacao,
+.relatorios-page .relatorios-categorias-comparacao { align-self: stretch; }
+.relatorios-page .relatorios-destaques .relatorio-lista,
+.relatorios-page .relatorios-categorias .relatorio-lista,
+.relatorios-page .relatorios-categorias-comparacao .relatorio-lista,
+.relatorios-page .relatorios-alocacoes .relatorio-lista {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+@media (max-width: 699px) {
+  .relatorios-page .relatorios-periodo {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .relatorios-page .relatorios-periodo__heading,
+  .relatorios-page .relatorios-periodo select,
+  .relatorios-page .relatorios-periodo > small,
+  .relatorios-page .relatorios-periodo .relatorios-datas {
+    grid-column: 1;
+    text-align: left;
+  }
+  .relatorios-page .relatorios-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .relatorios-page .relatorio-resultado { grid-column: 1 / -1; }
+  .relatorios-page .relatorios-detalhes-grid { grid-template-columns: minmax(0, 1fr); }
+  .relatorios-page .relatorios-historico,
+  .relatorios-page .relatorios-alocacoes { grid-column: auto; }
+  .relatorios-page .relatorios-detalhes-grid > .relatorio-secao { margin: 0 0 var(--space-4); }
+  .relatorios-page .relatorios-destaques .relatorio-lista,
+  .relatorios-page .relatorios-categorias .relatorio-lista,
+  .relatorios-page .relatorios-categorias-comparacao .relatorio-lista,
+  .relatorios-page .relatorios-alocacoes .relatorio-lista { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .relatorios-page .saude-financeira__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .relatorios-page .saude-financeira__card:last-child { grid-column: 1 / -1; }
+}
