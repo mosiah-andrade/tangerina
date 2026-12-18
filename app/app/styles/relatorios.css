@@ -540,3 +540,57 @@
  .relatorios-page .relatorios-analises .saude-financeira__grid{grid-template-columns:1fr}
  .relatorios-page .relatorios-analises .saude-financeira__card{padding:11px}
 }
+
+
+/* Ajuste fino do Bento: ocupar toda a largura e eliminar espaços vazios. */
+.relatorios-page{
+  width:100%;
+  max-width:none!important;
+  margin-inline:0;
+  padding-left:clamp(16px,2.2vw,34px);
+  padding-right:clamp(16px,2.2vw,34px);
+}
+.relatorios-page .relatorios-analises{
+  width:100%;
+  grid-auto-flow:row dense;
+  grid-auto-rows:minmax(min-content,auto);
+  align-items:stretch;
+  gap:12px;
+}
+.relatorios-page .relatorios-analises>.relatorio-secao{
+  width:100%;
+  min-width:0;
+  height:100%;
+  align-self:stretch;
+}
+.relatorios-page .relatorios-analises>.relatorios-analises__destaque{grid-column:span 7}
+.relatorios-page .relatorios-analises>.relatorio-tendencia{grid-column:span 5}
+.relatorios-page .relatorios-analises>.relatorios-bento__categorias{grid-column:span 6}
+.relatorios-page .relatorios-analises>.relatorios-bento__evolucao-categoria{grid-column:span 6}
+.relatorios-page .relatorios-analises>.relatorios-bento__maiores{grid-column:span 5}
+.relatorios-page .relatorios-analises>.relatorios-bento__historico{grid-column:span 7}
+.relatorios-page .relatorios-analises>.relatorios-bento__caixinhas{grid-column:1/-1}
+.relatorios-page .relatorios-bento__resumo{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+.relatorios-page .relatorios-analises .relatorio-secao__titulo{min-height:42px}
+.relatorios-page .relatorios-analises .relatorio-secao__conteudo,
+.relatorios-page .relatorios-analises .relatorio-lista{min-width:0}
+@media(max-width:900px){
+ .relatorios-page{padding-inline:16px}
+ .relatorios-page .relatorios-analises{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .relatorios-page .relatorios-analises>.relatorio-secao{grid-column:span 3}
+ .relatorios-page .relatorios-analises>.relatorios-analises__destaque,
+ .relatorios-page .relatorios-analises>.relatorios-bento__historico,
+ .relatorios-page .relatorios-analises>.relatorios-bento__caixinhas{grid-column:1/-1}
+ .relatorios-page .relatorios-bento__resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .relatorios-page .relatorios-analises{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .relatorios-page .relatorios-analises>.relatorio-secao{grid-column:span 1!important}
+ .relatorios-page .relatorios-analises>.relatorios-analises__destaque,
+ .relatorios-page .relatorios-analises>.relatorios-bento__historico,
+ .relatorios-page .relatorios-analises>.relatorios-bento__caixinhas{grid-column:1/-1!important}
+}
+@media(max-width:390px){
+ .relatorios-page .relatorios-analises{grid-template-columns:1fr}
+ .relatorios-page .relatorios-analises>.relatorio-secao{grid-column:1/-1!important}
+}
