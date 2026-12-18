@@ -37,7 +37,7 @@
 }
 .text-input::placeholder,
 .text-area::placeholder {
-  color: #85877f;
+  color: #62645d;
   opacity: 1;
 }
 .text-input:hover,
