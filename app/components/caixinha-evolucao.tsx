@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getDatabase } from "@/lib/persistence/database";
 import type { AporteMeta, Movimento } from "@/lib/persistence/entities";
 import { calcularEvolucaoCaixinha, type EvolucaoCaixinha } from "@/lib/persistence/caixinhas/evolucao";
@@ -34,34 +34,42 @@ export function CaixinhaEvolucao({ caixinhaId }: { caixinhaId: string }) {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
-  const carregar = useCallback(async () => {
-    try {
-      const db = getDatabase();
-      await db.open();
-      const caixinha = await db.caixinhas.get(caixinhaId);
-      if (!caixinha) throw new Error("Caixinha não encontrada.");
-      const [alocacoes, meta] = await Promise.all([
-        db.alocacoes.where("caixinhaId").equals(caixinhaId).toArray(),
-        db.metas.where("caixinhaId").equals(caixinhaId).filter((registro) => registro.ativa).first(),
-      ]);
-      const movimentos = await db.movimentos.bulkGet([...new Set(alocacoes.map((alocacao) => alocacao.movimentoId))]);
-      const validos = movimentos.filter((movimento): movimento is Movimento => Boolean(movimento));
-      const aportes: AporteMeta[] = meta ? await db.aportesMeta.where("metaId").equals(meta.id).toArray() : [];
-      const atual = calcularEvolucaoCaixinha(caixinha, alocacoes, validos, inicio, fim, meta ?? null, aportes);
-      const anterior = periodoAnterior(inicio, fim);
-      const passado = calcularEvolucaoCaixinha(caixinha, alocacoes, validos, anterior.inicio, anterior.fim, meta ?? null, aportes);
-      setEvolucao(atual);
-      setComparacao(passado);
-    } catch (error) {
-      setErro(error instanceof Error ? error.message : "Não foi possível carregar a evolução desta caixinha.");
-      setEvolucao(null);
-      setComparacao(null);
-    } finally {
-      setCarregando(false);
-    }
-  }, [caixinhaId, inicio, fim]);
+  useEffect(() => {
+    let cancelado = false;
 
-  useEffect(() => { void carregar(); }, [carregar]);
+    async function carregar() {
+      try {
+        const db = getDatabase();
+        await db.open();
+        const caixinha = await db.caixinhas.get(caixinhaId);
+        if (!caixinha) throw new Error("Caixinha não encontrada.");
+        const [alocacoes, meta] = await Promise.all([
+          db.alocacoes.where("caixinhaId").equals(caixinhaId).toArray(),
+          db.metas.where("caixinhaId").equals(caixinhaId).filter((registro) => registro.ativa).first(),
+        ]);
+        const movimentos = await db.movimentos.bulkGet([...new Set(alocacoes.map((alocacao) => alocacao.movimentoId))]);
+        const validos = movimentos.filter((movimento): movimento is Movimento => Boolean(movimento));
+        const aportes: AporteMeta[] = meta ? await db.aportesMeta.where("metaId").equals(meta.id).toArray() : [];
+        const atual = calcularEvolucaoCaixinha(caixinha, alocacoes, validos, inicio, fim, meta ?? null, aportes);
+        const anterior = periodoAnterior(inicio, fim);
+        const passado = calcularEvolucaoCaixinha(caixinha, alocacoes, validos, anterior.inicio, anterior.fim, meta ?? null, aportes);
+        if (cancelado) return;
+        setEvolucao(atual);
+        setComparacao(passado);
+        setErro(null);
+      } catch (error) {
+        if (cancelado) return;
+        setErro(error instanceof Error ? error.message : "Não foi possível carregar a evolução desta caixinha.");
+        setEvolucao(null);
+        setComparacao(null);
+      } finally {
+        if (!cancelado) setCarregando(false);
+      }
+    }
+
+    void carregar();
+    return () => { cancelado = true; };
+  }, [caixinhaId, inicio, fim]);
 
   const variacao = (evolucao?.variacaoPeriodoCentavos ?? 0) - (comparacao?.variacaoPeriodoCentavos ?? 0);
   const percentual = comparacao && comparacao.variacaoPeriodoCentavos !== 0
