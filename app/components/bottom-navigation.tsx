@@ -50,7 +50,7 @@ export function BottomNavigation({ active = "/dashboard" }: BottomNavigationProp
           <section className="bottom-nav-register-menu" id="bottom-nav-register-menu" aria-label="Escolha o que deseja registrar">
             <div className="bottom-nav-register-heading">
               <div><span>NOVA MOVIMENTAÇÃO</span><strong>O que deseja registrar?</strong></div>
-              <button type="button" onClick={() => setRegistrarAberto(false)} aria-label="Fechar opções de registro"><FiX size={18} /></button>
+              <button type="button" onClick={() => { setRegistrarAberto(false); registrarButtonRef.current?.focus(); }} aria-label="Fechar opções de registro"><FiX size={18} /></button>
             </div>
             <div className="bottom-nav-register-options">
               {registrationOptions.map(({ href, label, description, Icon, tone }) => (
