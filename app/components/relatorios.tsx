@@ -394,7 +394,11 @@ export function Relatorios() {
                   <span className="relatorio-historico__saida" style={{ height: `${m.despesasCentavos / maiorHistorico * 100}%` }} title={`Saídas: ${formatMoneyFromCents(m.despesasCentavos)}`} />
                 </div>
                 <small>{mesLegivel(m.mes)}</small>
-                <strong className={m.resultadoCentavos < 0 ? "relatorio-historico__negativo" : ""}>{formatMoneyFromCents(m.resultadoCentavos)}</strong>
+                <div className="relatorio-historico__valores">
+                  <span title="Entradas">E {formatMoneyFromCents(m.receitasCentavos)}</span>
+                  <span title="Saídas">S {formatMoneyFromCents(m.despesasCentavos)}</span>
+                </div>
+                <strong className={m.resultadoCentavos < 0 ? "relatorio-historico__negativo" : ""}>Resultado {formatMoneyFromCents(m.resultadoCentavos)}</strong>
               </div>)}
             </div>
             <small className="relatorio-nota">Resultado mensal = entradas confirmadas menos saídas confirmadas. Transferências internas não entram no cálculo.</small>
