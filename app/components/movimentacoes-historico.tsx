@@ -85,6 +85,8 @@ export function MovimentacoesHistorico() {
   const [erro, setErro] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [tipo, setTipo] = useState<FiltroTipo>("todos");
+  const [conta, setConta] = useState("todas");
+  const [caixinha, setCaixinha] = useState("todas");
   const [status, setStatus] = useState<FiltroStatus>("todos");
   const [dataInicial, setDataInicial] = useState("");
   const [dataFinal, setDataFinal] = useState("");
@@ -122,6 +124,9 @@ export function MovimentacoesHistorico() {
     return () => { ativo = false; };
   }, []);
 
+  const contasDisponiveis = useMemo(() => [...new Set((itens ?? []).flatMap((item) => [item.contaOrigem, item.contaDestino]).filter((nome): nome is string => Boolean(nome)))].sort((a, b) => a.localeCompare(b, "pt-BR")), [itens]);
+  const caixinhasDisponiveis = useMemo(() => [...new Set((itens ?? []).flatMap((item) => [item.caixinha, ...item.alocacoes.map((alocacao) => alocacao.nome)]).filter((nome): nome is string => Boolean(nome)))].sort((a, b) => a.localeCompare(b, "pt-BR")), [itens]);
+
   const filtrados = useMemo(() => {
     if (!itens) return [];
     const termo = busca.trim().toLocaleLowerCase("pt-BR");
@@ -129,6 +134,8 @@ export function MovimentacoesHistorico() {
       const movimento = item.movimento;
       if (tipo !== "todos" && movimento.tipo !== tipo) return false;
       if (status !== "todos" && movimento.status !== status) return false;
+      if (conta !== "todas" && item.contaOrigem !== conta && item.contaDestino !== conta) return false;
+      if (caixinha !== "todas" && item.caixinha !== caixinha && !item.alocacoes.some((alocacao) => alocacao.nome === caixinha)) return false;
       if (dataInicial && movimento.dataMovimento < dataInicial) return false;
       if (dataFinal && movimento.dataMovimento > dataFinal) return false;
       if (!termo) return true;
@@ -141,13 +148,15 @@ export function MovimentacoesHistorico() {
       ].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
       return texto.includes(termo);
     });
-  }, [itens, busca, tipo, status, dataInicial, dataFinal]);
+  }, [itens, busca, tipo, status, conta, caixinha, dataInicial, dataFinal]);
 
-  const temFiltros = tipo !== "todos" || status !== "todos" || Boolean(dataInicial || dataFinal || busca);
+  const temFiltros = tipo !== "todos" || status !== "todos" || conta !== "todas" || caixinha !== "todas" || Boolean(dataInicial || dataFinal || busca);
   function limparFiltros() {
     setBusca("");
     setTipo("todos");
     setStatus("todos");
+    setConta("todas");
+    setCaixinha("todas");
     setDataInicial("");
     setDataFinal("");
   }
@@ -187,6 +196,18 @@ export function MovimentacoesHistorico() {
                 <option value="confirmado">Concluídas</option>
                 <option value="rascunho">Rascunhos</option>
                 <option value="cancelado">Canceladas</option>
+              </select>
+            </label>
+            <label>Conta
+              <select value={conta} onChange={(event) => setConta(event.target.value)}>
+                <option value="todas">Todas as contas</option>
+                {contasDisponiveis.map((nome) => <option key={nome} value={nome}>{nome}</option>)}
+              </select>
+            </label>
+            <label>Caixinha
+              <select value={caixinha} onChange={(event) => setCaixinha(event.target.value)}>
+                <option value="todas">Todas as caixinhas</option>
+                {caixinhasDisponiveis.map((nome) => <option key={nome} value={nome}>{nome}</option>)}
               </select>
             </label>
             <label>De
