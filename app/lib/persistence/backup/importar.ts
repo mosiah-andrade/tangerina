@@ -220,25 +220,11 @@ export async function restaurarBackup(validacao: ValidacaoBackup): Promise<void>
     db.auditorias,
     db.metadados,
   ] as const;
-  await db.transaction(
-    "rw",
-    db.contas,
-    db.caixinhas,
-    db.movimentos,
-    db.efeitosSaldo,
-    db.alocacoes,
-    db.regrasDistribuicao,
-    db.contasPagar,
-    db.metas,
-    db.aportesMeta,
-    db.auditorias,
-    db.metadados,
-    async () => {
-      for (const tabela of tabelas) await tabela.clear();
-      for (const [indice, nome] of BACKUP_TABLES.entries()) {
-        const linhas = backupValidado.backup.data[nome] as Record<string, unknown>[];
-        if (linhas.length) await tabelas[indice].bulkAdd(linhas as never[]);
-      }
-    },
-  );
+  await db.transaction("rw", [...tabelas], async () => {
+    for (const tabela of tabelas) await tabela.clear();
+    for (const [indice, nome] of BACKUP_TABLES.entries()) {
+      const linhas = backupValidado.backup.data[nome] as Record<string, unknown>[];
+      if (linhas.length) await tabelas[indice].bulkAdd(linhas as never[]);
+    }
+  });
 }
