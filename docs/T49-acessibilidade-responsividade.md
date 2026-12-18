@@ -27,6 +27,27 @@ Revisar a experiência do Tangerina em teclado, leitores de tela, dispositivos c
 2. O indicador global de foco utilizava dourado claro, com contraste insuficiente em superfícies claras. O token de foco foi alterado para o verde institucional escuro.
 3. Foram padronizados indicadores `:focus-visible` para controles e links, alvos mínimos de 44 px em dispositivos com ponteiro de toque e respeito global a `prefers-reduced-motion`.
 
+## Suíte automatizada E2E (Playwright + axe-core)
+
+Foi adicionada uma suíte em `app/e2e/`:
+
+- `navegacao-teclado.spec.ts`: verifica avanço e retorno com Tab/Shift+Tab e visibilidade do foco.
+- `menu-registrar.spec.ts`: verifica abertura, fechamento por Escape e retorno do foco ao acionador; também testa o botão de fechar.
+- `formularios.spec.ts`: verifica rótulos associados, obrigatoriedade dos campos e mensagens de validação de receita e despesa.
+- `acessibilidade.spec.ts`: executa axe-core nas rotas de dashboard, receita e despesa, reportando violações WCAG 2.0/2.1 A/AA de impacto sério ou crítico.
+- `responsividade.spec.ts`: verifica overflow horizontal em 320, 360, 390, 768 e 1440 px e salva screenshots do dashboard em `app/test-results/`.
+
+Configuração: `app/playwright.config.ts`. Os comandos adicionados ao `package.json` são:
+
+```bash
+npm run test:e2e
+npm run test:e2e:report
+```
+
+O Playwright inicia o servidor Next.js automaticamente em `http://127.0.0.1:3000`. Para apontar para outro ambiente, use `PLAYWRIGHT_BASE_URL`.
+
+**Atenção:** os testes foram criados, mas ainda precisam ser executados no Codespaces. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
+
 ## Próximas verificações
 
 - Revisar semântica, nomes acessíveis e associação de erros nos formulários e modais.
