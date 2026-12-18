@@ -220,3 +220,14 @@
 @media(prefers-reduced-motion:reduce) {
   .movimentacao-details-button { transition: none; }
 }
+
+
+/* T40 — filtros combináveis por conta e caixinha */
+.movimentacoes-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+}
+@media (max-width: 760px) {
+  .movimentacoes-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
