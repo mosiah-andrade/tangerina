@@ -59,3 +59,14 @@ O Playwright inicia o servidor Next.js automaticamente em `http://127.0.0.1:3000
 ## Limites da validação
 
 As correções iniciais são mudanças de base, não representam aprovação integral de acessibilidade. A tarefa só será marcada como concluída após a revisão das telas, testes automatizados e validação manual do usuário.
+
+## Correções de contraste — 18/12/2026
+
+A primeira auditoria axe-core na dashboard identificou 21 ocorrências WCAG 2.1 AA de contraste insuficiente em textos secundários, links e rótulos. Foram aplicados ajustes mantendo a identidade visual:
+
+- Escurecido o token dourado de texto `--color-gold-dark` de `#9a771c` para `#755600`, preservando o dourado decorativo principal.
+- Escurecido o token de texto secundário `--color-muted` para `#62645d`.
+- Atualizadas cores secundárias diretamente declaradas no dashboard, navegação, resumo de contas, formulário/controles e tela de boas-vindas para `#62645d`.
+- Os novos tons apresentam contraste superior a 5,2:1 nos fundos claros avaliados, acima do mínimo WCAG AA de 4,5:1 para texto comum.
+
+**Pendente:** repetir axe-core nas três rotas (`/dashboard`, `/receitas`, `/despesas`) após garantir que a interface e os dados terminaram de carregar; corrigir quaisquer outras ocorrências encontradas e executar novamente a suíte completa.
