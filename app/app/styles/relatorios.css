@@ -666,3 +666,155 @@
     font-size:11px;
   }
 }
+
+/* Refinamento visual: abas, cards e gráfico patrimonial com escala legível. */
+.relatorios-page .relatorios-pagina-conteudo{min-width:0}
+.relatorios-page .relatorios-abas{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  padding:5px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#f4f6f2;
+}
+.relatorios-page .relatorios-abas button{
+  min-width:0;
+  min-height:42px;
+  padding:8px 12px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:var(--muted);
+  font:inherit;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.25;
+  text-align:center;
+  white-space:normal;
+  cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.relatorios-page .relatorios-abas button.ativo{
+  border-color:#dce6dc;
+  background:#fff;
+  color:var(--emerald);
+  box-shadow:0 1px 3px rgb(10 45 29 / 7%);
+}
+.relatorios-page .relatorios-abas button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
+}
+.relatorios-page .relatorios-analises>.relatorio-secao,
+.relatorios-page .relatorios-resumo>*{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+}
+.relatorios-page .relatorios-analises .relatorio-secao__titulo h2{
+  margin:0;
+  font-size:clamp(18px,2vw,22px);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+.relatorios-page .relatorios-analises .relatorio-secao__titulo>div>span{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.11em;
+}
+.relatorios-page .relatorios-patrimonio{
+  gap:14px;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__patrimonio{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0;
+  border:0;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-wrap{
+  display:grid;
+  gap:8px;
+  width:100%;
+  padding:14px 12px 10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fcfdfb;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico{
+  display:block;
+  width:100%;
+  max-width:none;
+  height:auto;
+  max-height:none;
+  overflow:visible;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico line{
+  stroke:#e5ebe5;
+  stroke-width:1.2;
+  stroke-dasharray:4 6;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico polygon{
+  fill:#dcebe0;
+  fill-opacity:.85;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico polyline{
+  fill:none;
+  stroke:#176342;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico circle{
+  fill:#fff;
+  stroke:#176342;
+  stroke-width:3;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-y{
+  fill:#7a887f;
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-x{
+  fill:#68786e;
+  font-size:13px;
+  text-transform:capitalize;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;
+  margin:0;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores>div{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  padding:7px 4px;
+  border:1px solid #e7ece7;
+  border-radius:8px;
+  background:#fff;
+  text-align:center;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores span{
+  color:var(--muted);
+  font-size:10px;
+  text-transform:capitalize;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores strong{
+  color:var(--emerald);
+  font-size:clamp(9px,1vw,12px);
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+  .relatorios-page .relatorios-abas button{font-size:11px;padding-inline:6px}
+  .relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .relatorios-page .relatorios-abas{gap:3px;padding:4px}
+  .relatorios-page .relatorios-abas button{font-size:10px;min-height:40px}
+  .relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-y{font-size:11px}
+  .relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-x{font-size:11px}
+}
