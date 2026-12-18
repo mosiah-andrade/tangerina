@@ -711,3 +711,21 @@
   .dashboard-period > select { width: 100%; }
   .dashboard-period__dates { grid-template-columns: 1fr; }
 }
+
+
+/* T39 — refinamentos responsivos do dashboard */
+.dashboard-indicator--bank {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .dashboard-indicator--bank {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 899px) {
+  .dashboard-shell {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+}
