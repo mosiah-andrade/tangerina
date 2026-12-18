@@ -347,3 +347,62 @@
 @media (max-width: 520px) {
   .relatorios-page .saude-financeira__grid { grid-template-columns: 1fr; }
 }
+
+/* T44 — gráfico de evolução patrimonial */
+.relatorios-page .saude-financeira__grafico {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.relatorios-page .saude-financeira__grafico-destaque {
+  display: grid;
+  gap: 3px;
+}
+.relatorios-page .saude-financeira__grafico-destaque span {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.relatorios-page .saude-financeira__grafico-destaque strong {
+  color: var(--emerald);
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 700;
+}
+.relatorios-page .saude-financeira__grafico svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.relatorios-page .saude-financeira__grafico .patrimonio-grade {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+.relatorios-page .saude-financeira__grafico .patrimonio-eixo {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: inherit;
+}
+.relatorios-page .saude-financeira__grafico .patrimonio-linha {
+  fill: none;
+  stroke: var(--emerald);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.relatorios-page .saude-financeira__grafico .patrimonio-ponto {
+  fill: var(--gold);
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+.relatorios-page .saude-financeira__grafico .patrimonio-mes {
+  fill: var(--muted);
+  font-size: 12px;
+  font-family: inherit;
+  text-transform: capitalize;
+}
+@media (max-width: 420px) {
+  .relatorios-page .saude-financeira__grafico .patrimonio-eixo { font-size: 10px; }
+  .relatorios-page .saude-financeira__grafico .patrimonio-mes { font-size: 11px; }
+}
