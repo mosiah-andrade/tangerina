@@ -182,7 +182,7 @@ const milestones = [
  ]},
  {id:"M7",title:"Conciliação, relatórios e portabilidade",desc:"Ajudar a conferir números e proteger o usuário contra perda de dados.",weeks:"Semanas 10–11",hours:25,outcome:"Saída: conferir saldos, entender movimentações e exportar/importar dados com segurança.",tasks:[
   ["T38","Criar conciliação manual","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #73, merge em 17/12/2026; commit dd93865). Implementada conciliação manual de contas bancárias: compara o saldo calculado com o saldo observado; se forem iguais, não cria movimento nem auditoria; se houver diferença, registra ajuste novo com justificativa, efeito no saldo e auditoria, preservando os movimentos anteriores. Proteção por chave de idempotência, rejeitando reutilização com dados diferentes. Acesso pelo card da conta; cards em duas colunas no desktop e uma no mobile, com status junto aos detalhes. Interface e fluxo validados pelo usuário. Correções finais nas validações de idempotência e justificativa incluídas antes do merge.","Financeiro",4],
-  ["T39","Criar painel e indicadores essenciais","Entradas, saídas, saldo bancário, valor alocado e não alocado sem dupla contagem.","Relatórios",4],
+  ["T39","Criar painel e indicadores essenciais","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #74, merge squash em 18/12/2026; commit 432506e). Dashboard com patrimônio acompanhado, entradas e saídas confirmadas por período, saldo bancário, valor em caixinhas e não alocado, sem dupla contagem. Inclui seleção de mês atual, mês anterior e período personalizado; indicadores calculados apenas com movimentos confirmados, excluindo transferências, ajustes e rascunhos. Layout revisado em desktop e mobile, com saldo bancário em largura total no mobile, caixinhas e não alocado em duas colunas, navegação inferior com espaço seguro e ícone landmark. Build, 183 testes, typecheck, lint e validação visual/funcional aprovados.","Relatórios",4],
   ["T40","Implementar filtros e consultas","Período, conta, caixinha, tipo de movimento e busca textual.","Funcionalidade",4],
   ["T41","Criar relatórios simples","Resumo por período, categorias e movimentação por caixinha; sem prometer contabilidade formal.","Relatórios",4],
   ["T42","Implementar exportação de dados","Formato documentado, data/hora, versão do schema e aviso sobre dados sensíveis.","Dados",3],
@@ -231,7 +231,7 @@ completed.T36 = true;
 // T37 concluída e integrada à main (PR #71).
 completed.T37 = true;
 // T38 concluída, validada e integrada à main (PR #73, merge em 17/12/2026).
-completed.T38 = true;
+completed.T38 = true;\n// T39 concluída, validada e integrada à main (PR #74, merge squash em 18/12/2026; commit 432506e).\ncompleted.T39 = true;
 // T52 concluída, validada e integrada à main (PR #62).
 completed.T52 = true;
 const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
