@@ -7,6 +7,7 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import type { Alocacao, Caixinha, Movimento } from "@/lib/persistence/entities";
+import { calcularRelatorioFinanceiro } from "@/lib/persistence/relatorios/calcular";
 
 type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[] };
 type Periodo = "mes-atual" | "mes-anterior" | "personalizado";
@@ -46,31 +47,11 @@ export function Relatorios() {
     return () => { ativo = false; };
   }, []);
 
-  const relatorio = useMemo(() => {
-    const movimentos = (dados?.movimentos ?? []).filter(m => m.status === "confirmado" && m.dataMovimento >= inicio && m.dataMovimento <= fim);
-    const receitas = movimentos.filter(m => m.tipo === "receita").reduce((s,m)=>s+m.valorCentavos,0);
-    const despesas = movimentos.filter(m => m.tipo === "despesa").reduce((s,m)=>s+m.valorCentavos,0);
-    const categorias = new Map<string,number>();
-    for (const m of movimentos) if (m.tipo === "despesa") {
-      const nome = m.categoria?.trim() || "Sem categoria";
-      categorias.set(nome,(categorias.get(nome) ?? 0)+m.valorCentavos);
-    }
-    const porCategoria = [...categorias.entries()].map(([nome,valor])=>({nome,valor})).sort((a,b)=>b.valor-a.valor);
-    const caixinhas = new Map<string,{nome:string;entradas:number;saidas:number}>();
-    const nomes = new Map((dados?.caixinhas ?? []).map(c=>[c.id,c.nome]));
-    for (const a of dados?.alocacoes ?? []) {
-      if (a.createdAt.slice(0,10) < inicio || a.createdAt.slice(0,10) > fim) continue;
-      const nome = nomes.get(a.caixinhaId) ?? "Caixinha indisponível";
-      const item = caixinhas.get(a.caixinhaId) ?? {nome,entradas:0,saidas:0};
-      if (a.tipo === "credito_receita" || a.tipo === "transferencia_entrada") item.entradas += a.valorCentavos;
-      if (a.tipo === "debito_despesa" || a.tipo === "transferencia_saida" || a.tipo === "retirada_manual") item.saidas += a.valorCentavos;
-      caixinhas.set(a.caixinhaId,item);
-    }
-    return { receitas, despesas, resultado: receitas-despesas, porCategoria, porCaixinha:[...caixinhas.values()].sort((a,b)=>(b.entradas+b.saidas)-(a.entradas+a.saidas)), quantidade:movimentos.length };
-  },[dados,inicio,fim]);
+  const relatorio = useMemo(() => dados ? calcularRelatorioFinanceiro(dados, inicio, fim) : null, [dados,inicio,fim]);
+  const dadosRelatorio = relatorio ?? { receitasCentavos:0, despesasCentavos:0, resultadoCentavos:0, quantidadeMovimentos:0, porCategoria:[], porCaixinha:[] };
 
-  const maiorCategoria = Math.max(1,...relatorio.porCategoria.map(c=>c.valor));
-  const caixinhasOrdenadas = relatorio.porCaixinha;
+  const maiorCategoria = Math.max(1,...dadosRelatorio.porCategoria.map(c=>c.valorCentavos));
+  const caixinhasOrdenadas = dadosRelatorio.porCaixinha;
   const periodoInvalido = !inicio || !fim || inicio > fim;
 
   return <>
@@ -96,9 +77,9 @@ export function Relatorios() {
 
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p> : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
         <section className="relatorios-resumo" aria-label="Resumo financeiro do período">
-          <article className="relatorio-total relatorio-total--entrada"><span><FiTrendingUp/> Entradas</span><strong>{formatMoneyFromCents(relatorio.receitas)}</strong></article>
-          <article className="relatorio-total relatorio-total--saida"><span><FiTrendingDown/> Saídas</span><strong>{formatMoneyFromCents(relatorio.despesas)}</strong></article>
-          <article className="relatorio-resultado"><span>Resultado do período</span><strong>{formatMoneyFromCents(relatorio.resultado)}</strong><small>{relatorio.quantidade} movimentações confirmadas consideradas</small></article>
+          <article className="relatorio-total relatorio-total--entrada"><span><FiTrendingUp/> Entradas</span><strong>{formatMoneyFromCents(dadosRelatorio.receitasCentavos)}</strong></article>
+          <article className="relatorio-total relatorio-total--saida"><span><FiTrendingDown/> Saídas</span><strong>{formatMoneyFromCents(dadosRelatorio.despesasCentavos)}</strong></article>
+          <article className="relatorio-resultado"><span>Resultado do período</span><strong>{formatMoneyFromCents(dadosRelatorio.resultadoCentavos)}</strong><small>{dadosRelatorio.quantidadeMovimentos} movimentações confirmadas consideradas</small></article>
         </section>
 
         <section className="relatorio-secao">
@@ -116,9 +97,9 @@ export function Relatorios() {
           <div className="relatorio-secao__titulo"><div><span>ALOCAÇÕES</span><h2>Movimentações por caixinha</h2></div><FiBarChart2 size={20}/></div>
           {caixinhasOrdenadas.length ? <div className="relatorio-lista">
             {caixinhasOrdenadas.map((c,i)=><div className="relatorio-caixinha" key={c.nome+"-"+i}>
-              <strong>{c.nome}</strong><div className="relatorio-linha"><small>Entradas</small><span className="relatorio-valor-positivo">{formatMoneyFromCents(c.entradas)}</span></div>
-              <div className="relatorio-linha"><small>Saídas</small><span>{formatMoneyFromCents(c.saidas)}</span></div>
-              <div className="relatorio-linha relatorio-linha--saldo"><small>Variação líquida</small><strong>{formatMoneyFromCents(c.entradas-c.saidas)}</strong></div>
+              <strong>{c.nome}</strong><div className="relatorio-linha"><small>Entradas</small><span className="relatorio-valor-positivo">{formatMoneyFromCents(c.entradasCentavos)}</span></div>
+              <div className="relatorio-linha"><small>Saídas</small><span>{formatMoneyFromCents(c.saidasCentavos)}</span></div>
+              <div className="relatorio-linha relatorio-linha--saldo"><small>Variação líquida</small><strong>{formatMoneyFromCents(c.entradasCentavos-c.saidasCentavos)}</strong></div>
             </div>)}
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
