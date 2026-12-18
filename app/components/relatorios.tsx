@@ -9,7 +9,8 @@ import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
-import type { Alocacao, Caixinha, Movimento } from "@/lib/persistence/entities";
+import type { Alocacao, Caixinha, Conta, EfeitoSaldo, Movimento } from "@/lib/persistence/entities";
+import { calcularIndicadoresSaudeFinanceira } from "@/lib/persistence/saude-financeira/calcular";
 import {
   calcularComparacaoDespesas,
   calcularHistoricoMensal,
@@ -17,7 +18,7 @@ import {
   calcularRelatorioFinanceiro,
 } from "@/lib/persistence/relatorios/calcular";
 
-type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[] };
+type Dados = { movimentos: Movimento[]; alocacoes: Alocacao[]; caixinhas: Caixinha[]; contas: Conta[]; efeitosSaldo: EfeitoSaldo[] };
 type Periodo = "mes-atual" | "mes-anterior" | "personalizado";
 
 function iso(data: Date) {
@@ -59,10 +60,11 @@ export function Relatorios() {
     async function carregar() {
       const db = getDatabase();
       await db.open();
-      const [movimentos, alocacoes, caixinhas] = await Promise.all([
+      const [movimentos, alocacoes, caixinhas, contas, efeitosSaldo] = await Promise.all([
         db.movimentos.toArray(), db.alocacoes.toArray(), db.caixinhas.toArray(),
+        db.contas.toArray(), db.efeitosSaldo.toArray(),
       ]);
-      if (ativo) setDados({ movimentos, alocacoes, caixinhas });
+      if (ativo) setDados({ movimentos, alocacoes, caixinhas, contas, efeitosSaldo });
     }
     void carregar();
     return () => { ativo = false; };
@@ -77,6 +79,16 @@ export function Relatorios() {
     () => dados && !periodoInvalido ? calcularComparacaoDespesas(dados, inicio, fim) : null,
     [dados, inicio, fim, periodoInvalido],
   );
+  const indicadores = useMemo(() => {
+    if (!dados || periodoInvalido) return null;
+    const [ano, mes, dia] = fim.split("-").map(Number);
+    const dataFim = new Date(ano, mes - 1, dia);
+    const inicioHistorico = iso(new Date(dataFim.getFullYear(), dataFim.getMonth() - 5, 1));
+    return calcularIndicadoresSaudeFinanceira(dados, inicio, fim, inicioHistorico);
+  }, [dados, inicio, fim, periodoInvalido]);
+  const percentualSaude = (valor: number | null) => valor === null
+    ? "Indisponível"
+    : `${valor.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
   const maioresDespesas = useMemo(
     () => dados && !periodoInvalido ? calcularMaioresDespesas(dados, inicio, fim, 5) : [],
     [dados, inicio, fim, periodoInvalido],
@@ -139,6 +151,39 @@ export function Relatorios() {
             <small>{dadosRelatorio.quantidadeMovimentos} movimentações confirmadas consideradas</small>
           </article>
         </section>
+
+        {indicadores && <section className="relatorio-secao saude-financeira" aria-label="Indicadores de saúde financeira">
+          <div className="relatorio-secao__titulo">
+            <div><span>SAÚDE FINANCEIRA</span><h2>Como está seu equilíbrio financeiro?</h2></div>
+            <FiTrendingUp size={20} />
+          </div>
+          <div className="saude-financeira__grid">
+            <article className="saude-financeira__card">
+              <span>Renda comprometida</span>
+              <strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong>
+              <small>Despesas ÷ receitas</small>
+            </article>
+            <article className="saude-financeira__card">
+              <span>Renda poupada</span>
+              <strong>{percentualSaude(indicadores.poupancaPercentual)}</strong>
+              <small>Resultado ÷ receitas</small>
+            </article>
+            <article className="saude-financeira__card">
+              <span>Entradas / saídas</span>
+              <strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong>
+              <small>Receitas ÷ despesas</small>
+            </article>
+          </div>
+          <div className="saude-financeira__patrimonio">
+            <div><strong>Evolução do patrimônio</strong><small>Saldo consolidado no fim de cada mês · contas ativas</small></div>
+            {indicadores.evolucaoPatrimonio.length ? <div className="saude-financeira__historico">
+              {indicadores.evolucaoPatrimonio.map((item) => <div key={item.mes}>
+                <span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong>
+              </div>)}
+            </div> : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
+          </div>
+          <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo.</small>
+        </section>}
 
         {comparacao && <section className="relatorio-secao relatorio-tendencia" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
