@@ -277,16 +277,13 @@ export function Relatorios() {
               <small>Receitas ÷ despesas</small>
             </article>
           </div>
-        </section>
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
-        </section>
+        </section>}
 
         </div>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
         <section className="relatorio-secao relatorios-patrimonio" aria-label="Evolução do patrimônio">
           <div className="relatorio-secao__titulo"><div><span>PATRIMÔNIO</span><h2>Evolução do patrimônio</h2><small>Saldo consolidado no fim de cada mês · contas ativas</small></div><FiTrendingUp size={20} /></div>
           <div className="saude-financeira__patrimonio">
-            <div><strong>Evolução do patrimônio</strong><small>Saldo consolidado no fim de cada mês · contas ativas</small></div>
             {patrimonioPontos.length ? <div className="saude-financeira__grafico-wrap">
               <svg className="saude-financeira__grafico" viewBox="0 0 1000 230" role="img" aria-label="Gráfico da evolução mensal do patrimônio">
                 {[0,1,2,3].map(n => <line key={n} x1="36" x2="964" y1={20+n*52} y2={20+n*52} />)}
@@ -297,9 +294,9 @@ export function Relatorios() {
               <div className="saude-financeira__grafico-valores">{patrimonioPontos.map(item=><div key={item.mes}><span>{mesLegivel(item.mes)}</span><strong>{formatMoneyFromCents(item.patrimonioCentavos)}</strong></div>)}</div>
             </div> : <p className="relatorio-vazio">Ainda não há histórico patrimonial para exibir.</p>}
           </div>
-
-        </section>}
-
+        </section>
+        </div>
+        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
         {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-bento__comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
             <div><span>COMPARAÇÃO DE PERÍODOS</span><h2>Como estão suas despesas?</h2></div>
