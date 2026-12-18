@@ -201,9 +201,9 @@ export function Relatorios() {
               const amplitude = Math.max(maximo - minimo, Math.abs(maximo) * 0.08, 10000);
               const limiteMinimo = minimo - amplitude * 0.12;
               const limiteMaximo = maximo + amplitude * 0.12;
-              const largura = 640;
-              const altura = 230;
-              const margem = { esquerda: 78, direita: 18, topo: 20, base: 42 };
+              const largura = 1000;
+              const altura = 280;
+              const margem = { esquerda: 112, direita: 28, topo: 22, base: 46 };
               const areaLargura = largura - margem.esquerda - margem.direita;
               const areaAltura = altura - margem.topo - margem.base;
               const pontos = serie.map((item, indice) => ({
@@ -225,7 +225,7 @@ export function Relatorios() {
                 </div>
                 <svg viewBox={`0 0 ${largura} ${altura}`} role="img"
                   aria-label={`Evolução do patrimônio nos últimos meses: ${serie.map(item => `${mesLegivel(item.mes)} ${formatMoneyFromCents(item.patrimonioCentavos)}`).join("; ")}`}
-                  preserveAspectRatio="xMidYMid meet">
+                  preserveAspectRatio="none">
                   <defs><linearGradient id="patrimonio-area" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="var(--emerald)" stopOpacity=".2" />
                     <stop offset="100%" stopColor="var(--emerald)" stopOpacity=".015" />
