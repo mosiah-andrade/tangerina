@@ -27,6 +27,17 @@ test("valida backup completo e gera contagens para a prévia", async () => {
   assert.equal(resultado.contagens.movimentos, 1);
 });
 
+test("rejeita campos obrigatórios e valores financeiros malformados", async () => {
+  const { validarBackup } = await import("../lib/persistence/backup/importar.ts");
+  const semNome = backupValido();
+  delete semNome.data.contas[0].nome;
+  assert.throws(() => validarBackup(semNome, 5), /Campo obrigatório nome/);
+
+  const valorInvalido = backupValido();
+  valorInvalido.data.movimentos[0].valorCentavos = 10.5;
+  assert.throws(() => validarBackup(valorInvalido, 5), /Campo numérico valorCentavos/);
+});
+
 test("rejeita formato, versão de schema e estrutura incompatíveis", async () => {
   const { validarBackup } = await import("../lib/persistence/backup/importar.ts");
   const backup = backupValido();
