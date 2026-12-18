@@ -91,7 +91,7 @@ test("rollback preserva os dados atuais se uma gravação falhar durante a resta
 
   const { restaurarBackup, validarBackup } = await import("../lib/persistence/backup/importar.ts");
   const validacao = validarBackup(backupValido(), 5);
-  const tabelaCaixinhas = db.caixinhas;
+  const tabelaCaixinhas = db.table("caixinhas");
   const bulkAddOriginal = tabelaCaixinhas.bulkAdd.bind(tabelaCaixinhas);
   tabelaCaixinhas.bulkAdd = async () => { throw new Error("Falha simulada de gravação"); };
 
