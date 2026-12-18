@@ -4,18 +4,19 @@ import test from "node:test";
 function backupValido() {
   const tabelas = ["contas","caixinhas","movimentos","efeitosSaldo","alocacoes","regrasDistribuicao","contasPagar","metas","aportesMeta","auditorias","metadados"];
   const data = Object.fromEntries(tabelas.map((nome) => [nome, []]));
-  data.contas = [{ id: "conta-1" }];
-  data.caixinhas = [{ id: "caixinha-1" }];
-  data.movimentos = [{ id: "mov-1", idempotencyKey: "mov-chave", contaOrigemId: "conta-1" }];
-  data.efeitosSaldo = [{ id: "efeito-1", movimentoId: "mov-1", tipoAlvo: "conta", alvoId: "conta-1" }];
-  data.alocacoes = [{ id: "aloc-1", movimentoId: "mov-1", caixinhaId: "caixinha-1" }];
-  data.regrasDistribuicao = [{ id: "regra-1", caixinhaId: "caixinha-1" }];
-  data.contasPagar = [{ id: "pagar-1", chaveOcorrencia: "ocorrencia-1", movimentoPagamentoId: "mov-1" }];
-  data.metas = [{ id: "meta-1", caixinhaId: "caixinha-1" }];
-  data.aportesMeta = [{ id: "aporte-1", metaId: "meta-1", movimentoId: "mov-1" }];
-  data.auditorias = [{ id: "aud-1", entidadeTipo: "contas", entidadeId: "conta-1" }];
+  const criado = "2026-12-18T12:00:00.000Z";
+  data.contas = [{ id: "conta-1", nome: "Conta", tipo: "bancaria", saldoInicialCentavos: 1000, dataSaldoInicial: "2026-12-01", ativa: true, createdAt: criado, updatedAt: criado }];
+  data.caixinhas = [{ id: "caixinha-1", nome: "Reserva", saldoInicialCentavos: 0, dataSaldoInicial: "2026-12-01", ativa: true, createdAt: criado, updatedAt: criado }];
+  data.movimentos = [{ id: "mov-1", tipo: "receita", status: "confirmado", descricao: "Salário", valorCentavos: 1000, dataMovimento: "2026-12-10", idempotencyKey: "mov-chave", contaOrigemId: "conta-1", createdAt: criado, updatedAt: criado }];
+  data.efeitosSaldo = [{ id: "efeito-1", movimentoId: "mov-1", tipoAlvo: "conta", alvoId: "conta-1", valorCentavosAssinado: 1000, estado: "ativo", createdAt: criado }];
+  data.alocacoes = [{ id: "aloc-1", movimentoId: "mov-1", caixinhaId: "caixinha-1", tipo: "credito_receita", valorCentavos: 1000, createdAt: criado }];
+  data.regrasDistribuicao = [{ id: "regra-1", nome: "Reserva", caixinhaId: "caixinha-1", ordem: 1, ativa: true, tipoCalculo: "valor_fixo", valorFixoCentavos: 100, createdAt: criado, updatedAt: criado }];
+  data.contasPagar = [{ id: "pagar-1", descricao: "Internet", categoria: "Casa", valorCentavos: 100, dataVencimento: "2026-12-20", status: "pendente", chaveOcorrencia: "ocorrencia-1", movimentoPagamentoId: "mov-1", createdAt: criado, updatedAt: criado }];
+  data.metas = [{ id: "meta-1", nome: "Reserva", valorAlvoCentavos: 5000, modoProgresso: "saldo_atual", caixinhaId: "caixinha-1", ativa: true, createdAt: criado, updatedAt: criado }];
+  data.aportesMeta = [{ id: "aporte-1", metaId: "meta-1", movimentoId: "mov-1", valorCentavos: 100, data: "2026-12-10" }];
+  data.auditorias = [{ id: "aud-1", entidadeTipo: "contas", entidadeId: "conta-1", acao: "criado", createdAt: criado }];
   data.metadados = [{ chave: "preferencias", valor: {} }];
-  return { format: "tangerina-backup", formatVersion: 1, app: "Tangerina Financeiro", schemaVersion: 5, exportedAt: "2026-12-18T12:00:00.000Z", data };
+  return { format: "tangerina-backup", formatVersion: 1, app: "Tangerina Financeiro", schemaVersion: 5, exportedAt: criado, data };
 }
 
 test("valida backup completo e gera contagens para a prévia", async () => {
