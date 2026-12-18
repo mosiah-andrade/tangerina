@@ -404,7 +404,6 @@ export function Relatorios() {
           </div> : <p className="relatorio-vazio">Nenhuma movimentação de caixinha neste período.</p>}
         </section>
         </div>
-        </div>
       </>}
     </main>
     <BottomNavigation active="/mais" />
