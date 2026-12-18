@@ -353,7 +353,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
     });
   };
 
-  for (const [indice, item] of historico.entries()) {
+  for (const item of historico) {
     const dia = (dia: string) => `${item.mes}-${dia}`;
     const receitaId = adicionarMovimento("receita", "Salário mensal", "Salário", item.salario, dia("05"), undefined, IDS.contaPrincipal);
     adicionarEfeito(receitaId, "conta", IDS.contaPrincipal, item.salario);
