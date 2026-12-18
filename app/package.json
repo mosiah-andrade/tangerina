@@ -11,7 +11,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:file": "node --experimental-strip-types --test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "dexie": "^4.2.1",
