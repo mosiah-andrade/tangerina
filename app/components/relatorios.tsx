@@ -254,7 +254,6 @@ export function Relatorios() {
           </article>
         </section>
 
-        <div className="relatorios-analises">
         {indicadores && <section className="relatorio-secao saude-financeira relatorios-analises__destaque" aria-label="Indicadores de saúde financeira">
           <div className="relatorio-secao__titulo">
             <div><span>SAÚDE FINANCEIRA</span><h2>Como está seu equilíbrio financeiro?</h2></div>
@@ -280,7 +279,6 @@ export function Relatorios() {
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
         </section>}
 
-        </div>
         <section className="relatorio-secao relatorios-patrimonio" aria-label="Evolução do patrimônio">
           <div className="relatorio-secao__titulo"><div><span>PATRIMÔNIO</span><h2>Evolução do patrimônio</h2><small>Saldo consolidado no fim de cada mês · contas ativas</small></div><FiTrendingUp size={20} /></div>
           <div className="saude-financeira__patrimonio">
