@@ -33,6 +33,11 @@ export function ImportarDados() {
     setErro(null);
     setSucesso(false);
     if (!arquivo) return;
+    if (arquivo.size > 50 * 1024 * 1024) {
+      setErro("O arquivo excede o limite de 50 MB.");
+      evento.target.value = "";
+      return;
+    }
     if (!arquivo.name.toLowerCase().endsWith(".json")) {
       setErro("Selecione um arquivo JSON de backup do Tangerina.");
       evento.target.value = "";
@@ -97,7 +102,7 @@ export function ImportarDados() {
         <span className="backup-import__icon" aria-hidden="true"><FiFileUp size={20} /></span>
         <div>
           <strong id="backup-import-title">Restaurar backup</strong>
-          <p>Selecione um arquivo JSON exportado pelo Tangerina para conferir os dados antes da restauração.</p>
+          <p>Selecione um arquivo JSON exportado pelo Tangerina (até 50 MB) para conferir os dados antes da restauração.</p>
         </div>
       </div>
 
