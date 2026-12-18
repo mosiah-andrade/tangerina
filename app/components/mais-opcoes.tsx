@@ -6,6 +6,7 @@ import {
   FiSettings,
   FiActivity,
   FiCalendar,
+  FiBarChart2,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -17,6 +18,13 @@ const opcoes = [
     label: "Histórico de movimentações",
     description: "Consulte receitas, despesas e transferências em um só lugar.",
     Icon: FiActivity,
+    disponivel: true,
+  },
+  {
+    href: "/relatorios",
+    label: "Relatórios",
+    description: "Acompanhe resultados, categorias e caixinhas.",
+    Icon: FiBarChart2,
     disponivel: true,
   },
   {
