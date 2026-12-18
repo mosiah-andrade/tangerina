@@ -127,7 +127,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       ordem: 2,
       ativa: true,
       tipoCalculo: "percentual_receita_bruta",
-      percentual: 1000,
+      percentual: 2000,
       createdAt: AGORA,
       updatedAt: AGORA,
     },
@@ -138,7 +138,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       ordem: 3,
       ativa: true,
       tipoCalculo: "percentual_receita_bruta",
-      percentual: 2000,
+      percentual: 1000,
       createdAt: AGORA,
       updatedAt: AGORA,
     },
@@ -285,7 +285,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       regraDistribuicaoId: IDS.regraReserva,
       ordemAplicacao: 2,
       baseCalculoCentavos: 100000,
-      percentualAplicado: 1000,
+      percentualAplicado: 2000,
       createdAt: AGORA,
     },
     {
@@ -297,7 +297,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       regraDistribuicaoId: IDS.regraObjetivos,
       ordemAplicacao: 3,
       baseCalculoCentavos: 100000,
-      percentualAplicado: 2000,
+      percentualAplicado: 1000,
       createdAt: AGORA,
     },
   ];
@@ -343,7 +343,7 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       valorCentavosAssinado: valor, estado: "ativo", createdAt: AGORA,
     });
   };
-  const adicionarDespesa = (data: string, descricao: string, categoria: string, valor: number, numero: number) => {
+  const adicionarDespesa = (data: string, descricao: string, categoria: string, valor: number) => {
     const movimentoId = adicionarMovimento("despesa", descricao, categoria, valor, data, IDS.contaPrincipal, undefined, IDS.caixinhaEssenciais);
     adicionarEfeito(movimentoId, "conta", IDS.contaPrincipal, -valor);
     adicionarEfeito(movimentoId, "caixinha", IDS.caixinhaEssenciais, -valor);
@@ -386,12 +386,12 @@ export function criarDadosDemonstracao(): DadosDemonstracao {
       }
     }
 
-    adicionarDespesa(dia("08"), "Aluguel e moradia", "Moradia", item.moradia, indice);
-    adicionarDespesa(dia("10"), "Supermercado", "Alimentação", item.mercado, indice);
-    adicionarDespesa(dia("12"), "Transporte e mobilidade", "Transporte", item.transporte, indice);
-    if (item.saude > 0) adicionarDespesa(dia("16"), "Farmácia e saúde", "Saúde", item.saude, indice);
-    adicionarDespesa(dia("20"), "Lazer e cultura", "Lazer", item.lazer, indice);
-    adicionarDespesa(dia("24"), "Cursos e materiais", "Educação", item.educacao, indice);
+    adicionarDespesa(dia("08"), "Aluguel e moradia", "Moradia", item.moradia);
+    adicionarDespesa(dia("10"), "Supermercado", "Alimentação", item.mercado);
+    adicionarDespesa(dia("12"), "Transporte e mobilidade", "Transporte", item.transporte);
+    if (item.saude > 0) adicionarDespesa(dia("16"), "Farmácia e saúde", "Saúde", item.saude);
+    adicionarDespesa(dia("20"), "Lazer e cultura", "Lazer", item.lazer);
+    adicionarDespesa(dia("24"), "Cursos e materiais", "Educação", item.educacao);
 
     const transferenciaId = adicionarMovimento("transferencia_contas", "Reforço da reserva bancária", undefined, item.transferencia, dia("27"), IDS.contaPrincipal, IDS.contaReserva);
     adicionarEfeito(transferenciaId, "conta", IDS.contaPrincipal, -item.transferencia);
