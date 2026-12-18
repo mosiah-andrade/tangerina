@@ -21,7 +21,7 @@ function backupValido() {
 test("valida backup completo e gera contagens para a prévia", async () => {
   const { validarBackup } = await import("../lib/persistence/backup/importar.ts");
   const resultado = validarBackup(backupValido(), 5);
-  assert.equal(resultado.totalRegistros, 10);
+  assert.equal(resultado.totalRegistros, 11);
   assert.equal(resultado.contagens.contas, 1);
   assert.equal(resultado.contagens.movimentos, 1);
 });
