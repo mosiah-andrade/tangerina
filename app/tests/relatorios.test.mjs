@@ -65,9 +65,9 @@ test("comparação identifica aumentos, reduções, estabilidade e categorias no
     descricao: id, idempotencyKey: id, createdAt: dataMovimento, updatedAt: dataMovimento,
   });
   const dados = { alocacoes: [], caixinhas: [], movimentos: [
-    movimento("a1", "2026-11-01", 10000, "Aumento"),
-    movimento("r1", "2026-11-01", 10000, "Redução"),
-    movimento("s1", "2026-11-01", 5000, "Estável"),
+    movimento("a1", "2026-11-30", 10000, "Aumento"),
+    movimento("r1", "2026-11-30", 10000, "Redução"),
+    movimento("s1", "2026-11-30", 5000, "Estável"),
     movimento("a2", "2026-12-01", 15000, "Aumento"),
     movimento("r2", "2026-12-01", 5000, "Redução"),
     movimento("s2", "2026-12-01", 5000, "Estável"),
