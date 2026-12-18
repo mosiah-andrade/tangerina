@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { getDatabase } from "@/lib/persistence/database";
-import type { Alocacao, AporteMeta, Caixinha, Meta, Movimento } from "@/lib/persistence/entities";
+import type { AporteMeta, Movimento } from "@/lib/persistence/entities";
 import { calcularEvolucaoCaixinha, type EvolucaoCaixinha } from "@/lib/persistence/caixinhas/evolucao";
 import { formatMoneyFromCents } from "@/lib/format-money";
 
