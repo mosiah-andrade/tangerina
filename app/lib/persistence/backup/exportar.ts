@@ -1,5 +1,3 @@
-import { getDatabase } from "../database.ts";
-
 export const BACKUP_FORMAT = "tangerina-backup" as const;
 export const BACKUP_FORMAT_VERSION = 1;
 
@@ -60,6 +58,7 @@ export function criarEnvelopeBackup(
 
 /** Lê todas as tabelas locais sem filtrar estados ou registros históricos. */
 export async function gerarBackup(): Promise<TangerinaBackup> {
+  const { getDatabase } = await import("../database.ts");
   const db = getDatabase();
   if (!db.isOpen()) await db.open();
 
