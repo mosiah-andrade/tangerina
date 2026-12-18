@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
-  FiTrendingDown, FiTrendingUp, FiPrinter,
+  FiTrendingDown, FiTrendingUp, FiPrinter, FiChevronLeft, FiChevronRight,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -45,6 +45,12 @@ function textoTendencia(tendencia: "aumento" | "reducao" | "estavel" | "sem_base
 export function Relatorios() {
   const [dados, setDados] = useState<Dados | null>(null);
   const [abaAtiva, setAbaAtiva] = useState<"visao-geral" | "despesas" | "historico">("visao-geral");
+  const abasRelatorio = ["visao-geral", "despesas", "historico"] as const;
+  const indiceAba = abasRelatorio.indexOf(abaAtiva);
+  function navegarAbas(direcao: -1 | 1) {
+    const proximo = Math.min(abasRelatorio.length - 1, Math.max(0, indiceAba + direcao));
+    setAbaAtiva(abasRelatorio[proximo]);
+  }
   const [dataEmissao, setDataEmissao] = useState<string | null>(null);
 
   useEffect(() => {
@@ -237,10 +243,17 @@ export function Relatorios() {
 
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
         : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
-        <nav className="relatorios-abas" aria-label="Seções dos relatórios">
-          <button type="button" className={abaAtiva === "visao-geral" ? "ativo" : ""} aria-current={abaAtiva === "visao-geral" ? "page" : undefined} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
-          <button type="button" className={abaAtiva === "despesas" ? "ativo" : ""} aria-current={abaAtiva === "despesas" ? "page" : undefined} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
-          <button type="button" className={abaAtiva === "historico" ? "ativo" : ""} aria-current={abaAtiva === "historico" ? "page" : undefined} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
+        <nav className="relatorios-paginacao" aria-label="Navegação dos relatórios">
+          <div className="relatorios-abas" role="tablist" aria-label="Páginas do relatório">
+            <button type="button" role="tab" aria-selected={abaAtiva === "visao-geral"} className={abaAtiva === "visao-geral" ? "ativo" : ""} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
+            <button type="button" role="tab" aria-selected={abaAtiva === "despesas"} className={abaAtiva === "despesas" ? "ativo" : ""} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
+            <button type="button" role="tab" aria-selected={abaAtiva === "historico"} className={abaAtiva === "historico" ? "ativo" : ""} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
+          </div>
+          <div className="relatorios-paginacao__controles">
+            <span>Página {indiceAba + 1} de {abasRelatorio.length}</span>
+            <button type="button" aria-label="Página anterior" onClick={() => navegarAbas(-1)} disabled={indiceAba === 0}><FiChevronLeft /></button>
+            <button type="button" aria-label="Próxima página" onClick={() => navegarAbas(1)} disabled={indiceAba === abasRelatorio.length - 1}><FiChevronRight /></button>
+          </div>
         </nav>
         <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "visao-geral"}>
         <div className="relatorios-analises">
