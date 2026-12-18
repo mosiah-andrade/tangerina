@@ -6,11 +6,6 @@ export interface ValidacaoBackup {
   totalRegistros: number;
 }
 
-const TABELAS_ID: BackupTableName[] = [
-  "contas", "caixinhas", "movimentos", "efeitosSaldo", "alocacoes",
-  "regrasDistribuicao", "contasPagar", "metas", "aportesMeta", "auditorias",
-];
-
 function objeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === "object" && valor !== null && !Array.isArray(valor);
 }
@@ -123,7 +118,7 @@ export async function restaurarBackup(validacao: ValidacaoBackup): Promise<void>
     for (const tabela of tabelas) await tabela.clear();
     for (const nome of BACKUP_TABLES) {
       const linhas = validacao.backup.data[nome] as Record<string, unknown>[];
-      if (linhas.length) await db.table(nome).bulkAdd(linhas);
+      if (linhas.length) await db.table(nome).bulkAdd(linhas as never[]);
     }
   });
 }
