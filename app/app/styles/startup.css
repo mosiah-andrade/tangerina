@@ -198,7 +198,9 @@
       transparent 38%
     ),
     var(--silk);
-  animation: startup-appear 0.35s ease-out both;
+  animation:
+    startup-appear 0.35s ease-out both,
+    startup-failsafe 0.35s ease-in 5s forwards;
 }
 .startup-scene {
   display: flex;
@@ -389,3 +391,13 @@
   }
 }
 
+
+
+/* Fallback visual: a abertura não pode bloquear o app se a hidratação falhar. */
+@keyframes startup-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
