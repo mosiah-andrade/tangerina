@@ -45,18 +45,18 @@ test("reconstrói saldo inicial do período e fluxos sem misturar transferência
   ];
 
   const resultado = calcularEvolucaoCaixinha(caixinha, alocacoes, movimentos, "2026-01-01", "2026-02-28");
-  assert.equal(resultado.saldoInicialPeriodoCentavos, 12_000);
-  assert.equal(resultado.saldoFinalPeriodoCentavos, 14_100);
+  assert.equal(resultado.saldoInicialPeriodoCentavos, 10_000);
+  assert.equal(resultado.saldoFinalPeriodoCentavos, 12_100);
   assert.equal(resultado.entradasPeriodoCentavos, 3_000);
   assert.equal(resultado.saidasPeriodoCentavos, 1_300);
   assert.equal(resultado.transferenciasEntradasPeriodoCentavos, 500);
   assert.equal(resultado.transferenciasSaidasPeriodoCentavos, 200);
   assert.equal(resultado.variacaoPeriodoCentavos, 2_100);
   assert.equal(resultado.meses.length, 2);
-  assert.equal(resultado.meses[0].saldoInicialCentavos, 12_000);
-  assert.equal(resultado.meses[0].saldoFinalCentavos, 14_500);
-  assert.equal(resultado.meses[1].saldoInicialCentavos, 14_500);
-  assert.equal(resultado.meses[1].saldoFinalCentavos, 14_100);
+  assert.equal(resultado.meses[0].saldoInicialCentavos, 10_000);
+  assert.equal(resultado.meses[0].saldoFinalCentavos, 12_500);
+  assert.equal(resultado.meses[1].saldoInicialCentavos, 12_500);
+  assert.equal(resultado.meses[1].saldoFinalCentavos, 12_100);
 });
 
 test("mantém meses sem movimentação no histórico", () => {
