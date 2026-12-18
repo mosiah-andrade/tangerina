@@ -224,7 +224,7 @@ export async function restaurarBackup(validacao: ValidacaoBackup): Promise<void>
     for (const tabela of tabelas) await tabela.clear();
     for (const [indice, nome] of BACKUP_TABLES.entries()) {
       const linhas = backupValidado.backup.data[nome] as Record<string, unknown>[];
-      if (linhas.length) await tabelas[indice].bulkAdd(linhas as never[]);
+      if (linhas.length) await db.table(nome).bulkAdd(linhas);
     }
   });
 }
