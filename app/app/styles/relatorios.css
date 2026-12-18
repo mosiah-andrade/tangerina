@@ -818,3 +818,122 @@
   .relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-y{font-size:11px}
   .relatorios-page .relatorios-patrimonio .saude-financeira__grafico .saude-financeira__eixo-x{font-size:11px}
 }
+
+
+/* Ajustes finais após revisão das telas de relatórios. */
+.relatorios-page .dashboard-greeting{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+}
+.relatorios-page .dashboard-greeting>span{max-width:38rem}
+.relatorios-page .dashboard-greeting .relatorios-exportar{
+  align-self:flex-start;
+  margin:14px 0 0;
+}
+.relatorios-page .relatorios-resumo{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:10px;
+  margin:0;
+}
+.relatorios-page .relatorios-resumo .relatorio-total,
+.relatorios-page .relatorios-resumo .relatorio-resultado{
+  display:grid;
+  grid-column:auto;
+  align-content:start;
+  justify-items:start;
+  gap:9px;
+  min-width:0;
+  min-height:112px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+  color:var(--charcoal);
+  text-align:left;
+}
+.relatorios-page .relatorios-resumo .relatorio-total span,
+.relatorios-page .relatorios-resumo .relatorio-resultado span{
+  color:var(--muted);
+  font-size:var(--text-xs);
+}
+.relatorios-page .relatorios-resumo .relatorio-total strong,
+.relatorios-page .relatorios-resumo .relatorio-resultado strong{
+  color:var(--emerald);
+  font-size:clamp(18px,2vw,24px);
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.relatorios-page .relatorios-resumo .relatorio-total small,
+.relatorios-page .relatorios-resumo .relatorio-resultado small{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.4;
+}
+.relatorios-page .relatorios-resumo .relatorio-resultado{
+  background:#f7f8f3;
+  border-color:var(--line);
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-wrap{
+  padding:14px 14px 10px;
+  overflow:hidden;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico{
+  max-height:none;
+  height:auto;
+  aspect-ratio:1000/220;
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+}
+.relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores>div{
+  background:#f7f8f3;
+}
+.relatorios-page .relatorio-historico{
+  align-items:end;
+  gap:10px;
+}
+.relatorios-page .relatorio-historico__mes{
+  grid-template-rows:132px auto auto auto;
+  align-items:end;
+  gap:6px;
+}
+.relatorios-page .relatorio-historico__barras{
+  height:132px;
+  align-items:flex-end;
+}
+.relatorios-page .relatorio-historico__barras>span{
+  min-height:3px;
+}
+.relatorios-page .relatorio-historico__valores{
+  display:grid;
+  gap:3px;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+}
+.relatorios-page .relatorio-historico__valores span{
+  white-space:nowrap;
+}
+.relatorios-page .relatorio-historico__valores span:first-child{color:var(--emerald)}
+.relatorios-page .relatorio-historico__valores span:last-child{color:var(--gold-dark)}
+.relatorios-page .relatorio-historico__mes>strong{
+  font-size:10px;
+  line-height:1.3;
+}
+@media(max-width:760px){
+  .relatorios-page .relatorios-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .relatorios-page .relatorios-resumo .relatorio-resultado{grid-column:1/-1}
+  .relatorios-page .relatorio-historico{gap:5px}
+  .relatorios-page .relatorio-historico__valores{font-size:8px}
+}
+@media(max-width:520px){
+  .relatorios-page .relatorios-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .relatorios-page .relatorios-resumo .relatorio-resultado{grid-column:1/-1}
+  .relatorios-page .relatorios-patrimonio .saude-financeira__grafico-valores{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .relatorios-page .relatorio-historico__mes{grid-template-rows:104px auto auto auto}
+  .relatorios-page .relatorio-historico__barras{height:104px}
+}
