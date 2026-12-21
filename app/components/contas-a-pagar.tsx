@@ -534,7 +534,7 @@ export function ContasAPagar() {
               <button type="button" className="contas-pagar-modal__close" onClick={() => setModalAberto(false)} disabled={salvando} aria-label="Fechar"><FiX /></button>
             </header>
             <form className="contas-pagar-form" onSubmit={salvar}>
-              <label className="field-group"><span className="field-label">Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Conta de energia" maxLength={100} required autoFocus /></label>
+              <label className="field-group"><span className="field-label">Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Conta de energia" maxLength={100} required /></label>
               <label className="field-group"><span className="field-label">Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Moradia" maxLength={60} required /></label>
               <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
               <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>
