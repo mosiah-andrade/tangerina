@@ -201,7 +201,7 @@ export function DashboardDemo() {
             {formatarValor(total)}
           </p>
 
-          <p className="balance-caption">
+          <p className="balance-caption" role="status" aria-live="polite" aria-atomic="true">
             {carregando
               ? "Carregando seus dados..."
               : "Saldo calculado a partir dos seus dados"}
