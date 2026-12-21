@@ -194,12 +194,21 @@ test("opções do menu Registrar preservam altura e alinhamento do texto", async
 
 test("diálogo de regra da caixinha possui nome acessível", async ({ page }) => {
   await page.goto("/caixinhas");
-  const primeiraCaixinha = page.locator(".caixinha-card__main").first();
+  await expect(page.getByRole("heading", { name: "Suas caixinhas" })).toBeVisible();
+  await page.getByRole("button", { name: "Adicionar caixinha" }).click();
+
+  const formularioCaixinha = page.getByRole("dialog", { name: "Nova caixinha" });
+  await expect(formularioCaixinha).toBeVisible();
+  await formularioCaixinha.getByLabel("Nome").fill("Reserva para teste de acessibilidade");
+  await formularioCaixinha.getByRole("button", { name: "Salvar caixinha" }).click();
+
+  const primeiraCaixinha = page.locator(".caixinha-card__main")
+    .filter({ hasText: "Reserva para teste de acessibilidade" });
   await expect(primeiraCaixinha).toBeVisible({ timeout: 15000 });
   await primeiraCaixinha.click();
 
   await expect(page.getByRole("heading", { name: "Regras de distribuição" })).toBeVisible();
-  await page.locator(".caixinhas-add-small").click();
+  await page.getByRole("button", { name: "Adicionar" }).click();
 
   await expect(page.getByRole("dialog", { name: "Nova regra" })).toBeVisible();
 });
