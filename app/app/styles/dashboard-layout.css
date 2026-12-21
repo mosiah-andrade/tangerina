@@ -64,6 +64,7 @@
   font-weight: 700;
 }
 .profile-context-option {
+  cursor: pointer;
   display: grid;
   gap: 3px;
   width: 100%;
