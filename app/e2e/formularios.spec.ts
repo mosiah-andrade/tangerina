@@ -16,6 +16,7 @@ test.describe("Formulário de receita", () => {
   test("exige conta bancária ativa antes de registrar uma receita", async ({ page }) => {
     await page.goto("/receitas");
     await page.getByLabel(/Descrição/i).fill("Teste automatizado");
+    await page.getByLabel(/Valor recebido/i).fill("0");
     const submit = page.getByRole("button", { name: /Continuar para revisão/i });
     await submit.click();
     await expect(page.locator(".modal-form-error[role=\"alert\"]")).toContainText(/cadastre uma conta bancária ativa/i);
