@@ -1,9 +1,9 @@
 /* T45 — Dashboard Bento dos relatórios */
 .relatorios-page {
   --relatorio-green: #0b3c2a;
-  --relatorio-gold: #b89432;
+  --relatorio-gold: #755600;
   --relatorio-line: rgba(11, 60, 42, .13);
-  --relatorio-muted: #778078;
+  --relatorio-muted: #62645d;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -98,7 +98,7 @@
 .relatorios-abas button {
   min-width:0; min-height:44px; padding:8px 12px;
   border:1px solid transparent; border-radius:9px;
-  background:transparent; color:#6d776f; font:inherit; font-size:11px; font-weight:600;
+  background:transparent; color:var(--relatorio-muted); font:inherit; font-size:11px; font-weight:600;
   cursor:pointer; transition:background .18s ease,color .18s ease,box-shadow .18s ease;
 }
 .relatorios-abas button:hover { background:rgba(255,255,255,.7); color:var(--relatorio-green); }
@@ -129,7 +129,7 @@
 .relatorio-total span,.relatorio-resultado span { display:flex; align-items:center; gap:8px; color:var(--relatorio-muted); font-size: 11px; font-weight:650; }
 .relatorio-total strong,.relatorio-resultado strong { color:var(--relatorio-green); font-size:clamp(20px,2vw,27px); line-height:1; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .relatorio-total--entrada span { color:#26704b; }
-.relatorio-total--saida span { color:#a87928; }
+.relatorio-total--saida span { color:#755600; }
 .relatorio-resultado { background:var(--relatorio-green); border-color:var(--relatorio-green); }
 .relatorio-resultado span,.relatorio-resultado small { color:rgba(255,255,255,.72); }
 .relatorio-resultado strong { color:#fff; }
