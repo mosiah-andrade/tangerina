@@ -582,3 +582,12 @@ Execução confirmada pelo usuário no Codespaces após atualizar a branch `feat
 A validação cobre a orientação visível do campo de origem bloqueado durante a edição e sua associação por `aria-describedby`, além dos cenários anteriores de foco, teclado, acessibilidade automatizada e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` e mensagens do IndexedDB não impediram a aprovação.
 
 **Situação da T49:** validação automatizada atualizada e aprovada. A tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. Os testes automatizados não equivalem a certificação de acessibilidade para pessoas autistas.
+
+
+## Semântica dos cartões de contas a pagar — 21/12/2026
+
+A auditoria identificou cartões de contas a pagar com `role="button"` envolvendo links, botões e elementos expansíveis. Essa combinação cria controles interativos aninhados e pode tornar a navegação por teclado e a interpretação por leitores de tela ambíguas.
+
+A estrutura foi corrigida: os cartões e itens de recorrência agora são artigos sem comportamento interativo próprio; a abertura dos detalhes ocorre por botões explícitos “Ver detalhes”, com nomes acessíveis por conta/ocorrência. Links de pagamento, edição, cancelamento e expansão das ocorrências permanecem controles independentes. Foi atualizado o teste E2E de foco para confirmar que o cartão não se anuncia como botão e que o acionador explícito abre os detalhes pelo teclado.
+
+**Validação pendente:** executar o teste focado e todas as suítes no Codespaces. A inspeção visual manual desktop/mobile e a avaliação participativa com pessoas autistas continuam pendentes. A T49 permanece em andamento.
