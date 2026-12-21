@@ -600,3 +600,12 @@ A inspeção estática do CSS encontrou textos auxiliares entre 9 e 10 px em vá
 Ajustes aplicados: textos auxiliares dos relatórios elevados para pelo menos 11 px; abas, seletores e campos de período com altura mínima de 44 px; controles de paginação ampliados para 44 × 44 px. Foi adicionado teste E2E em 320, 360, 390, 768 e 1280 px para verificar tipografia, dimensões dos controles e ausência de rolagem horizontal.
 
 **Validação pendente no Codespaces.** Esta é uma auditoria estática de estilos e uma verificação automatizada planejada; ainda não equivale à inspeção visual manual em navegador real nem à avaliação participativa com pessoas autistas. T49 permanece em andamento.
+
+
+## Validação da legibilidade e dos alvos de toque dos relatórios — 21/12/2026
+
+O usuário confirmou que todos os comandos executados no Codespaces após os ajustes passaram: teste E2E específico de legibilidade/alvos de toque, suíte E2E completa, testes unitários, typecheck, lint e build. As contagens desta execução não foram fornecidas e, portanto, não são registradas aqui.
+
+A validação automatizada cobre as larguras de 320, 360, 390, 768 e 1280 px, verificando tamanho mínimo de texto nas abas, altura dos controles de período e paginação e ausência de rolagem horizontal. Os textos auxiliares dos relatórios permanecem com mínimo de 11 px e os controles ajustados com mínimo de 44 px.
+
+**Situação da T49:** esta rodada técnica está aprovada. A tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A aprovação automatizada não equivale a certificação de acessibilidade nem substitui testes com usuários.
