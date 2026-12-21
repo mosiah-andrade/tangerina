@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import Link from "next/link";
 import { FiArrowLeft, FiCheck, FiPlus } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -50,6 +51,10 @@ export function RegrasDistribuicao() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
+
+  const dialogRef = useDialogFocus<HTMLElement>(mostrarForm, () => {
+    if (!salvando) setMostrarForm(false);
+  });
 
   async function carregar() {
     const db = getDatabase();
