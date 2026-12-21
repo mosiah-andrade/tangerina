@@ -20,7 +20,9 @@ const CONTEXTO_STORAGE_KEY = "tangerina-contexto-financeiro";
 
 export function getActiveContext(): ContextoFinanceiro {
   if (typeof window === "undefined") return "pessoal";
-  return window.localStorage?.getItem(CONTEXTO_STORAGE_KEY) === "empresarial" ? "empresarial" : "pessoal";
+  return window.localStorage?.getItem(CONTEXTO_STORAGE_KEY) === "empresarial"
+    ? "empresarial"
+    : "pessoal";
 }
 
 export function setActiveContext(contexto: ContextoFinanceiro): void {
@@ -222,9 +224,10 @@ export function getDatabase(): TangerinaDatabase {
   }
 
   const contexto = getActiveContext();
-  const nomeBanco = contexto === "empresarial"
-    ? "tangerina-financeiro-empresarial"
-    : "tangerina-financeiro";
+  const nomeBanco =
+    contexto === "empresarial"
+      ? "tangerina-financeiro-empresarial"
+      : "tangerina-financeiro";
   let databaseInstance = databaseInstances.get(nomeBanco);
   if (!databaseInstance) {
     databaseInstance = new TangerinaDatabase(nomeBanco);

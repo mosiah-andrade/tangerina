@@ -191,7 +191,8 @@ test("mantém bancos pessoais e empresariais independentes", async () => {
     },
   };
 
-  const { getDatabase, setActiveContext } = await import("../lib/persistence/database.ts");
+  const { getDatabase, setActiveContext } =
+    await import("../lib/persistence/database.ts");
   const pessoal = getDatabase();
   await pessoal.open();
   await pessoal.contas.add({
@@ -224,8 +225,14 @@ test("mantém bancos pessoais e empresariais independentes", async () => {
     updatedAt: "2026-12-21T12:00:00.000Z",
   });
 
-  assert.equal((await pessoal.contas.get("registro-isolado"))?.nome, "Conta pessoal");
-  assert.equal((await empresarial.contas.get("registro-isolado"))?.nome, "Conta empresarial");
+  assert.equal(
+    (await pessoal.contas.get("registro-isolado"))?.nome,
+    "Conta pessoal",
+  );
+  assert.equal(
+    (await empresarial.contas.get("registro-isolado"))?.nome,
+    "Conta empresarial",
+  );
 
   pessoal.close();
   empresarial.close();
