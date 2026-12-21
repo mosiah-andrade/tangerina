@@ -282,6 +282,17 @@ test("diálogos de caixinha iniciam foco no contêiner e devolvem ao acionador",
   const primeiraCaixinha = page.locator(".caixinha-card__main")
     .filter({ hasText: "Reserva para teste de acessibilidade" });
   await expect(primeiraCaixinha).toBeVisible({ timeout: 15000 });
+
+  const abrirTransferencia = page.getByRole("button", { name: "Transferir", exact: true });
+  await abrirTransferencia.click();
+  const dialogoTransferencia = page.getByRole("dialog", { name: "Transferir entre caixinhas" });
+  await expect(dialogoTransferencia).toBeVisible();
+  await expect(dialogoTransferencia).toBeFocused();
+  await expect(dialogoTransferencia.getByLabel("1. De qual caixinha?")).not.toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialogoTransferencia).toBeHidden();
+  await expect(abrirTransferencia).toBeFocused();
+
   await primeiraCaixinha.click();
 
   await expect(page.getByRole("heading", { name: "Regras de distribuição" })).toBeVisible();
