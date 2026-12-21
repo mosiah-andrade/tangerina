@@ -22,6 +22,23 @@ test("cadastro de conta a pagar inicia foco no diálogo, sem saltar para o campo
   await expect(abrir).toBeFocused();
 });
 
+test("diálogo modal recupera o foco quando ele tenta sair do contêiner", async ({ page }) => {
+  await page.goto("/contas-a-pagar");
+  const abrir = page.getByRole("button", { name: "Nova conta" });
+  await abrir.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Nova conta a pagar" });
+  await expect(dialogo).toBeFocused();
+
+  // Simula foco externo programático, como pode ocorrer ao interagir com outro controle.
+  await abrir.focus();
+  await expect(dialogo).toBeFocused();
+  await expect(abrir).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(abrir).toBeFocused();
+});
+
 test("diálogo de conta a pagar mantém a navegação Tab dentro dos limites", async ({ page }) => {
   await page.goto("/contas-a-pagar");
   await page.getByRole("button", { name: "Nova conta" }).click();
