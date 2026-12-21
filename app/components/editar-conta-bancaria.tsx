@@ -132,7 +132,7 @@ export function EditarContaBancaria({ contaId }: EditarContaBancariaProps) {
         </section>
 
         {carregando && (
-          <section className="contas-state" aria-live="polite">
+          <section className="contas-state" role="status" aria-live="polite" aria-atomic="true">
             <SeedLoading label="Carregando a conta" />
           </section>
         )}
