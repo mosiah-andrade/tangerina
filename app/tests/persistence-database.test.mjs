@@ -180,3 +180,56 @@ test("migrates legacy recurrence rules into the source payable account", async (
     delete globalThis.window;
   }
 });
+
+test("mantém bancos pessoais e empresariais independentes", async () => {
+  const valores = new Map();
+  globalThis.window = {
+    indexedDB: globalThis.indexedDB,
+    localStorage: {
+      getItem: (chave) => valores.get(chave) ?? null,
+      setItem: (chave, valor) => valores.set(chave, valor),
+    },
+  };
+
+  const { getDatabase, setActiveContext } = await import("../lib/persistence/database.ts");
+  const pessoal = getDatabase();
+  await pessoal.open();
+  await pessoal.contas.add({
+    id: "registro-isolado",
+    nome: "Conta pessoal",
+    tipo: "bancaria",
+    saldoInicialCentavos: 10000,
+    dataSaldoInicial: "2026-12-21",
+    ativa: true,
+    createdAt: "2026-12-21T12:00:00.000Z",
+    updatedAt: "2026-12-21T12:00:00.000Z",
+  });
+
+  setActiveContext("empresarial");
+  const empresarial = getDatabase();
+  await empresarial.open();
+
+  assert.notEqual(empresarial.name, pessoal.name);
+  assert.equal(empresarial.name, "tangerina-financeiro-empresarial");
+  assert.equal(await empresarial.contas.get("registro-isolado"), undefined);
+
+  await empresarial.contas.add({
+    id: "registro-isolado",
+    nome: "Conta empresarial",
+    tipo: "bancaria",
+    saldoInicialCentavos: 50000,
+    dataSaldoInicial: "2026-12-21",
+    ativa: true,
+    createdAt: "2026-12-21T12:00:00.000Z",
+    updatedAt: "2026-12-21T12:00:00.000Z",
+  });
+
+  assert.equal((await pessoal.contas.get("registro-isolado"))?.nome, "Conta pessoal");
+  assert.equal((await empresarial.contas.get("registro-isolado"))?.nome, "Conta empresarial");
+
+  pessoal.close();
+  empresarial.close();
+  await pessoal.delete();
+  await empresarial.delete();
+  delete globalThis.window;
+});
