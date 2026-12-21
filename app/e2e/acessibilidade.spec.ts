@@ -36,7 +36,7 @@ test("dashboard oculta e revela todos os valores monetários", async ({ page }) 
 test("seletor alterna entre contextos com bancos de dados independentes", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
-  const trigger = page.getByRole("button", { name: "Selecionar contexto financeiro" });
+  const trigger = page.getByRole("button", { name: /Contexto financeiro: Pessoal/ });
   await trigger.click();
   const menu = page.getByRole("group", { name: "Contexto financeiro" });
   await expect(menu.getByRole("button", { name: /Pessoal/ })).toBeVisible();
