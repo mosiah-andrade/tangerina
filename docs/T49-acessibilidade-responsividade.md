@@ -609,3 +609,12 @@ O usuário confirmou que todos os comandos executados no Codespaces após os aju
 A validação automatizada cobre as larguras de 320, 360, 390, 768 e 1280 px, verificando tamanho mínimo de texto nas abas, altura dos controles de período e paginação e ausência de rolagem horizontal. Os textos auxiliares dos relatórios permanecem com mínimo de 11 px e os controles ajustados com mínimo de 44 px.
 
 **Situação da T49:** esta rodada técnica está aprovada. A tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A aprovação automatizada não equivale a certificação de acessibilidade nem substitui testes com usuários.
+
+
+## Anúncios acessíveis de carregamento — 21/12/2026
+
+A auditoria dos estados de carregamento identificou mensagens visíveis sem semântica explícita de região de status. No dashboard, o estado textual do saldo agora usa `role="status"`, `aria-live="polite"` e `aria-atomic="true"`. Na página de contas a pagar, os estados de carregamento dos compromissos e da auditoria também foram identificados como regiões de status, para que tecnologias assistivas possam anunciá-los sem interromper a leitura atual.
+
+Foi adicionado teste E2E que verifica o anúncio acessível do estado do saldo e sua atualização após o carregamento. O usuário confirmou que todos os comandos executados no Codespaces passaram: teste E2E específico, suíte completa, testes unitários, typecheck, lint e build. As contagens desta execução não foram informadas e não são inferidas.
+
+**Situação da T49:** esta rodada está validada tecnicamente. Permanecem pendentes a inspeção visual manual em desktop/mobile, a verificação manual de zoom de 200% e a avaliação participativa com pessoas autistas. A aprovação automatizada não representa certificação nem garante adequação universal.
