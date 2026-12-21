@@ -76,3 +76,42 @@ A primeira auditoria axe-core na dashboard identificou 21 ocorrências WCAG 2.1 
 A auditoria axe-core não deve analisar o DOM antes da hidratação. Foi adicionado o marcador semântico de teste `data-testid="page-ready"` ao conteúdo principal das três rotas, disponibilizado somente após a leitura dos dados locais terminar (dashboard, receita e despesa). O teste agora aguarda esse marcador e o encerramento da tela de abertura `Tangerina Financeiro está iniciando` antes de executar o axe-core. Assim, evita-se usar apenas a existência do `body` como falsa garantia de prontidão e também não se recorre a esperas fixas.
 
 **Pendente:** executar a auditoria no navegador real do Codespaces e corrigir quaisquer violações restantes.
+
+## Redirecionamento do foco: experiência neuroinclusiva para pessoas autistas nível 1
+
+**Diretriz de produto:** o público prioritário desta revisão inclui pessoas autistas nível 1. A conformidade WCAG continua necessária, mas não é suficiente para avaliar a experiência. O trabalho também deve reduzir esforço de interpretação, incerteza e sobrecarga cognitiva, mantendo autonomia e controle.
+
+Este direcionamento não presume que todas as pessoas autistas tenham as mesmas sensibilidades ou preferências. As soluções devem ser previsíveis por padrão, configuráveis quando fizer sentido e validadas com pessoas autistas.
+
+### Princípios e critérios de aceite adicionais
+
+- **Linguagem direta e literal:** substituir metáforas, frases vagas, humor ambíguo e instruções implícitas nos fluxos operacionais. Usar rótulos concretos como “Saldo bancário”, “Registrar despesa” e “Data de vencimento”; explicar termos financeiros quando não forem autoexplicativos.
+- **Previsibilidade:** manter posição, aparência, nomenclatura e comportamento consistentes para navegação, botões, formulários, mensagens e confirmações. Informar claramente o que acontecerá antes de ações relevantes.
+- **Baixa carga cognitiva:** apresentar uma tarefa principal por etapa; agrupar campos relacionados; evitar excesso de indicadores, instruções simultâneas, elementos decorativos e decisões desnecessárias. Usar divulgação progressiva sem esconder ações essenciais.
+- **Feedback explícito:** após salvar, editar, excluir ou importar, informar em linguagem simples o que ocorreu e qual é o próximo passo. Diferenciar claramente estados de carregamento, sucesso, alerta e erro; não depender apenas de cor ou ícone.
+- **Prevenção e recuperação de erros:** validar campos perto do local de preenchimento, explicar como corrigir, preservar dados digitados quando houver erro e pedir confirmação antes de operações destrutivas ou de impacto financeiro. Quando possível, oferecer desfazer.
+- **Controle sensorial:** evitar animações não essenciais, flashes, movimento automático, sons e mudanças bruscas. Respeitar prefers-reduced-motion; não iniciar áudio. Movimento e efeitos decorativos não devem comunicar informação exclusiva.
+- **Organização visual estável:** hierarquia clara, alinhamento consistente, espaçamento suficiente, tipografia legível e telas sem poluição visual. Não usar cores muito saturadas ou contrastes decorativos como único recurso de destaque.
+- **Autonomia e ritmo próprio:** não impor contagens regressivas, pressão temporal, mensagens alarmistas ou interrupções desnecessárias. Permitir revisar antes de confirmar ações financeiras.
+- **Personalização sem estigma:** avaliar controles opcionais para reduzir animações, simplificar a apresentação e ajustar densidade visual. Não criar um “modo autista” presumindo necessidades universais nem remover recursos essenciais.
+- **Orientação contextual:** explicar siglas, conceitos e consequências financeiras no ponto de uso, com textos curtos e exemplos concretos quando ajudarem.
+
+### Revisão prioritária das telas e fluxos
+
+1. **Dashboard:** reduzir competição entre indicadores; explicar cada saldo e período com rótulos literais; destacar o que é informação e o que é ação.
+2. **Receitas e despesas:** fluxo sequencial e previsível, rótulos claros, exemplos de formato, validação junto ao campo e revisão antes de salvar.
+3. **Transferências e contas a pagar:** explicitar origem, destino, valor e consequência no saldo; evitar termos ambíguos e confirmações genéricas.
+4. **Caixinhas e metas:** deixar evidente a diferença entre saldo bancário, valor reservado e valor disponível; mostrar progresso sem linguagem de cobrança ou culpa.
+5. **Feedback global:** padronizar mensagens, carregamentos, confirmações e recuperação de erros.
+
+### Validação específica de neuroinclusão
+
+- Fazer revisão heurística tela a tela usando os princípios acima, além dos testes WCAG/axe já existentes.
+- Registrar cada problema com tela, situação, impacto cognitivo/sensorial, proposta e teste de regressão.
+- Testar tarefas reais sem limite de tempo: consultar saldo, registrar receita/despesa, transferir, localizar vencimentos e criar/acompanhar uma caixinha.
+- Buscar avaliação de pessoas autistas do público-alvo, respeitando diferenças individuais e sem tratar uma única avaliação como representativa de todo o espectro.
+- Não declarar a interface “acessível ao autismo” apenas por aprovação automatizada. Relatar exatamente o que foi revisado e o que ainda não foi validado com usuários.
+
+### Estado desta frente
+
+Os 16 testes E2E atuais passaram, incluindo axe-core nas rotas /dashboard, /receitas e /despesas, teclado, formulários e larguras responsivas. Esses resultados cobrem os critérios técnicos testados, mas **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos passam a ser parte explícita do trabalho pendente do T49.
