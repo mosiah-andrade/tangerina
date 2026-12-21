@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FiArchive, FiRepeat, FiBox, FiEdit3, FiPlus, FiX, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -46,6 +47,13 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
   const [dataTransferencia, setDataTransferencia] = useState(dataLocalISO());
   const [erroTransferencia, setErroTransferencia] = useState<string | null>(null);
   const [transferindo, setTransferindo] = useState(false);
+
+  const formularioDialogRef = useDialogFocus<HTMLElement>(mostrarForm, () => {
+    if (!salvando) setMostrarForm(false);
+  });
+  const transferenciaDialogRef = useDialogFocus<HTMLElement>(mostrarTransferencia, () => {
+    if (!transferindo) setMostrarTransferencia(false);
+  });
 
   async function carregar() {
     const db = getDatabase();
@@ -228,11 +236,11 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
     </main>
 
     {mostrarForm && <div className="caixinhas-modal-backdrop" role="presentation">
-      <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="caixinha-form-title">
+      <section ref={formularioDialogRef} tabIndex={-1} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="caixinha-form-title">
         <button className="caixinhas-modal__close" type="button" onClick={() => setMostrarForm(false)} aria-label="Fechar"><FiX /></button>
         <p className="caixinhas-modal__eyebrow">ORGANIZAÇÃO</p><h2 id="caixinha-form-title">{editando ? "Editar caixinha" : "Nova caixinha"}</h2>
         <form onSubmit={salvar}>
-          <label className="field-group"><span className="field-label">Nome</span><input className="text-input" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} autoFocus placeholder="Ex.: Reserva de emergência" /></label>
+          <label className="field-group"><span className="field-label">Nome</span><input className="text-input" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} placeholder="Ex.: Reserva de emergência" /></label>
           <label className="field-group"><span className="field-label">Descrição <span className="field-hint">(opcional)</span></span><textarea className="text-area" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} placeholder="Para que você está organizando este valor?" /></label>
           <section className="caixinha-meta-config">
             <label className="caixinha-meta-config__toggle"><input type="checkbox" checked={form.metaAtiva} onChange={(e) => setForm({ ...form, metaAtiva: e.target.checked })}/><span><strong>Definir uma meta para esta caixinha</strong><small>Acompanhe o valor-alvo diretamente no resumo da caixinha.</small></span></label>
@@ -251,7 +259,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
       </section>
     </div>}
     {mostrarTransferencia && <div className="caixinhas-modal-backdrop" role="presentation">
-      <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="transferencia-title">
+      <section ref={transferenciaDialogRef} tabIndex={-1} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="transferencia-title">
         <button className="caixinhas-modal__close" type="button" onClick={() => setMostrarTransferencia(false)} aria-label="Fechar"><FiX /></button>
         <p className="caixinhas-modal__eyebrow">MOVIMENTAÇÃO INTERNA</p>
         <h2 id="transferencia-title">Transferir entre caixinhas</h2>
