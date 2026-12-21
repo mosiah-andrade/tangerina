@@ -743,3 +743,14 @@ test("evolução da caixinha anuncia o recálculo do período como região de st
   await expect(status).toHaveText("Evolução atualizada.");
   await expect(page.getByRole("heading", { name: "Histórico mensal" })).toBeVisible();
 });
+
+test("estado dos dados de demonstração é anunciado como região de status", async ({ page }) => {
+  await page.goto("/mais");
+  await expect(page.getByRole("heading", { level: 1, name: /Mais opções/ })).toBeVisible({ timeout: 15000 });
+
+  const status = page.locator(".demo-data-controls__status");
+  await expect(status).toHaveAttribute("role", "status");
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveAttribute("aria-atomic", "true");
+  await expect(status).toContainText(/Verificando dados|Dados de demonstração carregados|Nenhum dado de demonstração carregado/);
+});
