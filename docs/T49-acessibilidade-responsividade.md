@@ -669,3 +669,13 @@ A cobertura automatizada de axe-core, que antes verificava dashboard, receitas e
 O usuário executou a auditoria focada nas oito rotas. Dashboard, receitas, caixinhas, contas, contas a pagar, relatórios e transferências passaram na primeira execução. A rota `/despesas` apresentou um erro transitório de encerramento do contexto do Playwright (`ENOENT` ao acessar um artefato temporário de screencast), sem mensagem de violação axe-core. O teste isolado de `/despesas` foi repetido e passou (1/1). A rota `/relatorios` também passou após os ajustes de contraste.
 
 **Resultado:** as oito rotas passaram na auditoria axe-core, considerando a repetição isolada de `/despesas`. A suíte E2E completa não foi repetida nesta rodada para evitar executar novamente os 50 cenários; permanece necessária uma única validação integrada final antes do encerramento da T49. A próxima verificação direcionada é o teste de anúncio do recálculo da evolução da caixinha. Inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas continuam pendentes.
+
+## Validação dos estados dinâmicos adicionais — 21/12/2026
+
+O estado dos dados de demonstração em **Mais opções** recebeu `role="status"`, `aria-live="polite"` e `aria-atomic="true"`, com teste E2E específico. O usuário confirmou aprovação do teste focado (1/1).
+
+O resumo da distribuição de despesas, que atualiza os valores distribuído e não alocado conforme as caixinhas e valores selecionados, também recebeu a semântica completa de região de status. Foi adicionado teste E2E que valida o papel, o modo de anúncio e a presença dos dois totais. O usuário confirmou que o teste focado passou.
+
+**Commits:** `6c163a0` e `2b97e51` (dados de demonstração); `5cff297` e `e8afa46` (resumo da distribuição de despesas).
+
+**Resultado:** os dois testes direcionados desta rodada foram aprovados. A padronização amplia a cobertura dos anúncios de estados dinâmicos; não foi executada novamente a suíte E2E completa. Permanecem pendentes a validação integrada final, inspeção visual manual desktop/mobile, verificação manual com zoom real de 200% e avaliação participativa com pessoas autistas. A T49 continua em andamento.
