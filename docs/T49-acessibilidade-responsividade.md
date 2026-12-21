@@ -70,3 +70,9 @@ A primeira auditoria axe-core na dashboard identificou 21 ocorrências WCAG 2.1 
 - Os novos tons apresentam contraste superior a 5,2:1 nos fundos claros avaliados, acima do mínimo WCAG AA de 4,5:1 para texto comum.
 
 **Pendente:** repetir axe-core nas três rotas (`/dashboard`, `/receitas`, `/despesas`) após garantir que a interface e os dados terminaram de carregar; corrigir quaisquer outras ocorrências encontradas e executar novamente a suíte completa.
+
+## Prontidão de página nos testes E2E
+
+A auditoria axe-core não deve analisar o DOM antes da hidratação. Foi adicionado o marcador semântico de teste `data-testid="page-ready"` ao conteúdo principal das três rotas, disponibilizado somente após a leitura dos dados locais terminar (dashboard, receita e despesa). O teste agora aguarda esse marcador e o encerramento da tela de abertura `Tangerina Financeiro está iniciando` antes de executar o axe-core. Assim, evita-se usar apenas a existência do `body` como falsa garantia de prontidão e também não se recorre a esperas fixas.
+
+**Pendente:** executar a auditoria no navegador real do Codespaces e corrigir quaisquer violações restantes.
