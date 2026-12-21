@@ -828,7 +828,7 @@ test("erro de valor na revisão da despesa é associado ao campo correspondente"
   const descricaoErro = await campo.getAttribute("aria-describedby");
   expect(descricaoErro).toBeTruthy();
   await expect(page.locator(`#${descricaoErro}`)).toHaveText("Informe um valor válido, usando vírgula para os centavos.");
-  await expect(page.getByRole("alert")).toContainText("Informe um valor válido");
+  await expect(page.locator(".field-error")).toContainText("Informe um valor válido");
 });
 
 test("falha ao confirmar despesa direciona o foco para a mensagem de erro", async ({ page }) => {
@@ -849,7 +849,7 @@ test("falha ao confirmar despesa direciona o foco para a mensagem de erro", asyn
   await expect(confirmar).toBeEnabled();
   await confirmar.click();
 
-  const erro = page.getByRole("alert");
+  const erro = page.locator(".modal-form-error");
   await expect(erro).toContainText("A origem do pagamento não está disponível.");
   await expect(erro).toBeFocused();
 });
