@@ -625,3 +625,29 @@ test("telas principais não criam rolagem horizontal em larguras móveis, tablet
   }
 });
 
+
+
+test("relatórios mantêm textos auxiliares legíveis e controles com área de toque adequada", async ({ page }) => {
+  for (const width of [320, 360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/relatorios");
+    const abas = page.locator(".relatorios-abas button");
+    await expect(abas.first()).toBeVisible({ timeout: 15000 });
+    const medidas = await abas.evaluateAll((nodes) => nodes.map((node) => ({
+      fontSize: Number.parseFloat(getComputedStyle(node).fontSize),
+      height: node.getBoundingClientRect().height,
+    })));
+    expect(medidas.every((item) => item.fontSize >= 11 && item.height >= 44)).toBe(true);
+
+    const seletores = page.locator(".relatorios-periodo select, .relatorios-datas input");
+    for (const controle of await seletores.all()) {
+      await expect(controle).toHaveCSS("min-height", "44px");
+    }
+    const paginacao = page.locator(".relatorios-paginacao__controles button");
+    for (const controle of await paginacao.all()) {
+      const altura = await controle.evaluate((node) => node.getBoundingClientRect().height);
+      expect(altura).toBeGreaterThanOrEqual(44);
+    }
+    expect(await page.locator("body").evaluate((node) => node.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
