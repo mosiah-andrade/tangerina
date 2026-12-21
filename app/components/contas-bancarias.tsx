@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { FiRepeat, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { TransferirEntreContasModal } from "@/components/transferir-entre-contas-modal";
 import { ConciliarContaModal } from "@/components/conciliar-conta-modal";
 import { SeedLoading } from "@/components/seed-loading";
@@ -28,6 +29,10 @@ export function ContasBancarias() {
   const [instituicaoNovaConta, setInstituicaoNovaConta] = useState("");
   const [saldoNovaConta, setSaldoNovaConta] = useState("0,00");
   const [salvandoNovaConta, setSalvandoNovaConta] = useState(false);
+
+  const novaContaDialogRef = useDialogFocus<HTMLElement>(mostrarNovaConta, () => {
+    if (!salvandoNovaConta) setMostrarNovaConta(false);
+  });
 
   const carregarContas = useCallback(async (manual = false) => {
     if (manual) setRecarregando(true);
@@ -267,14 +272,14 @@ export function ContasBancarias() {
 
       {mostrarNovaConta && (
         <div className="caixinhas-modal-backdrop" role="presentation">
-          <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="nova-conta-title">
+          <section ref={novaContaDialogRef} tabIndex={-1} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="nova-conta-title">
             <button className="caixinhas-modal__close" type="button" onClick={() => setMostrarNovaConta(false)} aria-label="Fechar">
               <FiX />
             </button>
             <p className="caixinhas-modal__eyebrow">SUAS CONTAS</p>
             <h2 id="nova-conta-title">Nova conta</h2>
             <form onSubmit={criarNovaConta}>
-              <label className="field-group"><span className="field-label">Nome da conta</span><input className="text-input" value={nomeNovaConta} onChange={(event) => setNomeNovaConta(event.target.value)} placeholder="Ex.: Conta principal" autoFocus required /></label>
+              <label className="field-group"><span className="field-label">Nome da conta</span><input className="text-input" value={nomeNovaConta} onChange={(event) => setNomeNovaConta(event.target.value)} placeholder="Ex.: Conta principal" required /></label>
               <label className="field-group"><span className="field-label">Instituição <span className="field-hint">(opcional)</span></span><input className="text-input" value={instituicaoNovaConta} onChange={(event) => setInstituicaoNovaConta(event.target.value)} placeholder="Ex.: Nubank" /></label>
               <label className="field-group"><span className="field-label">Saldo inicial</span><input className="text-input" inputMode="decimal" value={saldoNovaConta} onChange={(event) => setSaldoNovaConta(event.target.value)} /><span className="field-hint">Use vírgula para os centavos.</span></label>
               <div className="caixinhas-modal__actions"><button className="button-secondary" type="button" onClick={() => setMostrarNovaConta(false)} disabled={salvandoNovaConta}>Cancelar</button><button className="button-primary" type="submit" disabled={salvandoNovaConta}>{salvandoNovaConta ? "Salvando..." : "Criar conta"}</button></div>
