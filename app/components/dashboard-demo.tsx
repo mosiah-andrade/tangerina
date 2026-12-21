@@ -197,7 +197,7 @@ export function DashboardDemo() {
             </button>
           </div>
 
-          <p className="balance-value" aria-live="polite">
+          <p className="balance-value" aria-live="polite" aria-atomic="true">
             {formatarValor(total)}
           </p>
 
