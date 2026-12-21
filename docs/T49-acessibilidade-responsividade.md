@@ -115,3 +115,44 @@ Este direcionamento não presume que todas as pessoas autistas tenham as mesmas 
 ### Estado desta frente
 
 Os 16 testes E2E atuais passaram, incluindo axe-core nas rotas /dashboard, /receitas e /despesas, teclado, formulários e larguras responsivas. Esses resultados cobrem os critérios técnicos testados, mas **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos passam a ser parte explícita do trabalho pendente do T49.
+
+
+## Base científica consultada e critérios de implementação — 21/12/2026
+
+Esta revisão considera estudos de acessibilidade digital para adultos autistas, design participativo e avaliação empírica de interfaces. As recomendações são hipóteses fundamentadas para orientar o produto, não preferências universais.
+
+### Evidências consideradas
+
+1. **Raymaker et al. (2019), *Development of the AASPIRE Web Accessibility Guidelines for Autistic Web Users*, Autism in Adulthood, 1(2), 146–157. DOI: 10.1089/aut.2018.0020.** Diretrizes desenvolvidas com participação de usuários autistas e avaliadas com 170 usuários. Sustentam navegação simples e consistente, rótulos explícitos, interfaces simples, texto acompanhado por ícones/imagens coerentes e redução de elementos visuais/sonoros decorativos.
+2. **Maun, Fabri & Trevorrow (2024; publicado online em 2023), *Participatory Methods to Engage Autistic People in the Design of Digital Technology: A Systematic Literature Review*, Journal of Autism and Developmental Disorders, 54, 2960–2971. DOI: 10.1007/s10803-023-06015-5.** Revisão de 18 estudos; destaca parceria com participantes autistas, estrutura e previsibilidade durante o processo, apoio individualizado e respeito às capacidades e necessidades de cada participante.
+3. **Rezae et al. (2020), *The evaluation of a mobile user interface for people on the autism spectrum: An eye movement study*, International Journal of Human-Computer Studies, 142, 102462. DOI: 10.1016/j.ijhcs.2020.102462.** Estudo empírico de interface móvel; observou que texto e ícones complementares podem apoiar compreensão, enquanto combinações incoerentes podem confundir. Não justifica substituir rótulos por ícones.
+4. **Assistive technology for adults on the autism spectrum: A systematic survey (2024).** Revisão de tecnologias assistivas para adultos; aponta lacunas na coleta de requisitos reais e na padronização da avaliação, reforçando que a literatura não substitui pesquisa com o público que usará o produto.
+5. **From access to agency: how assistive and emerging technologies mediate self-determination in autistic adulthood (publicado online em 2025).** Estudo qualitativo com 106 adultos autistas no Chile; destaca escolhas, controle, configurações reversíveis, feedback alinhado a objetivos pessoais e respeito à privacidade e às necessidades sensoriais.
+
+### Decisões de produto derivadas
+
+- Usar linguagem literal, rótulos que descrevam a informação e títulos que antecipem o conteúdo.
+- Manter ícones como apoio visual, com texto correspondente e semanticamente coerente.
+- Preservar localização e comportamento consistentes dos controles; explicar estados e consequências.
+- Reduzir texto ornamental e ruído visual sem esconder informação financeira necessária.
+- Oferecer controle e possibilidade de reversão em configurações e ações relevantes.
+- Não impor paleta, tamanho de fonte, densidade ou “modo autista” como solução universal.
+- Priorizar testes participativos com adultos autistas de diferentes perfis de comunicação, sensoriais e de suporte.
+
+### Primeira implementação — dashboard
+
+- Substituída a saudação metafórica “Bom dia, vamos florescer?” por “Resumo financeiro”.
+- Trocados rótulos vagos por descrições mais concretas: “Patrimônio total”, “Resumo do período”, “Ações rápidas”, “Valor reservado em caixinhas” e “Saldo disponível para organizar”.
+- Ajustada a tipografia secundária do dashboard para melhorar legibilidade, evitando rótulos de 8–10 px em informações de apoio e controles. Esta é uma decisão geral de legibilidade, não uma preferência comprovada de todas as pessoas autistas.
+
+**Commits:** ddc295cc (linguagem literal) e 08de76ab (legibilidade tipográfica).
+
+**Pendente:** revisar o resultado visual em desktop e mobile, executar a suíte automatizada e conduzir avaliação participativa. As alterações não demonstram, isoladamente, acessibilidade para todo o espectro.
+
+### Referências
+
+- Raymaker et al. (2019): https://doi.org/10.1089/aut.2018.0020
+- Maun, Fabri & Trevorrow (2024): https://doi.org/10.1007/s10803-023-06015-5
+- Rezae et al. (2020): https://doi.org/10.1016/j.ijhcs.2020.102462
+- Assistive technology for adults on the autism spectrum (2024): https://pubmed.ncbi.nlm.nih.gov/38784821/
+- From access to agency (2025): https://doi.org/10.1080/17483107.2025.2586641
