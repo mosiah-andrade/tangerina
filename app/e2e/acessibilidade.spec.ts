@@ -662,3 +662,43 @@ test("dashboard anuncia o estado do saldo como região de status", async ({ page
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
   await expect(estadoSaldo).toContainText("Saldo calculado a partir dos seus dados");
 });
+
+
+test("telas principais permanecem utilizáveis em larguras equivalentes a zoom de 200%", async ({ page }) => {
+  const telas = [
+    { rota: "/dashboard", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/receitas", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/despesas", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/caixinhas", pronto: () => page.getByRole("heading", { level: 1, name: "Suas caixinhas" }) },
+    { rota: "/contas-a-pagar", pronto: () => page.getByRole("button", { name: "Nova conta" }) },
+    { rota: "/relatorios", pronto: () => page.getByRole("tab", { name: "Visão geral" }) },
+  ];
+
+  // Em um viewport desktop de 1024–1280 CSS px, zoom de 200% reduz
+  // a área útil para aproximadamente 512–640 CSS px.
+  for (const largura of [512, 640]) {
+    await page.setViewportSize({ width: largura, height: 900 });
+
+    for (const tela of telas) {
+      await page.goto(tela.rota);
+      await expect(tela.pronto()).toBeVisible({ timeout: 15000 });
+
+      const dimensoes = await page.evaluate(() => {
+        const principal = document.querySelector("main");
+        return {
+          viewport: document.documentElement.clientWidth,
+          documento: document.documentElement.scrollWidth,
+          corpo: document.body.scrollWidth,
+          principal: principal ? principal.getBoundingClientRect().width : 0,
+          principalScroll: principal ? principal.scrollWidth : 0,
+          principalClient: principal ? principal.clientWidth : 0,
+        };
+      });
+
+      expect(dimensoes.documento, `${tela.rota} criou overflow horizontal com viewport de ${largura}px`).toBeLessThanOrEqual(dimensoes.viewport);
+      expect(dimensoes.corpo, `${tela.rota} excedeu a largura disponível no zoom de 200%`).toBeLessThanOrEqual(dimensoes.viewport);
+      expect(dimensoes.principal, `${tela.rota} ultrapassou a largura do viewport`).toBeLessThanOrEqual(dimensoes.viewport);
+      expect(dimensoes.principalScroll, `${tela.rota} tem conteúdo principal cortado horizontalmente`).toBeLessThanOrEqual(dimensoes.principalClient);
+    }
+  }
+});
