@@ -396,6 +396,24 @@ test("diálogos de transferência bancária e conciliação iniciam e devolvem o
   await expect(conciliar).toBeFocused();
 });
 
+test("central de transferências inicia foco no diálogo e devolve ao acionador", async ({ page }) => {
+  await page.goto("/transferencias");
+
+  const abrir = page.getByRole("button", { name: "Nova transferência" });
+  await expect(abrir).toBeVisible({ timeout: 15000 });
+  await abrir.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Transferir entre caixinhas" });
+  await expect(dialogo).toBeVisible();
+  await expect(dialogo).toBeFocused();
+  await expect(dialogo.getByLabel("1. De qual caixinha?")).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialogo).toBeHidden();
+  await expect(abrir).toBeFocused();
+});
+
+
 test("cadastro de conta bancária inicia foco no diálogo e devolve ao acionador", async ({ page }) => {
   await page.goto("/contas");
 
