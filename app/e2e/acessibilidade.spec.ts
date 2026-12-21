@@ -489,8 +489,14 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
 
   const formulario = page.getByRole("dialog", { name: "Transferir entre caixinhas" });
   await expect(formulario).toBeVisible();
-  await formulario.getByLabel("1. De qual caixinha?").selectOption({ label: /Reserva de origem/ });
-  await formulario.getByLabel("2. Para qual caixinha?").selectOption({ label: /Reserva de destino/ });
+  const origem = formulario.getByLabel("1. De qual caixinha?");
+  const destino = formulario.getByLabel("2. Para qual caixinha?");
+  const origemId = await origem.locator("option").filter({ hasText: "Reserva de origem" }).getAttribute("value");
+  const destinoId = await destino.locator("option").filter({ hasText: "Reserva de destino" }).getAttribute("value");
+  expect(origemId).toBeTruthy();
+  expect(destinoId).toBeTruthy();
+  await origem.selectOption(origemId!);
+  await destino.selectOption(destinoId!);
   await formulario.getByLabel("Valor da transferência").fill("20,00");
   await formulario.getByRole("button", { name: "Confirmar transferência" }).click();
   await expect(formulario).toBeHidden();
