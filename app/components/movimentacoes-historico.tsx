@@ -232,7 +232,7 @@ export function MovimentacoesHistorico() {
           </div>
 
           {erro ? <div className="movimentacoes-state" role="alert">{erro}</div> :
-            itens === null ? <div className="movimentacoes-state" aria-live="polite">Carregando movimentações…</div> :
+            itens === null ? <div className="movimentacoes-state" role="status" aria-live="polite" aria-atomic="true">Carregando movimentações…</div> :
             filtrados.length === 0 ? (
               <div className="movimentacoes-empty">
                 <span><FiClock size={23} /></span>
