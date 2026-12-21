@@ -662,6 +662,14 @@ test("patrimônio total anuncia o valor completo quando atualizado", async ({ pa
   await expect(patrimonio).toHaveAttribute("aria-live", "polite");
   await expect(patrimonio).toHaveAttribute("aria-atomic", "true");
   await expect(patrimonio).toContainText(/R\$/);
+
+  await page.getByRole("button", { name: "Ocultar valor" }).click();
+  await expect(patrimonio).toContainText("••••••");
+  await expect(patrimonio).toHaveAttribute("aria-atomic", "true");
+
+  await page.getByRole("button", { name: "Mostrar valor" }).click();
+  await expect(patrimonio).toContainText(/R\$/);
+  await expect(patrimonio).toHaveAttribute("aria-atomic", "true");
 });
 
 test("dashboard anuncia o estado do saldo como região de status", async ({ page }) => {
