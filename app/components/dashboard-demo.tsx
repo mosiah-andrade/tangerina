@@ -7,6 +7,7 @@ import {
   FiArrowUpRight,
   FiChevronDown,
   FiEye,
+  FiEyeOff,
   FiGrid,
   FiClock,
   FiTarget,
@@ -25,6 +26,8 @@ import {
 
 export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
+  const [valorVisivel, setValorVisivel] = useState(true);
+  const [contextoAberto, setContextoAberto] = useState(false);
   const [movimentos, setMovimentos] = useState<Movimento[]>([]);
   const [dadosBase, setDadosBase] = useState<{ contas: Conta[]; caixinhas: Caixinha[]; efeitosSaldo: EfeitoSaldo[]; alocacoes: Alocacao[] } | null>(null);
   const [periodo, setPeriodo] = useState<"mes-atual" | "mes-anterior" | "personalizado">("mes-atual");
@@ -107,14 +110,38 @@ export function DashboardDemo() {
         <header className="app-header">
           <AppBrand />
 
-          <button
-            className="profile-switch"
-            type="button"
-            aria-label="Contexto pessoal"
-          >
-            Pessoal
-            <FiChevronDown size={14} aria-hidden="true" />
-          </button>
+          <div className="profile-context">
+            <button
+              className="profile-switch"
+              type="button"
+              aria-label="Selecionar contexto financeiro"
+              aria-expanded={contextoAberto}
+              aria-controls="profile-context-menu"
+              onClick={() => setContextoAberto((aberto) => !aberto)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && contextoAberto) {
+                  event.preventDefault();
+                  setContextoAberto(false);
+                }
+              }}
+            >
+              Pessoal
+              <FiChevronDown size={14} aria-hidden="true" />
+            </button>
+            {contextoAberto ? (
+              <div className="profile-context-menu" id="profile-context-menu" role="group" aria-label="Contexto financeiro">
+                <p className="profile-context-menu__label">Contexto atual</p>
+                <span className="profile-context-option is-current" aria-current="true">
+                  <strong>Pessoal</strong>
+                  <small>Selecionado</small>
+                </span>
+                <button className="profile-context-option" type="button" disabled>
+                  <strong>Empresarial</strong>
+                  <small>Disponível em uma próxima versão</small>
+                </button>
+              </div>
+            ) : null}
+          </div>
         </header>
 
         <section className="dashboard-greeting">
@@ -128,12 +155,20 @@ export function DashboardDemo() {
               Patrimônio total
             </p>
 
-            <span className="balance-eye" aria-hidden="true">
-              <FiEye size={17} />
-            </span>
+            <button
+              className="balance-eye"
+              type="button"
+              aria-label={valorVisivel ? "Ocultar valor" : "Mostrar valor"}
+              aria-pressed={!valorVisivel}
+              onClick={() => setValorVisivel((visivel) => !visivel)}
+            >
+              {valorVisivel ? <FiEye size={17} aria-hidden="true" /> : <FiEyeOff size={17} aria-hidden="true" />}
+            </button>
           </div>
 
-          <p className="balance-value">{formatMoneyFromCents(total)}</p>
+          <p className="balance-value" aria-live="polite">
+            {valorVisivel ? formatMoneyFromCents(total) : "R$ ••••••"}
+          </p>
 
           <p className="balance-caption">
             {carregando
