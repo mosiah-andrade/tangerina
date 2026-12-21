@@ -27,6 +27,7 @@ test.describe("Formulário de receita", () => {
       await expect(field).toHaveAttribute("required", "");
     }
     await expect(form.getByLabel(/Valor recebido/i)).toHaveAttribute("aria-describedby", "receita-valor-ajuda");
+    await expect(form.getByLabel(/Descrição/i)).not.toHaveAttribute("autofocus");
     await expect(form.getByLabel(/Conta que recebeu/i)).toHaveAttribute("aria-describedby", "receita-conta-ajuda");
   });
 
@@ -41,6 +42,8 @@ test.describe("Formulário de receita", () => {
     await expect(page.getByLabel(/Descrição/i)).toHaveValue("Teste automatizado");
     await expect(page.getByLabel(/Valor recebido/i)).toHaveValue("0");
     await expect(page.locator("#receita-erro")).toBeFocused();
+    await expect(page.getByLabel(/Conta que recebeu/i)).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel(/Conta que recebeu/i)).toHaveAttribute("aria-errormessage", "receita-erro");
   });
 });
 
@@ -57,6 +60,7 @@ test.describe("Formulário de despesa", () => {
       await expect(field).toHaveAttribute("required", "");
     }
     await expect(form.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-describedby", "despesa-valor-ajuda");
+    await expect(form.getByLabel(/Descrição/i)).not.toHaveAttribute("autofocus");
   });
 
   test("apresenta erro quando a despesa não possui valor positivo", async ({ page }) => {
@@ -71,5 +75,7 @@ test.describe("Formulário de despesa", () => {
     await expect(page.getByLabel(/Categoria/i)).toHaveValue("Testes");
     await expect(page.getByLabel(/Valor gasto/i)).toHaveValue("0,00");
     await expect(page.locator("#despesa-erro")).toBeFocused();
+    await expect(page.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-errormessage", "despesa-erro");
   });
 });
