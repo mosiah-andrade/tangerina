@@ -55,6 +55,32 @@ test("seletor alterna entre contextos com bancos de dados independentes", async 
     .toContainText("Pessoal");
 });
 
+
+test("abas dos relatórios permitem navegação por teclado e identificam seus painéis", async ({ page }) => {
+  await page.goto("/relatorios");
+  const visaoGeral = page.getByRole("tab", { name: "Visão geral" });
+  const despesas = page.getByRole("tab", { name: "Despesas" });
+  const historico = page.getByRole("tab", { name: "Histórico e caixinhas" });
+
+  await expect(visaoGeral).toBeVisible({ timeout: 15000 });
+  await expect(visaoGeral).toHaveAttribute("aria-controls", "relatorios-panel-visao-geral");
+  await expect(page.getByRole("tabpanel", { name: "Visão geral" })).toBeVisible();
+
+  await visaoGeral.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(despesas).toBeFocused();
+  await expect(despesas).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel", { name: "Despesas" })).toBeVisible();
+
+  await page.keyboard.press("End");
+  await expect(historico).toBeFocused();
+  await expect(historico).toHaveAttribute("aria-selected", "true");
+
+  await page.keyboard.press("Home");
+  await expect(visaoGeral).toBeFocused();
+  await expect(visaoGeral).toHaveAttribute("aria-selected", "true");
+});
+
 for (const route of routes) {
   test(`auditoria axe-core em ${route}`, async ({ page }) => {
     await page.goto(route);
