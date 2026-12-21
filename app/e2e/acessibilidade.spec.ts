@@ -355,6 +355,40 @@ test("diálogos de caixinha iniciam foco no contêiner e devolvem ao acionador",
   await expect(abrirRegra).toBeFocused();
 });
 
+test("retirada de caixinha inicia foco no diálogo e devolve ao acionador", async ({ page }) => {
+  await page.goto("/caixinhas");
+
+  const adicionar = page.getByRole("button", { name: "Adicionar caixinha" });
+  await expect(adicionar).toBeVisible({ timeout: 15000 });
+  await adicionar.click();
+
+  const cadastro = page.getByRole("dialog", { name: "Nova caixinha" });
+  await expect(cadastro).toBeVisible();
+  await cadastro.getByLabel("Nome").fill("Reserva para teste de retirada");
+  await cadastro.getByLabel("Saldo inicial").fill("100,00");
+  await cadastro.getByRole("button", { name: "Salvar caixinha" }).click();
+  await expect(cadastro).toBeHidden();
+
+  const caixinha = page.locator(".caixinha-card__main")
+    .filter({ hasText: "Reserva para teste de retirada" });
+  await expect(caixinha).toBeVisible({ timeout: 15000 });
+  await caixinha.click();
+
+  const abrirRetirada = page.getByRole("button", { name: "Retirar valor" });
+  await expect(abrirRetirada).toBeEnabled();
+  await abrirRetirada.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Retirar da caixinha" });
+  await expect(dialogo).toBeVisible();
+  await expect(dialogo).toBeFocused();
+  await expect(dialogo.getByLabel("Valor da retirada")).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialogo).toBeHidden();
+  await expect(abrirRetirada).toBeFocused();
+});
+
+
 test("diálogos de transferência bancária e conciliação iniciam e devolvem o foco corretamente", async ({ page }) => {
   await page.goto("/contas");
 
