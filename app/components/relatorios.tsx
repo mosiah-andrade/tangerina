@@ -52,6 +52,19 @@ export function Relatorios() {
     const proximo = Math.min(abasRelatorio.length - 1, Math.max(0, indiceAba + direcao));
     setAbaAtiva(abasRelatorio[proximo]);
   }
+  function tratarTecladoAbas(event: React.KeyboardEvent<HTMLDivElement>) {
+    const teclas = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!teclas.includes(event.key)) return;
+    event.preventDefault();
+    const atual = abasRelatorio.indexOf(
+      (event.target as HTMLButtonElement).dataset.aba as (typeof abasRelatorio)[number],
+    );
+    const proximo = event.key === "Home" ? 0
+      : event.key === "End" ? abasRelatorio.length - 1
+      : Math.min(abasRelatorio.length - 1, Math.max(0, atual + (event.key === "ArrowRight" ? 1 : -1)));
+    setAbaAtiva(abasRelatorio[proximo]);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[proximo]?.focus();
+  }
   const [dataEmissao, setDataEmissao] = useState<string | null>(null);
 
   useEffect(() => {
@@ -245,10 +258,10 @@ export function Relatorios() {
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
         : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
         <nav className="relatorios-paginacao" aria-label="Navegação dos relatórios">
-          <div className="relatorios-abas" role="tablist" aria-label="Páginas do relatório">
-            <button type="button" role="tab" aria-selected={abaAtiva === "visao-geral"} className={abaAtiva === "visao-geral" ? "ativo" : ""} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
-            <button type="button" role="tab" aria-selected={abaAtiva === "despesas"} className={abaAtiva === "despesas" ? "ativo" : ""} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
-            <button type="button" role="tab" aria-selected={abaAtiva === "historico"} className={abaAtiva === "historico" ? "ativo" : ""} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
+          <div className="relatorios-abas" role="tablist" aria-label="Páginas do relatório" onKeyDown={tratarTecladoAbas}>
+            <button type="button" id="relatorios-tab-visao-geral" data-aba="visao-geral" role="tab" aria-controls="relatorios-panel-visao-geral" aria-selected={abaAtiva === "visao-geral"} tabIndex={abaAtiva === "visao-geral" ? 0 : -1} className={abaAtiva === "visao-geral" ? "ativo" : ""} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
+            <button type="button" id="relatorios-tab-despesas" data-aba="despesas" role="tab" aria-controls="relatorios-panel-despesas" aria-selected={abaAtiva === "despesas"} tabIndex={abaAtiva === "despesas" ? 0 : -1} className={abaAtiva === "despesas" ? "ativo" : ""} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
+            <button type="button" id="relatorios-tab-historico" data-aba="historico" role="tab" aria-controls="relatorios-panel-historico" aria-selected={abaAtiva === "historico"} tabIndex={abaAtiva === "historico" ? 0 : -1} className={abaAtiva === "historico" ? "ativo" : ""} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
           </div>
           <div className="relatorios-paginacao__controles">
             <span>Página {indiceAba + 1} de {abasRelatorio.length}</span>
@@ -256,7 +269,7 @@ export function Relatorios() {
             <button type="button" aria-label="Próxima página" onClick={() => navegarAbas(1)} disabled={indiceAba === abasRelatorio.length - 1}><FiChevronRight /></button>
           </div>
         </nav>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "visao-geral"}>
+        <div id="relatorios-panel-visao-geral" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-visao-geral" tabIndex={0} hidden={abaAtiva !== "visao-geral"}>
         <div className="relatorios-analises">
         <section className="relatorios-resumo relatorios-bento__resumo" aria-label="Resumo financeiro do período">
           <article className="relatorio-total relatorio-total--entrada">
@@ -319,7 +332,7 @@ export function Relatorios() {
         </section>
         </div>
         </div>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
+        <div id="relatorios-panel-despesas" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-despesas" tabIndex={0} hidden={abaAtiva !== "despesas"}>
         <div className="relatorios-analises">
         {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-bento__comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
@@ -389,7 +402,7 @@ export function Relatorios() {
 
         </div>
         </div>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "historico"}>
+        <div id="relatorios-panel-historico" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-historico" tabIndex={0} hidden={abaAtiva !== "historico"}>
         <div className="relatorios-analises">
         <section className="relatorio-secao relatorios-bento__historico">
           <div className="relatorio-secao__titulo">
