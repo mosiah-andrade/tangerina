@@ -322,3 +322,14 @@ A auditoria do fluxo identificou que a tecla Escape era tratada apenas quando o 
 A correção moveu o tratamento para o contêiner do seletor: Escape agora fecha o painel independentemente de qual controle interno esteja focado e devolve o foco ao botão que o abriu. Foi adicionado um teste E2E que foca a opção Empresarial, pressiona Escape e verifica fechamento do painel, retorno do foco e atualização de aria-expanded.
 
 **Validação pendente:** executar o novo teste, a suíte E2E completa, testes unitários, typecheck, lint e build no Codespaces. A inspeção visual manual e a avaliação participativa continuam pendentes.
+
+## Legibilidade da tela de entrada e teclado no seletor — 21/12/2026
+
+Na continuidade da auditoria estática, foram identificados dois detalhes adicionais:
+
+- O rodapé institucional da tela de entrada estava em 8 px e a nota de privacidade em 10 px. Ambos foram elevados para 11 px, com entrelinha explícita e espaçamento entre letras ajustado para reduzir risco de quebra em telas estreitas.
+- O texto auxiliar “VISÃO GERAL” do dashboard foi elevado para 11 px, mantendo a hierarquia de título e conteúdo.
+
+Além do teste de Escape no seletor de contexto, foi adicionado um teste E2E para conferir os tamanhos calculados desses textos na entrada e no dashboard.
+
+**Validação pendente:** executar os dois novos testes, E2E completo, testes unitários, typecheck, lint e build no Codespaces. Não foi feita inspeção visual nesta etapa; a avaliação visual manual e a avaliação participativa continuam pendentes.
