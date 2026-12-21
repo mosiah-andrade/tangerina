@@ -21,6 +21,7 @@ test.describe("Formulário de receita", () => {
 
   test("exige conta bancária ativa antes de registrar uma receita", async ({ page }) => {
     await page.goto("/receitas");
+    await aguardarFormularioPronto(page);
     await page.getByLabel(/Descrição/i).fill("Teste automatizado");
     await page.getByLabel(/Valor recebido/i).fill("0");
     const submit = page.getByRole("button", { name: /Continuar para revisão/i });
@@ -45,6 +46,7 @@ test.describe("Formulário de despesa", () => {
 
   test("apresenta erro quando a despesa não possui valor positivo", async ({ page }) => {
     await page.goto("/despesas");
+    await aguardarFormularioPronto(page);
     await page.getByLabel(/Descrição/i).fill("Teste automatizado");
     await page.getByLabel(/Categoria/i).fill("Testes");
     await page.getByLabel(/Valor gasto/i).fill("0");
