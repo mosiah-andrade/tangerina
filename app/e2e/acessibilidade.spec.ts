@@ -754,3 +754,25 @@ test("estado dos dados de demonstração é anunciado como região de status", a
   await expect(status).toHaveAttribute("aria-atomic", "true");
   await expect(status).toContainText(/Verificando dados|Dados de demonstração carregados|Nenhum dado de demonstração carregado/);
 });
+
+test("resumo da distribuição da despesa é anunciado como região de status", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("tangerina.despesa.rascunho", JSON.stringify({
+      descricao: "Despesa para teste de acessibilidade",
+      categoria: "Outros",
+      valorCentavos: 12500,
+      dataMovimento: "2026-12-21",
+      contaOrigemId: "conta-teste",
+      idempotencyKey: "teste-status-distribuicao-despesa",
+    }));
+  });
+  await page.goto("/despesas/revisar");
+  await expect(page.getByRole("heading", { name: /Revise a distribuição/ })).toBeVisible({ timeout: 15000 });
+
+  const status = page.locator(".revisao-distribuicao-compacta");
+  await expect(status).toHaveAttribute("role", "status");
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveAttribute("aria-atomic", "true");
+  await expect(status).toContainText("Distribuído:");
+  await expect(status).toContainText("Não alocado:");
+});
