@@ -651,3 +651,14 @@ test("relatórios mantêm textos auxiliares legíveis e controles com área de t
     expect(await page.locator("body").evaluate((node) => node.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
+
+
+test("dashboard anuncia o estado do saldo como região de status", async ({ page }) => {
+  await page.goto("/dashboard");
+  const estadoSaldo = page.getByRole("status").filter({ hasText: /Carregando seus dados|Saldo calculado a partir dos seus dados/ });
+  await expect(estadoSaldo).toBeVisible({ timeout: 15000 });
+  await expect(estadoSaldo).toHaveAttribute("aria-live", "polite");
+  await expect(estadoSaldo).toHaveAttribute("aria-atomic", "true");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+  await expect(estadoSaldo).toContainText("Saldo calculado a partir dos seus dados");
+});
