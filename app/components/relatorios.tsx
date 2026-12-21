@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import {
   FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
@@ -52,7 +52,7 @@ export function Relatorios() {
     const proximo = Math.min(abasRelatorio.length - 1, Math.max(0, indiceAba + direcao));
     setAbaAtiva(abasRelatorio[proximo]);
   }
-  function tratarTecladoAbas(event: React.KeyboardEvent<HTMLDivElement>) {
+  function tratarTecladoAbas(event: KeyboardEvent<HTMLDivElement>) {
     const teclas = ["ArrowLeft", "ArrowRight", "Home", "End"];
     if (!teclas.includes(event.key)) return;
     event.preventDefault();
