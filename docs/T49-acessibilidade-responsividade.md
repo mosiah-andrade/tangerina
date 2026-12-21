@@ -333,3 +333,19 @@ Na continuidade da auditoria estática, foram identificados dois detalhes adicio
 Além do teste de Escape no seletor de contexto, foi adicionado um teste E2E para conferir os tamanhos calculados desses textos na entrada e no dashboard.
 
 **Validação pendente:** executar os dois novos testes, E2E completo, testes unitários, typecheck, lint e build no Codespaces. Não foi feita inspeção visual nesta etapa; a avaliação visual manual e a avaliação participativa continuam pendentes.
+
+## Validação técnica das correções complementares — 21/12/2026
+
+Validação executada pelo usuário no Codespaces após a correção do seletor de contexto e os ajustes tipográficos:
+
+- Teste do seletor de contexto (Escape, fechamento e retorno de foco): **1/1 aprovado**.
+- Teste dos textos auxiliares da entrada e do dashboard: **1/1 aprovado**.
+- Suíte E2E completa: **26/26 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- TypeScript (tsc --noEmit): aprovado.
+- ESLint: aprovado, sem erros.
+- Build de produção Next.js 16.4.6: aprovado; 22 rotas geradas.
+
+Os avisos MODULE_TYPELESS_PACKAGE_JSON do Node continuaram aparecendo durante os testes, sem falhas associadas. A mensagem do fake-indexeddb sobre fechamento do banco durante a limpeza também não impediu os testes.
+
+**Status:** validação técnica automatizada concluída para esta rodada. A inspeção visual manual foi deliberadamente deixada para uma etapa posterior, conforme combinado. A avaliação participativa com pessoas autistas também permanece pendente; portanto, T49 continua em andamento e não deve ser marcada como concluída.
