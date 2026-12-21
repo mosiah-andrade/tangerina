@@ -694,3 +694,12 @@ A região dinâmica do patrimônio total no dashboard já utilizava `aria-live="
 O teste E2E do patrimônio total foi ampliado para verificar a semântica da região dinâmica e as interações de ocultar e revelar o valor. O usuário confirmou que o teste focado passou. A atualização preserva o comportamento de privacidade e garante que a região com `aria-live="polite"` e `aria-atomic="true"` continue anunciando o conteúdo completo nas duas situações.
 
 **Resultado:** teste focado aprovado pelo usuário. A suíte E2E integrada final continua pendente, assim como inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas. A T49 permanece em andamento.
+
+
+## Revisão acessível da revisão e confirmação de despesas — 21/12/2026
+
+A etapa de revisão da despesa agora associa o erro de valor inválido ao campo correspondente por meio de `aria-invalid` e `aria-describedby`, mantendo a orientação de correção junto ao campo. Na confirmação, falhas de registro direcionam o foco para a mensagem de erro; após o registro bem-sucedido, o foco vai para a região de conclusão intitulada “Despesa confirmada”.
+
+Foram adicionados três testes E2E: associação do erro ao campo na revisão, foco na mensagem quando a confirmação falha e foco na mensagem de sucesso após o registro. O primeiro teste também verifica que a mensagem inline está associada ao campo, sem duplicar o alerta global.
+
+**Validação confirmada pelo usuário em 21/12/2026:** os três testes direcionados passaram (3/3). A suíte E2E integrada final continua reservada para uma única execução ao final da T49. Permanecem pendentes inspeção visual manual em desktop/mobile, verificação com zoom real de 200% e avaliação participativa com pessoas autistas.
