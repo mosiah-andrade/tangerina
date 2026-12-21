@@ -702,3 +702,33 @@ test("telas principais permanecem utilizáveis em larguras equivalentes a zoom d
     }
   }
 });
+
+
+test("evolução da caixinha anuncia o recálculo do período como região de status", async ({ page }) => {
+  await page.goto("/caixinhas");
+  await expect(page.getByRole("heading", { level: 1, name: "Suas caixinhas" })).toBeVisible({ timeout: 15000 });
+
+  const adicionar = page.getByRole("button", { name: "Adicionar caixinha" });
+  await adicionar.click();
+  const cadastro = page.getByRole("dialog", { name: "Nova caixinha" });
+  await expect(cadastro).toBeVisible();
+  await cadastro.getByLabel("Nome").fill("Reserva para teste de status da evolução");
+  await cadastro.getByRole("button", { name: "Salvar caixinha" }).click();
+  await expect(cadastro).toBeHidden();
+
+  const caixinha = page.locator(".caixinha-card__main")
+    .filter({ hasText: "Reserva para teste de status da evolução" });
+  await expect(caixinha).toBeVisible({ timeout: 15000 });
+  await caixinha.click();
+
+  const inicio = page.getByLabel("De");
+  await expect(inicio).toBeVisible();
+  await inicio.fill("2026-01-01");
+
+  const carregamento = page.getByRole("status").filter({ hasText: "Calculando evolução" });
+  await expect(carregamento).toBeVisible();
+  await expect(carregamento).toHaveAttribute("aria-live", "polite");
+  await expect(carregamento).toHaveAttribute("aria-atomic", "true");
+  await expect(carregamento).toBeHidden({ timeout: 15000 });
+  await expect(page.getByRole("heading", { name: "Histórico mensal" })).toBeVisible();
+});
