@@ -140,7 +140,7 @@ export function DashboardDemo() {
                 }
               }}
             >
-              Pessoal
+              {contexto === "pessoal" ? "Pessoal" : "Empresarial"}
               <FiChevronDown size={14} aria-hidden="true" />
             </button>
             {contextoAberto ? (
