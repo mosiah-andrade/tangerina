@@ -203,7 +203,7 @@ export function RegrasDistribuicao() {
 
       {mostrarForm && (
         <div className="caixinhas-modal-backdrop">
-          <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="regra-title">
+          <section ref={dialogRef} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="regra-title" tabIndex={-1}>
             <p className="caixinhas-modal__eyebrow">AUTOMAÇÃO</p>
             <h2 id="regra-title">Nova regra</h2>
             <form onSubmit={salvar}>
