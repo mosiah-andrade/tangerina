@@ -543,3 +543,17 @@ Adicionado teste E2E cobrindo dashboard, receitas, despesas, caixinhas e relató
 
 A cobertura automatizada não substitui inspeção visual manual nem avaliação participativa com pessoas autistas. **T49 permanece em andamento**, com essas duas etapas pendentes.
 
+
+
+## Auditoria de linguagem dos indicadores financeiros — 21/12/2026
+
+A revisão dos relatórios identificou que os indicadores de saúde financeira apresentavam apenas nomes resumidos e fórmulas matemáticas (“Despesas ÷ receitas”, “Resultado ÷ receitas” e “Receitas ÷ despesas”). Essa apresentação exigia que a pessoa interpretasse a fórmula para entender o significado do percentual ou da razão.
+
+A interface e o documento PDF passaram a usar descrições diretas:
+- **Receitas usadas em despesas:** quanto das receitas foi usado para pagar despesas.
+- **Resultado após despesas:** quanto das receitas restou depois das despesas; o resultado pode ser negativo.
+- **Cobertura das despesas:** quantas vezes as receitas cobrem as despesas.
+
+Os cálculos e os valores não foram alterados; a mudança é exclusivamente explicativa. O kicker redundante “VISÃO GERAL” na seção “Resumo do período” do dashboard foi substituído por “MOVIMENTAÇÕES”, que identifica melhor o conteúdo da seção.
+
+Foi adicionado teste E2E para garantir que os três indicadores exibam seus nomes e explicações. **Validação pendente:** o usuário ainda precisa executar o teste novo e a suíte completa, além de typecheck, lint e build. A inspeção visual manual e a avaliação participativa continuam pendentes.
