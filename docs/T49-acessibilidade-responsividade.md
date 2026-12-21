@@ -275,3 +275,14 @@ Revisão adicional diretamente no código da branch, sem depender de capturas de
 - Adicionados testes E2E para ausência de autofocus, associação de erro ao campo e foco visível no controle de privacidade monetária.
 
 **Validação pendente:** executar no Codespaces a suíte E2E, testes unitários, typecheck, lint e build. A revisão visual real e a avaliação participativa com pessoas autistas continuam pendentes; a T49 permanece em andamento.
+
+
+## Ajuste de legibilidade da navegação e metadados — 21/12/2026
+
+A revisão estática identificou rótulos de 8 px na navegação inferior e textos auxiliares entre 8 e 10 px em alguns componentes compactos. Para reduzir esforço de leitura sem ampliar indiscriminadamente toda a interface:
+
+- Rótulos da navegação inferior (links e ação Registrar) passam a usar 12 px, altura mínima de 48 px, quebra de linha permitida e alinhamento central.
+- Textos auxiliares do menu Registrar, seletor de contexto e resumo de vencimentos passam a usar pelo menos 11 px, com entrelinha explícita.
+- O ajuste foi concentrado nos componentes com texto excessivamente pequeno; valores financeiros, títulos e hierarquia visual foram preservados.
+
+**Validação pendente:** executar E2E, testes unitários, typecheck, lint e build no Codespaces após o ajuste. A inspeção visual em larguras pequenas continua necessária para confirmar que os rótulos não se sobrepõem nem causam overflow. O ajuste tipográfico não substitui avaliação com pessoas autistas.
