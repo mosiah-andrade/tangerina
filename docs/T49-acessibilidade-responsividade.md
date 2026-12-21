@@ -528,3 +528,18 @@ O teste E2E cobre o fluxo completo: cria duas caixinhas, transfere valor, realiz
 - `npm run build`: aprovado; 22 rotas geradas.
 
 Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e as mensagens de encerramento de conexões do IndexedDB ocorreram sem falhas. **T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não substitui avaliação de usabilidade nem comprova adequação neuroinclusiva universal.
+
+## Auditoria de overflow horizontal — 21/12/2026
+
+Adicionado teste E2E cobrindo dashboard, receitas, despesas, caixinhas e relatórios em larguras de 320, 360, 390, 768 e 1024 px. O teste compara a largura de rolagem do documento e do corpo com a largura útil do viewport, detectando overflow horizontal.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:**
+- Testes relacionados à rolagem horizontal: **7/7 aprovados** (inclui os testes responsivos já existentes).
+- Suíte Playwright completa: **40/40 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado.
+- `npm run build`: aprovado; 22 rotas geradas.
+
+A cobertura automatizada não substitui inspeção visual manual nem avaliação participativa com pessoas autistas. **T49 permanece em andamento**, com essas duas etapas pendentes.
+
