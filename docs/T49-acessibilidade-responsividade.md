@@ -662,3 +662,10 @@ A correção e a suíte automatizada desta rodada estão aprovadas. A T49 perman
 A cobertura automatizada de axe-core, que antes verificava dashboard, receitas e despesas, foi ampliada para incluir também caixinhas, contas bancárias, contas a pagar, relatórios e transferências. A auditoria verifica violações WCAG 2.0/2.1 níveis A e AA e falha para impactos críticos ou sérios. Esta ampliação aumenta a cobertura das telas principais, mas não substitui testes de teclado, inspeção visual, tecnologias assistivas ou avaliação participativa.
 
 **Validação pendente:** executar a suíte E2E ampliada no Codespaces. Se forem encontradas violações críticas ou sérias, corrigir antes de considerar esta etapa aprovada.
+
+
+## Resultado da auditoria axe-core nas oito rotas — 21/12/2026
+
+O usuário executou a auditoria focada nas oito rotas. Dashboard, receitas, caixinhas, contas, contas a pagar, relatórios e transferências passaram na primeira execução. A rota `/despesas` apresentou um erro transitório de encerramento do contexto do Playwright (`ENOENT` ao acessar um artefato temporário de screencast), sem mensagem de violação axe-core. O teste isolado de `/despesas` foi repetido e passou (1/1). A rota `/relatorios` também passou após os ajustes de contraste.
+
+**Resultado:** as oito rotas passaram na auditoria axe-core, considerando a repetição isolada de `/despesas`. A suíte E2E completa não foi repetida nesta rodada para evitar executar novamente os 50 cenários; permanece necessária uma única validação integrada final antes do encerramento da T49. A próxima verificação direcionada é o teste de anúncio do recálculo da evolução da caixinha. Inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas continuam pendentes.
