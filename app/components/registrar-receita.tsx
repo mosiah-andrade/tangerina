@@ -124,6 +124,7 @@ export function RegistrarReceita() {
           <label className="field-group">
             <span className="field-label"><FiFileText aria-hidden="true" /> Descrição</span>
             <input
+              id="receita-descricao"
               className="text-input"
               value={descricao}
               onChange={(event) => setDescricao(event.target.value)}
@@ -136,14 +137,16 @@ export function RegistrarReceita() {
           <label className="field-group">
             <span className="field-label"><FiDollarSign aria-hidden="true" /> Valor recebido</span>
             <input
+              id="receita-valor"
               className="text-input receita-value-input"
               inputMode="decimal"
               value={valor}
               onChange={(event) => setValor(event.target.value)}
               placeholder="0,00"
+              aria-describedby="receita-valor-ajuda"
               required
             />
-            <span className="field-hint">Use vírgula para os centavos.</span>
+            <span className="field-hint" id="receita-valor-ajuda">Use vírgula para os centavos.</span>
           </label>
 
           <label className="field-group">
@@ -158,6 +161,7 @@ export function RegistrarReceita() {
           <label className="field-group">
             <span className="field-label"><FiCalendar aria-hidden="true" /> Data da receita</span>
             <input
+              id="receita-data"
               className="text-input"
               type="date"
               value={data}
