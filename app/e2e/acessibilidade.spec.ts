@@ -4,6 +4,19 @@ import { expect, test } from "@playwright/test";
 const routes = ["/dashboard", "/receitas", "/despesas"];
 
 
+
+test("cadastro de conta a pagar não desloca o foco automaticamente para o primeiro campo", async ({ page }) => {
+  await page.goto("/contas-a-pagar");
+  const abrir = page.getByRole("button", { name: "Nova conta" });
+  await expect(abrir).toBeVisible({ timeout: 15000 });
+  await abrir.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Nova conta a pagar" });
+  await expect(dialogo).toBeVisible();
+  await expect(dialogo.getByPlaceholder("Ex.: Conta de energia")).not.toBeFocused();
+  await expect(abrir).toBeFocused();
+});
+
 test("dashboard apresenta títulos e conceitos financeiros em linguagem direta", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
