@@ -235,3 +235,20 @@ A inspeção do código identificou oportunidades para tornar o feedback de vali
 - Os testes E2E agora verificam que os dados já digitados permanecem nos campos após uma validação inválida, que o foco vai para a mensagem de erro e que as instruções dos campos estão associadas.
 
 **Validação pendente:** executar a suíte E2E e os comandos gerais após estas alterações. Também falta revisar os fluxos de correção de erro, em especial mensagens para datas/contas indisponíveis e comportamento em leitores de tela. A alteração não substitui testes com pessoas autistas.
+
+## Validação dos formulários — 21/12/2026
+
+Após a revisão inicial dos formulários de receita e despesa, o usuário atualizou a branch e executou novamente as verificações no Codespaces. Resultados confirmados:
+
+- `npm run test:e2e -- --grep "Formulário"`: **5/5 aprovados** (inclui o teste responsivo dos formulários).
+- `npm run test:e2e`: **20/20 aprovados**.
+- `npm test`: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: compilação e geração das páginas concluídas.
+
+Os testes dos formulários verificam rótulos associados, campos obrigatórios, exigência de conta bancária ativa para receitas, feedback para despesa sem valor positivo e ausência de rolagem horizontal em telas pequenas. A suíte completa também revalidou axe-core nas rotas de dashboard, receitas e despesas, abas dos relatórios, teclado, menu Registrar, privacidade monetária, alternância entre contextos e responsividade em 320, 360, 390, 768 e 1440 px.
+
+O Node ainda emitiu avisos `MODULE_TYPELESS_PACKAGE_JSON` ao carregar arquivos TypeScript como módulos; eles não causaram falhas e não impediram typecheck, lint ou build.
+
+**Situação:** validação automatizada atualizada e aprovada. Continuam pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 permanece em andamento.
