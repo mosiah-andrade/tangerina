@@ -17,6 +17,8 @@ test.describe("Formulário de receita", () => {
       await expect(field).toBeVisible();
       await expect(field).toHaveAttribute("required", "");
     }
+    await expect(form.getByLabel(/Valor recebido/i)).toHaveAttribute("aria-describedby", "receita-valor-ajuda");
+    await expect(form.getByLabel(/Conta que recebeu/i)).toHaveAttribute("aria-describedby", "receita-conta-ajuda");
   });
 
   test("exige conta bancária ativa antes de registrar uma receita", async ({ page }) => {
@@ -45,6 +47,7 @@ test.describe("Formulário de despesa", () => {
       await expect(field).toBeVisible();
       await expect(field).toHaveAttribute("required", "");
     }
+    await expect(form.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-describedby", "despesa-valor-ajuda");
   });
 
   test("apresenta erro quando a despesa não possui valor positivo", async ({ page }) => {
