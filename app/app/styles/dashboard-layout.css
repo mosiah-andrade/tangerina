@@ -729,3 +729,39 @@
     padding-bottom: calc(140px + env(safe-area-inset-bottom));
   }
 }
+
+/* T49 — leitura mais confortável e hierarquia textual previsível no dashboard */
+.dashboard-shell .dashboard-greeting p,
+.dashboard-shell .section-kicker {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.dashboard-shell .balance-label,
+.dashboard-shell .dashboard-period > label,
+.dashboard-shell .dashboard-period > select,
+.dashboard-shell .dashboard-indicator > span,
+.dashboard-shell .summary-card p,
+.dashboard-shell .quick-action {
+  font-size: 12px;
+}
+.dashboard-shell .balance-caption,
+.dashboard-shell .balance-foot,
+.dashboard-shell .dashboard-period > small,
+.dashboard-shell .dashboard-period__dates label,
+.dashboard-shell .dashboard-period__dates input,
+.dashboard-shell .dashboard-indicator > small,
+.dashboard-shell .summary-card small,
+.dashboard-shell .upcoming-summary-card > span,
+.dashboard-shell .upcoming-summary-card > small,
+.dashboard-shell .upcoming-heading span,
+.dashboard-shell .upcoming-card p,
+.dashboard-shell .upcoming-more,
+.dashboard-shell .upcoming-card__payment,
+.dashboard-shell .demo-note {
+  font-size: 11px;
+}
+.dashboard-shell .upcoming-summary-card > strong,
+.dashboard-shell .upcoming-heading strong,
+.dashboard-shell .upcoming-card strong {
+  font-size: 12px;
+}
