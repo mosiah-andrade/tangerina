@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FiArrowRight, FiClock, FiRepeat, FiPlus, FiX, FiMoreHorizontal } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { listarCaixinhasComSaldo, type CaixinhaComSaldo } from "@/lib/persistence/caixinhas/listar";
@@ -41,6 +42,17 @@ export function CentralTransferencias() {
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
   const [transferenciaEditando, setTransferenciaEditando] = useState<TransferenciaHistorico | null>(null);
   const [confirmacaoCancelamento, setConfirmacaoCancelamento] = useState<{ item: TransferenciaHistorico; etapa: "inicial" | "saldo-negativo"; saldoProjetado?: number } | null>(null);
+
+  const transferenciaDialogRef = useDialogFocus<HTMLElement>(mostrarModal, () => {
+    if (!salvando) {
+      setMostrarModal(false);
+      setTransferenciaEditando(null);
+    }
+  });
+  const cancelamentoDialogRef = useDialogFocus<HTMLElement>(
+    Boolean(confirmacaoCancelamento),
+    () => setConfirmacaoCancelamento(null),
+  );
 
   useEffect(() => {
     let ativo = true;
@@ -302,7 +314,7 @@ export function CentralTransferencias() {
       </main>
       {mostrarModal && (
         <div className="caixinhas-modal-backdrop" role="presentation">
-          <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="central-transferencia-title">
+          <section ref={transferenciaDialogRef} tabIndex={-1} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="central-transferencia-title">
             <button className="caixinhas-modal__close" type="button" onClick={() => { setMostrarModal(false); setTransferenciaEditando(null); }} aria-label="Fechar" disabled={salvando}><FiX /></button>
             <p className="caixinhas-modal__eyebrow">MOVIMENTAÇÃO INTERNA</p>
             <h2 id="central-transferencia-title">{transferenciaEditando ? "Editar transferência" : "Transferir entre caixinhas"}</h2>
@@ -340,7 +352,7 @@ export function CentralTransferencias() {
       )}
       {confirmacaoCancelamento && (
         <div className="caixinhas-modal-backdrop" role="presentation">
-          <section className="caixinhas-modal transferencias-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="transferencia-confirm-title" aria-describedby="transferencia-confirm-description">
+          <section ref={cancelamentoDialogRef} tabIndex={-1} className="caixinhas-modal transferencias-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="transferencia-confirm-title" aria-describedby="transferencia-confirm-description">
             <div className="transferencias-confirmation-icon" aria-hidden="true"><FiRepeat size={21} /></div>
             <p className="caixinhas-modal__eyebrow">CONFIRMAÇÃO</p>
             <h2 id="transferencia-confirm-title">{confirmacaoCancelamento.etapa === "inicial" ? "Cancelar transferência?" : "O destino ficará com saldo negativo"}</h2>
