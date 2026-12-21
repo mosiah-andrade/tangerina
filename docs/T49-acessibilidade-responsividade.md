@@ -565,4 +565,20 @@ Na edição de uma transferência entre caixinhas, o campo de origem permanece b
 
 Foi adicionada uma orientação junto ao campo: a origem não pode ser alterada durante a edição; para usar outra origem, é necessário cancelar a transferência e criar uma nova. A orientação também foi associada ao seletor por `aria-describedby`, para ser anunciada por tecnologias assistivas.
 
-Teste E2E existente de edição/cancelamento ampliado para verificar a presença da orientação e a associação acessível. Validação desta alteração pendente.
+Teste E2E existente de edição/cancelamento ampliado para verificar a presença da orientação e a associação acessível. **Validação confirmada no Codespaces em 21/12/2026:** teste específico 1/1 aprovado; suíte Playwright 41/41; testes unitários 212/212; `npm run typecheck`, `npm run lint` e `npm run build` aprovados (22 rotas). Os avisos `MODULE_TYPELESS_PACKAGE_JSON` e mensagens de encerramento de conexões do IndexedDB ocorreram sem falhas. A correção está validada tecnicamente; inspeção visual manual e avaliação participativa continuam pendentes.
+
+
+## Validação integrada após orientação na edição de transferências — 21/12/2026
+
+Execução confirmada pelo usuário no Codespaces após atualizar a branch `feat/t49-acessibilidade-responsividade`:
+
+- Teste específico `edição e cancelamento de transferência devolvem o foco ao acionador do menu`: **1/1 aprovado**.
+- `npm run test:e2e`: **41/41 aprovados**.
+- `npm test`: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: aprovado; 22 rotas geradas.
+
+A validação cobre a orientação visível do campo de origem bloqueado durante a edição e sua associação por `aria-describedby`, além dos cenários anteriores de foco, teclado, acessibilidade automatizada e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` e mensagens do IndexedDB não impediram a aprovação.
+
+**Situação da T49:** validação automatizada atualizada e aprovada. A tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. Os testes automatizados não equivalem a certificação de acessibilidade para pessoas autistas.
