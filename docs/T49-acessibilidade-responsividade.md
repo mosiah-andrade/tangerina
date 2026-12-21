@@ -457,3 +457,12 @@ O teste E2E existente de diálogos de caixinha foi ampliado para cobrir também 
 O usuário confirmou que todos os comandos de validação passaram no Codespaces após essa alteração: teste focado, suíte E2E completa, testes unitários, typecheck, lint e build. A cobertura passa a incluir esse diálogo no fluxo automatizado de gerenciamento de foco. Esta confirmação não substitui inspeção visual nem avaliação participativa com pessoas autistas.
 
 **Pendências da T49:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
+
+
+## Cobertura de foco em detalhes e auditoria de contas a pagar — 21/12/2026
+
+Foi adicionado um teste E2E para os diálogos de detalhes de uma conta a pagar e de auditoria geral. O cenário verifica foco inicial no diálogo, fechamento por Escape e restauração do foco ao acionador em ambos os casos.
+
+**Validação confirmada pelo usuário no Codespaces:** teste específico 1/1; suíte Playwright completa 35/35; testes unitários 212/212; `npm run typecheck`, `npm run lint` e `npm run build` aprovados (22 rotas). O lint terminou sem erros. Avisos de módulo ESM do Node e mensagens de encerramento de conexões IndexedDB apareceram durante os testes, sem falhas.
+
+**Situação:** esta rodada amplia a cobertura automatizada de gerenciamento de foco. Inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes; T49 permanece em andamento.
