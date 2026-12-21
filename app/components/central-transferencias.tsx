@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiClock, FiRepeat, FiPlus, FiX, FiMoreHorizontal } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
@@ -42,16 +42,18 @@ export function CentralTransferencias() {
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
   const [transferenciaEditando, setTransferenciaEditando] = useState<TransferenciaHistorico | null>(null);
   const [confirmacaoCancelamento, setConfirmacaoCancelamento] = useState<{ item: TransferenciaHistorico; etapa: "inicial" | "saldo-negativo"; saldoProjetado?: number } | null>(null);
+  const dialogAcionadorRef = useRef<HTMLButtonElement | null>(null);
 
   const transferenciaDialogRef = useDialogFocus<HTMLElement>(mostrarModal, () => {
     if (!salvando) {
       setMostrarModal(false);
       setTransferenciaEditando(null);
     }
-  });
+  }, () => dialogAcionadorRef.current);
   const cancelamentoDialogRef = useDialogFocus<HTMLElement>(
     Boolean(confirmacaoCancelamento),
     () => setConfirmacaoCancelamento(null),
+    () => dialogAcionadorRef.current,
   );
 
   useEffect(() => {
@@ -249,7 +251,7 @@ export function CentralTransferencias() {
             <h1>Transferências</h1>
             <span>Consulte e acompanhe as movimentações entre seus espaços financeiros.</span>
           </div>
-          <button type="button" onClick={() => void abrirNovaTransferencia()} className="transferencias-new-button">
+          <button type="button" onClick={(event) => { dialogAcionadorRef.current = event.currentTarget; void abrirNovaTransferencia(); }} className="transferencias-new-button">
             <FiPlus size={17} />
             Nova transferência
           </button>
@@ -292,7 +294,7 @@ export function CentralTransferencias() {
                       <td className="transferencias-row-actions">
                         {movimento.status === "confirmado" && (
                           <div className="transferencias-row-menu">
-                            <button type="button" className="transferencias-more-button" aria-label="Ações da transferência" aria-expanded={menuAbertoId === movimento.id} onClick={() => setMenuAbertoId(menuAbertoId === movimento.id ? null : movimento.id)}>
+                            <button type="button" className="transferencias-more-button" aria-label="Ações da transferência" aria-expanded={menuAbertoId === movimento.id} onClick={(event) => { dialogAcionadorRef.current = event.currentTarget; setMenuAbertoId(menuAbertoId === movimento.id ? null : movimento.id); }}>
                               <FiMoreHorizontal size={18} />
                             </button>
                             {menuAbertoId === movimento.id && (
