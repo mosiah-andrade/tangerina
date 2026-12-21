@@ -46,7 +46,7 @@ npm run test:e2e:report
 
 O Playwright inicia uma instância isolada do Next.js em `http://127.0.0.1:3100`, sem reutilizar servidores existentes. Isso evita executar os testes contra uma instância antiga do app que esteja aberta na porta padrão 3000. Os testes de formulários e navegação aguardam o marcador `page-ready` e o encerramento da tela de abertura antes de interagir. Para apontar para outro ambiente, use `PLAYWRIGHT_BASE_URL` (mantendo a configuração do servidor compatível).
 
-**Atenção:** os testes foram criados, mas ainda precisam ser executados no Codespaces. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
+**Validação técnica em 21/12/2026:** a suíte Playwright foi executada no Codespaces e os 17 testes passaram. `npm test`, `npm run typecheck`, `npm run lint` e `npm run build` também foram confirmados como aprovados pelo usuário. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
 
 ## Próximas verificações
 
@@ -69,13 +69,13 @@ A primeira auditoria axe-core na dashboard identificou 21 ocorrências WCAG 2.1 
 - Atualizadas cores secundárias diretamente declaradas no dashboard, navegação, resumo de contas, formulário/controles e tela de boas-vindas para `#62645d`.
 - Os novos tons apresentam contraste superior a 5,2:1 nos fundos claros avaliados, acima do mínimo WCAG AA de 4,5:1 para texto comum.
 
-**Pendente:** repetir axe-core nas três rotas (`/dashboard`, `/receitas`, `/despesas`) após garantir que a interface e os dados terminaram de carregar; corrigir quaisquer outras ocorrências encontradas e executar novamente a suíte completa.
+**Resultado:** a auditoria axe-core foi repetida nas três rotas (`/dashboard`, `/receitas`, `/despesas`) após a prontidão da interface; os três testes passaram na execução final de 21/12/2026.
 
 ## Prontidão de página nos testes E2E
 
 A auditoria axe-core não deve analisar o DOM antes da hidratação. Foi adicionado o marcador semântico de teste `data-testid="page-ready"` ao conteúdo principal das três rotas, disponibilizado somente após a leitura dos dados locais terminar (dashboard, receita e despesa). O teste agora aguarda esse marcador e o encerramento da tela de abertura `Tangerina Financeiro está iniciando` antes de executar o axe-core. Assim, evita-se usar apenas a existência do `body` como falsa garantia de prontidão e também não se recorre a esperas fixas.
 
-**Pendente:** executar a auditoria no navegador real do Codespaces e corrigir quaisquer violações restantes.
+**Resultado:** auditoria executada no navegador Chromium do Playwright no Codespaces; as três verificações axe-core passaram na execução final de 21/12/2026.
 
 ## Redirecionamento do foco: experiência neuroinclusiva para pessoas autistas nível 1
 
@@ -114,7 +114,7 @@ Este direcionamento não presume que todas as pessoas autistas tenham as mesmas 
 
 ### Estado desta frente
 
-A execução anterior de 16 testes E2E passou, incluindo axe-core nas rotas /dashboard, /receitas e /despesas, teclado, formulários e larguras responsivas. Após a inclusão de um teste de linguagem direta, uma execução posterior de 17 testes identificou falhas de sincronização/prontidão do navegador; a configuração foi ajustada para usar um servidor isolado na porta 3100 e aguardar a interface pronta antes das interações. A suíte precisa ser executada novamente para confirmar o resultado. Mesmo com os testes técnicos aprovados, eles **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos continuam pendentes no T49.
+A execução final de 21/12/2026 confirmou **17/17 testes E2E aprovados**: linguagem direta no dashboard, axe-core nas três rotas, formulários, menu Registrar, navegação por teclado e responsividade em cinco larguras (320, 360, 390, 768 e 1440 px). A configuração usa servidor Next.js isolado na porta 3100 e espera os marcadores de prontidão antes das interações. O usuário também confirmou aprovação de `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`. Mesmo com os testes técnicos aprovados, eles **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos continuam pendentes no T49.
 
 
 ## Base científica consultada e critérios de implementação — 21/12/2026
@@ -147,7 +147,7 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 
 **Commits:** ddc295cc (linguagem literal) e 08de76ab (legibilidade tipográfica).
 
-**Pendente:** revisar o resultado visual em desktop e mobile, executar a suíte automatizada e conduzir avaliação participativa. As alterações não demonstram, isoladamente, acessibilidade para todo o espectro.
+**Validação técnica:** 17/17 testes E2E passaram; testes unitários, typecheck, lint e build também foram confirmados como aprovados pelo usuário em 21/12/2026. **Pendente:** revisar visualmente desktop e mobile e conduzir avaliação participativa. As alterações não demonstram, isoladamente, acessibilidade para todo o espectro.
 
 ### Referências
 
@@ -156,3 +156,15 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 - Rezae et al. (2020): https://doi.org/10.1016/j.ijhcs.2020.102462
 - Assistive technology for adults on the autism spectrum (2024): https://pubmed.ncbi.nlm.nih.gov/38784821/
 - From access to agency (2025): https://doi.org/10.1080/17483107.2025.2586641
+
+
+## Registro da validação final automatizada — 21/12/2026
+
+- `npm run test:e2e`: **17/17 aprovados** (Chromium, 1 worker).
+- `npm test`: aprovado pelo usuário.
+- `npm run typecheck`: aprovado pelo usuário.
+- `npm run lint`: aprovado pelo usuário.
+- `npm run build`: aprovado pelo usuário.
+- A suíte E2E cobre linguagem direta, axe-core em dashboard/receitas/despesas, rótulos e validações de formulários, menu Registrar e retorno de foco, navegação por teclado e ausência de overflow horizontal em 320/360/390/768/1440 px.
+
+**Ainda não concluído:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A aprovação automatizada não deve ser apresentada como certificação de acessibilidade para pessoas autistas.
