@@ -295,3 +295,22 @@ A revisão dos seletores identificou que `.bottom-nav a` também alcançava os l
 Foram adicionados testes E2E para conferir os cinco itens da navegação em 320, 360 e 390 px (fonte de 12 px, altura mínima, ausência de sobreposição e de overflow horizontal), além da altura e alinhamento das três opções do menu Registrar.
 
 **Validação pendente:** os novos testes ainda precisam ser executados no Codespaces, junto com E2E completo, testes unitários, typecheck, lint e build. A captura/inspeção visual real continua pendente porque o preview Vercel está protegido por SSO; a avaliação participativa com pessoas autistas também permanece necessária.
+
+
+## Validação técnica da correção responsiva — 21/12/2026
+
+Validação executada pelo usuário no Codespaces após os commits de correção:
+
+- Teste específico da navegação inferior: **1/1 aprovado**.
+- Testes do menu Registrar (incluindo regressões anteriores): **3/3 aprovados**.
+- Suíte E2E completa: **24/24 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- TypeScript (tsc --noEmit): aprovado.
+- ESLint: aprovado, sem erros.
+- Build de produção Next.js 16.4.6: aprovado; 22 rotas geradas.
+
+A cobertura responsiva inclui a navegação em 320, 360 e 390 px, sem sobreposição ou overflow horizontal, e a preservação das dimensões/alinhamento das opções do menu Registrar. A responsividade geral do dashboard também possui cobertura E2E em 320, 360, 390, 768 e 1440 px.
+
+O Node exibiu avisos MODULE_TYPELESS_PACKAGE_JSON durante os testes; não houve falhas e os avisos não impediram a execução.
+
+**Status:** validação técnica desta rodada concluída. Permanecem pendentes a inspeção visual manual em dispositivos/tamanhos reais e a avaliação participativa com pessoas autistas. A aprovação automatizada não equivale a certificação de acessibilidade nem comprova adequação universal.
