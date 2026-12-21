@@ -395,3 +395,20 @@ test("diálogos de transferência bancária e conciliação iniciam e devolvem o
   await expect(dialogoConciliacao).toBeHidden();
   await expect(conciliar).toBeFocused();
 });
+
+test("cadastro de conta bancária inicia foco no diálogo e devolve ao acionador", async ({ page }) => {
+  await page.goto("/contas");
+
+  const abrir = page.getByRole("button", { name: "Adicionar conta" });
+  await expect(abrir).toBeVisible({ timeout: 15000 });
+  await abrir.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Nova conta" });
+  await expect(dialogo).toBeVisible();
+  await expect(dialogo).toBeFocused();
+  await expect(dialogo.getByLabel("Nome da conta")).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialogo).toBeHidden();
+  await expect(abrir).toBeFocused();
+});
