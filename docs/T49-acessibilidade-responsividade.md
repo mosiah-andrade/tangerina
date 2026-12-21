@@ -404,3 +404,13 @@ O usuário executou novamente todas as verificações no Codespaces após corrig
 A suíte E2E inclui a verificação de nome acessível do diálogo, axe-core nas rotas de dashboard/receitas/despesas, navegação por teclado, formulários e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` emitidos pelo Node durante os testes não causaram falhas.
 
 **Situação da T49:** validação técnica automatizada concluída nesta rodada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A tarefa continua em andamento; os resultados automatizados não certificam acessibilidade universal nem substituem avaliação com usuários.
+
+## Validação do gerenciamento de foco dos diálogos — 21/12/2026
+
+Após a remoção do foco automático dos campos de cadastro de contas a pagar e retirada de caixinha, foi centralizado o gerenciamento de foco dos diálogos no hook `app/hooks/use-dialog-focus.ts`. A implementação posiciona o foco inicial no contêiner do diálogo, mantém a navegação por Tab/Shift+Tab dentro dele, fecha com Escape quando permitido e devolve o foco ao acionador ao fechar. Durante operações de salvamento, o fechamento por Escape é bloqueado para evitar interromper uma ação em andamento.
+
+O hook foi aplicado aos diálogos de contas a pagar, caixinhas, transferências, contas bancárias e conciliação. Foram adicionados testes E2E para foco inicial, contenção por teclado, Escape e retorno do foco nos fluxos cobertos.
+
+**Validação confirmada pelo usuário em 21/12/2026:** `npm run test:e2e`, `npm test` (212 testes), `npm run typecheck`, `npm run lint` e `npm run build` passaram após a correção de nulabilidade do hook (commit `d5c0d5d`). A validação confirma os comandos executados, mas não substitui a inspeção visual manual nem a avaliação participativa.
+
+**Pendências da T49:** inspeção visual manual em desktop e mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
