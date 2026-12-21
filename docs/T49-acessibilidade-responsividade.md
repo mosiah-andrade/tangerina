@@ -44,7 +44,7 @@ npm run test:e2e
 npm run test:e2e:report
 ```
 
-O Playwright inicia o servidor Next.js automaticamente em `http://127.0.0.1:3000`. Para apontar para outro ambiente, use `PLAYWRIGHT_BASE_URL`.
+O Playwright inicia uma instância isolada do Next.js em `http://127.0.0.1:3100`, sem reutilizar servidores existentes. Isso evita executar os testes contra uma instância antiga do app que esteja aberta na porta padrão 3000. Os testes de formulários e navegação aguardam o marcador `page-ready` e o encerramento da tela de abertura antes de interagir. Para apontar para outro ambiente, use `PLAYWRIGHT_BASE_URL` (mantendo a configuração do servidor compatível).
 
 **Atenção:** os testes foram criados, mas ainda precisam ser executados no Codespaces. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
 
@@ -114,7 +114,7 @@ Este direcionamento não presume que todas as pessoas autistas tenham as mesmas 
 
 ### Estado desta frente
 
-Os 16 testes E2E atuais passaram, incluindo axe-core nas rotas /dashboard, /receitas e /despesas, teclado, formulários e larguras responsivas. Esses resultados cobrem os critérios técnicos testados, mas **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos passam a ser parte explícita do trabalho pendente do T49.
+A execução anterior de 16 testes E2E passou, incluindo axe-core nas rotas /dashboard, /receitas e /despesas, teclado, formulários e larguras responsivas. Após a inclusão de um teste de linguagem direta, uma execução posterior de 17 testes identificou falhas de sincronização/prontidão do navegador; a configuração foi ajustada para usar um servidor isolado na porta 3100 e aguardar a interface pronta antes das interações. A suíte precisa ser executada novamente para confirmar o resultado. Mesmo com os testes técnicos aprovados, eles **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos continuam pendentes no T49.
 
 
 ## Base científica consultada e critérios de implementação — 21/12/2026
