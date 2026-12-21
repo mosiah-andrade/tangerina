@@ -103,7 +103,7 @@ export function DashboardDemo() {
 
   return (
     <>
-      <main className="app-shell dashboard-shell">
+      <main className="app-shell dashboard-shell" data-testid={carregando ? undefined : "page-ready"}>
         <header className="app-header">
           <AppBrand />
 
