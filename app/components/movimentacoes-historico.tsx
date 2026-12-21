@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -92,6 +93,7 @@ export function MovimentacoesHistorico() {
   const [dataFinal, setDataFinal] = useState("");
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [selecionado, setSelecionado] = useState<MovimentoDetalhado | null>(null);
+  const detalheDialogRef = useDialogFocus<HTMLElement>(Boolean(selecionado), () => setSelecionado(null));
 
   useEffect(() => {
     let ativo = true;
@@ -267,7 +269,7 @@ export function MovimentacoesHistorico() {
 
       {selecionado ? (
         <div className="movimentacoes-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelecionado(null); }}>
-          <section className="movimentacoes-modal" role="dialog" aria-modal="true" aria-labelledby="movimentacoes-modal-title">
+          <section ref={detalheDialogRef} tabIndex={-1} className="movimentacoes-modal" role="dialog" aria-modal="true" aria-labelledby="movimentacoes-modal-title">
             <button className="movimentacoes-modal-close" type="button" onClick={() => setSelecionado(null)} aria-label="Fechar detalhes"><FiX size={17} /></button>
             <p className="movimentacoes-modal-eyebrow">DETALHES DO REGISTRO</p>
             <h2 id="movimentacoes-modal-title">{selecionado.movimento.descricao}</h2>
