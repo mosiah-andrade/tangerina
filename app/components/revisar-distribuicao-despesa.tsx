@@ -170,7 +170,7 @@ export function RevisarDistribuicaoDespesa() {
                 {marcada ? <label className="revisao-direta-valor pr-8" aria-label={"Valor da despesa em " + c.nome}>
                   <span>Valor</span>
                   <input aria-label={"Valor da despesa em " + c.nome} aria-invalid={erroCampoId === c.id} aria-describedby={erroCampoId === c.id ? "despesa-valor-ajuda-" + c.id : undefined} inputMode="decimal" defaultValue={(valor / 100).toFixed(2).replace(".", ",")} key={c.id + "-" + valor} onBlur={(e) => editarCaixinha(c.id, e.target.value)} />
-                  {erroCampoId === c.id ? <small className="field-error" id={"despesa-valor-ajuda-" + c.id} role="alert">Informe um valor válido, usando vírgula para os centavos.</small> : null}
+                  {erroCampoId === c.id ? <small className="field-error" id={"despesa-valor-ajuda-" + c.id}>Informe um valor válido, usando vírgula para os centavos.</small> : null}
                   {sugestao > 0 && !editada ? <small>Sugestão: {money(sugestao)}</small> : null}
                 </label> : <span className="revisao-direta-ignorada pr-8">Não participa</span>}
               </div>;
