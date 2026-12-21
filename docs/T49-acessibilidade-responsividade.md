@@ -646,3 +646,12 @@ A mensagem de recálculo da evolução da caixinha recebeu a mesma semântica e 
 **Commits principais:** `04c519c`, `e43fa67`, `c3d06f0`, `f916075`, `ac7d0b8`, `ed6cc6a`, `5a94515`, `d031ca7`, `76876b8`, `b1df4dd`, `a54885c` e `bb1dc8e`.
 
 **Validação pendente:** executar o teste focado de evolução da caixinha, suíte E2E, testes unitários, typecheck, lint e build no Codespaces. As alterações de semântica dos estados foram implementadas, mas ainda não devem ser consideradas aprovadas até a execução. A inspeção visual, zoom real de 200% e avaliação participativa também continuam pendentes.
+
+
+## Validação da região de status da evolução da caixinha — 21/12/2026
+
+A primeira versão do teste dependia de capturar uma mensagem transitória e falhou de forma intermitente. A região foi ajustada para permanecer disponível às tecnologias assistivas, anunciando o início do recálculo e sua conclusão. O teste E2E agora observa a mutação da região viva e confirma tanto o anúncio de carregamento quanto a mensagem final, sem depender de uma captura visual em uma janela de tempo curta.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:** teste específico 1/1; suíte E2E 45/45; testes unitários 212/212; typecheck, lint e build aprovados (22 rotas). Avisos MODULE_TYPELESS_PACKAGE_JSON e mensagens de encerramento de conexões do IndexedDB não causaram falhas.
+
+A correção e a suíte automatizada desta rodada estão aprovadas. A T49 permanece em andamento até inspeção visual manual em desktop/mobile, verificação com zoom real de 200% e avaliação participativa com pessoas autistas. Testes automatizados não substituem essas avaliações nem representam certificação de acessibilidade.
