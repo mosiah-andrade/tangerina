@@ -572,3 +572,38 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
   await expect(edicao).toBeHidden();
   await expect(acionador).toBeFocused();
 });
+
+test("telas principais não criam rolagem horizontal em larguras móveis, tablet e desktop", async ({ page }) => {
+  const telas = [
+    { rota: "/dashboard", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/receitas", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/despesas", pronto: () => page.getByTestId("page-ready") },
+    { rota: "/caixinhas", pronto: () => page.getByRole("heading", { level: 1, name: "Suas caixinhas" }) },
+    { rota: "/relatorios", pronto: () => page.getByRole("tab", { name: "Visão geral" }) },
+  ];
+
+  for (const largura of [320, 360, 390, 768, 1024]) {
+    await page.setViewportSize({ width: largura, height: 844 });
+
+    for (const tela of telas) {
+      await page.goto(tela.rota);
+      await expect(tela.pronto()).toBeVisible({ timeout: 15000 });
+
+      const dimensoes = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        documento: document.documentElement.scrollWidth,
+        corpo: document.body.scrollWidth,
+      }));
+
+      expect(
+        dimensoes.documento,
+        `${tela.rota} excedeu a largura de ${largura}px: documento=${dimensoes.documento}px`,
+      ).toBeLessThanOrEqual(dimensoes.viewport);
+      expect(
+        dimensoes.corpo,
+        `${tela.rota} excedeu a largura de ${largura}px: corpo=${dimensoes.corpo}px`,
+      ).toBeLessThanOrEqual(dimensoes.viewport);
+    }
+  }
+});
+
