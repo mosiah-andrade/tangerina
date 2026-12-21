@@ -56,6 +56,22 @@ test("diálogo de conta a pagar mantém a navegação Tab dentro dos limites", a
   await expect(cadastrar).toBeFocused();
 });
 
+test("cadastro de regra mantém foco no diálogo e devolve ao acionador ao fechar", async ({ page }) => {
+  await page.goto("/regras-distribuicao");
+  const abrir = page.getByRole("button", { name: "Nova regra" });
+  await expect(abrir).toBeVisible({ timeout: 15000 });
+  await abrir.click();
+
+  const dialogo = page.getByRole("dialog", { name: "Nova regra" });
+  await expect(dialogo).toBeVisible();
+  await expect(dialogo).toBeFocused();
+  await expect(dialogo.getByLabel("Nome da regra")).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialogo).toBeHidden();
+  await expect(abrir).toBeFocused();
+});
+
 test("dashboard apresenta títulos e conceitos financeiros em linguagem direta", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
