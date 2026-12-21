@@ -838,17 +838,22 @@
 
 /* T49 — tamanho mínimo legível para navegação e metadados compactos.
    Evita rótulos de 8–10 px, preservando a hierarquia visual e o layout responsivo. */
-.bottom-nav a,
-.bottom-nav .bottom-nav-primary-action {
+.bottom-nav-inner > a,
+.bottom-nav-inner > .bottom-nav-primary-action {
   min-height: 48px;
   font-size: 12px;
   line-height: 1.3;
   white-space: normal;
   text-align: center;
 }
-.bottom-nav a {
+.bottom-nav-inner > a {
   align-content: center;
   padding-inline: 3px;
+}
+.bottom-nav .bottom-nav-register-option {
+  min-height: 66px;
+  white-space: normal;
+  text-align: left;
 }
 .bottom-nav-register-heading > div > span,
 .profile-context-menu__label {
