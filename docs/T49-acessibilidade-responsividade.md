@@ -618,3 +618,11 @@ A auditoria dos estados de carregamento identificou mensagens visíveis sem sem�
 Foi adicionado teste E2E que verifica o anúncio acessível do estado do saldo e sua atualização após o carregamento. O usuário confirmou que todos os comandos executados no Codespaces passaram: teste E2E específico, suíte completa, testes unitários, typecheck, lint e build. As contagens desta execução não foram informadas e não são inferidas.
 
 **Situação da T49:** esta rodada está validada tecnicamente. Permanecem pendentes a inspeção visual manual em desktop/mobile, a verificação manual de zoom de 200% e a avaliação participativa com pessoas autistas. A aprovação automatizada não representa certificação nem garante adequação universal.
+
+## Validação de layout em larguras equivalentes a zoom de 200% — 21/12/2026
+
+Foi adicionado e executado o teste E2E `telas principais permanecem utilizáveis em larguras equivalentes a zoom de 200%`. O cenário cobre dashboard, receitas, despesas, caixinhas, contas a pagar e relatórios em viewports de 512 px e 640 px, verificando a largura do documento e do conteúdo principal para detectar overflow horizontal.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:** o teste específico de zoom equivalente passou; a suíte E2E completa, os testes unitários, `npm run typecheck`, `npm run lint` e `npm run build` também foram confirmados como aprovados. As contagens desta execução não foram informadas e não são inferidas.
+
+**Limite:** viewports estreitos simulam a área útil aproximada que pode resultar do zoom de 200%, mas não substituem a verificação manual com zoom real do navegador, incluindo leitura, foco, operação dos controles e comportamento das páginas. Permanecem pendentes a inspeção visual manual em desktop/mobile, o teste manual com zoom real de 200% e a avaliação participativa com pessoas autistas. A T49 continua em andamento.
