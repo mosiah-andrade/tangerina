@@ -3,6 +3,21 @@ import { expect, test } from "@playwright/test";
 
 const routes = ["/dashboard", "/receitas", "/despesas"];
 
+
+test("dashboard apresenta títulos e conceitos financeiros em linguagem direta", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible();
+
+  await expect(page.getByRole("heading", { level: 1, name: "Resumo financeiro" })).toBeVisible();
+  await expect(page.getByText("Patrimônio total", { exact: true })).toBeVisible();
+  await expect(page.getByText("Resumo do período", { exact: true })).toBeVisible();
+  await expect(page.getByText("Ações rápidas", { exact: true })).toBeVisible();
+  await expect(page.getByText("Valor reservado em caixinhas", { exact: true })).toBeVisible();
+  await expect(page.getByText("Saldo disponível para organizar", { exact: true })).toBeVisible();
+  await expect(page.getByText("Bom dia, vamos florescer?", { exact: true })).toHaveCount(0);
+});
+
+
 for (const route of routes) {
   test(`auditoria axe-core em ${route}`, async ({ page }) => {
     await page.goto(route);
