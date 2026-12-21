@@ -6,7 +6,12 @@ const routes = ["/dashboard", "/receitas", "/despesas"];
 for (const route of routes) {
   test(`auditoria axe-core em ${route}`, async ({ page }) => {
     await page.goto(route);
-    await page.locator("body").waitFor();
+
+    // Aguarda a conclusão da hidratação dos dados e o fim da tela de abertura.
+    await expect(page.getByTestId("page-ready")).toBeVisible();
+    await expect(
+      page.getByRole("status", { name: "Tangerina Financeiro está iniciando" }),
+    ).toBeHidden();
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
