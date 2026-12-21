@@ -361,3 +361,20 @@ Correção aplicada em `app/components/registrar-despesa.tsx`:
 - A origem do pagamento agora associa a mensagem de erro por `aria-describedby`, além de `aria-invalid` e `aria-errormessage`.
 
 Foram adicionados testes E2E para erros de descrição, categoria e origem da conta/carteira, incluindo a verificação de que o campo Valor não seja marcado indevidamente. **Validação pendente:** os novos testes e as suítes completas ainda precisam ser executados no Codespaces. Esta correção não altera regras financeiras nem fluxo de confirmação.
+
+
+## Validação da correção de associação de erros — 21/12/2026
+
+O usuário executou os testes no Codespaces após a correção do formulário de despesas:
+
+- Teste de associação de erros de descrição e categoria: **1/1 aprovado**.
+- Teste de associação do erro de origem ao seletor de conta/carteira: **1/1 aprovado**.
+- Suíte E2E completa: **28/28 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: aprovado; 22 rotas geradas.
+
+Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e a mensagem do fake-indexeddb sobre fechamento de conexão apareceram durante os testes, mas não causaram falhas. A validação confirma que os erros de descrição, categoria e origem são associados aos respectivos controles e que o campo Valor não é marcado incorretamente nesses cenários.
+
+**Situação:** validação automatizada atualizada e aprovada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 continua em andamento; não declarar acessibilidade plena com base apenas nos testes automatizados.
