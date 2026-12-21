@@ -16,6 +16,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -71,6 +72,21 @@ export function ContasAPagar() {
   const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
   const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
   const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
+
+  const detalheDialogRef = useDialogFocus<HTMLElement>(
+    Boolean(contaSelecionada),
+    () => setContaSelecionada(null),
+  );
+  const auditoriaDialogRef = useDialogFocus<HTMLElement>(
+    auditoriaAberta,
+    () => setAuditoriaAberta(false),
+  );
+  const cadastroDialogRef = useDialogFocus<HTMLElement>(
+    modalAberto,
+    () => {
+      if (!salvando) setModalAberto(false);
+    },
+  );
 
   const carregar = useCallback(async () => {
     try {
@@ -451,7 +467,7 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setContaSelecionada(null);
         }}>
-          <section className="contas-pagar-modal contas-pagar-detalhe" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-detalhe-title">
+          <section ref={detalheDialogRef} tabIndex={-1} className="contas-pagar-modal contas-pagar-detalhe" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-detalhe-title">
             <header className="contas-pagar-modal__header">
               <div><p>DETALHES DO COMPROMISSO</p><h2 id="contas-pagar-detalhe-title">{contaSelecionada.descricao}</h2></div>
               <button type="button" className="contas-pagar-modal__close" onClick={() => setContaSelecionada(null)} aria-label="Fechar"><FiX /></button>
@@ -476,7 +492,7 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setAuditoriaAberta(false);
         }}>
-          <section className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
+          <section ref={auditoriaDialogRef} tabIndex={-1} className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
             <header className="contas-pagar-modal__header">
               <div>
                 <p>RASTREABILIDADE DOS REGISTROS</p>
@@ -528,7 +544,7 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget && !salvando) setModalAberto(false);
         }}>
-          <section className="contas-pagar-modal" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-modal-title">
+          <section ref={cadastroDialogRef} tabIndex={-1} className="contas-pagar-modal" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-modal-title">
             <header className="contas-pagar-modal__header">
               <div><p>COMPROMISSO FINANCEIRO</p><h2 id="contas-pagar-modal-title">{editandoId ? "Editar conta" : "Nova conta a pagar"}</h2></div>
               <button type="button" className="contas-pagar-modal__close" onClick={() => setModalAberto(false)} disabled={salvando} aria-label="Fechar"><FiX /></button>
