@@ -655,3 +655,10 @@ A primeira versão do teste dependia de capturar uma mensagem transitória e fal
 **Validação confirmada pelo usuário no Codespaces em 21/12/2026:** teste específico 1/1; suíte E2E 45/45; testes unitários 212/212; typecheck, lint e build aprovados (22 rotas). Avisos MODULE_TYPELESS_PACKAGE_JSON e mensagens de encerramento de conexões do IndexedDB não causaram falhas.
 
 A correção e a suíte automatizada desta rodada estão aprovadas. A T49 permanece em andamento até inspeção visual manual em desktop/mobile, verificação com zoom real de 200% e avaliação participativa com pessoas autistas. Testes automatizados não substituem essas avaliações nem representam certificação de acessibilidade.
+
+
+## Ampliação da auditoria automatizada axe-core — 21/12/2026
+
+A cobertura automatizada de axe-core, que antes verificava dashboard, receitas e despesas, foi ampliada para incluir também caixinhas, contas bancárias, contas a pagar, relatórios e transferências. A auditoria verifica violações WCAG 2.0/2.1 níveis A e AA e falha para impactos críticos ou sérios. Esta ampliação aumenta a cobertura das telas principais, mas não substitui testes de teclado, inspeção visual, tecnologias assistivas ou avaliação participativa.
+
+**Validação pendente:** executar a suíte E2E ampliada no Codespaces. Se forem encontradas violações críticas ou sérias, corrigir antes de considerar esta etapa aprovada.
