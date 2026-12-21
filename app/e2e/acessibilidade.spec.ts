@@ -38,8 +38,11 @@ test("detalhes e auditoria de contas a pagar gerenciam o foco corretamente", asy
   await cadastro.getByRole("button", { name: "Cadastrar conta" }).click();
   await expect(cadastro).toBeHidden();
 
+  const cartaoVisual = page.locator(".conta-pagar-card").filter({ hasText: "Conta para teste de foco" });
+  await expect(cartaoVisual).toBeVisible({ timeout: 15000 });
+  await expect(cartaoVisual).not.toHaveAttribute("role", "button");
   const cartao = page.getByRole("button", { name: "Ver detalhes de Conta para teste de foco" });
-  await expect(cartao).toBeVisible({ timeout: 15000 });
+  await expect(cartao).toBeVisible();
   await cartao.focus();
   await page.keyboard.press("Enter");
 
