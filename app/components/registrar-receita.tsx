@@ -22,10 +22,18 @@ type ReceitaRascunho = {
   contaDestinoId: string;
 };
 
+function obterDataLocalHoje(): string {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dia = String(hoje.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
 export function RegistrarReceita() {
   const [descricao, setDescricao] = useState("");
   const [valor, setValor] = useState("");
-  const [data, setData] = useState(() => new Date().toISOString().slice(0, 10));
+  const [data, setData] = useState(obterDataLocalHoje);
   const [contas, setContas] = useState<Conta[]>([]);
   const [contaDestinoId, setContaDestinoId] = useState("");
   const [carregandoContas, setCarregandoContas] = useState(true);
