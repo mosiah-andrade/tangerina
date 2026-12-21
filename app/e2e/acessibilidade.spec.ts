@@ -191,3 +191,15 @@ test("opções do menu Registrar preservam altura e alinhamento do texto", async
   await expect(page.locator(".bottom-nav-register-option-copy small").first())
     .toHaveCSS("font-size", "11px");
 });
+
+test("diálogo de regra da caixinha possui nome acessível", async ({ page }) => {
+  await page.goto("/caixinhas");
+  const primeiraCaixinha = page.locator(".caixinha-card__main").first();
+  await expect(primeiraCaixinha).toBeVisible({ timeout: 15000 });
+  await primeiraCaixinha.click();
+
+  await expect(page.getByRole("heading", { name: "Regras de distribuição" })).toBeVisible();
+  await page.locator(".caixinhas-add-small").click();
+
+  await expect(page.getByRole("dialog", { name: "Nova regra" })).toBeVisible();
+});
