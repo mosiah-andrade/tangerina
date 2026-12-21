@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const routes = ["/dashboard", "/receitas", "/despesas"];
+const routes = ["/dashboard", "/receitas", "/despesas", "/caixinhas", "/contas", "/contas-a-pagar", "/relatorios", "/transferencias"];
 
 
 
