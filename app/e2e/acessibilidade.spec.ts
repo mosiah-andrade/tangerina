@@ -794,3 +794,101 @@ test("resumo da distribuição da despesa é anunciado como região de status", 
   await expect(status).toContainText("Distribuído:");
   await expect(status).toContainText("Não alocado:");
 });
+
+
+test("erro de valor na revisão da despesa é associado ao campo correspondente", async ({ page }) => {
+  await page.goto("/caixinhas");
+  const adicionar = page.getByRole("button", { name: "Adicionar caixinha" });
+  await expect(adicionar).toBeVisible({ timeout: 15000 });
+  await adicionar.click();
+  const cadastro = page.getByRole("dialog", { name: "Nova caixinha" });
+  await cadastro.getByLabel("Nome").fill("Caixinha para revisão acessível");
+  await cadastro.getByLabel("Saldo inicial").fill("100,00");
+  await cadastro.getByRole("button", { name: "Salvar caixinha" }).click();
+  await expect(cadastro).toBeHidden();
+
+  await page.evaluate(() => {
+    sessionStorage.setItem("tangerina.despesa.rascunho", JSON.stringify({
+      descricao: "Despesa para validar campo",
+      categoria: "Outros",
+      valorCentavos: 5000,
+      dataMovimento: "2026-12-21",
+      contaOrigemId: "conta-nao-utilizada-na-revisao",
+      idempotencyKey: "teste-erro-campo-revisao-despesa",
+    }));
+  });
+  await page.goto("/despesas/revisar");
+  await expect(page.getByRole("heading", { name: /Revise a distribuição/ })).toBeVisible({ timeout: 15000 });
+
+  const campo = page.getByRole("textbox", { name: "Valor da despesa em Caixinha para revisão acessível" });
+  await campo.fill("valor inválido");
+  await campo.press("Tab");
+
+  await expect(campo).toHaveAttribute("aria-invalid", "true");
+  const descricaoErro = await campo.getAttribute("aria-describedby");
+  expect(descricaoErro).toBeTruthy();
+  await expect(page.locator(`#${descricaoErro}`)).toHaveText("Informe um valor válido, usando vírgula para os centavos.");
+  await expect(page.getByRole("alert")).toContainText("Informe um valor válido");
+});
+
+test("falha ao confirmar despesa direciona o foco para a mensagem de erro", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem("tangerina.despesa.revisao", JSON.stringify({
+      descricao: "Despesa com origem indisponível",
+      categoria: "Outros",
+      valorCentavos: 2500,
+      dataMovimento: "2026-12-21",
+      contaOrigemId: "conta-inexistente-para-teste",
+      alocacoes: [],
+      idempotencyKey: "teste-foco-erro-confirmacao-despesa",
+    }));
+  });
+  await page.goto("/despesas/confirmar");
+  const confirmar = page.getByRole("button", { name: "Confirmar e registrar" });
+  await expect(confirmar).toBeVisible({ timeout: 15000 });
+  await expect(confirmar).toBeEnabled();
+  await confirmar.click();
+
+  const erro = page.getByRole("alert");
+  await expect(erro).toContainText("A origem do pagamento não está disponível.");
+  await expect(erro).toBeFocused();
+});
+
+test("confirmação bem-sucedida direciona o foco para a mensagem de conclusão", async ({ page }) => {
+  await page.goto("/contas");
+  const adicionar = page.getByRole("button", { name: "Adicionar conta" });
+  await expect(adicionar).toBeVisible({ timeout: 15000 });
+  await adicionar.click();
+  const cadastro = page.getByRole("dialog", { name: "Nova conta" });
+  await cadastro.getByLabel("Nome da conta").fill("Conta para confirmação acessível");
+  await cadastro.getByLabel("Saldo inicial").fill("100,00");
+  await cadastro.getByRole("button", { name: "Criar conta" }).click();
+  await expect(cadastro).toBeHidden();
+
+  const contaHref = await page.locator(".conta-card").filter({ hasText: "Conta para confirmação acessível" }).getAttribute("href");
+  expect(contaHref).toBeTruthy();
+  const contaOrigemId = contaHref!.split("/")[2];
+
+  await page.evaluate((contaId) => {
+    sessionStorage.setItem("tangerina.despesa.revisao", JSON.stringify({
+      descricao: "Despesa com conclusão acessível",
+      categoria: "Outros",
+      valorCentavos: 2500,
+      dataMovimento: "2026-12-21",
+      contaOrigemId: contaId,
+      alocacoes: [],
+      idempotencyKey: "teste-foco-sucesso-confirmacao-despesa",
+    }));
+  }, contaOrigemId);
+
+  await page.goto("/despesas/confirmar");
+  const confirmar = page.getByRole("button", { name: "Confirmar e registrar" });
+  await expect(confirmar).toBeVisible({ timeout: 15000 });
+  await expect(confirmar).toBeEnabled();
+  await confirmar.click();
+
+  const conclusao = page.getByRole("region", { name: "Despesa confirmada" });
+  await expect(conclusao).toBeVisible();
+  await expect(conclusao).toBeFocused();
+  await expect(conclusao.getByRole("heading", { name: "Despesa confirmada" })).toBeVisible();
+});
