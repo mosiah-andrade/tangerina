@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   FiArrowDownLeft,
   FiArrowUpRight,
@@ -28,6 +28,7 @@ export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
   const [valorVisivel, setValorVisivel] = useState(true);
   const [contextoAberto, setContextoAberto] = useState(false);
+  const contextoButtonRef = useRef<HTMLButtonElement>(null);
   const contexto = useSyncExternalStore(
     () => () => undefined,
     getActiveContext,
@@ -126,20 +127,24 @@ export function DashboardDemo() {
         <header className="app-header">
           <AppBrand />
 
-          <div className="profile-context">
+          <div
+            className="profile-context"
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && contextoAberto) {
+                event.preventDefault();
+                setContextoAberto(false);
+                contextoButtonRef.current?.focus();
+              }
+            }}
+          >
             <button
+              ref={contextoButtonRef}
               className="profile-switch"
               type="button"
               aria-label={`Contexto financeiro: ${contexto === "pessoal" ? "Pessoal" : "Empresarial"}`}
               aria-expanded={contextoAberto}
               aria-controls="profile-context-menu"
               onClick={() => setContextoAberto((aberto) => !aberto)}
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && contextoAberto) {
-                  event.preventDefault();
-                  setContextoAberto(false);
-                }
-              }}
             >
               {contexto === "pessoal" ? "Pessoal" : "Empresarial"}
               <FiChevronDown size={14} aria-hidden="true" />
