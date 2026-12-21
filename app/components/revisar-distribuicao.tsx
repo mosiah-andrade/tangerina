@@ -121,7 +121,7 @@ export function RevisarDistribuicao() {
     router.push("/receitas/confirmar");
   }
 
-  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading">Calculando distribuição…</p></main>;
+  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Calculando distribuição…</p></main>;
 
   return <>
     <main className="app-shell receita-page revisao-page">
