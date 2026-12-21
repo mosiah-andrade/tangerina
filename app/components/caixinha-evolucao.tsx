@@ -85,7 +85,7 @@ export function CaixinhaEvolucao({ caixinhaId }: { caixinhaId: string }) {
         <label><span>De</span><input type="date" value={inicio} max={fim} onChange={(event) => { setCarregando(true); setErro(null); setInicio(event.target.value); }} /></label>
         <label><span>Até</span><input type="date" value={fim} min={inicio} onChange={(event) => { setCarregando(true); setErro(null); setFim(event.target.value); }} /></label>
       </div>
-      {carregando ? <p className="caixinha-historico__empty">Calculando evolução…</p> : erro ? <p className="caixinhas-error" role="alert">{erro}</p> : evolucao && comparacao ? <>
+      {carregando ? <p className="caixinha-historico__empty" role="status" aria-live="polite" aria-atomic="true">Calculando evolução…</p> : erro ? <p className="caixinhas-error" role="alert">{erro}</p> : evolucao && comparacao ? <>
         <div className="caixinha-evolucao__resumo">
           <article><span>Saldo no início</span><strong>{formatMoneyFromCents(evolucao.saldoInicialPeriodoCentavos)}</strong></article>
           <article><span>Saldo no fim</span><strong>{formatMoneyFromCents(evolucao.saldoFinalPeriodoCentavos)}</strong></article>
