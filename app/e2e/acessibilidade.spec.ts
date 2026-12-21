@@ -723,12 +723,22 @@ test("evolução da caixinha anuncia o recálculo do período como região de st
 
   const inicio = page.getByLabel("Data inicial");
   await expect(inicio).toBeVisible();
-  await inicio.fill("2026-01-01");
 
-  const carregamento = page.getByRole("status").filter({ hasText: "Calculando evolução" });
-  await expect(carregamento).toBeVisible();
-  await expect(carregamento).toHaveAttribute("aria-live", "polite");
-  await expect(carregamento).toHaveAttribute("aria-atomic", "true");
-  await expect(carregamento).toBeHidden({ timeout: 15000 });
+  const status = page.locator(".caixinha-evolucao [role='status']");
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveAttribute("aria-atomic", "true");
+  await status.evaluate((element) => {
+    const observer = new MutationObserver(() => {
+      if (element.textContent?.includes("Calculando evolução")) {
+        element.setAttribute("data-loading-announced", "true");
+        observer.disconnect();
+      }
+    });
+    observer.observe(element, { childList: true, characterData: true, subtree: true });
+  });
+
+  await inicio.fill("2026-01-01");
+  await expect(status).toHaveAttribute("data-loading-announced", "true");
+  await expect(status).toHaveText("Evolução atualizada.");
   await expect(page.getByRole("heading", { name: "Histórico mensal" })).toBeVisible();
 });
