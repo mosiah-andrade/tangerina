@@ -56,6 +56,18 @@ test("seletor alterna entre contextos com bancos de dados independentes", async 
 });
 
 
+test("textos auxiliares da entrada e do dashboard mantêm tamanho legível", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".welcome-footer")).toBeVisible();
+  await expect(page.locator(".welcome-footer")).toHaveCSS("font-size", "11px");
+  await expect(page.locator(".privacy-note")).toHaveCSS("font-size", "11px");
+
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+  await expect(page.locator(".dashboard-greeting p")).toHaveCSS("font-size", "11px");
+});
+
+
 test("seletor de contexto fecha com Escape e devolve o foco ao acionador", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
