@@ -377,7 +377,7 @@ export function ContasAPagar() {
               <button className="button-secondary" type="button" onClick={() => void carregar()}>Tentar novamente</button>
             </div>
           ) : contas === null ? (
-            <div className="contas-pagar-empty" aria-live="polite">Carregando seus compromissos...</div>
+            <div className="contas-pagar-empty" role="status" aria-live="polite" aria-atomic="true">Carregando seus compromissos...</div>
           ) : gruposContas.length === 0 ? (
             <div className="contas-pagar-empty">
               <span><FiCalendar /></span>
@@ -499,7 +499,7 @@ export function ContasAPagar() {
               <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaAberta(false)} aria-label="Fechar"><FiX /></button>
             </header>
             {carregandoAuditoria ? (
-              <div className="contas-pagar-empty">Carregando auditoria...</div>
+              <div className="contas-pagar-empty" role="status" aria-live="polite" aria-atomic="true">Carregando auditoria...</div>
             ) : erroAuditoria ? (
               <div className="contas-pagar-form-error" role="alert">{erroAuditoria}</div>
             ) : registrosAuditoria.length === 0 ? (
