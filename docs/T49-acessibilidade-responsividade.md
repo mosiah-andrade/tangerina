@@ -314,3 +314,11 @@ A cobertura responsiva inclui a navegação em 320, 360 e 390 px, sem sobreposi�
 O Node exibiu avisos MODULE_TYPELESS_PACKAGE_JSON durante os testes; não houve falhas e os avisos não impediram a execução.
 
 **Status:** validação técnica desta rodada concluída. Permanecem pendentes a inspeção visual manual em dispositivos/tamanhos reais e a avaliação participativa com pessoas autistas. A aprovação automatizada não equivale a certificação de acessibilidade nem comprova adequação universal.
+
+## Teclado no seletor de contexto financeiro — 21/12/2026
+
+A auditoria do fluxo identificou que a tecla Escape era tratada apenas quando o foco permanecia no botão que abre o seletor. Ao navegar para as opções Pessoal ou Empresarial, o evento não era tratado pelo acionador.
+
+A correção moveu o tratamento para o contêiner do seletor: Escape agora fecha o painel independentemente de qual controle interno esteja focado e devolve o foco ao botão que o abriu. Foi adicionado um teste E2E que foca a opção Empresarial, pressiona Escape e verifica fechamento do painel, retorno do foco e atualização de aria-expanded.
+
+**Validação pendente:** executar o novo teste, a suíte E2E completa, testes unitários, typecheck, lint e build no Codespaces. A inspeção visual manual e a avaliação participativa continuam pendentes.
