@@ -57,6 +57,12 @@ export function CentralTransferencias() {
   );
 
   useEffect(() => {
+    if (confirmacaoCancelamento?.etapa === "saldo-negativo") {
+      cancelamentoDialogRef.current?.focus({ preventScroll: true });
+    }
+  }, [confirmacaoCancelamento?.etapa, cancelamentoDialogRef]);
+
+  useEffect(() => {
     let ativo = true;
 
     async function carregar() {
