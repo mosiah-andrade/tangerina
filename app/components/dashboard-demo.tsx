@@ -16,7 +16,7 @@ import { LuArrowLeftRight, LuArrowRight, LuCalendarDays, LuLandmark } from "reac
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
-import { getDatabase } from "@/lib/persistence/database";
+import { getActiveContext, getDatabase, setActiveContext, type ContextoFinanceiro } from "@/lib/persistence/database";
 import { listarContasPagar } from "@/lib/persistence/contas-pagar/listar";
 import type { Alocacao, Caixinha, Conta, ContaPagar, EfeitoSaldo, Movimento } from "@/lib/persistence/entities";
 import {
@@ -28,6 +28,7 @@ export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
   const [valorVisivel, setValorVisivel] = useState(true);
   const [contextoAberto, setContextoAberto] = useState(false);
+  const [contexto, setContexto] = useState<ContextoFinanceiro>("pessoal");
   const [movimentos, setMovimentos] = useState<Movimento[]>([]);
   const [dadosBase, setDadosBase] = useState<{ contas: Conta[]; caixinhas: Caixinha[]; efeitosSaldo: EfeitoSaldo[]; alocacoes: Alocacao[] } | null>(null);
   const [periodo, setPeriodo] = useState<"mes-atual" | "mes-anterior" | "personalizado">("mes-atual");
@@ -36,6 +37,10 @@ export function DashboardDemo() {
   const [proximasContas, setProximasContas] = useState<ContaPagar[]>([]);
   const [contasVencidas, setContasVencidas] = useState<ContaPagar[]>([]);
   const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0, quantidadeVencida: 0, quantidadeProxima: 0 });
+
+  useEffect(() => {
+    setContexto(getActiveContext());
+  }, []);
 
   useEffect(() => {
     async function carregarResumo() {
@@ -103,6 +108,16 @@ export function DashboardDemo() {
   const saidas = resumoAtual?.saidasPeriodoCentavos ?? 0;
   const caixinhas = resumoAtual?.emCaixinhasCentavos ?? 0;
   const naoAlocado = resumoAtual?.naoAlocadoCentavos ?? 0;
+  const formatarValor = (centavos: number) => valorVisivel ? formatMoneyFromCents(centavos) : "R$ ••••••";
+
+  function trocarContexto(novoContexto: ContextoFinanceiro) {
+    if (novoContexto === contexto) {
+      setContextoAberto(false);
+      return;
+    }
+    setActiveContext(novoContexto);
+    window.location.reload();
+  }
 
   return (
     <>
@@ -130,14 +145,24 @@ export function DashboardDemo() {
             </button>
             {contextoAberto ? (
               <div className="profile-context-menu" id="profile-context-menu" role="group" aria-label="Contexto financeiro">
-                <p className="profile-context-menu__label">Contexto atual</p>
-                <span className="profile-context-option is-current" aria-current="true">
+                <p className="profile-context-menu__label">Escolha onde deseja trabalhar</p>
+                <button
+                  className={"profile-context-option" + (contexto === "pessoal" ? " is-current" : "")}
+                  type="button"
+                  aria-current={contexto === "pessoal" ? "true" : undefined}
+                  onClick={() => trocarContexto("pessoal")}
+                >
                   <strong>Pessoal</strong>
-                  <small>Selecionado</small>
-                </span>
-                <button className="profile-context-option" type="button" disabled>
+                  <small>{contexto === "pessoal" ? "Selecionado" : "Dados financeiros pessoais"}</small>
+                </button>
+                <button
+                  className={"profile-context-option" + (contexto === "empresarial" ? " is-current" : "")}
+                  type="button"
+                  aria-current={contexto === "empresarial" ? "true" : undefined}
+                  onClick={() => trocarContexto("empresarial")}
+                >
                   <strong>Empresarial</strong>
-                  <small>Disponível em uma próxima versão</small>
+                  <small>{contexto === "empresarial" ? "Selecionado" : "Dados financeiros da empresa"}</small>
                 </button>
               </div>
             ) : null}
@@ -167,7 +192,7 @@ export function DashboardDemo() {
           </div>
 
           <p className="balance-value" aria-live="polite">
-            {valorVisivel ? formatMoneyFromCents(total) : "R$ ••••••"}
+            {formatarValor(total)}
           </p>
 
           <p className="balance-caption">
@@ -179,7 +204,7 @@ export function DashboardDemo() {
           <div className="balance-divider" />
 
           <div className="balance-foot">
-            <span>Visão pessoal</span>
+            <span>Visão {contexto === "pessoal" ? "pessoal" : "empresarial"}</span>
             <span className="balance-dot" />
             <span>
               {carregando ? "Carregando" : "Calculado com seus registros"}
@@ -208,9 +233,9 @@ export function DashboardDemo() {
           <small>{new Intl.DateTimeFormat("pt-BR").format(new Date(dataInicio+"T12:00:00"))} a {new Intl.DateTimeFormat("pt-BR").format(new Date(dataFim+"T12:00:00"))}</small>
         </section>
         <section className="dashboard-indicators" aria-label="Indicadores do período">
-          <article className="dashboard-indicator dashboard-indicator--income"><span><FiArrowDownLeft size={17} /> Entradas</span><strong>{formatMoneyFromCents(entradas)}</strong></article>
-          <article className="dashboard-indicator dashboard-indicator--expense"><span><FiArrowUpRight size={17} /> Saídas</span><strong>{formatMoneyFromCents(saidas)}</strong></article>
-          <article className="dashboard-indicator dashboard-indicator--bank"><span><LuLandmark size={17} /> Saldo bancário</span><strong>{formatMoneyFromCents(saldoBancario)}</strong><small>Contas bancárias ativas</small></article>
+          <article className="dashboard-indicator dashboard-indicator--income"><span><FiArrowDownLeft size={17} /> Entradas</span><strong>{formatarValor(entradas)}</strong></article>
+          <article className="dashboard-indicator dashboard-indicator--expense"><span><FiArrowUpRight size={17} /> Saídas</span><strong>{formatarValor(saidas)}</strong></article>
+          <article className="dashboard-indicator dashboard-indicator--bank"><span><LuLandmark size={17} /> Saldo bancário</span><strong>{formatarValor(saldoBancario)}</strong><small>Contas bancárias ativas</small></article>
         </section>
         <section className="summary-grid" aria-label="Resumo financeiro">
           <article className="summary-card">
@@ -219,7 +244,7 @@ export function DashboardDemo() {
             </div>
 
             <p>Valor reservado em caixinhas</p>
-            <strong>{formatMoneyFromCents(caixinhas)}</strong>
+            <strong>{formatarValor(caixinhas)}</strong>
             <small>Total separado para seus objetivos</small>
           </article>
 
@@ -229,7 +254,7 @@ export function DashboardDemo() {
             </div>
 
             <p>Saldo disponível para organizar</p>
-            <strong>{formatMoneyFromCents(naoAlocado)}</strong>
+            <strong>{formatarValor(naoAlocado)}</strong>
             <small>Valor ainda não reservado</small>
           </article>
         </section>
@@ -272,12 +297,12 @@ export function DashboardDemo() {
         <section className="upcoming-summary" aria-label="Resumo das contas a pagar">
           <article className="upcoming-summary-card">
             <span>Total pendente</span>
-            <strong>{formatMoneyFromCents(resumoContasPagar.totalPendente)}</strong>
+            <strong>{formatarValor(resumoContasPagar.totalPendente)}</strong>
             <small>{resumoContasPagar.quantidade} {resumoContasPagar.quantidade === 1 ? "conta em aberto" : "contas em aberto"}</small>
           </article>
           <article className="upcoming-summary-card is-overdue">
             <span>Valor vencido</span>
-            <strong>{formatMoneyFromCents(resumoContasPagar.totalVencido)}</strong>
+            <strong>{formatarValor(resumoContasPagar.totalVencido)}</strong>
             <small>Compromissos com vencimento ultrapassado</small>
           </article>
         </section>
@@ -301,7 +326,7 @@ export function DashboardDemo() {
                       <p>Vencida há {dias} {dias === 1 ? "dia" : "dias"} · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
                       <Link className="upcoming-card__payment" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}>Registrar pagamento</Link>
                     </div>
-                    <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
+                    <strong className="upcoming-value">{formatarValor(conta.valorCentavos)}</strong>
                   </article>
                 );
               })}
@@ -339,7 +364,7 @@ export function DashboardDemo() {
                   <p><span className="upcoming-deadline-label">{lembrete}</span> · {new Intl.DateTimeFormat("pt-BR").format(vencimento)} · {conta.categoria}</p>
                   <Link className="upcoming-card__payment" href={"/despesas?contaPagarId=" + encodeURIComponent(conta.id)}>Registrar pagamento</Link>
                 </div>
-                <strong className="upcoming-value">{formatMoneyFromCents(conta.valorCentavos)}</strong>
+                <strong className="upcoming-value">{formatarValor(conta.valorCentavos)}</strong>
               </article>
             );
           })}
