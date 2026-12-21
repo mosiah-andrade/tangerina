@@ -21,18 +21,19 @@ export function useDialogFocus<T extends HTMLElement>(
   useEffect(() => {
     if (!open) return;
 
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    const dialog = dialogRef.current as T | null;
+    if (dialog === null) return;
+    const activeDialog: T = dialog;
 
     const previousFocus = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
 
-    dialog.focus({ preventScroll: true });
+    activeDialog.focus({ preventScroll: true });
 
     function getFocusableElements() {
       return Array.from(
-        dialog.querySelectorAll<HTMLElement>(
+        activeDialog.querySelectorAll<HTMLElement>(
           [
             "a[href]",
             "area[href]",
@@ -64,7 +65,7 @@ export function useDialogFocus<T extends HTMLElement>(
       const focusable = getFocusableElements();
       if (focusable.length === 0) {
         event.preventDefault();
-        dialog.focus();
+        activeDialog.focus();
         return;
       }
 
@@ -72,7 +73,7 @@ export function useDialogFocus<T extends HTMLElement>(
       const last = focusable[focusable.length - 1];
       const active = document.activeElement;
 
-      if (event.shiftKey && (active === first || active === dialog || !dialog.contains(active))) {
+      if (event.shiftKey && (active === first || active === activeDialog || !activeDialog.contains(active))) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
