@@ -111,7 +111,7 @@ export function RegistrarDespesa() {
     }
   }
 
-  return <><main className="app-shell receita-page">
+  return <><main className="app-shell receita-page" data-testid={carregando ? undefined : "page-ready"}>
     <header className="receita-header"><Link className="receita-back" href="/dashboard" aria-label="Voltar ao início"><FiArrowLeft /></Link><div><p className="receita-eyebrow">{contaPagarId ? "PAGAMENTO DE COMPROMISSO" : "NOVA MOVIMENTAÇÃO"}</p><h1>Registrar <em>despesa</em></h1></div></header>
     <div className="receita-layout">
       <section className="receita-hero"><span className="receita-hero__icon"><FiDollarSign /></span><div><strong>Uma saída de dinheiro.</strong><p>Informe de onde o dinheiro saiu e confira tudo antes de confirmar.</p></div></section>
