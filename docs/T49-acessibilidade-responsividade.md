@@ -557,3 +557,12 @@ A interface e o documento PDF passaram a usar descrições diretas:
 Os cálculos e os valores não foram alterados; a mudança é exclusivamente explicativa. O kicker redundante “VISÃO GERAL” na seção “Resumo do período” do dashboard foi substituído por “MOVIMENTAÇÕES”, que identifica melhor o conteúdo da seção.
 
 Foi adicionado teste E2E para garantir que os três indicadores exibam seus nomes e explicações. **Validação pendente:** o usuário ainda precisa executar o teste novo e a suíte completa, além de typecheck, lint e build. A inspeção visual manual e a avaliação participativa continuam pendentes.
+
+
+## Auditoria de instruções na edição de transferências — 21/12/2026
+
+Na edição de uma transferência entre caixinhas, o campo de origem permanece bloqueado para preservar a integridade do registro. A interface não explicava por que o campo estava desabilitado nem como proceder caso a pessoa quisesse usar outra origem.
+
+Foi adicionada uma orientação junto ao campo: a origem não pode ser alterada durante a edição; para usar outra origem, é necessário cancelar a transferência e criar uma nova. A orientação também foi associada ao seletor por `aria-describedby`, para ser anunciada por tecnologias assistivas.
+
+Teste E2E existente de edição/cancelamento ampliado para verificar a presença da orientação e a associação acessível. Validação desta alteração pendente.
