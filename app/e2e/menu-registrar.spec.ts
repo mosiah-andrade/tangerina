@@ -23,6 +23,8 @@ test.describe("Menu Registrar", () => {
 
   test("o botão de fechar também devolve o foco ao acionador", async ({ page }) => {
     await page.goto("/dashboard");
+    await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole("status", { name: "Tangerina Financeiro está iniciando" })).toBeHidden();
     const trigger = page.getByRole("button", { name: "Registrar movimentação" });
     await trigger.click();
     await page.getByRole("button", { name: "Fechar opções de registro" }).click();
