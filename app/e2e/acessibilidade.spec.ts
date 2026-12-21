@@ -334,6 +334,16 @@ test("diálogos de caixinha iniciam foco no contêiner e devolvem ao acionador",
 
   await primeiraCaixinha.click();
 
+  const definirMeta = page.getByRole("button", { name: "Definir meta" });
+  await definirMeta.click();
+  const dialogoMeta = page.getByRole("dialog", { name: "Definir meta" });
+  await expect(dialogoMeta).toBeVisible();
+  await expect(dialogoMeta).toBeFocused();
+  await expect(dialogoMeta.getByLabel("Nome do objetivo")).not.toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialogoMeta).toBeHidden();
+  await expect(definirMeta).toBeFocused();
+
   await expect(page.getByRole("heading", { name: "Regras de distribuição" })).toBeVisible();
   const abrirRegra = page.getByRole("button", { name: "Adicionar" });
   await abrirRegra.click();
