@@ -503,3 +503,11 @@ Foi adicionado um teste E2E para o fluxo de retirada de valor em uma caixinha. O
 Os avisos MODULE_TYPELESS_PACKAGE_JSON e as mensagens de encerramento de conexões do IndexedDB de teste não causaram falhas. A cobertura de foco de diálogos inclui agora também a retirada manual de caixinha.
 
 **T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não equivale a validação de usabilidade neuroinclusiva nem a certificação de acessibilidade universal.
+
+## Contenção de foco no alerta de cancelamento de transferência — 21/12/2026
+
+O teste E2E de edição e cancelamento de transferência foi ampliado para verificar a navegação por teclado no `alertdialog` de confirmação. Além de validar o foco inicial no diálogo e o retorno ao botão acionador após Escape, o cenário percorre os controles com Tab e Shift+Tab e confirma que o foco permanece dentro do alerta, alternando entre “Voltar” e “Continuar”.
+
+**Validação confirmada pelo usuário no Codespaces:** todos os comandos da rodada passaram: teste E2E focado, suíte Playwright completa, `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`. As contagens desta execução não foram informadas; não são inferidas a partir da rodada anterior.
+
+A cobertura automatizada de diálogos agora inclui também a contenção de foco na confirmação de cancelamento de transferência. **T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não comprova adequação neuroinclusiva universal.
