@@ -6,6 +6,15 @@ async function aguardarFormularioPronto(page: import("@playwright/test").Page) {
 }
 
 test.describe("Formulário de receita", () => {
+  test.use({ timezoneId: "America/Recife" });
+
+  test("usa a data local do dispositivo, inclusive antes da meia-noite UTC", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-22T02:30:00.000Z") });
+    await page.goto("/receitas");
+    await aguardarFormularioPronto(page);
+    await expect(page.getByLabel(/Data da receita/i)).toHaveValue("2026-12-21");
+  });
+
   test("expõe rótulos associados e campos obrigatórios", async ({ page }) => {
     await page.goto("/receitas");
     await aguardarFormularioPronto(page);
