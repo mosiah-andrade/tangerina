@@ -114,6 +114,7 @@ export function RegistrarDespesa() {
       sessionStorage.setItem("tangerina.despesa.rascunho", JSON.stringify(rascunho));
       router.push("/despesas/revisar");
     } catch (error) {
+      if (!campoComErro) setCampoComErro("valor");
       setErro(error instanceof Error ? error.message : "Informe os dados corretamente.");
     }
   }
