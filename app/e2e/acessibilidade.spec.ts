@@ -36,17 +36,23 @@ test("dashboard oculta e revela todos os valores monetários", async ({ page }) 
 test("seletor alterna entre contextos com bancos de dados independentes", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
-  const trigger = page.getByRole("button", { name: /Contexto financeiro: Pessoal/ });
-  await trigger.click();
+
+  const pessoalTrigger = page.getByRole("button", { name: /Contexto financeiro: Pessoal/ });
+  await pessoalTrigger.click();
   const menu = page.getByRole("group", { name: "Contexto financeiro" });
   await expect(menu.getByRole("button", { name: /Pessoal/ })).toBeVisible();
   await expect(menu.getByRole("button", { name: /Empresarial/ })).toBeEnabled();
+
   await menu.getByRole("button", { name: /Empresarial/ }).click();
-  await expect(page.getByRole("button", { name: "Selecionar contexto financeiro" })).toContainText("Empresarial");
+  const empresarialTrigger = page.getByRole("button", { name: /Contexto financeiro: Empresarial/ });
+  await expect(empresarialTrigger).toContainText("Empresarial");
   await expect(page.getByTestId("page-ready")).toBeVisible();
-  await page.getByRole("button", { name: "Selecionar contexto financeiro" }).click();
-  await page.getByRole("group", { name: "Contexto financeiro" }).getByRole("button", { name: /Pessoal/ }).click();
-  await expect(page.getByRole("button", { name: "Selecionar contexto financeiro" })).toContainText("Pessoal");
+
+  await empresarialTrigger.click();
+  await page.getByRole("group", { name: "Contexto financeiro" })
+    .getByRole("button", { name: /Pessoal/ }).click();
+  await expect(page.getByRole("button", { name: /Contexto financeiro: Pessoal/ }))
+    .toContainText("Pessoal");
 });
 
 for (const route of routes) {
