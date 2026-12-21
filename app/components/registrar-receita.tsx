@@ -151,7 +151,7 @@ export function RegistrarReceita() {
 
           <label className="field-group">
             <span className="field-label">Conta que recebeu</span>
-            <select id="receita-conta" className="text-input" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
+            <select id="receita-conta" className="text-input" aria-describedby="receita-conta-ajuda" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
               <option value="">{carregandoContas ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta bancária disponível" : "Selecione a conta"}</option>
               {contas.map((conta) => <option key={conta.id} value={conta.id}>{conta.nome}{conta.instituicao ? ` — ${conta.instituicao}` : ""}</option>)}
             </select>
