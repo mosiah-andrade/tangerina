@@ -118,16 +118,14 @@ export function DashboardDemo() {
         </header>
 
         <section className="dashboard-greeting">
-          <p>SEU ESPAÇO FINANCEIRO</p>
-          <h1>
-            Bom dia, <em>vamos florescer?</em>
-          </h1>
+          <p>VISÃO GERAL</p>
+          <h1>Resumo financeiro</h1>
         </section>
 
         <section className="balance-card" aria-labelledby="balance-title">
           <div className="balance-topline">
             <p className="balance-label" id="balance-title">
-              Patrimônio acompanhado
+              Patrimônio total
             </p>
 
             <span className="balance-eye" aria-hidden="true">
@@ -149,13 +147,13 @@ export function DashboardDemo() {
             <span>Visão pessoal</span>
             <span className="balance-dot" />
             <span>
-              {carregando ? "Carregando" : "Atualizado nesta demonstração"}
+              {carregando ? "Carregando" : "Calculado com seus registros"}
             </span>
           </div>
         </section>
 
         <div className="section-title">
-          <span>Seu dinheiro em foco</span>
+          <span>Resumo do período</span>
           <span className="section-kicker">VISÃO GERAL</span>
         </div>
 
@@ -185,9 +183,9 @@ export function DashboardDemo() {
               <FiTarget size={18} />
             </div>
 
-            <p>Em caixinhas</p>
+            <p>Valor reservado em caixinhas</p>
             <strong>{formatMoneyFromCents(caixinhas)}</strong>
-            <small>Reservado para seus objetivos</small>
+            <small>Total separado para seus objetivos</small>
           </article>
 
           <article className="summary-card">
@@ -195,14 +193,14 @@ export function DashboardDemo() {
               <FiGrid size={18} />
             </div>
 
-            <p>Não alocado</p>
+            <p>Saldo disponível para organizar</p>
             <strong>{formatMoneyFromCents(naoAlocado)}</strong>
-            <small>Disponível para distribuir</small>
+            <small>Valor ainda não reservado</small>
           </article>
         </section>
 
         <div className="section-title">
-          <span>Movimentar dinheiro</span>
+          <span>Ações rápidas</span>
           <Link href="/movimentacoes" aria-label="Ver histórico de movimentações">
             <FiClock size={14} aria-hidden="true" /> Histórico
           </Link>
