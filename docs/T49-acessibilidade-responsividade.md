@@ -716,3 +716,9 @@ O usuário confirmou que a validação manual da T49 foi aprovada. Esta confirma
 
 **Pendência restante:** avaliação participativa com pessoas autistas. Até essa etapa, a tarefa permanece em andamento e não deve ser descrita como certificação de acessibilidade para pessoas autistas.
 
+
+## Encerramento da T49 — 21/12/2026
+
+O usuário aprovou o encerramento da T49 após a aprovação da suíte E2E integrada e da validação manual. A avaliação participativa com pessoas autistas **não foi realizada** e fica explicitamente registrada como melhoria futura, não como critério cumprido nem como evidência de validação com o público-alvo.
+
+**Resultado:** T49 concluída no escopo desta entrega, com validações automatizadas e manuais confirmadas pelo usuário. A documentação não declara certificação de acessibilidade universal nem validação participativa. Recomenda-se realizar sessões de avaliação com pessoas autistas em uma etapa futura e incorporar os achados em melhorias posteriores.
