@@ -5,16 +5,38 @@ const routes = ["/dashboard", "/receitas", "/despesas"];
 
 
 
-test("cadastro de conta a pagar não desloca o foco automaticamente para o primeiro campo", async ({ page }) => {
+test("cadastro de conta a pagar inicia foco no diálogo, sem saltar para o campo", async ({ page }) => {
   await page.goto("/contas-a-pagar");
   const abrir = page.getByRole("button", { name: "Nova conta" });
   await expect(abrir).toBeVisible({ timeout: 15000 });
   await abrir.click();
 
   const dialogo = page.getByRole("dialog", { name: "Nova conta a pagar" });
+  const descricao = dialogo.getByPlaceholder("Ex.: Conta de energia");
   await expect(dialogo).toBeVisible();
-  await expect(dialogo.getByPlaceholder("Ex.: Conta de energia")).not.toBeFocused();
+  await expect(dialogo).toBeFocused();
+  await expect(descricao).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialogo).toBeHidden();
   await expect(abrir).toBeFocused();
+});
+
+test("diálogo de conta a pagar mantém a navegação Tab dentro dos limites", async ({ page }) => {
+  await page.goto("/contas-a-pagar");
+  await page.getByRole("button", { name: "Nova conta" }).click();
+
+  const dialogo = page.getByRole("dialog", { name: "Nova conta a pagar" });
+  const fechar = dialogo.getByRole("button", { name: "Fechar" });
+  const cadastrar = dialogo.getByRole("button", { name: "Cadastrar conta" });
+
+  await expect(dialogo).toBeFocused();
+  await cadastrar.focus();
+  await page.keyboard.press("Tab");
+  await expect(fechar).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(cadastrar).toBeFocused();
 });
 
 test("dashboard apresenta títulos e conceitos financeiros em linguagem direta", async ({ page }) => {
