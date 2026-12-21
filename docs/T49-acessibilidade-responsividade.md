@@ -430,3 +430,21 @@ Após a correção de tipagem do hook e os ajustes no fluxo de cadastro de regra
 A suíte inclui verificações de foco inicial, contenção por Tab/Shift+Tab, recuperação de foco, fechamento por Escape, diálogos de caixinhas e contas a pagar, formulários, axe-core e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` e mensagens de encerramento de conexões do IndexedDB ocorreram sem falhas nos testes.
 
 **Situação da T49:** validação automatizada desta rodada aprovada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A tarefa segue em andamento; aprovação automatizada não equivale a certificação nem comprova adequação universal.
+
+
+## Validação dos diálogos de transferência bancária e conciliação — 21/12/2026
+
+Foi adicionado um teste E2E específico para os fluxos de transferência entre contas bancárias e conciliação. O cenário verifica o cadastro das contas sem deslocamento automático do foco, o foco inicial no contêiner de cada diálogo e a devolução do foco ao respectivo acionador após o fechamento por Escape.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:**
+
+- Teste focado de transferência bancária e conciliação: **1/1 aprovado**.
+- Suíte Playwright completa: **34/34 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: aprovado; 22 rotas geradas.
+
+Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e as mensagens do IndexedDB durante a limpeza apareceram sem provocar falhas. Esta rodada confirma os comportamentos cobertos pelos testes, mas não substitui inspeção visual manual nem avaliação participativa com pessoas autistas.
+
+**Pendências da T49:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
