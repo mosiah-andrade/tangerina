@@ -802,7 +802,7 @@
 /* T49 — leitura mais confortável e hierarquia textual previsível no dashboard */
 .dashboard-shell .dashboard-greeting p,
 .dashboard-shell .section-kicker {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 .dashboard-shell .balance-label,
