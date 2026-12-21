@@ -168,3 +168,13 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 - A suíte E2E cobre linguagem direta, axe-core em dashboard/receitas/despesas, rótulos e validações de formulários, menu Registrar e retorno de foco, navegação por teclado e ausência de overflow horizontal em 320/360/390/768/1440 px.
 
 **Ainda não concluído:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A aprovação automatizada não deve ser apresentada como certificação de acessibilidade para pessoas autistas.
+
+
+## Privacidade monetária e contextos independentes — implementação aguardando validação
+
+- O controle de visibilidade do dashboard agora mascara simultaneamente patrimônio, entradas, saídas, saldo bancário, valores reservados, saldo não alocado e valores das contas a pagar exibidos no painel. O mesmo controle restaura todos os valores.
+- O seletor permite alternar entre **Pessoal** e **Empresarial**. A escolha fica salva no dispositivo e a aplicação recarrega no contexto selecionado.
+- A persistência foi separada em dois bancos IndexedDB: `tangerina-financeiro` (pessoal, preservando os dados existentes) e `tangerina-financeiro-empresarial` (empresarial, inicialmente vazio). Como as telas e operações utilizam `getDatabase()`, cadastros, movimentações, caixinhas, contas a pagar, metas, relatórios e backup/importação passam a operar no banco do contexto ativo, sem misturar os registros.
+- Foram atualizados testes E2E para mascaramento integral dos valores do dashboard e alternância do seletor, além de teste de persistência para comprovar que registros com o mesmo identificador permanecem isolados entre os bancos.
+
+**Atenção:** a separação é local ao navegador/dispositivo, como o restante do Tangerina. O contexto empresarial começa sem dados e precisa ser configurado pelo usuário. A implementação ainda aguarda execução dos testes no Codespaces e revisão funcional; não considerar validada antes desses resultados.
