@@ -388,3 +388,19 @@ Correção aplicada em `app/components/caixinha-detalhe.tsx`: o diálogo agora r
 Foi adicionado teste E2E que abre uma caixinha, aciona “Adicionar” e verifica o diálogo pelo nome acessível.
 
 **Validação pendente:** executar o novo teste E2E, a suíte completa, testes unitários, typecheck, lint e build no Codespaces. A inspeção visual manual e a avaliação participativa continuam pendentes.
+
+
+## Validação completa após correção do diálogo de caixinha — 21/12/2026
+
+O usuário executou novamente todas as verificações no Codespaces após corrigir o teste E2E do diálogo de regra da caixinha:
+
+- Teste do diálogo de regra da caixinha: **1/1 aprovado**.
+- Suíte Playwright completa: **29/29 aprovados** (Chromium, 1 worker).
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: aprovado; compilação de produção e geração das 22 rotas concluídas.
+
+A suíte E2E inclui a verificação de nome acessível do diálogo, axe-core nas rotas de dashboard/receitas/despesas, navegação por teclado, formulários e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` emitidos pelo Node durante os testes não causaram falhas.
+
+**Situação da T49:** validação técnica automatizada concluída nesta rodada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A tarefa continua em andamento; os resultados automatizados não certificam acessibilidade universal nem substituem avaliação com usuários.
