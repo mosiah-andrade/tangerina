@@ -523,7 +523,48 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
   await expect(confirmacao).toBeHidden();
   await expect(acionador).toBeFocused();
 
-  await acionador.click();
+  // Reduz o saldo do destino após a transferência. O cancelamento passa
+  // a exigir uma segunda confirmação porque a reversão deixaria saldo negativo.
+  await page.goto(`/caixinhas/${destinoId}`);
+  const retirar = page.getByRole("button", { name: "Retirar valor" });
+  await expect(retirar).toBeEnabled({ timeout: 15000 });
+  await retirar.click();
+  const retirada = page.getByRole("dialog", { name: "Retirar da caixinha" });
+  await expect(retirada).toBeVisible();
+  await retirada.getByLabel("Valor da retirada").fill("15,00");
+  await retirada.getByRole("button", { name: "Confirmar retirada" }).click();
+  await expect(retirada).toBeHidden();
+
+  await page.goto("/transferencias");
+  const acionadorNegativo = page.getByRole("button", { name: "Ações da transferência" });
+  await expect(acionadorNegativo).toBeVisible({ timeout: 15000 });
+  await acionadorNegativo.click();
+  await page.getByRole("menuitem", { name: "Cancelar transferência" }).click();
+
+  const confirmacaoInicial = page.getByRole("alertdialog", { name: "Cancelar transferência?" });
+  await expect(confirmacaoInicial).toBeVisible();
+  await confirmacaoInicial.getByRole("button", { name: "Continuar" }).click();
+
+  const confirmacaoNegativa = page.getByRole("alertdialog", { name: "O destino ficará com saldo negativo" });
+  await expect(confirmacaoNegativa).toBeVisible();
+  await expect(confirmacaoNegativa).toBeFocused();
+  await expect(confirmacaoNegativa).toContainText("-R$ 15,00");
+
+  const voltarNegativo = confirmacaoNegativa.getByRole("button", { name: "Voltar" });
+  const confirmarNegativo = confirmacaoNegativa.getByRole("button", { name: "Confirmar" });
+  await page.keyboard.press("Tab");
+  await expect(voltarNegativo).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(confirmarNegativo).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(voltarNegativo).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(confirmacaoNegativa).toBeHidden();
+  await expect(acionadorNegativo).toBeFocused();
+
+  await acionadorNegativo.click();
+  await page.getByRole("menuitem", { name: "Editar transferência" }).click();
   await page.getByRole("menuitem", { name: "Editar transferência" }).click();
   const edicao = page.getByRole("dialog", { name: "Editar transferência" });
   await expect(edicao).toBeVisible();
