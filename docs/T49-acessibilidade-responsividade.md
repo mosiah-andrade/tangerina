@@ -687,3 +687,10 @@ A região dinâmica do patrimônio total no dashboard já utilizava `aria-live="
 **Commits:** `07de8c1` (interface) e `405a92c` (teste E2E).
 
 **Validação:** usuário confirmou aprovação do teste focado. Esta correção não altera cálculos nem regras de saldo. A suíte E2E integrada final ainda está pendente, assim como inspeção visual manual desktop/mobile, verificação de zoom real de 200% e avaliação participativa com pessoas autistas.
+
+
+## Validação do anúncio do patrimônio total — 21/12/2026
+
+O teste E2E do patrimônio total foi ampliado para verificar a semântica da região dinâmica e as interações de ocultar e revelar o valor. O usuário confirmou que o teste focado passou. A atualização preserva o comportamento de privacidade e garante que a região com `aria-live="polite"` e `aria-atomic="true"` continue anunciando o conteúdo completo nas duas situações.
+
+**Resultado:** teste focado aprovado pelo usuário. A suíte E2E integrada final continua pendente, assim como inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas. A T49 permanece em andamento.
