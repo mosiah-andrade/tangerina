@@ -207,3 +207,19 @@ A navegação das três áreas de relatórios foi ajustada ao padrão de abas ac
 **Commits:** `7018912` (implementação) e `9b92776` (teste E2E).
 
 **Validação pendente:** executar a suíte E2E, typecheck, lint e build no Codespaces. A correção não está considerada validada até a execução desses comandos.
+
+
+## Validação das abas de relatórios — 21/12/2026
+
+O usuário executou a bateria de validação após a implementação da navegação acessível nas abas:
+
+- Teste específico das abas dos relatórios: aprovado.
+- `npm run test:e2e`: todos os testes aprovados.
+- `npm test`: aprovado.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado.
+- `npm run build`: aprovado.
+
+A navegação por `ArrowLeft`/`ArrowRight`, `Home`/`End`, o gerenciamento de foco, a seleção da aba e a associação entre abas e painéis (`aria-controls`, `aria-labelledby` e `role="tabpanel"`) passaram na validação automatizada. A correção da logo dos relatórios com `next/image` também foi incluída antes desta execução.
+
+**Próxima etapa:** revisar os formulários de receitas e despesas quanto a instruções, associação de mensagens de erro, clareza dos campos e preservação dos dados digitados após falhas. A revisão visual manual em desktop/mobile e a avaliação participativa com pessoas autistas continuam pendentes; portanto, a T49 permanece em andamento.
