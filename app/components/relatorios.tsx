@@ -188,9 +188,9 @@ export function Relatorios() {
       {indicadores && <section className="relatorio-documento__secao">
         <div className="relatorio-documento__titulo"><span>02</span><div><small>SAÚDE FINANCEIRA</small><h2>Indicadores essenciais</h2></div></div>
         <div className="relatorio-documento__metricas relatorio-documento__metricas--tres">
-          <div><small>Renda comprometida</small><strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong><em>Despesas ÷ receitas</em></div>
-          <div><small>Renda poupada</small><strong>{percentualSaude(indicadores.poupancaPercentual)}</strong><em>Resultado ÷ receitas</em></div>
-          <div><small>Entradas / saídas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Receitas ÷ despesas</em></div>
+          <div><small>Receitas usadas em despesas</small><strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong><em>Quanto das receitas foi usado para pagar despesas.</em></div>
+          <div><small>Resultado após despesas</small><strong>{percentualSaude(indicadores.poupancaPercentual)}</strong><em>Quanto das receitas restou depois das despesas. Pode ser negativo.</em></div>
+          <div><small>Cobertura das despesas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Quantas vezes as receitas cobrem as despesas.</em></div>
         </div>
         <h3>Evolução do patrimônio</h3>
         {patrimonioPontos.length ? <div className="relatorio-documento__grafico">
@@ -294,19 +294,19 @@ export function Relatorios() {
           </div>
           <div className="saude-financeira__grid">
             <article className="saude-financeira__card">
-              <span>Renda comprometida</span>
+              <span>Receitas usadas em despesas</span>
               <strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong>
-              <small>Despesas ÷ receitas</small>
+              <small>Quanto das receitas foi usado para pagar despesas.</small>
             </article>
             <article className="saude-financeira__card">
-              <span>Renda poupada</span>
+              <span>Resultado após despesas</span>
               <strong>{percentualSaude(indicadores.poupancaPercentual)}</strong>
-              <small>Resultado ÷ receitas</small>
+              <small>Quanto das receitas restou depois das despesas. Pode ser negativo.</small>
             </article>
             <article className="saude-financeira__card">
-              <span>Entradas / saídas</span>
+              <span>Cobertura das despesas</span>
               <strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong>
-              <small>Receitas ÷ despesas</small>
+              <small>Quantas vezes as receitas cobrem as despesas.</small>
             </article>
           </div>
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
