@@ -18,35 +18,35 @@ test("dashboard apresenta títulos e conceitos financeiros em linguagem direta",
 });
 
 
-test("dashboard permite ocultar e revelar o patrimônio total", async ({ page }) => {
+test("dashboard oculta e revela todos os valores monetários", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
 
-  const valor = page.locator(".balance-value").first();
-  const valorOriginal = await valor.textContent();
-  const ocultar = page.getByRole("button", { name: "Ocultar valor" });
-
-  await expect(valor).toContainText("R$");
-  await ocultar.click();
-  await expect(valor).toHaveText("R$ ••••••");
-  await expect(page.getByRole("button", { name: "Mostrar valor" })).toHaveAttribute("aria-pressed", "true");
-
+  const valores = page.locator(".balance-value, .dashboard-indicator strong, .summary-card strong, .upcoming-summary-card strong, .upcoming-value");
+  const originais = await valores.allTextContents();
+  await page.getByRole("button", { name: "Ocultar valor" }).click();
+  await expect(page.locator(".balance-value")).toHaveText("R$ ••••••");
+  const ocultos = await valores.allTextContents();
+  expect(ocultos.length).toBe(originais.length);
+  expect(ocultos.every((texto) => texto === "R$ ••••••")).toBe(true);
   await page.getByRole("button", { name: "Mostrar valor" }).click();
-  await expect(valor).toHaveText(valorOriginal ?? "");
+  await expect(valores).toHaveText(originais);
 });
 
-test("seletor de contexto informa o contexto ativo e as opções disponíveis", async ({ page }) => {
+test("seletor alterna entre contextos com bancos de dados independentes", async ({ page }) => {
   await page.goto("/dashboard");
   await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
-
   const trigger = page.getByRole("button", { name: "Selecionar contexto financeiro" });
   await trigger.click();
-
   const menu = page.getByRole("group", { name: "Contexto financeiro" });
-  await expect(menu).toBeVisible();
-  await expect(menu.getByText("Pessoal", { exact: true })).toBeVisible();
-  await expect(menu.getByRole("button", { name: /Empresarial/ })).toBeDisabled();
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(menu.getByRole("button", { name: /Pessoal/ })).toBeVisible();
+  await expect(menu.getByRole("button", { name: /Empresarial/ })).toBeEnabled();
+  await menu.getByRole("button", { name: /Empresarial/ }).click();
+  await expect(page.getByRole("button", { name: "Selecionar contexto financeiro" })).toContainText("Empresarial");
+  await expect(page.getByTestId("page-ready")).toBeVisible();
+  await page.getByRole("button", { name: "Selecionar contexto financeiro" }).click();
+  await page.getByRole("group", { name: "Contexto financeiro" }).getByRole("button", { name: /Pessoal/ }).click();
+  await expect(page.getByRole("button", { name: "Selecionar contexto financeiro" })).toContainText("Pessoal");
 });
 
 for (const route of routes) {
