@@ -509,6 +509,16 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
   const confirmacao = page.getByRole("alertdialog", { name: "Cancelar transferência?" });
   await expect(confirmacao).toBeVisible();
   await expect(confirmacao).toBeFocused();
+
+  const voltar = confirmacao.getByRole("button", { name: "Voltar" });
+  const continuar = confirmacao.getByRole("button", { name: "Continuar" });
+  await page.keyboard.press("Tab");
+  await expect(voltar).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(continuar).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(voltar).toBeFocused();
+
   await page.keyboard.press("Escape");
   await expect(confirmacao).toBeHidden();
   await expect(acionador).toBeFocused();
