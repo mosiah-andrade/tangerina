@@ -679,3 +679,11 @@ O resumo da distribuição de despesas, que atualiza os valores distribuído e n
 **Commits:** `6c163a0` e `2b97e51` (dados de demonstração); `5cff297` e `e8afa46` (resumo da distribuição de despesas).
 
 **Resultado:** os dois testes direcionados desta rodada foram aprovados. A padronização amplia a cobertura dos anúncios de estados dinâmicos; não foi executada novamente a suíte E2E completa. Permanecem pendentes a validação integrada final, inspeção visual manual desktop/mobile, verificação manual com zoom real de 200% e avaliação participativa com pessoas autistas. A T49 continua em andamento.
+
+## Anúncio atômico do patrimônio total — 21/12/2026
+
+A região dinâmica do patrimônio total no dashboard já utilizava `aria-live="polite"`, mas não tinha `aria-atomic="true"`. A propriedade foi adicionada para que tecnologias assistivas recebam o conteúdo completo quando o valor for atualizado ou ocultado/revelado. Foi criado um teste E2E dedicado para verificar a semântica da região e a presença do valor.
+
+**Commits:** `07de8c1` (interface) e `405a92c` (teste E2E).
+
+**Validação:** usuário confirmou aprovação do teste focado. Esta correção não altera cálculos nem regras de saldo. A suíte E2E integrada final ainda está pendente, assim como inspeção visual manual desktop/mobile, verificação de zoom real de 200% e avaliação participativa com pessoas autistas.
