@@ -329,10 +329,11 @@ export function CentralTransferencias() {
             <form onSubmit={confirmarTransferencia}>
               <label className="field-group">
                 <span className="field-label">1. De qual caixinha?</span>
-                <select className="text-input" value={origemId} disabled={Boolean(transferenciaEditando)} onChange={(event) => { setOrigemId(event.target.value); setDestinoId(""); }} required>
+                <select className="text-input" value={origemId} disabled={Boolean(transferenciaEditando)} onChange={(event) => { setOrigemId(event.target.value); setDestinoId(""); }} required aria-describedby={transferenciaEditando ? "transferencia-origem-ajuda" : undefined}>
                   <option value="">Selecione a origem</option>
                   {caixinhas.filter((item) => item.caixinha.ativa).map((item) => <option key={item.caixinha.id} value={item.caixinha.id} disabled={item.saldoAtualCentavos <= 0}>{item.caixinha.nome} — {formatMoneyFromCents(item.saldoAtualCentavos)}</option>)}
                 </select>
+                {transferenciaEditando ? <span className="field-hint" id="transferencia-origem-ajuda">A origem não pode ser alterada durante a edição. Para usar outra origem, cancele esta transferência e crie uma nova.</span> : null}
                 {origemSelecionada && <span className="field-hint">Disponível: {formatMoneyFromCents(Math.max(0, origemSelecionada.saldoAtualCentavos))}</span>}
               </label>
               <label className="field-group">
