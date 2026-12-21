@@ -10,6 +10,7 @@ import { useEffect, useRef } from "react";
 export function useDialogFocus<T extends HTMLElement>(
   open: boolean,
   onClose: () => void,
+  getReturnFocus?: () => HTMLElement | null,
 ) {
   const dialogRef = useRef<T>(null);
   const onCloseRef = useRef(onClose);
@@ -94,8 +95,9 @@ export function useDialogFocus<T extends HTMLElement>(
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("focusin", handleFocusIn);
-      if (previousFocus?.isConnected && !previousFocus.hasAttribute("disabled")) {
-        previousFocus.focus({ preventScroll: true });
+      const returnFocus = getReturnFocus?.() ?? previousFocus;
+      if (returnFocus?.isConnected && !returnFocus.hasAttribute("disabled")) {
+        returnFocus.focus({ preventScroll: true });
       }
     };
   }, [open]);
