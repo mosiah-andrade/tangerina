@@ -104,3 +104,14 @@ for (const route of routes) {
     ).toEqual([]);
   });
 }
+
+
+test("controle de ocultar valores possui foco visível no cartão escuro", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+  const toggle = page.getByRole("button", { name: "Ocultar valor" });
+  await toggle.focus();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveCSS("outline-style", "solid");
+  await expect(toggle).toHaveCSS("outline-color", "rgb(255, 255, 255)");
+});
