@@ -591,3 +591,12 @@ A auditoria identificou cartões de contas a pagar com `role="button"` envolvend
 A estrutura foi corrigida: os cartões e itens de recorrência agora são artigos sem comportamento interativo próprio; a abertura dos detalhes ocorre por botões explícitos “Ver detalhes”, com nomes acessíveis por conta/ocorrência. Links de pagamento, edição, cancelamento e expansão das ocorrências permanecem controles independentes. Foi atualizado o teste E2E de foco para confirmar que o cartão não se anuncia como botão e que o acionador explícito abre os detalhes pelo teclado.
 
 **Validação confirmada pelo usuário no Codespaces em 21/12/2026:** teste focado de detalhes/auditoria de contas a pagar aprovado; suíte Playwright completa 41/41; testes unitários 212/212; `npm run typecheck`, `npm run lint` e `npm run build` aprovados. A correção semântica está validada tecnicamente. A inspeção visual manual desktop/mobile e a avaliação participativa com pessoas autistas continuam pendentes; a T49 permanece em andamento.
+
+
+## Auditoria de legibilidade visual dos relatórios — 21/12/2026
+
+A inspeção estática do CSS encontrou textos auxiliares entre 9 e 10 px em vários cartões e gráficos, além de abas com 9 px em telas estreitas e controles de paginação com apenas 30 px. Isso reduzia a legibilidade e deixava alvos de toque abaixo da referência mínima de 44 px usada no restante da interface.
+
+Ajustes aplicados: textos auxiliares dos relatórios elevados para pelo menos 11 px; abas, seletores e campos de período com altura mínima de 44 px; controles de paginação ampliados para 44 × 44 px. Foi adicionado teste E2E em 320, 360, 390, 768 e 1280 px para verificar tipografia, dimensões dos controles e ausência de rolagem horizontal.
+
+**Validação pendente no Codespaces.** Esta é uma auditoria estática de estilos e uma verificação automatizada planejada; ainda não equivale à inspeção visual manual em navegador real nem à avaliação participativa com pessoas autistas. T49 permanece em andamento.
