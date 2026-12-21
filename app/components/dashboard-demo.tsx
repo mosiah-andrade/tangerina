@@ -220,7 +220,7 @@ export function DashboardDemo() {
 
         <div className="section-title">
           <span>Resumo do período</span>
-          <span className="section-kicker">VISÃO GERAL</span>
+          <span className="section-kicker">MOVIMENTAÇÕES</span>
         </div>
 
         <section className="dashboard-period" aria-label="Período dos indicadores">
