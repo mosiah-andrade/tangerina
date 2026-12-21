@@ -223,3 +223,15 @@ O usuário executou a bateria de validação após a implementação da navegaç
 A navegação por `ArrowLeft`/`ArrowRight`, `Home`/`End`, o gerenciamento de foco, a seleção da aba e a associação entre abas e painéis (`aria-controls`, `aria-labelledby` e `role="tabpanel"`) passaram na validação automatizada. A correção da logo dos relatórios com `next/image` também foi incluída antes desta execução.
 
 **Próxima etapa:** revisar os formulários de receitas e despesas quanto a instruções, associação de mensagens de erro, clareza dos campos e preservação dos dados digitados após falhas. A revisão visual manual em desktop/mobile e a avaliação participativa com pessoas autistas continuam pendentes; portanto, a T49 permanece em andamento.
+
+
+## Revisão inicial dos formulários de receita e despesa — 21/12/2026
+
+A inspeção do código identificou oportunidades para tornar o feedback de validação mais previsível e acessível. Foram aplicados os seguintes ajustes:
+
+- As mensagens de erro dos dois formulários recebem foco programático quando aparecem, mantendo `role="alert"` e anúncio assertivo para tecnologias assistivas.
+- O formulário de receita passou a associar instruções de valor e conta aos respectivos controles por `aria-describedby`.
+- Os controles de receita e despesa receberam identificadores estáveis; ícones decorativos do formulário de despesa foram marcados como ocultos para leitores de tela.
+- Os testes E2E agora verificam que os dados já digitados permanecem nos campos após uma validação inválida, que o foco vai para a mensagem de erro e que as instruções dos campos estão associadas.
+
+**Validação pendente:** executar a suíte E2E e os comandos gerais após estas alterações. Também falta revisar os fluxos de correção de erro, em especial mensagens para datas/contas indisponíveis e comportamento em leitores de tela. A alteração não substitui testes com pessoas autistas.
