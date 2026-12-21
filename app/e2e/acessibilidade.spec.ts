@@ -565,7 +565,6 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
 
   await acionadorNegativo.click();
   await page.getByRole("menuitem", { name: "Editar transferência" }).click();
-  await page.getByRole("menuitem", { name: "Editar transferência" }).click();
   const edicao = page.getByRole("dialog", { name: "Editar transferência" });
   await expect(edicao).toBeVisible();
   await expect(edicao).toBeFocused();
