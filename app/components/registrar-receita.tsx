@@ -90,7 +90,7 @@ export function RegistrarReceita() {
 
   return (
     <>
-      <main className="app-shell receita-page">
+      <main className="app-shell receita-page" data-testid={carregandoContas ? undefined : "page-ready"}>
         <header className="receita-header">
           <Link className="receita-back" href="/dashboard" aria-label="Voltar ao início">
             <FiArrowLeft aria-hidden="true" />
