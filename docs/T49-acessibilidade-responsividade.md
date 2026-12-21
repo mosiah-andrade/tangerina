@@ -511,3 +511,20 @@ O teste E2E de edição e cancelamento de transferência foi ampliado para verif
 **Validação confirmada pelo usuário no Codespaces:** todos os comandos da rodada passaram: teste E2E focado, suíte Playwright completa, `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`. As contagens desta execução não foram informadas; não são inferidas a partir da rodada anterior.
 
 A cobertura automatizada de diálogos agora inclui também a contenção de foco na confirmação de cancelamento de transferência. **T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não comprova adequação neuroinclusiva universal.
+
+
+## Confirmação de cancelamento com saldo negativo — 21/12/2026
+
+A confirmação de cancelamento de transferência possui uma segunda etapa quando a reversão deixaria a caixinha de destino com saldo negativo. Foi ajustado o gerenciamento de foco para devolver o foco ao contêiner do mesmo `alertdialog` ao entrar nessa etapa, sem depender de uma nova abertura do diálogo.
+
+O teste E2E cobre o fluxo completo: cria duas caixinhas, transfere valor, realiza uma retirada parcial no destino e tenta cancelar a transferência. Na segunda confirmação, verifica foco no diálogo, navegação por `Tab` e `Shift+Tab`, contenção do foco, fechamento por Escape e retorno ao acionador.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:**
+- Teste focado de edição e cancelamento de transferência: **1/1 aprovado**.
+- Suíte Playwright completa: **39/39 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado.
+- `npm run build`: aprovado; 22 rotas geradas.
+
+Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e as mensagens de encerramento de conexões do IndexedDB ocorreram sem falhas. **T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não substitui avaliação de usabilidade nem comprova adequação neuroinclusiva universal.
