@@ -58,7 +58,7 @@ test("diálogo de conta a pagar mantém a navegação Tab dentro dos limites", a
 
 test("cadastro de regra mantém foco no diálogo e devolve ao acionador ao fechar", async ({ page }) => {
   await page.goto("/regras-distribuicao");
-  const abrir = page.getByRole("button", { name: "Nova regra" });
+  const abrir = page.locator(".caixinhas-section-heading").getByRole("button", { name: "Nova regra" });
   await expect(abrir).toBeVisible({ timeout: 15000 });
   await abrir.click();
 
