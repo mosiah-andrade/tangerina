@@ -262,3 +262,16 @@ A inspeção visual e funcional dos fluxos revelou que o formulário de receita 
 - Foi adicionado teste E2E com o fuso `America/Recife` e relógio fixado em `2026-12-22T02:30:00Z`; nesse instante, a data local correta ainda é `2026-12-21`.
 
 **Validação pendente:** executar o novo teste específico e a suíte completa no Codespaces, além de typecheck, lint e build. A inspeção visual mobile e a avaliação participativa permanecem pendentes.
+
+
+## Auditoria estática e correções complementares — 21/12/2026
+
+Revisão adicional diretamente no código da branch, sem depender de capturas de tela:
+
+- O botão de ocultar/revelar patrimônio recebeu indicador de foco branco com contorno externo sobre a superfície verde-escura, para não depender do token verde que se confundia com o fundo.
+- Os textos de apoio do dashboard que estavam abaixo de 10 px foram revisados nos pontos de período, legenda do patrimônio e indicadores; textos pequenos restantes de navegação e metadados não foram alterados indiscriminadamente para evitar quebra de layout.
+- Removido o autofocus dos campos de descrição de receita e despesa para não abrir o teclado virtual nem deslocar o foco sem solicitação da pessoa.
+- Formulários passaram a identificar o campo que causou erro de validação, aplicar aria-invalid e aria-errormessage no controle correspondente e associar a instrução de valor ao erro quando aplicável. Mensagens gerais de carregamento continuam como alertas sem marcar campos incorretamente.
+- Adicionados testes E2E para ausência de autofocus, associação de erro ao campo e foco visível no controle de privacidade monetária.
+
+**Validação pendente:** executar no Codespaces a suíte E2E, testes unitários, typecheck, lint e build. A revisão visual real e a avaliação participativa com pessoas autistas continuam pendentes; a T49 permanece em andamento.
