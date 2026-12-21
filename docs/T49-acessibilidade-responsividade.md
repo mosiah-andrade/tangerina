@@ -486,3 +486,20 @@ Foi adicionado um teste E2E dedicado à rota `/transferencias`, acionando “Nov
 - `npm run typecheck`, `npm run lint` e `npm run build`: aprovados; build gerou 22 rotas.
 
 Os avisos de reinterpretação ESM do Node e de fechamento de conexões do IndexedDB durante os testes não causaram falhas. A cobertura automatizada não substitui inspeção visual nem avaliação com usuários autistas.
+
+## Validação de diálogos de caixinha — 21/12/2026
+
+Foi adicionado um teste E2E para o fluxo de retirada de valor em uma caixinha. O cenário cria uma caixinha de teste, abre o diálogo “Retirar da caixinha”, confirma que o foco inicial permanece no contêiner (sem saltar diretamente para o campo de valor) e verifica que Escape fecha o diálogo e devolve o foco ao botão “Retirar valor”.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:**
+
+- Teste focado de retirada: **1/1 aprovado**.
+- Suíte Playwright completa: **38/38 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- npm run typecheck: aprovado.
+- npm run lint: aprovado, sem erros.
+- npm run build: aprovado; 22 rotas geradas.
+
+Os avisos MODULE_TYPELESS_PACKAGE_JSON e as mensagens de encerramento de conexões do IndexedDB de teste não causaram falhas. A cobertura de foco de diálogos inclui agora também a retirada manual de caixinha.
+
+**T49 permanece em andamento:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes. A aprovação automatizada não equivale a validação de usabilidade neuroinclusiva nem a certificação de acessibilidade universal.
