@@ -192,6 +192,19 @@ test("seletor de contexto fecha com Escape e devolve o foco ao acionador", async
 });
 
 
+test("indicadores dos relatórios explicam o significado dos percentuais em linguagem direta", async ({ page }) => {
+  await page.goto("/relatorios");
+  await expect(page.getByRole("tab", { name: "Visão geral" })).toBeVisible();
+
+  const indicadores = page.getByRole("region", { name: "Indicadores de saúde financeira" });
+  await expect(indicadores.getByText("Receitas usadas em despesas")).toBeVisible();
+  await expect(indicadores.getByText("Quanto das receitas foi usado para pagar despesas.")).toBeVisible();
+  await expect(indicadores.getByText("Resultado após despesas")).toBeVisible();
+  await expect(indicadores.getByText("Quanto das receitas restou depois das despesas. Pode ser negativo.")).toBeVisible();
+  await expect(indicadores.getByText("Cobertura das despesas")).toBeVisible();
+  await expect(indicadores.getByText("Quantas vezes as receitas cobrem as despesas.")).toBeVisible();
+});
+
 test("abas dos relatórios permitem navegação por teclado e identificam seus painéis", async ({ page }) => {
   await page.goto("/relatorios");
   const visaoGeral = page.getByRole("tab", { name: "Visão geral" });
