@@ -466,3 +466,11 @@ Foi adicionado um teste E2E para os diálogos de detalhes de uma conta a pagar e
 **Validação confirmada pelo usuário no Codespaces:** teste específico 1/1; suíte Playwright completa 35/35; testes unitários 212/212; `npm run typecheck`, `npm run lint` e `npm run build` aprovados (22 rotas). O lint terminou sem erros. Avisos de módulo ESM do Node e mensagens de encerramento de conexões IndexedDB apareceram durante os testes, sem falhas.
 
 **Situação:** esta rodada amplia a cobertura automatizada de gerenciamento de foco. Inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas continuam pendentes; T49 permanece em andamento.
+
+## Cobertura adicional — foco no cadastro de conta bancária — 21/12/2026
+
+Foi acrescentado um teste E2E em `app/e2e/acessibilidade.spec.ts` para o diálogo **Nova conta**, na rota `/contas`. O cenário verifica que, ao abrir o cadastro, o foco inicial permanece no contêiner do diálogo e não salta diretamente para o campo “Nome da conta”; ao pressionar Escape, o diálogo fecha e o foco retorna ao botão “Adicionar conta”.
+
+**Validação:** o usuário confirmou que todos os comandos solicitados após a atualização passaram: teste E2E específico do cadastro de conta bancária, suíte E2E completa, testes unitários, typecheck, lint e build. As contagens individuais não foram informadas nesta confirmação e, por isso, não são registradas aqui.
+
+**Situação:** a cobertura automatizada dos diálogos foi ampliada. Continuam pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 permanece em andamento.
