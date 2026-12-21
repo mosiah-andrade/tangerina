@@ -18,6 +18,37 @@ test("dashboard apresenta títulos e conceitos financeiros em linguagem direta",
 });
 
 
+test("dashboard permite ocultar e revelar o patrimônio total", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+
+  const valor = page.locator(".balance-value").first();
+  const valorOriginal = await valor.textContent();
+  const ocultar = page.getByRole("button", { name: "Ocultar valor" });
+
+  await expect(valor).toContainText("R$");
+  await ocultar.click();
+  await expect(valor).toHaveText("R$ ••••••");
+  await expect(page.getByRole("button", { name: "Mostrar valor" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "Mostrar valor" }).click();
+  await expect(valor).toHaveText(valorOriginal ?? "");
+});
+
+test("seletor de contexto informa o contexto ativo e as opções disponíveis", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+
+  const trigger = page.getByRole("button", { name: "Selecionar contexto financeiro" });
+  await trigger.click();
+
+  const menu = page.getByRole("group", { name: "Contexto financeiro" });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByText("Pessoal", { exact: true })).toBeVisible();
+  await expect(menu.getByRole("button", { name: /Empresarial/ })).toBeDisabled();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+});
+
 for (const route of routes) {
   test(`auditoria axe-core em ${route}`, async ({ page }) => {
     await page.goto(route);
