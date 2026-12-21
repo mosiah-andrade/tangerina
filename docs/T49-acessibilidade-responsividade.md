@@ -448,3 +448,12 @@ Foi adicionado um teste E2E específico para os fluxos de transferência entre c
 Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e as mensagens do IndexedDB durante a limpeza apareceram sem provocar falhas. Esta rodada confirma os comportamentos cobertos pelos testes, mas não substitui inspeção visual manual nem avaliação participativa com pessoas autistas.
 
 **Pendências da T49:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
+
+
+## Validação da transferência entre caixinhas — 21/12/2026
+
+O teste E2E existente de diálogos de caixinha foi ampliado para cobrir também a transferência entre caixinhas: foco inicial no contêiner, ausência de foco automático no primeiro campo, fechamento por Escape e retorno do foco ao botão acionador.
+
+O usuário confirmou que todos os comandos de validação passaram no Codespaces após essa alteração: teste focado, suíte E2E completa, testes unitários, typecheck, lint e build. A cobertura passa a incluir esse diálogo no fluxo automatizado de gerenciamento de foco. Esta confirmação não substitui inspeção visual nem avaliação participativa com pessoas autistas.
+
+**Pendências da T49:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
