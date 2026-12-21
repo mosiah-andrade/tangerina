@@ -20,12 +20,12 @@ const CONTEXTO_STORAGE_KEY = "tangerina-contexto-financeiro";
 
 export function getActiveContext(): ContextoFinanceiro {
   if (typeof window === "undefined") return "pessoal";
-  return window.localStorage.getItem(CONTEXTO_STORAGE_KEY) === "empresarial" ? "empresarial" : "pessoal";
+  return window.localStorage?.getItem(CONTEXTO_STORAGE_KEY) === "empresarial" ? "empresarial" : "pessoal";
 }
 
 export function setActiveContext(contexto: ContextoFinanceiro): void {
   if (typeof window === "undefined") return;
-  window.localStorage.setItem(CONTEXTO_STORAGE_KEY, contexto);
+  window.localStorage?.setItem(CONTEXTO_STORAGE_KEY, contexto);
 }
 
 export class TangerinaDatabase extends Dexie {
