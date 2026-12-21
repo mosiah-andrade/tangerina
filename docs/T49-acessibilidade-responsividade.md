@@ -414,3 +414,19 @@ O hook foi aplicado aos diálogos de contas a pagar, caixinhas, transferências,
 **Validação confirmada pelo usuário em 21/12/2026:** `npm run test:e2e`, `npm test` (212 testes), `npm run typecheck`, `npm run lint` e `npm run build` passaram após a correção de nulabilidade do hook (commit `d5c0d5d`). A validação confirma os comandos executados, mas não substitui a inspeção visual manual nem a avaliação participativa.
 
 **Pendências da T49:** inspeção visual manual em desktop e mobile e avaliação participativa com pessoas autistas. A tarefa permanece em andamento.
+
+
+## Validação ampliada do gerenciamento de foco — 21/12/2026
+
+Após a correção de tipagem do hook e os ajustes no fluxo de cadastro de regras de distribuição, o usuário executou novamente a validação completa no Codespaces:
+
+- Teste específico de cadastro de regra: **1/1 aprovado**; confirma foco inicial no diálogo, ausência de foco automático no campo e retorno ao acionador após Escape.
+- Suíte Playwright completa: **33/33 aprovados** (Chromium, 1 worker).
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, sem erros.
+- `npm run build`: aprovado; compilação de produção e geração das 22 rotas concluídas.
+
+A suíte inclui verificações de foco inicial, contenção por Tab/Shift+Tab, recuperação de foco, fechamento por Escape, diálogos de caixinhas e contas a pagar, formulários, axe-core e responsividade. Os avisos `MODULE_TYPELESS_PACKAGE_JSON` e mensagens de encerramento de conexões do IndexedDB ocorreram sem falhas nos testes.
+
+**Situação da T49:** validação automatizada desta rodada aprovada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A tarefa segue em andamento; aprovação automatizada não equivale a certificação nem comprova adequação universal.
