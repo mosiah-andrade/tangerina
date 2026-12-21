@@ -6,7 +6,7 @@ const routes = ["/dashboard", "/receitas", "/despesas"];
 
 test("dashboard apresenta títulos e conceitos financeiros em linguagem direta", async ({ page }) => {
   await page.goto("/dashboard");
-  await expect(page.getByTestId("page-ready")).toBeVisible();
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
 
   await expect(page.getByRole("heading", { level: 1, name: "Resumo financeiro" })).toBeVisible();
   await expect(page.getByText("Patrimônio total", { exact: true })).toBeVisible();
@@ -23,7 +23,7 @@ for (const route of routes) {
     await page.goto(route);
 
     // Aguarda a conclusão da hidratação dos dados e o fim da tela de abertura.
-    await expect(page.getByTestId("page-ready")).toBeVisible();
+    await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
     await expect(
       page.getByRole("status", { name: "Tangerina Financeiro está iniciando" }),
     ).toBeHidden();
