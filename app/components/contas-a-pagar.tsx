@@ -444,7 +444,7 @@ export function ContasAPagar() {
                             </div>
                             <div><strong>{formatMoneyFromCents(item.valorCentavos)}</strong><span className={itemVencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + item.status}>{itemVencida ? "Vencida" : item.status === "pendente" ? "Pendente" : item.status === "paga" ? "Paga" : "Cancelada"}</span></div>
                             {item.status === "pendente" ? <div className="conta-pagar-card__actions"><Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(item.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
-                          </div>;
+                          </article>;
                         })}
                       </div>
                     </details> : null}
