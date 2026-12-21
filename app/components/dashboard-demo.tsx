@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   FiArrowDownLeft,
   FiArrowUpRight,
@@ -28,7 +28,11 @@ export function DashboardDemo() {
   const [resumo, setResumo] = useState<ResumoDashboard | null>(null);
   const [valorVisivel, setValorVisivel] = useState(true);
   const [contextoAberto, setContextoAberto] = useState(false);
-  const [contexto, setContexto] = useState<ContextoFinanceiro>("pessoal");
+  const contexto = useSyncExternalStore(
+    () => () => undefined,
+    getActiveContext,
+    () => "pessoal" as ContextoFinanceiro,
+  );
   const [movimentos, setMovimentos] = useState<Movimento[]>([]);
   const [dadosBase, setDadosBase] = useState<{ contas: Conta[]; caixinhas: Caixinha[]; efeitosSaldo: EfeitoSaldo[]; alocacoes: Alocacao[] } | null>(null);
   const [periodo, setPeriodo] = useState<"mes-atual" | "mes-anterior" | "personalizado">("mes-atual");
@@ -38,9 +42,6 @@ export function DashboardDemo() {
   const [contasVencidas, setContasVencidas] = useState<ContaPagar[]>([]);
   const [resumoContasPagar, setResumoContasPagar] = useState({ totalPendente: 0, totalVencido: 0, quantidade: 0, quantidadeVencida: 0, quantidadeProxima: 0 });
 
-  useEffect(() => {
-    setContexto(getActiveContext());
-  }, []);
 
   useEffect(() => {
     async function carregarResumo() {
