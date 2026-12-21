@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -30,7 +30,12 @@ export function RegistrarReceita() {
   const [contaDestinoId, setContaDestinoId] = useState("");
   const [carregandoContas, setCarregandoContas] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const erroRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    if (erro) erroRef.current?.focus();
+  }, [erro]);
 
   useEffect(() => {
     let ativo = true;
@@ -143,11 +148,11 @@ export function RegistrarReceita() {
 
           <label className="field-group">
             <span className="field-label">Conta que recebeu</span>
-            <select className="text-input" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
+            <select id="receita-conta" className="text-input" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
               <option value="">{carregandoContas ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta bancária disponível" : "Selecione a conta"}</option>
               {contas.map((conta) => <option key={conta.id} value={conta.id}>{conta.nome}{conta.instituicao ? ` — ${conta.instituicao}` : ""}</option>)}
             </select>
-            <span className="field-hint">A receita aumenta o saldo desta conta; as caixinhas apenas organizam esse mesmo dinheiro.</span>
+            <span className="field-hint" id="receita-conta-ajuda">A receita aumenta o saldo desta conta; as caixinhas apenas organizam esse mesmo dinheiro.</span>
           </label>
 
           <label className="field-group">
@@ -162,7 +167,7 @@ export function RegistrarReceita() {
           </label>
 
           {erro && (
-            <p className="modal-form-error" role="alert">
+            <p ref={erroRef} id="receita-erro" className="modal-form-error" role="alert" aria-live="assertive" aria-atomic="true" tabIndex={-1}>
               {erro}
             </p>
           )}
