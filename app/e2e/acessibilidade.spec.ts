@@ -22,6 +22,45 @@ test("cadastro de conta a pagar inicia foco no diálogo, sem saltar para o campo
   await expect(abrir).toBeFocused();
 });
 
+test("detalhes e auditoria de contas a pagar gerenciam o foco corretamente", async ({ page }) => {
+  await page.goto("/contas-a-pagar");
+
+  const novaConta = page.getByRole("button", { name: "Nova conta" });
+  await expect(novaConta).toBeVisible({ timeout: 15000 });
+  await novaConta.click();
+
+  const cadastro = page.getByRole("dialog", { name: "Nova conta a pagar" });
+  await expect(cadastro).toBeVisible();
+  await expect(cadastro).toBeFocused();
+  await cadastro.getByPlaceholder("Ex.: Conta de energia").fill("Conta para teste de foco");
+  await cadastro.getByLabel("Categoria").fill("Moradia");
+  await cadastro.getByLabel("Valor").fill("125,00");
+  await cadastro.getByRole("button", { name: "Cadastrar conta" }).click();
+  await expect(cadastro).toBeHidden();
+
+  const cartao = page.getByRole("button", { name: "Ver detalhes de Conta para teste de foco" });
+  await expect(cartao).toBeVisible({ timeout: 15000 });
+  await cartao.focus();
+  await page.keyboard.press("Enter");
+
+  const detalhes = page.getByRole("dialog", { name: "Conta para teste de foco" });
+  await expect(detalhes).toBeVisible();
+  await expect(detalhes).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(detalhes).toBeHidden();
+  await expect(cartao).toBeFocused();
+
+  const abrirAuditoria = page.getByRole("button", { name: "Auditoria geral" });
+  await abrirAuditoria.click();
+  const auditoria = page.getByRole("dialog", { name: "Auditoria das contas" });
+  await expect(auditoria).toBeVisible();
+  await expect(auditoria).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(auditoria).toBeHidden();
+  await expect(abrirAuditoria).toBeFocused();
+});
+
+
 test("diálogo modal recupera o foco quando ele tenta sair do contêiner", async ({ page }) => {
   await page.goto("/contas-a-pagar");
   const abrir = page.getByRole("button", { name: "Nova conta" });
