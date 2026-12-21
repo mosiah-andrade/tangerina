@@ -38,6 +38,7 @@ export function RegistrarReceita() {
   const [contaDestinoId, setContaDestinoId] = useState("");
   const [carregandoContas, setCarregandoContas] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [campoComErro, setCampoComErro] = useState<"descricao" | "valor" | "conta" | null>(null);
   const erroRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
 
@@ -68,14 +69,17 @@ export function RegistrarReceita() {
   function continuar(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErro(null);
+    setCampoComErro(null);
 
     const textoDescricao = descricao.trim();
     if (!textoDescricao) {
+      setCampoComErro("descricao");
       setErro("Informe uma descrição para a receita.");
       return;
     }
 
     if (!contaDestinoId) {
+      setCampoComErro("conta");
       setErro(contas.length === 0 ? "Cadastre uma conta bancária ativa antes de registrar uma receita." : "Selecione a conta que recebeu a receita.");
       return;
     }
@@ -83,6 +87,7 @@ export function RegistrarReceita() {
     try {
       const valorCentavos = parseMoneyToCents(valor.trim());
       if (valorCentavos <= 0) {
+        setCampoComErro("valor");
         setErro("Informe um valor maior que zero.");
         return;
       }
@@ -97,6 +102,7 @@ export function RegistrarReceita() {
       sessionStorage.setItem("tangerina.receita.rascunho", JSON.stringify(rascunho));
       router.push("/receitas/revisar");
     } catch {
+      setCampoComErro("valor");
       setErro("Informe um valor válido, usando vírgula para os centavos.");
     }
   }
@@ -137,7 +143,8 @@ export function RegistrarReceita() {
               value={descricao}
               onChange={(event) => setDescricao(event.target.value)}
               placeholder="Ex.: Pagamento de cliente"
-              autoFocus
+              aria-invalid={campoComErro === "descricao"}
+              aria-errormessage={campoComErro === "descricao" && erro ? "receita-erro" : undefined}
               required
             />
           </label>
@@ -151,7 +158,9 @@ export function RegistrarReceita() {
               value={valor}
               onChange={(event) => setValor(event.target.value)}
               placeholder="0,00"
-              aria-describedby="receita-valor-ajuda"
+              aria-describedby={erro && campoComErro === "valor" ? "receita-valor-ajuda receita-erro" : "receita-valor-ajuda"}
+              aria-invalid={campoComErro === "valor"}
+              aria-errormessage={campoComErro === "valor" && erro ? "receita-erro" : undefined}
               required
             />
             <span className="field-hint" id="receita-valor-ajuda">Use vírgula para os centavos.</span>
@@ -159,7 +168,7 @@ export function RegistrarReceita() {
 
           <label className="field-group">
             <span className="field-label">Conta que recebeu</span>
-            <select id="receita-conta" className="text-input" aria-describedby="receita-conta-ajuda" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
+            <select id="receita-conta" className="text-input" aria-describedby={erro && campoComErro === "conta" ? "receita-conta-ajuda receita-erro" : "receita-conta-ajuda"} aria-invalid={campoComErro === "conta"} aria-errormessage={campoComErro === "conta" && erro ? "receita-erro" : undefined} value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
               <option value="">{carregandoContas ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta bancária disponível" : "Selecione a conta"}</option>
               {contas.map((conta) => <option key={conta.id} value={conta.id}>{conta.nome}{conta.instituicao ? ` — ${conta.instituicao}` : ""}</option>)}
             </select>
