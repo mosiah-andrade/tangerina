@@ -46,7 +46,7 @@ npm run test:e2e:report
 
 O Playwright inicia uma instância isolada do Next.js em `http://127.0.0.1:3100`, sem reutilizar servidores existentes. Isso evita executar os testes contra uma instância antiga do app que esteja aberta na porta padrão 3000. Os testes de formulários e navegação aguardam o marcador `page-ready` e o encerramento da tela de abertura antes de interagir. Para apontar para outro ambiente, use `PLAYWRIGHT_BASE_URL` (mantendo a configuração do servidor compatível).
 
-**Validação técnica em 21/12/2026:** a suíte Playwright foi executada no Codespaces e os 17 testes passaram. `npm test`, `npm run typecheck`, `npm run lint` e `npm run build` também foram confirmados como aprovados pelo usuário. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
+**Validação técnica em 21/12/2026:** a suíte Playwright foi executada no Codespaces e os 19 testes passaram. `npm test`, `npm run typecheck`, `npm run lint` e `npm run build` também foram confirmados como aprovados pelo usuário. As verificações axe-core cobrem apenas problemas detectáveis automaticamente; contraste visual, ordem de leitura, usabilidade real e inspeção das capturas continuam exigindo revisão manual.
 
 ## Próximas verificações
 
@@ -114,7 +114,7 @@ Este direcionamento não presume que todas as pessoas autistas tenham as mesmas 
 
 ### Estado desta frente
 
-A execução final de 21/12/2026 confirmou **17/17 testes E2E aprovados**: linguagem direta no dashboard, axe-core nas três rotas, formulários, menu Registrar, navegação por teclado e responsividade em cinco larguras (320, 360, 390, 768 e 1440 px). A configuração usa servidor Next.js isolado na porta 3100 e espera os marcadores de prontidão antes das interações. O usuário também confirmou aprovação de `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`. Mesmo com os testes técnicos aprovados, eles **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos continuam pendentes no T49.
+A execução final de 21/12/2026 confirmou **19/19 testes E2E aprovados**: linguagem direta no dashboard, axe-core nas três rotas, formulários, menu Registrar, navegação por teclado e responsividade em cinco larguras (320, 360, 390, 768 e 1440 px). A configuração usa servidor Next.js isolado na porta 3100 e espera os marcadores de prontidão antes das interações. O usuário também confirmou aprovação de `npm test`, `npm run typecheck`, `npm run lint` e `npm run build`. Mesmo com os testes técnicos aprovados, eles **não validam por si só previsibilidade, carga cognitiva, linguagem, conforto sensorial ou adequação ao público autista**. Esses pontos continuam pendentes no T49.
 
 
 ## Base científica consultada e critérios de implementação — 21/12/2026
@@ -147,7 +147,7 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 
 **Commits:** ddc295cc (linguagem literal) e 08de76ab (legibilidade tipográfica).
 
-**Validação técnica:** 17/17 testes E2E passaram; testes unitários, typecheck, lint e build também foram confirmados como aprovados pelo usuário em 21/12/2026. **Pendente:** revisar visualmente desktop e mobile e conduzir avaliação participativa. As alterações não demonstram, isoladamente, acessibilidade para todo o espectro.
+**Validação técnica:** 19/19 testes E2E passaram; testes unitários, typecheck, lint e build também foram confirmados como aprovados pelo usuário em 21/12/2026. **Pendente:** revisar visualmente desktop e mobile e conduzir avaliação participativa. As alterações não demonstram, isoladamente, acessibilidade para todo o espectro.
 
 ### Referências
 
@@ -160,7 +160,7 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 
 ## Registro da validação final automatizada — 21/12/2026
 
-- `npm run test:e2e`: **17/17 aprovados** (Chromium, 1 worker).
+- `npm run test:e2e`: **19/19 aprovados** (Chromium, 1 worker).
 - `npm test`: aprovado pelo usuário.
 - `npm run typecheck`: aprovado pelo usuário.
 - `npm run lint`: aprovado pelo usuário.
@@ -170,11 +170,26 @@ Esta revisão considera estudos de acessibilidade digital para adultos autistas,
 **Ainda não concluído:** inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. A aprovação automatizada não deve ser apresentada como certificação de acessibilidade para pessoas autistas.
 
 
-## Privacidade monetária e contextos independentes — implementação aguardando validação
+## Privacidade monetária e contextos independentes — validação técnica concluída
 
 - O controle de visibilidade do dashboard agora mascara simultaneamente patrimônio, entradas, saídas, saldo bancário, valores reservados, saldo não alocado e valores das contas a pagar exibidos no painel. O mesmo controle restaura todos os valores.
 - O seletor permite alternar entre **Pessoal** e **Empresarial**. A escolha fica salva no dispositivo e a aplicação recarrega no contexto selecionado.
 - A persistência foi separada em dois bancos IndexedDB: `tangerina-financeiro` (pessoal, preservando os dados existentes) e `tangerina-financeiro-empresarial` (empresarial, inicialmente vazio). Como as telas e operações utilizam `getDatabase()`, cadastros, movimentações, caixinhas, contas a pagar, metas, relatórios e backup/importação passam a operar no banco do contexto ativo, sem misturar os registros.
 - Foram atualizados testes E2E para mascaramento integral dos valores do dashboard e alternância do seletor, além de teste de persistência para comprovar que registros com o mesmo identificador permanecem isolados entre os bancos.
 
-**Atenção:** a separação é local ao navegador/dispositivo, como o restante do Tangerina. O contexto empresarial começa sem dados e precisa ser configurado pelo usuário. A implementação ainda aguarda execução dos testes no Codespaces e revisão funcional; não considerar validada antes desses resultados.
+**Atenção:** a separação é local ao navegador/dispositivo, como o restante do Tangerina. O contexto empresarial começa sem dados e precisa ser configurado pelo usuário. A validação automatizada no Codespaces foi concluída em 21/12/2026: o teste E2E confirmou mascaramento e restauração dos valores e alternância Pessoal → Empresarial → Pessoal; o teste unitário confirmou isolamento dos bancos. A revisão visual manual e avaliação participativa permanecem pendentes.
+
+
+## Atualização da validação final — 21/12/2026
+
+Após a correção do seletor acessível no teste de alternância de contexto, o usuário executou novamente a suíte Playwright:
+
+- `npm run test:e2e`: **19/19 aprovados** (Chromium, 1 worker).
+- `npm test`: **212/212 aprovados**.
+- `npm run typecheck`: aprovado.
+- `npm run lint`: aprovado, zero erros e um warning conhecido de `<img>` em `components/relatorios.tsx`.
+- `npm run build`: aprovado.
+
+O teste de contexto confirma a alternância nos dois sentidos entre Pessoal e Empresarial; o teste de privacidade confirma que o controle de visibilidade oculta e revela os valores monetários do dashboard. A auditoria axe-core passou em dashboard, receitas e despesas. Os testes responsivos passaram em 320, 360, 390, 768 e 1440 px.
+
+**Situação da T49:** validação automatizada concluída, mas a tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. Não declarar conformidade integral nem acessibilidade universal com base apenas nos testes automatizados.
