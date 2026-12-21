@@ -194,7 +194,7 @@ test("opções do menu Registrar preservam altura e alinhamento do texto", async
 
 test("diálogo de regra da caixinha possui nome acessível", async ({ page }) => {
   await page.goto("/caixinhas");
-  await expect(page.getByRole("heading", { name: "Suas caixinhas" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Suas caixinhas" })).toBeVisible();
   await page.getByRole("button", { name: "Adicionar caixinha" }).click();
 
   const formularioCaixinha = page.getByRole("dialog", { name: "Nova caixinha" });
