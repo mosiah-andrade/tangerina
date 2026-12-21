@@ -1,8 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+async function aguardarFormularioPronto(page: import("@playwright/test").Page) {
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole("status", { name: "Tangerina Financeiro está iniciando" })).toBeHidden();
+}
+
 test.describe("Formulário de receita", () => {
   test("expõe rótulos associados e campos obrigatórios", async ({ page }) => {
     await page.goto("/receitas");
+    await aguardarFormularioPronto(page);
     const form = page.locator("form.receita-form");
     await expect(form).toBeVisible();
 
@@ -26,6 +32,7 @@ test.describe("Formulário de receita", () => {
 test.describe("Formulário de despesa", () => {
   test("expõe rótulos associados e campos obrigatórios", async ({ page }) => {
     await page.goto("/despesas");
+    await aguardarFormularioPronto(page);
     const form = page.locator("form.receita-form");
     await expect(form).toBeVisible();
 
