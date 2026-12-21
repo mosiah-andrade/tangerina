@@ -227,13 +227,22 @@ test("opções do menu Registrar preservam altura e alinhamento do texto", async
     .toHaveCSS("font-size", "11px");
 });
 
-test("diálogo de regra da caixinha possui nome acessível", async ({ page }) => {
+test("diálogos de caixinha iniciam foco no contêiner e devolvem ao acionador", async ({ page }) => {
   await page.goto("/caixinhas");
   await expect(page.getByRole("heading", { level: 1, name: "Suas caixinhas" })).toBeVisible();
-  await page.getByRole("button", { name: "Adicionar caixinha" }).click();
+  const abrirCaixinha = page.getByRole("button", { name: "Adicionar caixinha" });
+  await abrirCaixinha.click();
 
   const formularioCaixinha = page.getByRole("dialog", { name: "Nova caixinha" });
   await expect(formularioCaixinha).toBeVisible();
+  await expect(formularioCaixinha).toBeFocused();
+  await expect(formularioCaixinha.getByLabel("Nome")).not.toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(formularioCaixinha).toBeHidden();
+  await expect(abrirCaixinha).toBeFocused();
+
+  await abrirCaixinha.click();
   await formularioCaixinha.getByLabel("Nome").fill("Reserva para teste de acessibilidade");
   await formularioCaixinha.getByRole("button", { name: "Salvar caixinha" }).click();
 
@@ -243,7 +252,12 @@ test("diálogo de regra da caixinha possui nome acessível", async ({ page }) =>
   await primeiraCaixinha.click();
 
   await expect(page.getByRole("heading", { name: "Regras de distribuição" })).toBeVisible();
-  await page.getByRole("button", { name: "Adicionar" }).click();
-
-  await expect(page.getByRole("dialog", { name: "Nova regra" })).toBeVisible();
+  const abrirRegra = page.getByRole("button", { name: "Adicionar" });
+  await abrirRegra.click();
+  const dialogoRegra = page.getByRole("dialog", { name: "Nova regra" });
+  await expect(dialogoRegra).toBeVisible();
+  await expect(dialogoRegra).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialogoRegra).toBeHidden();
+  await expect(abrirRegra).toBeFocused();
 });
