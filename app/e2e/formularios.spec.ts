@@ -13,13 +13,13 @@ test.describe("Formulário de receita", () => {
     }
   });
 
-  test("apresenta mensagem de erro para valor zero", async ({ page }) => {
+  test("exige conta bancária ativa antes de registrar uma receita", async ({ page }) => {
     await page.goto("/receitas");
     await page.getByLabel(/Descrição/i).fill("Teste automatizado");
     await page.getByLabel(/Valor recebido/i).fill("0");
     const submit = page.getByRole("button", { name: /Continuar para revisão/i });
     await submit.click();
-    await expect(page.getByRole("alert")).toContainText(/valor maior que zero|conta/i);
+    await expect(page.locator(".modal-form-error[role=\"alert\"]")).toContainText(/cadastre uma conta bancária ativa/i);
   });
 });
 
@@ -42,6 +42,6 @@ test.describe("Formulário de despesa", () => {
     await page.getByLabel(/Categoria/i).fill("Testes");
     await page.getByLabel(/Valor gasto/i).fill("0");
     await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
-    await expect(page.getByRole("alert")).toContainText(/valor maior que zero|origem do pagamento|cadastre uma conta/i);
+    await expect(page.locator(".modal-form-error[role=\"alert\"]")).toContainText(/valor maior que zero/i);
   });
 });
