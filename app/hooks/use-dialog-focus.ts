@@ -14,10 +14,12 @@ export function useDialogFocus<T extends HTMLElement>(
 ) {
   const dialogRef = useRef<T>(null);
   const onCloseRef = useRef(onClose);
+  const getReturnFocusRef = useRef(getReturnFocus);
 
   useEffect(() => {
     onCloseRef.current = onClose;
-  }, [onClose]);
+    getReturnFocusRef.current = getReturnFocus;
+  }, [onClose, getReturnFocus]);
 
   useEffect(() => {
     if (!open) return;
@@ -95,7 +97,7 @@ export function useDialogFocus<T extends HTMLElement>(
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("focusin", handleFocusIn);
-      const returnFocus = getReturnFocus?.() ?? previousFocus;
+      const returnFocus = getReturnFocusRef.current?.() ?? previousFocus;
       if (returnFocus?.isConnected && !returnFocus.hasAttribute("disabled")) {
         returnFocus.focus({ preventScroll: true });
       }
