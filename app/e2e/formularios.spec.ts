@@ -63,6 +63,45 @@ test.describe("Formulário de despesa", () => {
     await expect(form.getByLabel(/Descrição/i)).not.toHaveAttribute("autofocus");
   });
 
+  test("associa erros de descrição e categoria aos respectivos campos", async ({ page }) => {
+    await page.goto("/despesas");
+    await aguardarFormularioPronto(page);
+    const form = page.locator("form.receita-form");
+    await form.evaluate((element: HTMLFormElement) => { element.noValidate = true; });
+
+    await page.getByLabel(/Categoria/i).fill("Testes");
+    await page.getByLabel(/Valor gasto/i).fill("10,00");
+    await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
+    await expect(page.locator("#despesa-erro")).toContainText(/informe uma descrição/i);
+    await expect(page.getByLabel(/Descrição/i)).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel(/Descrição/i)).toHaveAttribute("aria-describedby", "despesa-erro");
+
+    await page.getByLabel(/Descrição/i).fill("Teste automatizado");
+    await page.getByLabel(/Categoria/i).fill("");
+    await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
+    await expect(page.locator("#despesa-erro")).toContainText(/informe uma categoria/i);
+    await expect(page.getByLabel(/Categoria/i)).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel(/Categoria/i)).toHaveAttribute("aria-describedby", "despesa-erro");
+    await expect(page.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-invalid", "false");
+  });
+
+  test("associa o erro de origem ao seletor de conta ou carteira", async ({ page }) => {
+    await page.goto("/despesas");
+    await aguardarFormularioPronto(page);
+    const form = page.locator("form.receita-form");
+    await form.evaluate((element: HTMLFormElement) => { element.noValidate = true; });
+    const origem = page.getByLabel(/Conta ou carteira de origem/i);
+    if (await origem.isEnabled()) await origem.selectOption("");
+    await page.getByLabel(/Descrição/i).fill("Teste automatizado");
+    await page.getByLabel(/Categoria/i).fill("Testes");
+    await page.getByLabel(/Valor gasto/i).fill("10,00");
+    await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
+    await expect(page.locator("#despesa-erro")).toContainText(/origem do pagamento|cadastre uma conta/i);
+    await expect(origem).toHaveAttribute("aria-invalid", "true");
+    await expect(origem).toHaveAttribute("aria-describedby", "despesa-erro");
+    await expect(page.getByLabel(/Valor gasto/i)).toHaveAttribute("aria-invalid", "false");
+  });
+
   test("apresenta erro quando a despesa não possui valor positivo", async ({ page }) => {
     await page.goto("/despesas");
     await aguardarFormularioPronto(page);
