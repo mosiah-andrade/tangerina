@@ -96,12 +96,13 @@ export function RegistrarDespesa() {
     event.preventDefault();
     setErro(null);
     setCampoComErro(null);
+    let campoInvalido: "descricao" | "categoria" | "valor" | "conta" = "valor";
     try {
       const valorCentavos = parseMoneyToCents(valor.trim());
-      if (!descricao.trim()) { setCampoComErro("descricao"); throw new Error("Informe uma descrição para a despesa."); }
-      if (!categoria.trim()) { setCampoComErro("categoria"); throw new Error("Informe uma categoria para a despesa."); }
-      if (valorCentavos <= 0) { setCampoComErro("valor"); throw new Error("Informe um valor maior que zero."); }
-      if (!contaOrigemId) { setCampoComErro("conta"); throw new Error(contas.length ? "Selecione a origem do pagamento." : "Cadastre uma conta bancária ou carteira física ativa antes de registrar uma despesa."); }
+      if (!descricao.trim()) { campoInvalido = "descricao"; throw new Error("Informe uma descrição para a despesa."); }
+      if (!categoria.trim()) { campoInvalido = "categoria"; throw new Error("Informe uma categoria para a despesa."); }
+      if (valorCentavos <= 0) { campoInvalido = "valor"; throw new Error("Informe um valor maior que zero."); }
+      if (!contaOrigemId) { campoInvalido = "conta"; throw new Error(contas.length ? "Selecione a origem do pagamento." : "Cadastre uma conta bancária ou carteira física ativa antes de registrar uma despesa."); }
       const rascunho: DespesaRascunho = {
         descricao: descricao.trim(),
         categoria: categoria.trim(),
@@ -114,7 +115,7 @@ export function RegistrarDespesa() {
       sessionStorage.setItem("tangerina.despesa.rascunho", JSON.stringify(rascunho));
       router.push("/despesas/revisar");
     } catch (error) {
-      if (!campoComErro) setCampoComErro("valor");
+      setCampoComErro(campoInvalido);
       setErro(error instanceof Error ? error.message : "Informe os dados corretamente.");
     }
   }
@@ -127,7 +128,7 @@ export function RegistrarDespesa() {
         <label className="field-group"><span className="field-label"><FiFileText aria-hidden="true" /> Descrição</span><input id="despesa-descricao" className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Supermercado" aria-describedby={erro && campoComErro === "descricao" ? "despesa-erro" : undefined} aria-invalid={campoComErro === "descricao"} aria-errormessage={campoComErro === "descricao" && erro ? "despesa-erro" : undefined} required /></label>
         <label className="field-group"><span className="field-label"><FiTag aria-hidden="true" /> Categoria</span><input id="despesa-categoria" className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Alimentação" aria-describedby={erro && campoComErro === "categoria" ? "despesa-erro" : undefined} aria-invalid={campoComErro === "categoria"} aria-errormessage={campoComErro === "categoria" && erro ? "despesa-erro" : undefined} required /></label>
         <label className="field-group"><span className="field-label"><FiDollarSign aria-hidden="true" /> Valor gasto</span><input id="despesa-valor" className="text-input receita-value-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValorDigitado(e.target.value))} placeholder="0,00" aria-describedby={erro && campoComErro === "valor" ? "despesa-valor-ajuda despesa-erro" : "despesa-valor-ajuda"} aria-invalid={campoComErro === "valor"} aria-errormessage={campoComErro === "valor" && erro ? "despesa-erro" : undefined} required /><span className="field-hint" id="despesa-valor-ajuda">Digite os números; os centavos são formatados automaticamente.</span></label>
-        <label className="field-group"><span className="field-label">Conta ou carteira de origem</span><select id="despesa-conta" className="text-input" value={contaOrigemId} onChange={(e) => setContaOrigemId(e.target.value)} aria-invalid={campoComErro === "conta"} aria-errormessage={campoComErro === "conta" && erro ? "despesa-erro" : undefined} disabled={carregando || contas.length === 0} required><option value="">{carregando ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta ou carteira ativa disponível" : "Selecione a origem do pagamento"}</option>{contas.map((item) => <option key={item.id} value={item.id}>{item.nome}{item.instituicao ? ` — ${item.instituicao}` : ""}{item.tipo === "carteira_fisica" ? " (Carteira física)" : " (Conta bancária)"}</option>)}</select></label>
+        <label className="field-group"><span className="field-label">Conta ou carteira de origem</span><select id="despesa-conta" className="text-input" value={contaOrigemId} onChange={(e) => setContaOrigemId(e.target.value)} aria-describedby={erro && campoComErro === "conta" ? "despesa-erro" : undefined} aria-invalid={campoComErro === "conta"} aria-errormessage={campoComErro === "conta" && erro ? "despesa-erro" : undefined} disabled={carregando || contas.length === 0} required><option value="">{carregando ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta ou carteira ativa disponível" : "Selecione a origem do pagamento"}</option>{contas.map((item) => <option key={item.id} value={item.id}>{item.nome}{item.instituicao ? ` — ${item.instituicao}` : ""}{item.tipo === "carteira_fisica" ? " (Carteira física)" : " (Conta bancária)"}</option>)}</select></label>
         <label className="field-group"><span className="field-label"><FiCalendar aria-hidden="true" /> Data da despesa</span><input id="despesa-data" className="text-input" type="date" value={data} onChange={(e) => setData(e.target.value)} required /></label>
         {erro ? <p ref={erroRef} id="despesa-erro" className="modal-form-error" role="alert" aria-live="assertive" aria-atomic="true" tabIndex={-1}>{erro}</p> : null}
         <button className="button-primary receita-submit" type="submit">Continuar para confirmação <FiArrowRight /></button>
