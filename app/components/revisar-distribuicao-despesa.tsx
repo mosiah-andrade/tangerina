@@ -171,7 +171,7 @@ export function RevisarDistribuicaoDespesa() {
             })}
           </div>
         </section>
-        <div className="revisao-distribuicao-compacta" aria-live="polite">
+        <div className="revisao-distribuicao-compacta" role="status" aria-live="polite" aria-atomic="true">
           <span>Distribuído: <strong>{money(total)}</strong></span>
           <span>Não alocado: <strong>{money(naoAlocado)}</strong></span>
         </div>
