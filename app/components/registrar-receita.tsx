@@ -143,6 +143,7 @@ export function RegistrarReceita() {
               value={descricao}
               onChange={(event) => setDescricao(event.target.value)}
               placeholder="Ex.: Pagamento de cliente"
+              aria-describedby={erro && campoComErro === "descricao" ? "receita-erro" : undefined}
               aria-invalid={campoComErro === "descricao"}
               aria-errormessage={campoComErro === "descricao" && erro ? "receita-erro" : undefined}
               required
