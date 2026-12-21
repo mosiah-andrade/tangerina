@@ -252,3 +252,13 @@ Os testes dos formulários verificam rótulos associados, campos obrigatórios, 
 O Node ainda emitiu avisos `MODULE_TYPELESS_PACKAGE_JSON` ao carregar arquivos TypeScript como módulos; eles não causaram falhas e não impediram typecheck, lint ou build.
 
 **Situação:** validação automatizada atualizada e aprovada. Continuam pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 permanece em andamento.
+
+
+## Consistência da data inicial dos movimentos — 21/12/2026
+
+A inspeção visual e funcional dos fluxos revelou que o formulário de receita inicializava a data com `toISOString().slice(0, 10)`, que representa a data UTC, enquanto o formulário de despesa já utilizava a data local. Em fusos a oeste de UTC, durante o período entre a meia-noite UTC e a meia-noite local, a receita poderia iniciar com o dia seguinte ao dia civil do usuário.
+
+- O formulário de receita agora usa os mesmos componentes locais de ano, mês e dia usados pelo formulário de despesa.
+- Foi adicionado teste E2E com o fuso `America/Recife` e relógio fixado em `2026-12-22T02:30:00Z`; nesse instante, a data local correta ainda é `2026-12-21`.
+
+**Validação pendente:** executar o novo teste específico e a suíte completa no Codespaces, além de typecheck, lint e build. A inspeção visual mobile e a avaliação participativa permanecem pendentes.
