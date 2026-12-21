@@ -95,7 +95,7 @@ export function ConfirmarDespesa() {
     finally{setSalvando(false);}
   }
 
-  if(!revisao)return <main className="app-shell receita-page"><p className="receita-loading">Carregando confirmação…</p></main>;
+  if(!revisao)return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Carregando confirmação…</p></main>;
   return <>
     <main className="app-shell receita-page revisao-page">
       <header className="receita-header"><Link className="receita-back" href="/despesas/revisar" aria-label="Voltar para revisão"><FiArrowLeft/></Link><div><p className="receita-eyebrow">CONFIRMAÇÃO</p><h1>Confirmar <em>despesa</em></h1></div></header>
