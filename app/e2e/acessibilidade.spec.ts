@@ -294,3 +294,44 @@ test("diálogos de caixinha iniciam foco no contêiner e devolvem ao acionador",
   await expect(dialogoRegra).toBeHidden();
   await expect(abrirRegra).toBeFocused();
 });
+
+test("diálogos de transferência bancária e conciliação iniciam e devolvem o foco corretamente", async ({ page }) => {
+  await page.goto("/contas");
+
+  const adicionar = page.getByRole("button", { name: "Adicionar conta" });
+  await expect(adicionar).toBeVisible({ timeout: 15000 });
+
+  for (const nome of ["Conta de teste A", "Conta de teste B"]) {
+    await adicionar.click();
+    const cadastro = page.getByRole("dialog", { name: "Nova conta" });
+    await expect(cadastro).toBeVisible();
+    await expect(cadastro).toBeFocused();
+    await expect(cadastro.getByLabel("Nome da conta")).not.toBeFocused();
+    await cadastro.getByLabel("Nome da conta").fill(nome);
+    await cadastro.getByRole("button", { name: "Criar conta" }).click();
+    await expect(cadastro).toBeHidden();
+    await expect(adicionar).toBeFocused();
+  }
+
+  const transferir = page.getByRole("button", { name: "Transferir" });
+  await expect(transferir).toBeEnabled();
+  await transferir.click();
+
+  const dialogoTransferencia = page.getByRole("dialog", { name: "Transferir entre contas" });
+  await expect(dialogoTransferencia).toBeVisible();
+  await expect(dialogoTransferencia).toBeFocused();
+  await expect(dialogoTransferencia.getByLabel("1. Conta de origem")).not.toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialogoTransferencia).toBeHidden();
+  await expect(transferir).toBeFocused();
+
+  const conciliar = page.getByRole("button", { name: "Conciliar" }).first();
+  await conciliar.click();
+  const dialogoConciliacao = page.getByRole("dialog", { name: /^Conciliar / });
+  await expect(dialogoConciliacao).toBeVisible();
+  await expect(dialogoConciliacao).toBeFocused();
+  await expect(dialogoConciliacao.getByLabel("Saldo que aparece no banco")).not.toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialogoConciliacao).toBeHidden();
+  await expect(conciliar).toBeFocused();
+});
