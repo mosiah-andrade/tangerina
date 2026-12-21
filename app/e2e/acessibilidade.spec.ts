@@ -464,3 +464,55 @@ test("cadastro de conta bancária inicia foco no diálogo e devolve ao acionador
   await expect(dialogo).toBeHidden();
   await expect(abrir).toBeFocused();
 });
+
+
+test("edição e cancelamento de transferência devolvem o foco ao acionador do menu", async ({ page }) => {
+  await page.goto("/caixinhas");
+
+  const adicionar = page.getByRole("button", { name: "Adicionar caixinha" });
+  await expect(adicionar).toBeVisible({ timeout: 15000 });
+
+  for (const [nome, saldo] of [["Reserva de origem", "100,00"], ["Reserva de destino", "0,00"]]) {
+    await adicionar.click();
+    const cadastro = page.getByRole("dialog", { name: "Nova caixinha" });
+    await expect(cadastro).toBeVisible();
+    await cadastro.getByLabel("Nome").fill(nome);
+    await cadastro.getByLabel("Saldo inicial").fill(saldo);
+    await cadastro.getByRole("button", { name: "Salvar caixinha" }).click();
+    await expect(cadastro).toBeHidden();
+  }
+
+  await page.goto("/transferencias");
+  const nova = page.getByRole("button", { name: "Nova transferência" });
+  await expect(nova).toBeVisible({ timeout: 15000 });
+  await nova.click();
+
+  const formulario = page.getByRole("dialog", { name: "Transferir entre caixinhas" });
+  await expect(formulario).toBeVisible();
+  await formulario.getByLabel("1. De qual caixinha?").selectOption({ label: /Reserva de origem/ });
+  await formulario.getByLabel("2. Para qual caixinha?").selectOption({ label: /Reserva de destino/ });
+  await formulario.getByLabel("Valor da transferência").fill("20,00");
+  await formulario.getByRole("button", { name: "Confirmar transferência" }).click();
+  await expect(formulario).toBeHidden();
+
+  const acionador = page.getByRole("button", { name: "Ações da transferência" });
+  await expect(acionador).toBeVisible();
+  await acionador.click();
+  await page.getByRole("menuitem", { name: "Cancelar transferência" }).click();
+
+  const confirmacao = page.getByRole("alertdialog", { name: "Cancelar transferência?" });
+  await expect(confirmacao).toBeVisible();
+  await expect(confirmacao).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(confirmacao).toBeHidden();
+  await expect(acionador).toBeFocused();
+
+  await acionador.click();
+  await page.getByRole("menuitem", { name: "Editar transferência" }).click();
+  const edicao = page.getByRole("dialog", { name: "Editar transferência" });
+  await expect(edicao).toBeVisible();
+  await expect(edicao).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(edicao).toBeHidden();
+  await expect(acionador).toBeFocused();
+});
