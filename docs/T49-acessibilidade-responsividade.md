@@ -193,3 +193,17 @@ Após a correção do seletor acessível no teste de alternância de contexto, o
 O teste de contexto confirma a alternância nos dois sentidos entre Pessoal e Empresarial; o teste de privacidade confirma que o controle de visibilidade oculta e revela os valores monetários do dashboard. A auditoria axe-core passou em dashboard, receitas e despesas. Os testes responsivos passaram em 320, 360, 390, 768 e 1440 px.
 
 **Situação da T49:** validação automatizada concluída, mas a tarefa permanece em andamento até a inspeção visual manual em desktop/mobile e avaliação participativa com pessoas autistas. Não declarar conformidade integral nem acessibilidade universal com base apenas nos testes automatizados.
+
+
+## Navegação acessível nas abas de relatórios — 21/12/2026
+
+A navegação das três áreas de relatórios foi ajustada ao padrão de abas acessível:
+
+- `ArrowLeft` e `ArrowRight` movem o foco e ativam a aba adjacente; `Home` e `End` levam à primeira e à última aba.
+- Somente a aba selecionada permanece na ordem normal de tabulação (`tabIndex=0`); as demais usam `tabIndex=-1`.
+- Cada aba possui `aria-controls`, e cada painel `role="tabpanel"`, `aria-labelledby` e `tabIndex=0`.
+- Foi adicionado teste E2E para foco, ativação, associação entre aba e painel e navegação com as quatro teclas.
+
+**Commits:** `7018912` (implementação) e `9b92776` (teste E2E).
+
+**Validação pendente:** executar a suíte E2E, typecheck, lint e build no Codespaces. A correção não está considerada validada até a execução desses comandos.
