@@ -237,11 +237,12 @@ for (const route of routes) {
   test(`auditoria axe-core em ${route}`, async ({ page }) => {
     await page.goto(route);
 
-    // Aguarda a conclusão da hidratação dos dados e o fim da tela de abertura.
-    await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+    // Aguarda o conteúdo da rota e o fim da tela global de abertura.
+    // page-ready é um marcador específico do dashboard, não das demais telas.
+    await expect(page.locator("main").first()).toBeVisible({ timeout: 15000 });
     await expect(
       page.getByRole("status", { name: "Tangerina Financeiro está iniciando" }),
-    ).toBeHidden();
+    ).toBeHidden({ timeout: 10000 });
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
