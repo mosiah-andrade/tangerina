@@ -275,7 +275,7 @@ export function CentralTransferencias() {
           {erro ? (
             <div className="transferencias-state" role="alert">{erro}</div>
           ) : historico === null ? (
-            <div className="transferencias-state" aria-live="polite">Carregando transferências...</div>
+            <div className="transferencias-state" role="status" aria-live="polite" aria-atomic="true">Carregando transferências...</div>
           ) : historico.length === 0 ? (
             <div className="transferencias-empty">
               <span><FiClock size={22} /></span>
