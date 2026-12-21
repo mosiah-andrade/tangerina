@@ -149,7 +149,7 @@ export function ContasBancarias() {
         </section>
 
         {!erro && contas === null && (
-          <section className="contas-state" role="status" aria-live="polite" aria-atomic="true">
+          <section className="contas-state">
             <SeedLoading label="Carregando suas contas" />
           </section>
         )}
