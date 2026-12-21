@@ -137,7 +137,7 @@ export function RevisarDistribuicaoDespesa() {
     router.push("/despesas/confirmar");
   }
 
-  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading">Calculando distribuição da despesa…</p></main>;
+  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Calculando distribuição da despesa…</p></main>;
 
   return <>
     <main className="app-shell receita-page revisao-page">
