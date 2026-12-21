@@ -81,7 +81,7 @@ export function ConfirmarReceita() {
     }
   }
 
-  if (!revisao) return <main className="app-shell receita-page"><p className="receita-loading">Carregando confirmação…</p></main>;
+  if (!revisao) return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Carregando confirmação…</p></main>;
 
   return <>
     <main className="app-shell receita-page revisao-page">
