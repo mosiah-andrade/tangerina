@@ -349,3 +349,15 @@ Validação executada pelo usuário no Codespaces após a correção do seletor 
 Os avisos MODULE_TYPELESS_PACKAGE_JSON do Node continuaram aparecendo durante os testes, sem falhas associadas. A mensagem do fake-indexeddb sobre fechamento do banco durante a limpeza também não impediu os testes.
 
 **Status:** validação técnica automatizada concluída para esta rodada. A inspeção visual manual foi deliberadamente deixada para uma etapa posterior, conforme combinado. A avaliação participativa com pessoas autistas também permanece pendente; portanto, T49 continua em andamento e não deve ser marcada como concluída.
+
+
+## Auditoria técnica complementar — 21/12/2026
+
+A revisão estática do formulário de despesas identificou uma condição de corrida lógica no tratamento dos erros: o bloco `catch` consultava o estado React anterior (`campoComErro`) após a validação já ter solicitado uma atualização. Em erros de descrição, categoria ou conta, isso podia marcar incorretamente o campo Valor como inválido.
+
+Correção aplicada em `app/components/registrar-despesa.tsx`:
+
+- O campo inválido é mantido em uma variável local durante a validação síncrona e aplicado ao estado no `catch`, sem depender de uma atualização assíncrona do React.
+- A origem do pagamento agora associa a mensagem de erro por `aria-describedby`, além de `aria-invalid` e `aria-errormessage`.
+
+Foram adicionados testes E2E para erros de descrição, categoria e origem da conta/carteira, incluindo a verificação de que o campo Valor não seja marcado indevidamente. **Validação pendente:** os novos testes e as suítes completas ainda precisam ser executados no Codespaces. Esta correção não altera regras financeiras nem fluxo de confirmação.
