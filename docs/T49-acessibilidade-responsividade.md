@@ -474,3 +474,15 @@ Foi acrescentado um teste E2E em `app/e2e/acessibilidade.spec.ts` para o diálog
 **Validação:** o usuário confirmou que todos os comandos solicitados após a atualização passaram: teste E2E específico do cadastro de conta bancária, suíte E2E completa, testes unitários, typecheck, lint e build. As contagens individuais não foram informadas nesta confirmação e, por isso, não são registradas aqui.
 
 **Situação:** a cobertura automatizada dos diálogos foi ampliada. Continuam pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 permanece em andamento.
+
+## Cobertura de foco na central de transferências — 21/12/2026
+
+Foi adicionado um teste E2E dedicado à rota `/transferencias`, acionando “Nova transferência”. O cenário confirma que o foco inicial fica no contêiner “Transferir entre caixinhas”, não salta para o primeiro campo e, ao pressionar Escape, o diálogo fecha e o foco retorna ao botão acionador.
+
+**Validação confirmada pelo usuário no Codespaces em 21/12/2026:**
+- Teste focado da central de transferências: **1/1 aprovado**.
+- Suíte E2E completa: **37/37 aprovados**.
+- Testes unitários: **212/212 aprovados**.
+- `npm run typecheck`, `npm run lint` e `npm run build`: aprovados; build gerou 22 rotas.
+
+Os avisos de reinterpretação ESM do Node e de fechamento de conexões do IndexedDB durante os testes não causaram falhas. A cobertura automatizada não substitui inspeção visual nem avaliação com usuários autistas.
