@@ -654,6 +654,16 @@ test("relatórios mantêm textos auxiliares legíveis e controles com área de t
 });
 
 
+test("patrimônio total anuncia o valor completo quando atualizado", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+
+  const patrimonio = page.locator(".balance-value");
+  await expect(patrimonio).toHaveAttribute("aria-live", "polite");
+  await expect(patrimonio).toHaveAttribute("aria-atomic", "true");
+  await expect(patrimonio).toContainText(/R\$/);
+});
+
 test("dashboard anuncia o estado do saldo como região de status", async ({ page }) => {
   await page.goto("/dashboard");
   const estadoSaldo = page.getByRole("status").filter({ hasText: /Carregando seus dados|Saldo calculado a partir dos seus dados/ });
