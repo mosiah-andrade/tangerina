@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import {
   FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
   FiTrendingDown, FiTrendingUp, FiPrinter, FiChevronLeft, FiChevronRight,
@@ -156,7 +157,7 @@ export function Relatorios() {
   return <>
     {dataEmissao && dados && relatorio && <article className="relatorio-documento" aria-label="Documento para exportação em PDF">
       <header className="relatorio-documento__cabecalho">
-        <div className="relatorio-documento__marca"><img src="/favicon.svg" alt="Tangerina" /><span>Tangerina <small>FINANCEIRO</small></span></div>
+        <div className="relatorio-documento__marca"><Image src="/favicon.svg" alt="Tangerina" width={38} height={38} /><span>Tangerina <small>FINANCEIRO</small></span></div>
         <span className="relatorio-documento__tipo">RELATÓRIO FINANCEIRO</span>
         <h1>Análise financeira</h1>
         <p>Visão consolidada das movimentações e da saúde financeira.</p>
