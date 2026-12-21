@@ -378,3 +378,13 @@ O usuário executou os testes no Codespaces após a correção do formulário de
 Os avisos `MODULE_TYPELESS_PACKAGE_JSON` do Node e a mensagem do fake-indexeddb sobre fechamento de conexão apareceram durante os testes, mas não causaram falhas. A validação confirma que os erros de descrição, categoria e origem são associados aos respectivos controles e que o campo Valor não é marcado incorretamente nesses cenários.
 
 **Situação:** validação automatizada atualizada e aprovada. Permanecem pendentes a inspeção visual manual em desktop/mobile e a avaliação participativa com pessoas autistas. A T49 continua em andamento; não declarar acessibilidade plena com base apenas nos testes automatizados.
+
+## Nome acessível no diálogo de regra da caixinha — 21/12/2026
+
+A revisão dos fluxos de caixinhas identificou que o diálogo de criação/edição de regra tinha `role="dialog"` e `aria-modal="true"`, mas não possuía nome acessível associado ao título. Leitores de tela poderiam anunciar apenas “diálogo”, sem identificar sua finalidade.
+
+Correção aplicada em `app/components/caixinha-detalhe.tsx`: o diálogo agora referencia o título “Nova regra” ou “Editar regra” por meio de `aria-labelledby`.
+
+Foi adicionado teste E2E que abre uma caixinha, aciona “Adicionar” e verifica o diálogo pelo nome acessível.
+
+**Validação pendente:** executar o novo teste E2E, a suíte completa, testes unitários, typecheck, lint e build no Codespaces. A inspeção visual manual e a avaliação participativa continuam pendentes.
