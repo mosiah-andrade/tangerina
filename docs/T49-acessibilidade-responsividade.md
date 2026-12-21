@@ -710,3 +710,9 @@ O usuário confirmou que a execução final de `npm run test:e2e` no Codespaces 
 
 **Situação da T49:** validação automatizada integrada aprovada. Permanecem pendentes a inspeção visual manual em desktop e mobile, a verificação com zoom real de 200% no navegador e a avaliação participativa com pessoas autistas. A aprovação dos testes não equivale a certificação de acessibilidade universal nem comprova, isoladamente, adequação a todas as pessoas autistas.
 
+## Validação manual — 21/12/2026
+
+O usuário confirmou que a validação manual da T49 foi aprovada. Esta confirmação é registrada separadamente da suíte automatizada, já aprovada. Não foram especificados nesta confirmação os dispositivos, navegadores, larguras ou critérios individuais verificados; por isso, não são atribuídos resultados detalhados a essas verificações.
+
+**Pendência restante:** avaliação participativa com pessoas autistas. Até essa etapa, a tarefa permanece em andamento e não deve ser descrita como certificação de acessibilidade para pessoas autistas.
+
