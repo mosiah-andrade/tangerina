@@ -82,10 +82,18 @@ export function useDialogFocus<T extends HTMLElement>(
       }
     }
 
+    function handleFocusIn(event: FocusEvent) {
+      if (event.target instanceof Node && !activeDialog.contains(event.target)) {
+        activeDialog.focus({ preventScroll: true });
+      }
+    }
+
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("focusin", handleFocusIn);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("focusin", handleFocusIn);
       if (previousFocus?.isConnected && !previousFocus.hasAttribute("disabled")) {
         previousFocus.focus({ preventScroll: true });
       }
