@@ -581,6 +581,8 @@ test("edição e cancelamento de transferência devolvem o foco ao acionador do 
   const edicao = page.getByRole("dialog", { name: "Editar transferência" });
   await expect(edicao).toBeVisible();
   await expect(edicao).toBeFocused();
+  await expect(edicao.getByText("A origem não pode ser alterada durante a edição. Para usar outra origem, cancele esta transferência e crie uma nova.")).toBeVisible();
+  await expect(edicao.getByLabel("1. De qual caixinha?")).toHaveAttribute("aria-describedby", "transferencia-origem-ajuda");
   await page.keyboard.press("Escape");
   await expect(edicao).toBeHidden();
   await expect(acionador).toBeFocused();
