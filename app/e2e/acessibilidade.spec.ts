@@ -115,3 +115,50 @@ test("controle de ocultar valores possui foco visível no cartão escuro", async
   await expect(toggle).toHaveCSS("outline-style", "solid");
   await expect(toggle).toHaveCSS("outline-color", "rgb(255, 255, 255)");
 });
+
+
+test("navegação inferior mantém rótulos legíveis sem sobreposição em telas estreitas", async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/dashboard");
+    await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+
+    const itens = page.locator(".bottom-nav-inner > a, .bottom-nav-inner > .bottom-nav-primary-action");
+    await expect(itens).toHaveCount(5);
+    const caixas = await itens.evaluateAll((nodes) => nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      return {
+        left: rect.left,
+        right: rect.right,
+        height: rect.height,
+        fontSize: getComputedStyle(node).fontSize,
+      };
+    }));
+    expect(caixas.every((caixa) => caixa.fontSize === "12px")).toBe(true);
+    expect(caixas.every((caixa) => caixa.height >= 48)).toBe(true);
+    const ordenadas = [...caixas].sort((a, b) => a.left - b.left);
+    for (let index = 1; index < ordenadas.length; index += 1) {
+      expect(ordenadas[index - 1].right).toBeLessThanOrEqual(ordenadas[index].left + 1);
+    }
+    expect(await page.locator("body").evaluate((node) => node.scrollWidth))
+      .toBeLessThanOrEqual(width);
+  }
+});
+
+test("opções do menu Registrar preservam altura e alinhamento do texto", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+  await page.getByRole("button", { name: "Registrar movimentação" }).click();
+
+  const opcoes = page.locator(".bottom-nav-register-option");
+  await expect(opcoes).toHaveCount(3);
+  for (const opcao of await opcoes.all()) {
+    await expect(opcao).toHaveCSS("white-space", "normal");
+    await expect(opcao).toHaveCSS("text-align", "left");
+    const altura = await opcao.evaluate((node) => node.getBoundingClientRect().height);
+    expect(altura).toBeGreaterThanOrEqual(66);
+  }
+  await expect(page.locator(".bottom-nav-register-option-copy small").first())
+    .toHaveCSS("font-size", "11px");
+});
