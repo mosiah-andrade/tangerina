@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { FiRepeat, FiX } from "react-icons/fi";
 import { parseMoneyToCents } from "@/domain/finance/money";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import { transferirEntreContas } from "@/lib/persistence/transferencias/transferir-contas";
@@ -31,6 +32,9 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
   const [descricao, setDescricao] = useState("Transferência entre contas");
   const [dataMovimento, setDataMovimento] = useState(dataLocalISO);
   const [salvando, setSalvando] = useState(false);
+  const dialogRef = useDialogFocus<HTMLElement>(true, () => {
+    if (!salvando) onClose();
+  });
   const [erro, setErro] = useState<string | null>(null);
 
   const origem = contasAtivas.find(({ conta }) => conta.id === origemId);
@@ -76,7 +80,7 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
 
   return (
     <div className="caixinhas-modal-backdrop" role="presentation">
-      <section className="caixinhas-modal contas-transfer-modal" role="dialog" aria-modal="true" aria-labelledby="transferir-contas-title">
+      <section ref={dialogRef} tabIndex={-1} className="caixinhas-modal contas-transfer-modal" role="dialog" aria-modal="true" aria-labelledby="transferir-contas-title">
         <button className="caixinhas-modal__close" type="button" onClick={onClose} aria-label="Fechar" disabled={salvando}>
           <FiX />
         </button>

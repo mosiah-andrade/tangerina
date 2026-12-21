@@ -7,6 +7,7 @@ import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import { conciliarConta } from "@/lib/persistence/conciliacao/conciliar-conta";
 import type { ContaComSaldo } from "@/lib/persistence/contas/listar";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 
 type Props = {
   conta: ContaComSaldo;
@@ -27,6 +28,10 @@ export function ConciliarContaModal({ conta, onClose, onConciliada }: Props) {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [resultado, setResultado] = useState<string | null>(null);
+
+  const dialogRef = useDialogFocus<HTMLElement>(true, () => {
+    if (!salvando) onClose();
+  });
 
   const valorCentavos = useMemo(() => {
     try { return parseMoneyToCents(saldoObservado.trim()); } catch { return null; }
@@ -66,7 +71,7 @@ export function ConciliarContaModal({ conta, onClose, onConciliada }: Props) {
 
   return (
     <div className="caixinhas-modal-backdrop" role="presentation">
-      <section className="caixinhas-modal contas-conciliacao-modal" role="dialog" aria-modal="true" aria-labelledby="conciliar-conta-title">
+      <section ref={dialogRef} tabIndex={-1} className="caixinhas-modal contas-conciliacao-modal" role="dialog" aria-modal="true" aria-labelledby="conciliar-conta-title">
         <button className="caixinhas-modal__close" type="button" onClick={onClose} aria-label="Fechar" disabled={salvando}><FiX /></button>
         <p className="caixinhas-modal__eyebrow">CONFERÊNCIA BANCÁRIA</p>
         <h2 id="conciliar-conta-title">Conciliar {conta.conta.nome}</h2>

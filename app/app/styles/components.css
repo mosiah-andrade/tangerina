@@ -37,7 +37,7 @@
 }
 .text-input::placeholder,
 .text-area::placeholder {
-  color: #85877f;
+  color: #62645d;
   opacity: 1;
 }
 .text-input:hover,
@@ -138,3 +138,49 @@
   }
 }
 
+
+/* T49 — alvos de toque e foco perceptível em componentes interativos. */
+button,
+a,
+input,
+select,
+textarea {
+  scroll-margin-block: 1rem;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  button,
+  a,
+  input,
+  select {
+    min-height: 44px;
+  }
+
+  .bottom-nav a,
+  .bottom-nav .bottom-nav-primary-action,
+  .bottom-nav-register-option {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import Link from "next/link";
 import { FiArrowLeft, FiCheck, FiPlus } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -50,6 +51,10 @@ export function RegrasDistribuicao() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [erro, setErro] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
+
+  const dialogRef = useDialogFocus<HTMLElement>(mostrarForm, () => {
+    if (!salvando) setMostrarForm(false);
+  });
 
   async function carregar() {
     const db = getDatabase();
@@ -198,7 +203,7 @@ export function RegrasDistribuicao() {
 
       {mostrarForm && (
         <div className="caixinhas-modal-backdrop">
-          <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="regra-title">
+          <section ref={dialogRef} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="regra-title" tabIndex={-1}>
             <p className="caixinhas-modal__eyebrow">AUTOMAÇÃO</p>
             <h2 id="regra-title">Nova regra</h2>
             <form onSubmit={salvar}>

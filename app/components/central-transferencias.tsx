@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiClock, FiRepeat, FiPlus, FiX, FiMoreHorizontal } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { listarCaixinhasComSaldo, type CaixinhaComSaldo } from "@/lib/persistence/caixinhas/listar";
@@ -41,6 +42,25 @@ export function CentralTransferencias() {
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
   const [transferenciaEditando, setTransferenciaEditando] = useState<TransferenciaHistorico | null>(null);
   const [confirmacaoCancelamento, setConfirmacaoCancelamento] = useState<{ item: TransferenciaHistorico; etapa: "inicial" | "saldo-negativo"; saldoProjetado?: number } | null>(null);
+  const dialogAcionadorRef = useRef<HTMLButtonElement | null>(null);
+
+  const transferenciaDialogRef = useDialogFocus<HTMLElement>(mostrarModal, () => {
+    if (!salvando) {
+      setMostrarModal(false);
+      setTransferenciaEditando(null);
+    }
+  }, () => dialogAcionadorRef.current);
+  const cancelamentoDialogRef = useDialogFocus<HTMLElement>(
+    Boolean(confirmacaoCancelamento),
+    () => setConfirmacaoCancelamento(null),
+    () => dialogAcionadorRef.current,
+  );
+
+  useEffect(() => {
+    if (confirmacaoCancelamento?.etapa === "saldo-negativo") {
+      cancelamentoDialogRef.current?.focus({ preventScroll: true });
+    }
+  }, [confirmacaoCancelamento?.etapa, cancelamentoDialogRef]);
 
   useEffect(() => {
     let ativo = true;
@@ -237,7 +257,7 @@ export function CentralTransferencias() {
             <h1>Transferências</h1>
             <span>Consulte e acompanhe as movimentações entre seus espaços financeiros.</span>
           </div>
-          <button type="button" onClick={() => void abrirNovaTransferencia()} className="transferencias-new-button">
+          <button type="button" onClick={(event) => { dialogAcionadorRef.current = event.currentTarget; void abrirNovaTransferencia(); }} className="transferencias-new-button">
             <FiPlus size={17} />
             Nova transferência
           </button>
@@ -255,7 +275,7 @@ export function CentralTransferencias() {
           {erro ? (
             <div className="transferencias-state" role="alert">{erro}</div>
           ) : historico === null ? (
-            <div className="transferencias-state" aria-live="polite">Carregando transferências...</div>
+            <div className="transferencias-state" role="status" aria-live="polite" aria-atomic="true">Carregando transferências...</div>
           ) : historico.length === 0 ? (
             <div className="transferencias-empty">
               <span><FiClock size={22} /></span>
@@ -280,7 +300,7 @@ export function CentralTransferencias() {
                       <td className="transferencias-row-actions">
                         {movimento.status === "confirmado" && (
                           <div className="transferencias-row-menu">
-                            <button type="button" className="transferencias-more-button" aria-label="Ações da transferência" aria-expanded={menuAbertoId === movimento.id} onClick={() => setMenuAbertoId(menuAbertoId === movimento.id ? null : movimento.id)}>
+                            <button type="button" className="transferencias-more-button" aria-label="Ações da transferência" aria-expanded={menuAbertoId === movimento.id} onClick={(event) => { dialogAcionadorRef.current = event.currentTarget; setMenuAbertoId(menuAbertoId === movimento.id ? null : movimento.id); }}>
                               <FiMoreHorizontal size={18} />
                             </button>
                             {menuAbertoId === movimento.id && (
@@ -302,17 +322,18 @@ export function CentralTransferencias() {
       </main>
       {mostrarModal && (
         <div className="caixinhas-modal-backdrop" role="presentation">
-          <section className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="central-transferencia-title">
+          <section ref={transferenciaDialogRef} tabIndex={-1} className="caixinhas-modal" role="dialog" aria-modal="true" aria-labelledby="central-transferencia-title">
             <button className="caixinhas-modal__close" type="button" onClick={() => { setMostrarModal(false); setTransferenciaEditando(null); }} aria-label="Fechar" disabled={salvando}><FiX /></button>
             <p className="caixinhas-modal__eyebrow">MOVIMENTAÇÃO INTERNA</p>
             <h2 id="central-transferencia-title">{transferenciaEditando ? "Editar transferência" : "Transferir entre caixinhas"}</h2>
             <form onSubmit={confirmarTransferencia}>
               <label className="field-group">
                 <span className="field-label">1. De qual caixinha?</span>
-                <select className="text-input" value={origemId} disabled={Boolean(transferenciaEditando)} onChange={(event) => { setOrigemId(event.target.value); setDestinoId(""); }} required>
+                <select className="text-input" value={origemId} disabled={Boolean(transferenciaEditando)} onChange={(event) => { setOrigemId(event.target.value); setDestinoId(""); }} required aria-describedby={transferenciaEditando ? "transferencia-origem-ajuda" : undefined}>
                   <option value="">Selecione a origem</option>
                   {caixinhas.filter((item) => item.caixinha.ativa).map((item) => <option key={item.caixinha.id} value={item.caixinha.id} disabled={item.saldoAtualCentavos <= 0}>{item.caixinha.nome} — {formatMoneyFromCents(item.saldoAtualCentavos)}</option>)}
                 </select>
+                {transferenciaEditando ? <span className="field-hint" id="transferencia-origem-ajuda">A origem não pode ser alterada durante a edição. Para usar outra origem, cancele esta transferência e crie uma nova.</span> : null}
                 {origemSelecionada && <span className="field-hint">Disponível: {formatMoneyFromCents(Math.max(0, origemSelecionada.saldoAtualCentavos))}</span>}
               </label>
               <label className="field-group">
@@ -340,7 +361,7 @@ export function CentralTransferencias() {
       )}
       {confirmacaoCancelamento && (
         <div className="caixinhas-modal-backdrop" role="presentation">
-          <section className="caixinhas-modal transferencias-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="transferencia-confirm-title" aria-describedby="transferencia-confirm-description">
+          <section ref={cancelamentoDialogRef} tabIndex={-1} className="caixinhas-modal transferencias-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="transferencia-confirm-title" aria-describedby="transferencia-confirm-description">
             <div className="transferencias-confirmation-icon" aria-hidden="true"><FiRepeat size={21} /></div>
             <p className="caixinhas-modal__eyebrow">CONFIRMAÇÃO</p>
             <h2 id="transferencia-confirm-title">{confirmacaoCancelamento.etapa === "inicial" ? "Cancelar transferência?" : "O destino ficará com saldo negativo"}</h2>

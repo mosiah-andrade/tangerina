@@ -27,6 +27,7 @@ export function RevisarDistribuicaoDespesa() {
   const [selecionadas, setSelecionadas] = useState<string[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [erroCampoId, setErroCampoId] = useState<string | null>(null);
   const [editada, setEditada] = useState(false);
 
   useEffect(() => {
@@ -105,6 +106,7 @@ export function RevisarDistribuicaoDespesa() {
       const cents = texto.trim() === "" ? 0 : parseMoneyToCents(texto);
       if (cents < 0) throw new Error();
       setErro(null);
+      setErroCampoId(null);
       setEditada(true);
       setLinhas((atuais) => {
         const daCaixinha = atuais.filter((l) => l.caixinhaId === id);
@@ -114,7 +116,10 @@ export function RevisarDistribuicaoDespesa() {
           ...linha, valorCentavos: linha.id === primeiraId ? cents : 0,
         });
       });
-    } catch { setErro("Informe um valor válido, usando vírgula para os centavos."); }
+    } catch {
+      setErroCampoId(id);
+      setErro("Informe um valor válido, usando vírgula para os centavos.");
+    }
   }
 
   function continuar() {
@@ -137,7 +142,7 @@ export function RevisarDistribuicaoDespesa() {
     router.push("/despesas/confirmar");
   }
 
-  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading">Calculando distribuição da despesa…</p></main>;
+  if (carregando) return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Calculando distribuição da despesa…</p></main>;
 
   return <>
     <main className="app-shell receita-page revisao-page">
@@ -164,14 +169,15 @@ export function RevisarDistribuicaoDespesa() {
                 </label>
                 {marcada ? <label className="revisao-direta-valor pr-8" aria-label={"Valor da despesa em " + c.nome}>
                   <span>Valor</span>
-                  <input aria-label={"Valor da despesa em " + c.nome} inputMode="decimal" defaultValue={(valor / 100).toFixed(2).replace(".", ",")} key={c.id + "-" + valor} onBlur={(e) => editarCaixinha(c.id, e.target.value)} />
+                  <input aria-label={"Valor da despesa em " + c.nome} aria-invalid={erroCampoId === c.id} aria-describedby={erroCampoId === c.id ? "despesa-valor-ajuda-" + c.id : undefined} inputMode="decimal" defaultValue={(valor / 100).toFixed(2).replace(".", ",")} key={c.id + "-" + valor} onBlur={(e) => editarCaixinha(c.id, e.target.value)} />
+                  {erroCampoId === c.id ? <small className="field-error" id={"despesa-valor-ajuda-" + c.id}>Informe um valor válido, usando vírgula para os centavos.</small> : null}
                   {sugestao > 0 && !editada ? <small>Sugestão: {money(sugestao)}</small> : null}
                 </label> : <span className="revisao-direta-ignorada pr-8">Não participa</span>}
               </div>;
             })}
           </div>
         </section>
-        <div className="revisao-distribuicao-compacta" aria-live="polite">
+        <div className="revisao-distribuicao-compacta" role="status" aria-live="polite" aria-atomic="true">
           <span>Distribuído: <strong>{money(total)}</strong></span>
           <span>Não alocado: <strong>{money(naoAlocado)}</strong></span>
         </div>

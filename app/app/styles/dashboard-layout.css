@@ -27,16 +27,66 @@
   font-weight: 600;
   letter-spacing: -0.7px;
 }
+.profile-context {
+  position: relative;
+}
 .profile-switch {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 9px 12px;
   border: 1px solid var(--line);
   border-radius: 3px;
   background: transparent;
   color: var(--emerald);
   font-size: 11px;
+  cursor: pointer;
+}
+.profile-context-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 6px;
+  width: min(240px, calc(100vw - 36px));
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--silk);
+  box-shadow: 0 12px 28px rgba(11, 60, 42, .14);
+}
+.profile-context-menu__label {
+  margin: 0 0 2px;
+  color: var(--color-muted, #62645d);
+  font-size: 10px;
+  font-weight: 700;
+}
+.profile-context-option {
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--emerald);
+  text-align: left;
+  font: inherit;
+}
+.profile-context-option small {
+  color: var(--color-muted, #62645d);
+  font-size: 10px;
+}
+.profile-context-option.is-current {
+  border-color: var(--emerald);
+  background: rgba(11, 60, 42, .06);
+}
+.profile-context-option:disabled {
+  opacity: .72;
+  cursor: not-allowed;
 }
 .dashboard-greeting {
   margin: 37px 0 23px;
@@ -44,7 +94,7 @@
 .dashboard-greeting p {
   margin: 0 0 9px;
   color: var(--gold-dark);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
 }
@@ -100,7 +150,26 @@
   font-size: 11px;
 }
 .balance-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: var(--gold-light);
+  cursor: pointer;
+}
+.balance-eye:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.balance-eye:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--emerald-dark);
 }
 .balance-value {
   margin: 17px 0 0;
@@ -122,8 +191,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: rgba(249, 248, 243, 0.65);
-  font-size: 9px;
+  color: rgba(249, 248, 243, 0.82);
+  font-size: 11px;
 }
 .balance-dot {
   width: 3px;
@@ -152,7 +221,7 @@
   font-weight: 700;
 }
 .section-kicker {
-  color: #8a8a7e;
+  color: #62645d;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 8px;
   letter-spacing: 1.2px;
@@ -186,7 +255,7 @@
 }
 .summary-card p {
   margin: 0 0 9px;
-  color: #777a73;
+  color: #62645d;
   font-size: 10px;
 }
 .summary-card strong {
@@ -200,7 +269,7 @@
 .summary-card small {
   display: block;
   margin-top: 8px;
-  color: #85877f;
+  color: #62645d;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -261,7 +330,7 @@
 }
 .upcoming-card p {
   margin: 5px 0 0;
-  color: #85877f;
+  color: #62645d;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -270,7 +339,7 @@
 }
 .demo-note {
   margin: 20px 0 0;
-  color: #85877f;
+  color: #62645d;
   font-size: 9px;
   line-height: 1.7;
 }
@@ -321,7 +390,7 @@
   gap: 4px;
   min-width: 0;
   padding: 5px 2px 3px;
-  color: #777a73;
+  color: #62645d;
   font-size: 8px;
   line-height: 1.15;
   white-space: nowrap;
@@ -406,7 +475,7 @@
 .bottom-nav-register-option.is-transfer .bottom-nav-register-option-icon { background: #f4f0df; color: #8a6a16; }
 .bottom-nav-register-option-copy { display: grid; flex: 1; gap: 3px; text-align: left; }
 .bottom-nav-register-option-copy strong { font-size: 13px; font-weight: 700; }
-.bottom-nav-register-option-copy small { color: #747d76; font-size: 10px; font-weight: 400; }
+.bottom-nav-register-option-copy small { color: #62645d; font-size: 10px; font-weight: 400; }
 .bottom-nav-register-option-arrow { color: #9aa29c; transform: rotate(180deg); }
 @keyframes bottom-nav-menu-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
@@ -471,7 +540,7 @@
   background: rgba(255, 255, 255, .68);
 }
 .upcoming-summary-card > span {
-  color: #777a73;
+  color: #62645d;
   font-size: 9px;
   font-weight: 700;
 }
@@ -482,7 +551,7 @@
   overflow-wrap: anywhere;
 }
 .upcoming-summary-card > small {
-  color: #85877f;
+  color: #62645d;
   font-size: 8px;
   line-height: 1.45;
 }
@@ -499,7 +568,7 @@
   margin: 0 0 9px;
 }
 .upcoming-heading strong { color: var(--emerald); font-size: 11px; }
-.upcoming-heading span { color: #85877f; font-size: 8px; }
+.upcoming-heading span { color: #62645d; font-size: 8px; }
 .upcoming-list { display: grid; gap: 8px; }
 .upcoming-card {
   display: flex;
@@ -533,7 +602,7 @@
 }
 .upcoming-card p {
   margin: 5px 0 0;
-  color: #85877f;
+  color: #62645d;
   font-size: 9px;
   line-height: 1.5;
 }
@@ -680,11 +749,11 @@
   min-width: 132px; padding: 8px 28px 8px 10px; border: 1px solid var(--line);
   border-radius: 3px; background: var(--silk); color: var(--emerald); font: inherit; font-size: 10px;
 }
-.dashboard-period > small { grid-column: 1 / -1; color: #85877f; font-size: 9px; }
+.dashboard-period > small { grid-column: 1 / -1; color: #62645d; font-size: 11px; }
 .dashboard-period__dates {
   display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
 }
-.dashboard-period__dates label { display: grid; gap: 5px; color: #777a73; font-size: 9px; font-weight: 700; }
+.dashboard-period__dates label { display: grid; gap: 5px; color: #62645d; font-size: 11px; font-weight: 700; }
 .dashboard-period__dates input {
   width: 100%; min-width: 0; padding: 8px; border: 1px solid var(--line);
   border-radius: 3px; background: var(--silk); color: var(--emerald); font: inherit; font-size: 10px;
@@ -697,12 +766,12 @@
   border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,.68);
 }
 .dashboard-indicator > span {
-  display: flex; align-items: center; gap: 7px; color: #777a73; font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; gap: 7px; color: #62645d; font-size: 9px; font-weight: 700;
 }
 .dashboard-indicator > strong {
   overflow-wrap: anywhere; color: var(--emerald); font-size: clamp(17px, 4.5vw, 22px); font-variant-numeric: tabular-nums;
 }
-.dashboard-indicator > small { color: #85877f; font-size: 8px; }
+.dashboard-indicator > small { color: #62645d; font-size: 10px; line-height: 1.4; }
 .dashboard-indicator--income > span { color: #17633e; }
 .dashboard-indicator--expense > span { color: #a34235; }
 @media (min-width: 600px) { .dashboard-indicators { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -727,5 +796,91 @@
 @media (max-width: 899px) {
   .dashboard-shell {
     padding-bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+}
+
+/* T49 — leitura mais confortável e hierarquia textual previsível no dashboard */
+.dashboard-shell .dashboard-greeting p,
+.dashboard-shell .section-kicker {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.dashboard-shell .balance-label,
+.dashboard-shell .dashboard-period > label,
+.dashboard-shell .dashboard-period > select,
+.dashboard-shell .dashboard-indicator > span,
+.dashboard-shell .summary-card p,
+.dashboard-shell .quick-action {
+  font-size: 12px;
+}
+.dashboard-shell .balance-caption,
+.dashboard-shell .balance-foot,
+.dashboard-shell .dashboard-period > small,
+.dashboard-shell .dashboard-period__dates label,
+.dashboard-shell .dashboard-period__dates input,
+.dashboard-shell .dashboard-indicator > small,
+.dashboard-shell .summary-card small,
+.dashboard-shell .upcoming-summary-card > span,
+.dashboard-shell .upcoming-summary-card > small,
+.dashboard-shell .upcoming-heading span,
+.dashboard-shell .upcoming-card p,
+.dashboard-shell .upcoming-more,
+.dashboard-shell .upcoming-card__payment,
+.dashboard-shell .demo-note {
+  font-size: 11px;
+}
+.dashboard-shell .upcoming-summary-card > strong,
+.dashboard-shell .upcoming-heading strong,
+.dashboard-shell .upcoming-card strong {
+  font-size: 12px;
+}
+
+
+/* T49 — tamanho mínimo legível para navegação e metadados compactos.
+   Evita rótulos de 8–10 px, preservando a hierarquia visual e o layout responsivo. */
+.bottom-nav-inner > a,
+.bottom-nav-inner > .bottom-nav-primary-action {
+  min-height: 48px;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+.bottom-nav-inner > a {
+  align-content: center;
+  padding-inline: 3px;
+}
+.bottom-nav .bottom-nav-register-option {
+  min-height: 66px;
+  white-space: normal;
+  text-align: left;
+}
+.bottom-nav-register-heading > div > span,
+.profile-context-menu__label {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.bottom-nav-register-option-copy small,
+.profile-context-option small {
+  font-size: 11px;
+  line-height: 1.45;
+}
+.upcoming-summary-card > small,
+.upcoming-heading > span,
+.upcoming-more,
+.upcoming-card__payment,
+.upcoming-card p,
+.upcoming-card strong,
+.upcoming-summary-card > span {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.section-kicker,
+.profile-context-menu__label {
+  font-size: 11px;
+}
+@media (min-width: 900px) {
+  .bottom-nav-register-option-copy small {
+    font-size: 11px;
   }
 }

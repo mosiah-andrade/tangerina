@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   FiArrowDownLeft, FiRepeat, FiCreditCard, FiGrid, FiHome,
   FiPlus, FiTrendingUp, FiTrendingDown, FiTarget, FiX,
@@ -24,10 +24,15 @@ type BottomNavigationProps = { active?: string };
 
 export function BottomNavigation({ active = "/dashboard" }: BottomNavigationProps) {
   const [registrarAberto, setRegistrarAberto] = useState(false);
+  const registrarButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <nav className="bottom-nav" aria-label="Navegação principal" onKeyDown={(event) => {
-      if (event.key === "Escape") setRegistrarAberto(false);
+      if (event.key === "Escape" && registrarAberto) {
+        event.preventDefault();
+        setRegistrarAberto(false);
+        registrarButtonRef.current?.focus();
+      }
     }}>
       <div className="bottom-nav-inner">
         {items.slice(0, 2).map(({ href, label, Icon }) => (
@@ -35,17 +40,17 @@ export function BottomNavigation({ active = "/dashboard" }: BottomNavigationProp
             <span className="bottom-nav-icon"><Icon size={19} aria-hidden="true" /></span><span>{label}</span>
           </Link>
         ))}
-        <button type="button" className="bottom-nav-primary-action" aria-label="Registrar movimentação"
+        <button ref={registrarButtonRef} type="button" className="bottom-nav-primary-action" aria-label="Registrar movimentação"
           aria-expanded={registrarAberto} aria-controls="bottom-nav-register-menu"
           onClick={() => setRegistrarAberto((aberto) => !aberto)}>
           <span className="bottom-nav-icon">{registrarAberto ? <FiX size={23} aria-hidden="true" /> : <FiPlus size={23} aria-hidden="true" />}</span>
           <span>Registrar</span>
         </button>
       {registrarAberto ? (
-          <div className="bottom-nav-register-menu" id="bottom-nav-register-menu" aria-label="Escolha o que deseja registrar">
+          <section className="bottom-nav-register-menu" id="bottom-nav-register-menu" aria-label="Escolha o que deseja registrar">
             <div className="bottom-nav-register-heading">
               <div><span>NOVA MOVIMENTAÇÃO</span><strong>O que deseja registrar?</strong></div>
-              <button type="button" onClick={() => setRegistrarAberto(false)} aria-label="Fechar opções de registro"><FiX size={18} /></button>
+              <button type="button" onClick={() => { setRegistrarAberto(false); registrarButtonRef.current?.focus(); }} aria-label="Fechar opções de registro"><FiX size={18} /></button>
             </div>
             <div className="bottom-nav-register-options">
               {registrationOptions.map(({ href, label, description, Icon, tone }) => (
@@ -56,7 +61,7 @@ export function BottomNavigation({ active = "/dashboard" }: BottomNavigationProp
                 </Link>
               ))}
             </div>
-          </div>
+          </section>
         ) : null}
         {items.slice(2).map(({ href, label, Icon }) => (
           <Link key={href} href={href} aria-current={active === href ? "page" : undefined}>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiAlertCircle, FiArrowLeft, FiCheckCircle } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
@@ -28,6 +28,8 @@ export function ConfirmarDespesa() {
   const [erro,setErro]=useState<string|null>(null);
   const [salvando,setSalvando]=useState(false);
   const [sucesso,setSucesso]=useState(false);
+  const erroRef=useRef<HTMLParagraphElement>(null);
+  const sucessoRef=useRef<HTMLElement>(null);
 
   useEffect(()=>{
     let ativo=true;
@@ -64,6 +66,14 @@ export function ConfirmarDespesa() {
     return ()=>{ativo=false;};
   },[router]);
 
+  useEffect(()=>{
+    if(erro) erroRef.current?.focus({preventScroll:true});
+  },[erro]);
+
+  useEffect(()=>{
+    if(sucesso) sucessoRef.current?.focus({preventScroll:true});
+  },[sucesso]);
+
   const totalAlocado=useMemo(()=>revisao?.alocacoes.reduce((s,a)=>s+a.valorCentavos,0)??0,[revisao]);
   const naoAlocado=(revisao?.valorCentavos??0)-totalAlocado;
 
@@ -95,11 +105,11 @@ export function ConfirmarDespesa() {
     finally{setSalvando(false);}
   }
 
-  if(!revisao)return <main className="app-shell receita-page"><p className="receita-loading">Carregando confirmação…</p></main>;
+  if(!revisao)return <main className="app-shell receita-page"><p className="receita-loading" role="status" aria-live="polite" aria-atomic="true">Carregando confirmação…</p></main>;
   return <>
     <main className="app-shell receita-page revisao-page">
       <header className="receita-header"><Link className="receita-back" href="/despesas/revisar" aria-label="Voltar para revisão"><FiArrowLeft/></Link><div><p className="receita-eyebrow">CONFIRMAÇÃO</p><h1>Confirmar <em>despesa</em></h1></div></header>
-      {sucesso?<section className="revisao-main"><div className="revisao-empty"><FiCheckCircle/><div><h2>{revisao.contaPagarId ? "Pagamento registrado" : "Despesa confirmada"}</h2><p>{revisao.contaPagarId ? "A conta foi marcada como paga e a saída foi registrada com sucesso." : "A saída e sua distribuição foram registradas com sucesso."}</p><button className="button-primary receita-submit" onClick={()=>router.push("/dashboard")}>Ir para o início</button></div></div></section>:
+      {sucesso?<section className="revisao-main" ref={sucessoRef} tabIndex={-1} aria-labelledby="despesa-sucesso-titulo"><div className="revisao-empty"><FiCheckCircle/><div><h2 id="despesa-sucesso-titulo">{revisao.contaPagarId ? "Pagamento registrado" : "Despesa confirmada"}</h2><p>{revisao.contaPagarId ? "A conta foi marcada como paga e a saída foi registrada com sucesso." : "A saída e sua distribuição foram registradas com sucesso."}</p><button className="button-primary receita-submit" onClick={()=>router.push("/dashboard")}>Ir para o início</button></div></div></section>:
       <div className="revisao-layout revisao-layout--confirmacao">
         <section className="revisao-main">
           <article className="revisao-receita-card"><span>DESPESA</span><strong>{revisao.descricao}</strong><b>{money(revisao.valorCentavos)}</b></article>
@@ -118,7 +128,7 @@ export function ConfirmarDespesa() {
         </section>
         <section className="revisao-confirmacao-rodape">
           <div className="revisao-confirmacao-totais"><span>Distribuído <strong>{money(totalAlocado)}</strong></span><span>Não alocado <strong>{money(naoAlocado)}</strong></span></div>
-          {erro?<p className="modal-form-error" role="alert"><FiAlertCircle/> {erro}</p>:null}
+          {erro?<p className="modal-form-error" role="alert" ref={erroRef} tabIndex={-1}><FiAlertCircle/> {erro}</p>:null}
           <button className="button-primary receita-submit" disabled={salvando||carregando||alertas.some(a=>a.projetado<0&&!confirmadas.includes(a.id))||Boolean(erro)} onClick={confirmar}>{salvando?"Confirmando…":carregando?"Carregando…":"Confirmar e registrar"}</button>
           <p className="revisao-note">A despesa só será gravada após a confirmação.</p>
         </section>

@@ -17,6 +17,7 @@ export function SeedLoading({
       className={`seed-loading${fullScreen ? " seed-loading--screen" : ""}`}
       role="status"
       aria-live="polite"
+      aria-atomic="true"
       aria-label={label}
     >
       <div className="seed-loader" aria-hidden="true">

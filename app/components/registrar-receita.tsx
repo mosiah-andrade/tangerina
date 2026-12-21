@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -22,15 +22,29 @@ type ReceitaRascunho = {
   contaDestinoId: string;
 };
 
+function obterDataLocalHoje(): string {
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dia = String(hoje.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
 export function RegistrarReceita() {
   const [descricao, setDescricao] = useState("");
   const [valor, setValor] = useState("");
-  const [data, setData] = useState(() => new Date().toISOString().slice(0, 10));
+  const [data, setData] = useState(obterDataLocalHoje);
   const [contas, setContas] = useState<Conta[]>([]);
   const [contaDestinoId, setContaDestinoId] = useState("");
   const [carregandoContas, setCarregandoContas] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [campoComErro, setCampoComErro] = useState<"descricao" | "valor" | "conta" | null>(null);
+  const erroRef = useRef<HTMLParagraphElement>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    if (erro) erroRef.current?.focus();
+  }, [erro]);
 
   useEffect(() => {
     let ativo = true;
@@ -55,14 +69,17 @@ export function RegistrarReceita() {
   function continuar(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErro(null);
+    setCampoComErro(null);
 
     const textoDescricao = descricao.trim();
     if (!textoDescricao) {
+      setCampoComErro("descricao");
       setErro("Informe uma descrição para a receita.");
       return;
     }
 
     if (!contaDestinoId) {
+      setCampoComErro("conta");
       setErro(contas.length === 0 ? "Cadastre uma conta bancária ativa antes de registrar uma receita." : "Selecione a conta que recebeu a receita.");
       return;
     }
@@ -70,6 +87,7 @@ export function RegistrarReceita() {
     try {
       const valorCentavos = parseMoneyToCents(valor.trim());
       if (valorCentavos <= 0) {
+        setCampoComErro("valor");
         setErro("Informe um valor maior que zero.");
         return;
       }
@@ -84,13 +102,14 @@ export function RegistrarReceita() {
       sessionStorage.setItem("tangerina.receita.rascunho", JSON.stringify(rascunho));
       router.push("/receitas/revisar");
     } catch {
+      setCampoComErro("valor");
       setErro("Informe um valor válido, usando vírgula para os centavos.");
     }
   }
 
   return (
     <>
-      <main className="app-shell receita-page">
+      <main className="app-shell receita-page" data-testid={carregandoContas ? undefined : "page-ready"}>
         <header className="receita-header">
           <Link className="receita-back" href="/dashboard" aria-label="Voltar ao início">
             <FiArrowLeft aria-hidden="true" />
@@ -119,11 +138,14 @@ export function RegistrarReceita() {
           <label className="field-group">
             <span className="field-label"><FiFileText aria-hidden="true" /> Descrição</span>
             <input
+              id="receita-descricao"
               className="text-input"
               value={descricao}
               onChange={(event) => setDescricao(event.target.value)}
               placeholder="Ex.: Pagamento de cliente"
-              autoFocus
+              aria-describedby={erro && campoComErro === "descricao" ? "receita-erro" : undefined}
+              aria-invalid={campoComErro === "descricao"}
+              aria-errormessage={campoComErro === "descricao" && erro ? "receita-erro" : undefined}
               required
             />
           </label>
@@ -131,28 +153,33 @@ export function RegistrarReceita() {
           <label className="field-group">
             <span className="field-label"><FiDollarSign aria-hidden="true" /> Valor recebido</span>
             <input
+              id="receita-valor"
               className="text-input receita-value-input"
               inputMode="decimal"
               value={valor}
               onChange={(event) => setValor(event.target.value)}
               placeholder="0,00"
+              aria-describedby={erro && campoComErro === "valor" ? "receita-valor-ajuda receita-erro" : "receita-valor-ajuda"}
+              aria-invalid={campoComErro === "valor"}
+              aria-errormessage={campoComErro === "valor" && erro ? "receita-erro" : undefined}
               required
             />
-            <span className="field-hint">Use vírgula para os centavos.</span>
+            <span className="field-hint" id="receita-valor-ajuda">Use vírgula para os centavos.</span>
           </label>
 
           <label className="field-group">
             <span className="field-label">Conta que recebeu</span>
-            <select className="text-input" value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
+            <select id="receita-conta" className="text-input" aria-describedby={erro && campoComErro === "conta" ? "receita-conta-ajuda receita-erro" : "receita-conta-ajuda"} aria-invalid={campoComErro === "conta"} aria-errormessage={campoComErro === "conta" && erro ? "receita-erro" : undefined} value={contaDestinoId} onChange={(event) => setContaDestinoId(event.target.value)} disabled={carregandoContas || contas.length === 0} required>
               <option value="">{carregandoContas ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta bancária disponível" : "Selecione a conta"}</option>
               {contas.map((conta) => <option key={conta.id} value={conta.id}>{conta.nome}{conta.instituicao ? ` — ${conta.instituicao}` : ""}</option>)}
             </select>
-            <span className="field-hint">A receita aumenta o saldo desta conta; as caixinhas apenas organizam esse mesmo dinheiro.</span>
+            <span className="field-hint" id="receita-conta-ajuda">A receita aumenta o saldo desta conta; as caixinhas apenas organizam esse mesmo dinheiro.</span>
           </label>
 
           <label className="field-group">
             <span className="field-label"><FiCalendar aria-hidden="true" /> Data da receita</span>
             <input
+              id="receita-data"
               className="text-input"
               type="date"
               value={data}
@@ -162,7 +189,7 @@ export function RegistrarReceita() {
           </label>
 
           {erro && (
-            <p className="modal-form-error" role="alert">
+            <p ref={erroRef} id="receita-erro" className="modal-form-error" role="alert" aria-live="assertive" aria-atomic="true" tabIndex={-1}>
               {erro}
             </p>
           )}

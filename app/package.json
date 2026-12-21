@@ -11,7 +11,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:file": "node --experimental-strip-types --test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "dexie": "^4.2.1",
@@ -21,6 +23,8 @@
     "react-icons": "^5.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

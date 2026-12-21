@@ -24,7 +24,7 @@ export function DemoDataControls() {
         </div>
       </div>
 
-      <div className="demo-data-controls__status pointer" aria-live="polite">
+      <div className="demo-data-controls__status pointer" role="status" aria-live="polite" aria-atomic="true">
         {isLoading ? (
           <>
             <FiRefreshCw

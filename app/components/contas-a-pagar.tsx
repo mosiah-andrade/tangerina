@@ -16,6 +16,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -71,6 +72,21 @@ export function ContasAPagar() {
   const [registrosAuditoria, setRegistrosAuditoria] = useState<Auditoria[]>([]);
   const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
   const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
+
+  const detalheDialogRef = useDialogFocus<HTMLElement>(
+    Boolean(contaSelecionada),
+    () => setContaSelecionada(null),
+  );
+  const auditoriaDialogRef = useDialogFocus<HTMLElement>(
+    auditoriaAberta,
+    () => setAuditoriaAberta(false),
+  );
+  const cadastroDialogRef = useDialogFocus<HTMLElement>(
+    modalAberto,
+    () => {
+      if (!salvando) setModalAberto(false);
+    },
+  );
 
   const carregar = useCallback(async () => {
     try {
@@ -361,7 +377,7 @@ export function ContasAPagar() {
               <button className="button-secondary" type="button" onClick={() => void carregar()}>Tentar novamente</button>
             </div>
           ) : contas === null ? (
-            <div className="contas-pagar-empty" aria-live="polite">Carregando seus compromissos...</div>
+            <div className="contas-pagar-empty" role="status" aria-live="polite" aria-atomic="true">Carregando seus compromissos...</div>
           ) : gruposContas.length === 0 ? (
             <div className="contas-pagar-empty">
               <span><FiCalendar /></span>
@@ -383,16 +399,6 @@ export function ContasAPagar() {
                   <article
                     className={vencida ? "conta-pagar-card is-overdue" : "conta-pagar-card"}
                     key={conta.id}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={"Ver detalhes de " + conta.descricao}
-                    onClick={() => setContaSelecionada(conta)}
-                    onKeyDown={(event) => {
-                      if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
-                        event.preventDefault();
-                        setContaSelecionada(conta);
-                      }
-                    }}
                   >
                     <div className="conta-pagar-card__main">
                       <span className="conta-pagar-card__icon"><FiCalendar /></span>
@@ -414,6 +420,9 @@ export function ContasAPagar() {
                     </div>
                     <div className="conta-pagar-card__side">
                       <strong>{formatMoneyFromCents(conta.valorCentavos)}</strong>
+                      <button type="button" className="button-secondary" aria-label={"Ver detalhes de " + conta.descricao} onClick={() => setContaSelecionada(conta)}>
+                        Ver detalhes
+                      </button>
                       <span className={vencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + conta.status}>
                         {vencida ? "Vencida" : conta.status === "pendente" ? "Pendente" : conta.status === "paga" ? "Paga" : "Cancelada"}
                       </span>
@@ -427,11 +436,15 @@ export function ContasAPagar() {
                       <div className="contas-pagar-recorrencia__lista">
                         {ocorrenciasVisiveis.length === 0 ? <p>Nenhuma ocorrência corresponde ao filtro atual.</p> : ocorrenciasVisiveis.map((item, indice) => {
                           const itemVencida = item.status === "pendente" && item.dataVencimento < hojeLocal();
-                          return <div className="contas-pagar-recorrencia__item" key={item.id} onClick={() => setContaSelecionada(item)}>
-                            <div><strong>{total ? "Ocorrência " + (ocorrencias.indexOf(item) + 2) + " de " + total : "Ocorrência " + (indice + 2)}</strong><small>{formatarData(item.dataVencimento)}</small></div>
+                          return <article className="contas-pagar-recorrencia__item" key={item.id}>
+                            <div>
+                              <strong>{total ? "Ocorrência " + (ocorrencias.indexOf(item) + 2) + " de " + total : "Ocorrência " + (indice + 2)}</strong>
+                              <small>{formatarData(item.dataVencimento)}</small>
+                              <button type="button" className="button-secondary" aria-label={"Ver detalhes da ocorrência " + (indice + 2)} onClick={() => setContaSelecionada(item)}>Ver detalhes</button>
+                            </div>
                             <div><strong>{formatMoneyFromCents(item.valorCentavos)}</strong><span className={itemVencida ? "conta-pagar-status is-overdue" : "conta-pagar-status is-" + item.status}>{itemVencida ? "Vencida" : item.status === "pendente" ? "Pendente" : item.status === "paga" ? "Paga" : "Cancelada"}</span></div>
                             {item.status === "pendente" ? <div className="conta-pagar-card__actions"><Link className="button-primary" href={"/despesas?contaPagarId=" + encodeURIComponent(item.id)}><FiCheck /> Registrar pagamento</Link><button type="button" className="button-secondary" onClick={() => abrirEdicao(item)}><FiEdit2 /> Editar</button><button type="button" className="conta-pagar-cancel" onClick={() => void cancelar(item)}><FiXCircle /> Cancelar</button></div> : null}
-                          </div>;
+                          </article>;
                         })}
                       </div>
                     </details> : null}
@@ -451,7 +464,7 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setContaSelecionada(null);
         }}>
-          <section className="contas-pagar-modal contas-pagar-detalhe" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-detalhe-title">
+          <section ref={detalheDialogRef} tabIndex={-1} className="contas-pagar-modal contas-pagar-detalhe" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-detalhe-title">
             <header className="contas-pagar-modal__header">
               <div><p>DETALHES DO COMPROMISSO</p><h2 id="contas-pagar-detalhe-title">{contaSelecionada.descricao}</h2></div>
               <button type="button" className="contas-pagar-modal__close" onClick={() => setContaSelecionada(null)} aria-label="Fechar"><FiX /></button>
@@ -476,7 +489,7 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setAuditoriaAberta(false);
         }}>
-          <section className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
+          <section ref={auditoriaDialogRef} tabIndex={-1} className="contas-pagar-modal contas-pagar-auditoria" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-auditoria-title">
             <header className="contas-pagar-modal__header">
               <div>
                 <p>RASTREABILIDADE DOS REGISTROS</p>
@@ -486,7 +499,7 @@ export function ContasAPagar() {
               <button type="button" className="contas-pagar-modal__close" onClick={() => setAuditoriaAberta(false)} aria-label="Fechar"><FiX /></button>
             </header>
             {carregandoAuditoria ? (
-              <div className="contas-pagar-empty">Carregando auditoria...</div>
+              <div className="contas-pagar-empty" role="status" aria-live="polite" aria-atomic="true">Carregando auditoria...</div>
             ) : erroAuditoria ? (
               <div className="contas-pagar-form-error" role="alert">{erroAuditoria}</div>
             ) : registrosAuditoria.length === 0 ? (
@@ -528,13 +541,13 @@ export function ContasAPagar() {
         <div className="contas-pagar-overlay" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget && !salvando) setModalAberto(false);
         }}>
-          <section className="contas-pagar-modal" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-modal-title">
+          <section ref={cadastroDialogRef} tabIndex={-1} className="contas-pagar-modal" role="dialog" aria-modal="true" aria-labelledby="contas-pagar-modal-title">
             <header className="contas-pagar-modal__header">
               <div><p>COMPROMISSO FINANCEIRO</p><h2 id="contas-pagar-modal-title">{editandoId ? "Editar conta" : "Nova conta a pagar"}</h2></div>
               <button type="button" className="contas-pagar-modal__close" onClick={() => setModalAberto(false)} disabled={salvando} aria-label="Fechar"><FiX /></button>
             </header>
             <form className="contas-pagar-form" onSubmit={salvar}>
-              <label className="field-group"><span className="field-label">Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Conta de energia" maxLength={100} required autoFocus /></label>
+              <label className="field-group"><span className="field-label">Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Conta de energia" maxLength={100} required /></label>
               <label className="field-group"><span className="field-label">Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Moradia" maxLength={60} required /></label>
               <label className="field-group"><span className="field-label">Valor</span><input className="text-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValor(e.target.value))} placeholder="0,00" required /></label>
               <label className="field-group"><span className="field-label">Data de vencimento</span><input className="text-input" type="date" value={vencimento} onChange={(e) => setVencimento(e.target.value)} required /></label>

@@ -14,6 +14,20 @@ import type {
   RegraDistribuicao,
 } from "./entities";
 
+export type ContextoFinanceiro = "pessoal" | "empresarial";
+
+const CONTEXTO_STORAGE_KEY = "tangerina-contexto-financeiro";
+
+export function getActiveContext(): ContextoFinanceiro {
+  if (typeof window === "undefined") return "pessoal";
+  return window.localStorage?.getItem(CONTEXTO_STORAGE_KEY) === "empresarial" ? "empresarial" : "pessoal";
+}
+
+export function setActiveContext(contexto: ContextoFinanceiro): void {
+  if (typeof window === "undefined") return;
+  window.localStorage?.setItem(CONTEXTO_STORAGE_KEY, contexto);
+}
+
 export class TangerinaDatabase extends Dexie {
   contas!: Table<Conta, Id>;
   caixinhas!: Table<Caixinha, Id>;
@@ -27,8 +41,8 @@ export class TangerinaDatabase extends Dexie {
   auditorias!: Table<Auditoria, Id>;
   metadados!: Table<MetadataRecord, string>;
 
-  constructor() {
-    super("tangerina-financeiro");
+  constructor(nomeBanco = "tangerina-financeiro") {
+    super(nomeBanco);
 
     this.version(1).stores({
       contas: "id,tipo,ativa",
@@ -190,7 +204,7 @@ export class TangerinaDatabase extends Dexie {
   }
 }
 
-let databaseInstance: TangerinaDatabase | undefined;
+const databaseInstances = new Map<string, TangerinaDatabase>();
 
 /**
  * Retorna a instância compartilhada sem abrir o banco automaticamente.
@@ -207,6 +221,14 @@ export function getDatabase(): TangerinaDatabase {
     throw new Error("Este navegador não oferece suporte ao IndexedDB.");
   }
 
-  databaseInstance ??= new TangerinaDatabase();
+  const contexto = getActiveContext();
+  const nomeBanco = contexto === "empresarial"
+    ? "tangerina-financeiro-empresarial"
+    : "tangerina-financeiro";
+  let databaseInstance = databaseInstances.get(nomeBanco);
+  if (!databaseInstance) {
+    databaseInstance = new TangerinaDatabase(nomeBanco);
+    databaseInstances.set(nomeBanco, databaseInstance);
+  }
   return databaseInstance;
 }

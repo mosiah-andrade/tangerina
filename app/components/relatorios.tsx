@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import {
   FiArrowDownRight, FiArrowUpRight, FiBarChart2, FiCalendar,
   FiTrendingDown, FiTrendingUp, FiPrinter, FiChevronLeft, FiChevronRight,
@@ -50,6 +51,19 @@ export function Relatorios() {
   function navegarAbas(direcao: -1 | 1) {
     const proximo = Math.min(abasRelatorio.length - 1, Math.max(0, indiceAba + direcao));
     setAbaAtiva(abasRelatorio[proximo]);
+  }
+  function tratarTecladoAbas(event: KeyboardEvent<HTMLDivElement>) {
+    const teclas = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!teclas.includes(event.key)) return;
+    event.preventDefault();
+    const atual = abasRelatorio.indexOf(
+      (event.target as HTMLButtonElement).dataset.aba as (typeof abasRelatorio)[number],
+    );
+    const proximo = event.key === "Home" ? 0
+      : event.key === "End" ? abasRelatorio.length - 1
+      : Math.min(abasRelatorio.length - 1, Math.max(0, atual + (event.key === "ArrowRight" ? 1 : -1)));
+    setAbaAtiva(abasRelatorio[proximo]);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[proximo]?.focus();
   }
   const [dataEmissao, setDataEmissao] = useState<string | null>(null);
 
@@ -156,7 +170,7 @@ export function Relatorios() {
   return <>
     {dataEmissao && dados && relatorio && <article className="relatorio-documento" aria-label="Documento para exportação em PDF">
       <header className="relatorio-documento__cabecalho">
-        <div className="relatorio-documento__marca"><img src="/favicon.svg" alt="Tangerina" /><span>Tangerina <small>FINANCEIRO</small></span></div>
+        <div className="relatorio-documento__marca"><Image src="/favicon.svg" alt="Tangerina" width={38} height={38} /><span>Tangerina <small>FINANCEIRO</small></span></div>
         <span className="relatorio-documento__tipo">RELATÓRIO FINANCEIRO</span>
         <h1>Análise financeira</h1>
         <p>Visão consolidada das movimentações e da saúde financeira.</p>
@@ -174,9 +188,9 @@ export function Relatorios() {
       {indicadores && <section className="relatorio-documento__secao">
         <div className="relatorio-documento__titulo"><span>02</span><div><small>SAÚDE FINANCEIRA</small><h2>Indicadores essenciais</h2></div></div>
         <div className="relatorio-documento__metricas relatorio-documento__metricas--tres">
-          <div><small>Renda comprometida</small><strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong><em>Despesas ÷ receitas</em></div>
-          <div><small>Renda poupada</small><strong>{percentualSaude(indicadores.poupancaPercentual)}</strong><em>Resultado ÷ receitas</em></div>
-          <div><small>Entradas / saídas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Receitas ÷ despesas</em></div>
+          <div><small>Receitas usadas em despesas</small><strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong><em>Quanto das receitas foi usado para pagar despesas.</em></div>
+          <div><small>Resultado após despesas</small><strong>{percentualSaude(indicadores.poupancaPercentual)}</strong><em>Quanto das receitas restou depois das despesas. Pode ser negativo.</em></div>
+          <div><small>Cobertura das despesas</small><strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong><em>Quantas vezes as receitas cobrem as despesas.</em></div>
         </div>
         <h3>Evolução do patrimônio</h3>
         {patrimonioPontos.length ? <div className="relatorio-documento__grafico">
@@ -244,10 +258,10 @@ export function Relatorios() {
       {periodoInvalido ? <p className="relatorios-vazio">Selecione um intervalo válido para consultar os relatórios.</p>
         : !dados ? <p className="relatorios-vazio">Carregando seus dados financeiros...</p> : <>
         <nav className="relatorios-paginacao" aria-label="Navegação dos relatórios">
-          <div className="relatorios-abas" role="tablist" aria-label="Páginas do relatório">
-            <button type="button" role="tab" aria-selected={abaAtiva === "visao-geral"} className={abaAtiva === "visao-geral" ? "ativo" : ""} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
-            <button type="button" role="tab" aria-selected={abaAtiva === "despesas"} className={abaAtiva === "despesas" ? "ativo" : ""} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
-            <button type="button" role="tab" aria-selected={abaAtiva === "historico"} className={abaAtiva === "historico" ? "ativo" : ""} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
+          <div className="relatorios-abas" role="tablist" aria-label="Páginas do relatório" onKeyDown={tratarTecladoAbas}>
+            <button type="button" id="relatorios-tab-visao-geral" data-aba="visao-geral" role="tab" aria-controls="relatorios-panel-visao-geral" aria-selected={abaAtiva === "visao-geral"} tabIndex={abaAtiva === "visao-geral" ? 0 : -1} className={abaAtiva === "visao-geral" ? "ativo" : ""} onClick={() => setAbaAtiva("visao-geral")}>Visão geral</button>
+            <button type="button" id="relatorios-tab-despesas" data-aba="despesas" role="tab" aria-controls="relatorios-panel-despesas" aria-selected={abaAtiva === "despesas"} tabIndex={abaAtiva === "despesas" ? 0 : -1} className={abaAtiva === "despesas" ? "ativo" : ""} onClick={() => setAbaAtiva("despesas")}>Despesas</button>
+            <button type="button" id="relatorios-tab-historico" data-aba="historico" role="tab" aria-controls="relatorios-panel-historico" aria-selected={abaAtiva === "historico"} tabIndex={abaAtiva === "historico" ? 0 : -1} className={abaAtiva === "historico" ? "ativo" : ""} onClick={() => setAbaAtiva("historico")}>Histórico e caixinhas</button>
           </div>
           <div className="relatorios-paginacao__controles">
             <span>Página {indiceAba + 1} de {abasRelatorio.length}</span>
@@ -255,7 +269,7 @@ export function Relatorios() {
             <button type="button" aria-label="Próxima página" onClick={() => navegarAbas(1)} disabled={indiceAba === abasRelatorio.length - 1}><FiChevronRight /></button>
           </div>
         </nav>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "visao-geral"}>
+        <div id="relatorios-panel-visao-geral" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-visao-geral" tabIndex={0} hidden={abaAtiva !== "visao-geral"}>
         <div className="relatorios-analises">
         <section className="relatorios-resumo relatorios-bento__resumo" aria-label="Resumo financeiro do período">
           <article className="relatorio-total relatorio-total--entrada">
@@ -280,19 +294,19 @@ export function Relatorios() {
           </div>
           <div className="saude-financeira__grid">
             <article className="saude-financeira__card">
-              <span>Renda comprometida</span>
+              <span>Receitas usadas em despesas</span>
               <strong>{percentualSaude(indicadores.comprometimentoRendaPercentual)}</strong>
-              <small>Despesas ÷ receitas</small>
+              <small>Quanto das receitas foi usado para pagar despesas.</small>
             </article>
             <article className="saude-financeira__card">
-              <span>Renda poupada</span>
+              <span>Resultado após despesas</span>
               <strong>{percentualSaude(indicadores.poupancaPercentual)}</strong>
-              <small>Resultado ÷ receitas</small>
+              <small>Quanto das receitas restou depois das despesas. Pode ser negativo.</small>
             </article>
             <article className="saude-financeira__card">
-              <span>Entradas / saídas</span>
+              <span>Cobertura das despesas</span>
               <strong>{indicadores.relacaoEntradasSaidas === null ? "Indisponível" : indicadores.relacaoEntradasSaidas.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "×"}</strong>
-              <small>Receitas ÷ despesas</small>
+              <small>Quantas vezes as receitas cobrem as despesas.</small>
             </article>
           </div>
           <small className="relatorio-nota">Indicadores calculados para {dataLegivel(inicio)} a {dataLegivel(fim)}. Considera apenas receitas e despesas confirmadas; transferências internas não são renda nem despesa. Patrimônio não soma caixinhas novamente. Percentuais indisponíveis indicam ausência de base para o cálculo. Períodos parciais mostram apenas os lançamentos confirmados registrados até a data final, sem projeções.</small>
@@ -318,7 +332,7 @@ export function Relatorios() {
         </section>
         </div>
         </div>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "despesas"}>
+        <div id="relatorios-panel-despesas" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-despesas" tabIndex={0} hidden={abaAtiva !== "despesas"}>
         <div className="relatorios-analises">
         {comparacao && <section className="relatorio-secao relatorio-tendencia relatorios-bento__comparacao" aria-label="Comparação de despesas">
           <div className="relatorio-secao__titulo">
@@ -388,7 +402,7 @@ export function Relatorios() {
 
         </div>
         </div>
-        <div className="relatorios-pagina-conteudo" hidden={abaAtiva !== "historico"}>
+        <div id="relatorios-panel-historico" className="relatorios-pagina-conteudo" role="tabpanel" aria-labelledby="relatorios-tab-historico" tabIndex={0} hidden={abaAtiva !== "historico"}>
         <div className="relatorios-analises">
         <section className="relatorio-secao relatorios-bento__historico">
           <div className="relatorio-secao__titulo">
