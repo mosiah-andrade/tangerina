@@ -636,3 +636,13 @@ Foi adicionado teste E2E que cria uma caixinha, abre sua evolução, altera o pe
 **Commits:** `04c519c` (componente) e `e43fa67` (teste E2E).
 
 **Validação pendente:** o usuário ainda precisa executar o teste focado e as suítes completas no Codespaces. Até essa confirmação, a correção está implementada, mas não é considerada validada. Permanecem pendentes também inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas.
+
+## Padronização das regiões de status de carregamento — 21/12/2026
+
+A auditoria ampliada dos estados assíncronos encontrou mensagens e contêineres que já usavam `aria-live="polite"`, mas não tinham papel explícito de status ou atualização atômica. Foram padronizados `role="status"`, `aria-live="polite"` e `aria-atomic="true"` nos estados de carregamento de contas bancárias, edição de conta, caixinhas, transferências, movimentações, revisão de distribuição de receitas/despesas e confirmação de receita/despesa. O componente compartilhado `SeedLoading` também passou a anunciar o conteúdo de forma atômica.
+
+A mensagem de recálculo da evolução da caixinha recebeu a mesma semântica e um teste E2E específico para mudança do período.
+
+**Commits principais:** `04c519c`, `e43fa67`, `c3d06f0`, `f916075`, `ac7d0b8`, `ed6cc6a`, `5a94515`, `d031ca7`, `76876b8`, `b1df4dd`, `a54885c` e `bb1dc8e`.
+
+**Validação pendente:** executar o teste focado de evolução da caixinha, suíte E2E, testes unitários, typecheck, lint e build no Codespaces. As alterações de semântica dos estados foram implementadas, mas ainda não devem ser consideradas aprovadas até a execução. A inspeção visual, zoom real de 200% e avaliação participativa também continuam pendentes.
