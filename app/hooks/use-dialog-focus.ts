@@ -76,7 +76,7 @@ export function useDialogFocus<T extends HTMLElement>(
       if (event.shiftKey && (active === first || active === activeDialog || !activeDialog.contains(active))) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+      } else if (!event.shiftKey && (active === last || !activeDialog.contains(active))) {
         event.preventDefault();
         first.focus();
       }
