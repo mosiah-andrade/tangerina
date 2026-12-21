@@ -56,6 +56,23 @@ test("seletor alterna entre contextos com bancos de dados independentes", async 
 });
 
 
+test("seletor de contexto fecha com Escape e devolve o foco ao acionador", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("page-ready")).toBeVisible({ timeout: 15000 });
+
+  const acionador = page.getByRole("button", { name: /Contexto financeiro: Pessoal/ });
+  await acionador.click();
+  const painel = page.getByRole("group", { name: "Contexto financeiro" });
+  const opcaoEmpresarial = painel.getByRole("button", { name: /Empresarial/ });
+  await opcaoEmpresarial.focus();
+  await page.keyboard.press("Escape");
+
+  await expect(painel).toBeHidden();
+  await expect(acionador).toBeFocused();
+  await expect(acionador).toHaveAttribute("aria-expanded", "false");
+});
+
+
 test("abas dos relatórios permitem navegação por teclado e identificam seus painéis", async ({ page }) => {
   await page.goto("/relatorios");
   const visaoGeral = page.getByRole("tab", { name: "Visão geral" });
