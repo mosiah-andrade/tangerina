@@ -286,3 +286,12 @@ A revisão estática identificou rótulos de 8 px na navegação inferior e text
 - O ajuste foi concentrado nos componentes com texto excessivamente pequeno; valores financeiros, títulos e hierarquia visual foram preservados.
 
 **Validação pendente:** executar E2E, testes unitários, typecheck, lint e build no Codespaces após o ajuste. A inspeção visual em larguras pequenas continua necessária para confirmar que os rótulos não se sobrepõem nem causam overflow. O ajuste tipográfico não substitui avaliação com pessoas autistas.
+
+
+## Correção de escopo dos seletores e regressão responsiva — 21/12/2026
+
+A revisão dos seletores identificou que `.bottom-nav a` também alcançava os links internos do menu Registrar. Isso poderia aplicar a altura e a tipografia da navegação fixa aos cartões de Receita, Despesa e Transferência. A regra foi restringida aos filhos diretos de `.bottom-nav-inner`; as opções do menu receberam explicitamente altura mínima de 66 px, texto alinhado à esquerda e quebra de linha normal.
+
+Foram adicionados testes E2E para conferir os cinco itens da navegação em 320, 360 e 390 px (fonte de 12 px, altura mínima, ausência de sobreposição e de overflow horizontal), além da altura e alinhamento das três opções do menu Registrar.
+
+**Validação pendente:** os novos testes ainda precisam ser executados no Codespaces, junto com E2E completo, testes unitários, typecheck, lint e build. A captura/inspeção visual real continua pendente porque o preview Vercel está protegido por SSO; a avaliação participativa com pessoas autistas também permanece necessária.
