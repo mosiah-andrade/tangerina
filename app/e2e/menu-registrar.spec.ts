@@ -10,8 +10,8 @@ test.describe("Menu Registrar", () => {
 
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("region", { name: "Escolha o que deseja registrar" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Receita/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Despesa/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Escolha o que deseja registrar" }).getByRole("link", { name: /Receita/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Escolha o que deseja registrar" }).getByRole("link", { name: /Despesa/ })).toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("region", { name: "Escolha o que deseja registrar" })).toHaveCount(0);
