@@ -721,7 +721,7 @@ test("evolução da caixinha anuncia o recálculo do período como região de st
   await expect(caixinha).toBeVisible({ timeout: 15000 });
   await caixinha.click();
 
-  const inicio = page.getByLabel("De");
+  const inicio = page.getByLabel("Data inicial");
   await expect(inicio).toBeVisible();
   await inicio.fill("2026-01-01");
 
