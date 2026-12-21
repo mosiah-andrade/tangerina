@@ -703,3 +703,10 @@ A etapa de revisão da despesa agora associa o erro de valor inválido ao campo 
 Foram adicionados três testes E2E: associação do erro ao campo na revisão, foco na mensagem quando a confirmação falha e foco na mensagem de sucesso após o registro. O primeiro teste também verifica que a mensagem inline está associada ao campo, sem duplicar o alerta global.
 
 **Validação confirmada pelo usuário em 21/12/2026:** os três testes direcionados passaram (3/3). A suíte E2E integrada final continua reservada para uma única execução ao final da T49. Permanecem pendentes inspeção visual manual em desktop/mobile, verificação com zoom real de 200% e avaliação participativa com pessoas autistas.
+
+## Validação integrada final da suíte E2E — 21/12/2026
+
+O usuário confirmou que a execução final de `npm run test:e2e` no Codespaces terminou com **todos os testes aprovados**. A contagem numérica não foi informada e, portanto, não é registrada aqui. Esta confirmação encerra a rodada de validação automatizada integrada planejada para a T49.
+
+**Situação da T49:** validação automatizada integrada aprovada. Permanecem pendentes a inspeção visual manual em desktop e mobile, a verificação com zoom real de 200% no navegador e a avaliação participativa com pessoas autistas. A aprovação dos testes não equivale a certificação de acessibilidade universal nem comprova, isoladamente, adequação a todas as pessoas autistas.
+
