@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiCalendar, FiDollarSign, FiFileText, FiTag } from "react-icons/fi";
@@ -51,7 +51,12 @@ export function RegistrarDespesa() {
   const [contaOrigemId, setContaOrigemId] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const erroRef = useRef<HTMLParagraphElement>(null);
   const [contaPagarId, setContaPagarId] = useState<string | undefined>();
+
+  useEffect(() => {
+    if (erro) erroRef.current?.focus();
+  }, [erro]);
 
   useEffect(() => {
     let ativo = true;
@@ -112,16 +117,16 @@ export function RegistrarDespesa() {
   }
 
   return <><main className="app-shell receita-page" data-testid={carregando ? undefined : "page-ready"}>
-    <header className="receita-header"><Link className="receita-back" href="/dashboard" aria-label="Voltar ao início"><FiArrowLeft /></Link><div><p className="receita-eyebrow">{contaPagarId ? "PAGAMENTO DE COMPROMISSO" : "NOVA MOVIMENTAÇÃO"}</p><h1>Registrar <em>despesa</em></h1></div></header>
+    <header className="receita-header"><Link className="receita-back" href="/dashboard" aria-label="Voltar ao início"><FiArrowLeft aria-hidden="true" /></Link><div><p className="receita-eyebrow">{contaPagarId ? "PAGAMENTO DE COMPROMISSO" : "NOVA MOVIMENTAÇÃO"}</p><h1>Registrar <em>despesa</em></h1></div></header>
     <div className="receita-layout">
-      <section className="receita-hero"><span className="receita-hero__icon"><FiDollarSign /></span><div><strong>Uma saída de dinheiro.</strong><p>Informe de onde o dinheiro saiu e confira tudo antes de confirmar.</p></div></section>
+      <section className="receita-hero"><span className="receita-hero__icon" aria-hidden="true"><FiDollarSign /></span><div><strong>Uma saída de dinheiro.</strong><p>Informe de onde o dinheiro saiu e confira tudo antes de confirmar.</p></div></section>
       <form className="receita-form" onSubmit={continuar}>
-        <label className="field-group"><span className="field-label"><FiFileText /> Descrição</span><input className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Supermercado" autoFocus required /></label>
-        <label className="field-group"><span className="field-label"><FiTag /> Categoria</span><input className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Alimentação" required /></label>
-        <label className="field-group"><span className="field-label"><FiDollarSign /> Valor gasto</span><input className="text-input receita-value-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValorDigitado(e.target.value))} placeholder="0,00" aria-describedby="despesa-valor-ajuda" required /><span className="field-hint" id="despesa-valor-ajuda">Digite os números; os centavos são formatados automaticamente.</span></label>
-        <label className="field-group"><span className="field-label">Conta ou carteira de origem</span><select className="text-input" value={contaOrigemId} onChange={(e) => setContaOrigemId(e.target.value)} disabled={carregando || contas.length === 0} required><option value="">{carregando ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta ou carteira ativa disponível" : "Selecione a origem do pagamento"}</option>{contas.map((item) => <option key={item.id} value={item.id}>{item.nome}{item.instituicao ? ` — ${item.instituicao}` : ""}{item.tipo === "carteira_fisica" ? " (Carteira física)" : " (Conta bancária)"}</option>)}</select></label>
-        <label className="field-group"><span className="field-label"><FiCalendar /> Data da despesa</span><input className="text-input" type="date" value={data} onChange={(e) => setData(e.target.value)} required /></label>
-        {erro ? <p className="modal-form-error" role="alert">{erro}</p> : null}
+        <label className="field-group"><span className="field-label"><FiFileText aria-hidden="true" /> Descrição</span><input id="despesa-descricao" className="text-input" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Ex.: Supermercado" autoFocus required /></label>
+        <label className="field-group"><span className="field-label"><FiTag aria-hidden="true" /> Categoria</span><input id="despesa-categoria" className="text-input" value={categoria} onChange={(e) => setCategoria(e.target.value)} placeholder="Ex.: Alimentação" required /></label>
+        <label className="field-group"><span className="field-label"><FiDollarSign aria-hidden="true" /> Valor gasto</span><input id="despesa-valor" className="text-input receita-value-input" inputMode="numeric" value={valor} onChange={(e) => setValor(formatarValorDigitado(e.target.value))} placeholder="0,00" aria-describedby="despesa-valor-ajuda" required /><span className="field-hint" id="despesa-valor-ajuda">Digite os números; os centavos são formatados automaticamente.</span></label>
+        <label className="field-group"><span className="field-label">Conta ou carteira de origem</span><select id="despesa-conta" className="text-input" value={contaOrigemId} onChange={(e) => setContaOrigemId(e.target.value)} disabled={carregando || contas.length === 0} required><option value="">{carregando ? "Carregando contas..." : contas.length === 0 ? "Nenhuma conta ou carteira ativa disponível" : "Selecione a origem do pagamento"}</option>{contas.map((item) => <option key={item.id} value={item.id}>{item.nome}{item.instituicao ? ` — ${item.instituicao}` : ""}{item.tipo === "carteira_fisica" ? " (Carteira física)" : " (Conta bancária)"}</option>)}</select></label>
+        <label className="field-group"><span className="field-label"><FiCalendar aria-hidden="true" /> Data da despesa</span><input id="despesa-data" className="text-input" type="date" value={data} onChange={(e) => setData(e.target.value)} required /></label>
+        {erro ? <p ref={erroRef} id="despesa-erro" className="modal-form-error" role="alert" aria-live="assertive" aria-atomic="true" tabIndex={-1}>{erro}</p> : null}
         <button className="button-primary receita-submit" type="submit">Continuar para confirmação <FiArrowRight /></button>
       </form>
       <aside className="receita-side"><section className="receita-side-card"><p className="receita-side-card__label">PRÓXIMA ETAPA</p><p className="receita-side-card__value">Confirmar</p><p className="receita-side-card__hint">Nada será alterado até a confirmação final.</p></section><p className="receita-note">Na próxima etapa, escolha quais caixinhas participarão da despesa e revise a distribuição antes de confirmar.</p></aside>
