@@ -27,6 +27,9 @@ test.describe("Formulário de receita", () => {
     const submit = page.getByRole("button", { name: /Continuar para revisão/i });
     await submit.click();
     await expect(page.locator(".modal-form-error[role=\"alert\"]")).toContainText(/cadastre uma conta bancária ativa/i);
+    await expect(page.getByLabel(/Descrição/i)).toHaveValue("Teste automatizado");
+    await expect(page.getByLabel(/Valor recebido/i)).toHaveValue("0");
+    await expect(page.locator("#receita-erro")).toBeFocused();
   });
 });
 
@@ -52,5 +55,9 @@ test.describe("Formulário de despesa", () => {
     await page.getByLabel(/Valor gasto/i).fill("0");
     await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
     await expect(page.locator(".modal-form-error[role=\"alert\"]")).toContainText(/valor maior que zero/i);
+    await expect(page.getByLabel(/Descrição/i)).toHaveValue("Teste automatizado");
+    await expect(page.getByLabel(/Categoria/i)).toHaveValue("Testes");
+    await expect(page.getByLabel(/Valor gasto/i)).toHaveValue("0,00");
+    await expect(page.locator("#despesa-erro")).toBeFocused();
   });
 });
