@@ -129,7 +129,7 @@ export function DashboardDemo() {
             <button
               className="profile-switch"
               type="button"
-              aria-label="Selecionar contexto financeiro"
+              aria-label={`Contexto financeiro: ${contexto === "pessoal" ? "Pessoal" : "Empresarial"}`}
               aria-expanded={contextoAberto}
               aria-controls="profile-context-menu"
               onClick={() => setContextoAberto((aberto) => !aberto)}
