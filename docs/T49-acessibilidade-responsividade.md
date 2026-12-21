@@ -626,3 +626,13 @@ Foi adicionado e executado o teste E2E `telas principais permanecem utilizáveis
 **Validação confirmada pelo usuário no Codespaces em 21/12/2026:** o teste específico de zoom equivalente passou; a suíte E2E completa, os testes unitários, `npm run typecheck`, `npm run lint` e `npm run build` também foram confirmados como aprovados. As contagens desta execução não foram informadas e não são inferidas.
 
 **Limite:** viewports estreitos simulam a área útil aproximada que pode resultar do zoom de 200%, mas não substituem a verificação manual com zoom real do navegador, incluindo leitura, foco, operação dos controles e comportamento das páginas. Permanecem pendentes a inspeção visual manual em desktop/mobile, o teste manual com zoom real de 200% e a avaliação participativa com pessoas autistas. A T49 continua em andamento.
+
+## Anúncio acessível do recálculo da evolução da caixinha — 21/12/2026
+
+A auditoria dos estados assíncronos identificou que a mensagem “Calculando evolução…” aparecia visualmente quando o usuário alterava o período, mas não era exposta como região de status. O texto agora usa `role="status"`, `aria-live="polite"` e `aria-atomic="true"`, permitindo que tecnologias assistivas anunciem o recálculo sem interromper a leitura.
+
+Foi adicionado teste E2E que cria uma caixinha, abre sua evolução, altera o período e verifica a região de status, seus atributos ARIA e o retorno ao histórico mensal após o carregamento.
+
+**Commits:** `04c519c` (componente) e `e43fa67` (teste E2E).
+
+**Validação pendente:** o usuário ainda precisa executar o teste focado e as suítes completas no Codespaces. Até essa confirmação, a correção está implementada, mas não é considerada validada. Permanecem pendentes também inspeção visual manual desktop/mobile, zoom real de 200% e avaliação participativa com pessoas autistas.
