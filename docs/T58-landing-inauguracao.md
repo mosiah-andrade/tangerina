@@ -2,27 +2,23 @@
 
 ## Objetivo
 
-Criar uma página pública de lançamento para apresentar o Tangerina, celebrar sua inauguração e direcionar visitantes ao aplicativo em produção e à instalação como PWA.
+Criar uma experiência pública de inauguração em duas etapas: o visitante corta a fita e, em seguida, recebe uma única chamada para instalar o Tangerina como PWA.
 
-## Entrega
+## Experiência
 
-- Rota pública `/inauguracao` na aplicação Next.js.
-- Abertura em verde profundo e dourado, alinhada à identidade visual do Tangerina.
-- Animação CSS de corte de fita, com tesoura, separação das pontas e pequenos brilhos.
-- Apresentação de organização financeira, caixinhas/objetivos e relatórios.
-- CTA para abrir o dashboard em `/dashboard`.
-- Captura do evento `beforeinstallprompt` para oferecer instalação nativa quando o navegador suportar.
-- Instruções manuais para Android/Chrome, iPhone/Safari e desktop quando o prompt nativo não estiver disponível.
-- Aviso de transparência sobre armazenamento local e ausência de sincronização automática.
-- Layout responsivo e alternativa sem animação para `prefers-reduced-motion: reduce`.
+- Rota pública `/inauguracao`, com tela inicial de cerimônia.
+- Fita dourada inicialmente inteira, atravessando a tela.
+- Tesoura interativa acionável por clique ou toque, com rótulo acessível.
+- Ao cortar, a fita se divide e as pontas se afastam; brilhos e conteúdo de inauguração aparecem em sequência.
+- Após a animação, a única ação principal é instalar o PWA.
+- Usa `beforeinstallprompt` quando o navegador oferece instalação nativa.
+- Em navegadores sem prompt nativo, direciona para a aplicação e explica brevemente como usar “Instalar aplicativo” ou “Adicionar à tela inicial”.
+- Layout responsivo e suporte a `prefers-reduced-motion`.
 
-## Decisões e limites
+## Fora do escopo
 
-- A página não distribui APK: o Tangerina é uma PWA instalada pelo navegador.
-- O prompt de instalação não é suportado por todos os navegadores. Por isso, a página mantém instruções manuais.
-- O botão principal abre o dashboard da mesma origem, evitando duplicar URLs de produção.
-- A animação é decorativa e não bloqueia o acesso ao aplicativo.
-- O conteúdo não promete sincronização em nuvem nem backup automático.
+- Não há menu de navegação, link para dashboard, apresentação de funcionalidades ou seções institucionais.
+- Não há distribuição de APK: o Tangerina é instalado como PWA pelo navegador.
 
 ## Arquivos
 
@@ -32,23 +28,14 @@ Criar uma página pública de lançamento para apresentar o Tangerina, celebrar 
 
 ## Validação pendente
 
-Executar no Codespaces, a partir de `app/`:
+A partir de `app/`:
 
 ```bash
-npx prettier --write app/inauguracao/page.tsx app/styles/inauguracao.css app/globals.css
-npx prettier --check app/inauguracao/page.tsx app/styles/inauguracao.css app/globals.css
+npx prettier --write app/inauguracao/page.tsx app/styles/inauguracao.css
+npx prettier --check app/inauguracao/page.tsx app/styles/inauguracao.css
 npx tsc --noEmit
 npm run lint
 npm run build
 ```
 
-Depois, validar visualmente em viewport móvel e desktop:
-
-- corte da fita e leitura do conteúdo;
-- CTA para `/dashboard`;
-- instruções de instalação em navegadores sem `beforeinstallprompt`;
-- ausência de overflow horizontal;
-- modo de redução de movimento;
-- instalação PWA em dispositivo/navegador compatível.
-
-A tarefa só deve ser marcada como concluída após as verificações e a revisão visual.
+Revisar visualmente em desktop e mobile: fita inteira antes do toque, corte acionado pelo usuário, revelação após o corte, CTA de instalação, ausência de overflow horizontal e comportamento com redução de movimento. Marcar como concluída somente após validação.
