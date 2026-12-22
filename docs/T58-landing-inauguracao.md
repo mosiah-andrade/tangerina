@@ -31,7 +31,7 @@ O vídeo está versionado em `app/public/inauguracao/video.mp4` e é servido pel
 - `app/app/inauguracao/page.tsx`
 - `app/app/styles/inauguracao.css`
 - `app/app/globals.css`
-- `app/public/inauguracao/video.mp4` (asset a mover para o diretório público)
+- `app/public/inauguracao/video.mp4` (asset público servido em `/inauguracao/video.mp4`)
 
 ## Validação automatizada
 
