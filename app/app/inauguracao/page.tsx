@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { FiDownload, FiPlay } from "react-icons/fi";
 
 interface InstallPromptEvent extends Event {
@@ -97,10 +98,10 @@ export default function InauguracaoPage() {
               Instalar o Tangerina
             </button>
           ) : (
-            <a className="launch-video-install" href="/">
+            <Link className="launch-video-install" href="/">
               <FiDownload aria-hidden="true" />
               Instalar o Tangerina
-            </a>
+            </Link>
           )}
           {!installed && !installPrompt && (
             <p>
