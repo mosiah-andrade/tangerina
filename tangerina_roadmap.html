@@ -1479,7 +1479,7 @@
             [
               "T57",
               "Implementar página de configurações",
-              "Página funcional com preferências locais de acessibilidade, leitura e movimento, além de transparência sobre armazenamento e acesso ao backup. Validação automatizada e manual pendente. Documentação: docs/T57-configuracoes.md.",
+              "CONCLUÍDA E VALIDADA EM 22/12/2026. Página de configurações com alto contraste, texto ampliado, redução de animações, persistência local, estimativa de armazenamento e orientações de privacidade/backup. Testes automatizados, typecheck, lint e build aprovados; validação manual em desktop e celular confirmada pelo usuário. Documentação: docs/T57-configuracoes.md.",
               "Experiência",
               3,
             ],
@@ -1704,6 +1704,8 @@
       completed.T55 = true;
       // T56 concluída e validada em 22/12/2026.
       completed.T56 = true;
+      // T57 concluída, validada automaticamente e manualmente em desktop/celular em 22/12/2026.
+      completed.T57 = true;
       const allTasks = () =>
         milestones.flatMap((m) => m.tasks.map((t) => ({ m, t })));
       // T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.

@@ -1,6 +1,6 @@
 # T57 — Configurações e preferências pessoais
 
-- **Status:** Implementação atualizada — validação visual pendente
+- **Status:** CONCLUÍDA, VALIDADA MANUALMENTE EM DESKTOP E CELULAR EM 22/12/2026.
 - **Branch:** `feat/t51-configuracoes`
 
 ## Objetivo
@@ -27,7 +27,7 @@ Disponibilizar uma página de configurações real, acessível pela seção Mais
 - [x] Teste focado da página e persistência das preferências
 - [x] Typecheck e lint
 - [x] Build de produção
-- [ ] Validação manual em desktop e celular
+- [x] Validação manual em desktop e celular — confirmada pelo usuário em 22/12/2026.
 
 ## Ajustes complementares de navegação e layout
 
