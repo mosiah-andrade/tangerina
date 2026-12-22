@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { BackNavigation } from "@/components/back-navigation";
+import { AppBrand } from "@/components/app-brand";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import type {
@@ -240,9 +241,9 @@ export function MovimentacoesHistorico() {
   return (
     <>
       <main className="app-shell movimentacoes-page">
-        <header className="app-header">
+        <header className="app-header movimentacoes-header">
           <BackNavigation />
-          <div>
+          <div className="movimentacoes-header-copy">
             <p className="movimentacoes-eyebrow">
               VISÃO COMPLETA DO SEU DINHEIRO
             </p>
@@ -251,6 +252,7 @@ export function MovimentacoesHistorico() {
               Receitas, despesas e transferências em um só lugar.
             </p>
           </div>
+          <AppBrand />
         </header>
 
         <section
