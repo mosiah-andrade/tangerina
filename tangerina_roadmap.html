@@ -195,7 +195,7 @@ const milestones = [
  ]},
  {id:"M8",title:"Qualidade, PWA e lançamento do MVP",desc:"Preparar uma versão que possa ser usada e avaliada com segurança.",weeks:"Semanas 13–15",hours:22,outcome:"Saída: MVP publicado, documentado, testado em dispositivos reais e com limitações transparentes.",tasks:[
   ["T49","Revisar acessibilidade e responsividade","CONCLUÍDA EM 21/12/2026. Implementadas melhorias de acessibilidade, previsibilidade e responsividade com foco neuroinclusivo: foco visível e gerenciado, navegação por teclado, retorno de foco, labels e mensagens de erro associadas, regiões de status para estados dinâmicos, contraste, tipografia legível, alvos de toque, redução de movimento e ausência de overflow nas larguras testadas. Indicadores dos relatórios reescritos em linguagem direta; controles e diálogos revisados semanticamente. Validação confirmada pelo usuário: testes unitários, typecheck, lint e build aprovados; suíte E2E integrada final aprovada; validação manual aprovada. A avaliação participativa com pessoas autistas não foi realizada e fica como melhoria futura; não declarar certificação universal nem validação com o público-alvo. Documentação: docs/T49-acessibilidade-responsividade.md.", "Qualidade",3],
-  ["T50","Implementar e validar comportamento offline/PWA","EM IMPLEMENTAÇÃO: manifesto Next.js, Service Worker com cache versionado, pré-cache do início/dashboard, fallback offline, cache de recursos locais e aviso de atualização controlada. Testes E2E e validação em navegadores/dispositivos ainda pendentes. Primeiro acesso exige conexão; rotas não visitadas podem não estar disponíveis offline. Documentação: docs/T50-pwa-offline.md.","PWA",4],
+  ["T50","Implementar e validar comportamento offline/PWA","CONCLUÍDA E VALIDADA EM PRODUÇÃO (22/12/2026). Manifesto e ícones verificados; Service Worker registrado e ativo; instalação, carregamento offline e recuperação da conexão aprovados. Persistência dos dados locais confirmada após recarregar. Primeiro acesso/instalação exige conexão e rotas não visitadas podem depender de cache; limites documentados em docs/T50-pwa-offline.md.","PWA",4],
   ["T51","Revisar privacidade e proteção local","Aviso claro sobre dados locais, exportação, uso em dispositivo compartilhado e ausência de sincronização.","Segurança",2],
   ["T53","Executar testes ponta a ponta do MVP","Fluxo: configurar conta → receber → distribuir → gastar → transferir → conciliar → exportar/importar.","Qualidade",4],
   ["T54","Corrigir bugs e revisar experiência","Priorizar bloqueadores, inconsistências financeiras, erros de persistência e problemas móveis.","Qualidade",4],
@@ -282,6 +282,8 @@ completed.T47 = true;
 completed.T48 = true;
 // T49 concluída, validada manualmente e integrada à main (PR #86, merge squash em 21/12/2026; commit b99857a).
 completed.T49 = true;
+// T50 concluída, validada em produção e documentada em 22/12/2026.
+completed.T50 = true;
 completed.T42 = true;
 completed.T52 = true;
 // T52 concluída, validada e integrada à main (PR #62).
