@@ -63,7 +63,7 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
     await page.getByLabel("Descrição").fill("Despesa integrada T53");
     await page.getByLabel("Categoria").fill("Alimentação");
     await page.getByLabel("Valor gasto").fill("100,00");
-    await page.getByLabel("Conta ou carteira de origem").selectOption({ label: new RegExp(conta) });
+    await page.getByLabel("Conta ou carteira de origem").selectOption({ label: `${conta} (Conta bancária)` });
     await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
 
     await expect(page.getByRole("heading", { name: /Revise a distribuição/i })).toBeVisible();
