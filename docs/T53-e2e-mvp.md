@@ -37,4 +37,3 @@ A partir de `app/`:
 npx playwright test e2e/fluxo-mvp.spec.ts
 npm run test:e2e
 ```
-
