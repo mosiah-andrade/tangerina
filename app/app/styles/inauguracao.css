@@ -4,7 +4,7 @@
   min-height: 100svh;
   height: 100svh;
   overflow: hidden;
-  background: #06261a;
+  background: #0b3c2a;
   color: #fff;
   isolation: isolate;
 }
@@ -17,7 +17,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  background: #06261a;
+  background: #0b3c2a;
 }
 
 .launch-video-start {
