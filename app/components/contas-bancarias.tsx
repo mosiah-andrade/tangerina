@@ -141,8 +141,8 @@ export function ContasBancarias() {
     <>
       <main className="app-shell contas-page">
         <header className="app-header">
-          <AppBrand />
           <BackNavigation />
+          <AppBrand />
         </header>
 
         <section className="dashboard-greeting contas-intro">
