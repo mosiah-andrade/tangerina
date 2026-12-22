@@ -39,7 +39,7 @@ export async function sincronizarContasComRepeticao(db: TangerinaDatabase, refer
     let criadas=0;
     for (const origem of ativas) {
       let indice = 1;
-      while (indice < 10000 && dataIndice(origem, indice) <= referencia) indice++;
+      while (indice < 10000 && dataIndice(origem, indice) < referencia) indice++;
       for(let i=indice;i<10000;i++){
         const data=dataIndice(origem,i);
         if(origem.repeticao?.dataFim && data>origem.repeticao.dataFim) break;
