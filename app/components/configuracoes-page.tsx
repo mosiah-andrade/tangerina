@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   FiCheck,
   FiEye,
@@ -27,6 +27,36 @@ const DEFAULT_PREFERENCES: Preferences = {
   reduceMotion: false,
 };
 
+const DEFAULT_SNAPSHOT = JSON.stringify(DEFAULT_PREFERENCES);
+let fallbackSnapshot = DEFAULT_SNAPSHOT;
+
+function getPreferencesSnapshot(): string {
+  try {
+    return localStorage.getItem(STORAGE_KEY) ?? fallbackSnapshot;
+  } catch {
+    return fallbackSnapshot;
+  }
+}
+
+function subscribePreferences(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener("tangerina:preferences-change", onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener("tangerina:preferences-change", onChange);
+  };
+}
+
+function savePreferencesSnapshot(preferences: Preferences) {
+  fallbackSnapshot = JSON.stringify(preferences);
+  try {
+    localStorage.setItem(STORAGE_KEY, fallbackSnapshot);
+  } catch {
+    // A preferência continua disponível durante esta sessão.
+  }
+  window.dispatchEvent(new Event("tangerina:preferences-change"));
+}
+
 function applyPreferences(preferences: Preferences) {
   const root = document.documentElement;
   root.dataset.contrast = preferences.highContrast ? "high" : "normal";
@@ -35,28 +65,30 @@ function applyPreferences(preferences: Preferences) {
 }
 
 export function ConfiguracoesPage() {
-  const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
-  const [loaded, setLoaded] = useState(false);
+  const snapshot = useSyncExternalStore(
+    subscribePreferences,
+    getPreferencesSnapshot,
+    () => DEFAULT_SNAPSHOT,
+  );
+  const preferences = useMemo(() => {
+    try {
+      const parsed = JSON.parse(snapshot) as Partial<Preferences>;
+      return {
+        highContrast: parsed.highContrast === true,
+        largeText: parsed.largeText === true,
+        reduceMotion: parsed.reduceMotion === true,
+      };
+    } catch {
+      return DEFAULT_PREFERENCES;
+    }
+  }, [snapshot]);
   const [storage, setStorage] = useState<string>("Consultando armazenamento…");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<Preferences>;
-        const next = {
-          highContrast: parsed.highContrast === true,
-          largeText: parsed.largeText === true,
-          reduceMotion: parsed.reduceMotion === true,
-        };
-        setPreferences(next);
-        applyPreferences(next);
-      }
-    } catch {
-      // Preferências inválidas ou indisponíveis não impedem o uso do app.
-    }
-    setLoaded(true);
+    applyPreferences(preferences);
+  }, [preferences]);
 
+  useEffect(() => {
     if (navigator.storage?.estimate) {
       void navigator.storage
         .estimate()
@@ -86,13 +118,7 @@ export function ConfiguracoesPage() {
     value: Preferences[K],
   ) {
     const next = { ...preferences, [key]: value };
-    setPreferences(next);
-    applyPreferences(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // A preferência continua aplicada durante esta sessão.
-    }
+    savePreferencesSnapshot(next);
   }
 
   return (
@@ -137,7 +163,6 @@ export function ConfiguracoesPage() {
                 role="switch"
                 aria-checked={preferences.highContrast}
                 aria-label="Ativar alto contraste"
-                disabled={!loaded}
                 onClick={() =>
                   updatePreference("highContrast", !preferences.highContrast)
                 }
@@ -161,7 +186,6 @@ export function ConfiguracoesPage() {
                 role="switch"
                 aria-checked={preferences.largeText}
                 aria-label="Ativar texto ampliado"
-                disabled={!loaded}
                 onClick={() =>
                   updatePreference("largeText", !preferences.largeText)
                 }
@@ -185,7 +209,6 @@ export function ConfiguracoesPage() {
                 role="switch"
                 aria-checked={preferences.reduceMotion}
                 aria-label="Reduzir animações"
-                disabled={!loaded}
                 onClick={() =>
                   updatePreference("reduceMotion", !preferences.reduceMotion)
                 }
