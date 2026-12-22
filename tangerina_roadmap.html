@@ -1458,7 +1458,7 @@
             [
               "T54",
               "Corrigir bugs e revisar experiência",
-              "VALIDADA NA BRANCH fix/t54-revisao-experiencia (22/12/2026; aguardando PR/integração). Datas locais padronizadas nos fluxos de contas, caixinhas, transferências e conciliação; revisão dos fluxos financeiros e persistência; responsividade de formulários e menu Registrar. Validação: 214 testes unitários aprovados, 15 E2E aprovados, typecheck, lint e build aprovados. Documentação: docs/T54-revisao-experiencia.md.",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #91, merge em 22/12/2026; commit 8e2067c). Datas locais padronizadas nos fluxos de contas, caixinhas, transferências e conciliação; revisão dos fluxos financeiros e persistência; responsividade de formulários e menu Registrar. Validação: 214 testes unitários aprovados, 15 E2E aprovados, typecheck, lint e build aprovados. Documentação: docs/T54-revisao-experiencia.md.",
               "Qualidade",
               4,
             ],
@@ -1691,6 +1691,8 @@
       completed.T52 = true;
       // T53 concluída e validada: fluxo financeiro integrado e suíte E2E completa (62 testes aprovados; docs/T53-e2e-mvp.md).
       completed.T53 = true;
+      // T54 concluída, validada e integrada à main (PR #91, merge squash em 22/12/2026; commit 8e2067c).
+      completed.T54 = true;
       const allTasks = () =>
         milestones.flatMap((m) => m.tasks.map((t) => ({ m, t })));
       // T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.
