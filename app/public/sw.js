@@ -13,8 +13,13 @@ self.addEventListener("install", (event) => {
         Promise.all(
           PRECACHE_PAGES.map(async (url) => {
             try {
-              const response = await fetch(url, { headers: { Accept: "text/html" } });
-              if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+              const response = await fetch(url, {
+                headers: { Accept: "text/html" },
+              });
+              if (
+                response.ok &&
+                response.headers.get("content-type")?.includes("text/html")
+              ) {
                 await cache.put(url, response);
               }
             } catch {
