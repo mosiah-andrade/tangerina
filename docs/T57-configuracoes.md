@@ -1,6 +1,6 @@
 # T57 — Configurações e preferências pessoais
 
-- **Status:** Em implementação — validação automatizada pendente
+- **Status:** Implementação atualizada — validação visual pendente
 - **Branch:** `feat/t51-configuracoes`
 
 ## Objetivo
@@ -19,10 +19,10 @@ Disponibilizar uma página de configurações real, acessível pela seção Mais
 - A estimativa de armazenamento é fornecida pelo navegador e pode abranger outros dados do site.
 
 ## Validação
-- [ ] Prettier
-- [ ] Teste focado da página e persistência das preferências
-- [ ] Typecheck e lint
-- [ ] Build de produção
+- [x] Prettier
+- [x] Teste focado da página e persistência das preferências
+- [x] Typecheck e lint
+- [x] Build de produção
 - [ ] Validação manual em desktop e celular
 
 
@@ -32,3 +32,7 @@ Disponibilizar uma página de configurações real, acessível pela seção Mais
 - Os links de Mais identificam a origem da navegação para que o botão retorne ao menu correto sem depender da navegação inferior.
 - Ajustada a largura e o alinhamento horizontal da página Contas a pagar, com espaçamento lateral simétrico e proteção contra overflow dos blocos.
 - Adicionado teste E2E cobrindo o retorno ao menu Mais nas cinco páginas.
+
+- O botão voltar foi refinado para uma bolha circular de 46px, posicionada à esquerda dos cabeçalhos e com nome acessível para leitores de tela.
+- A largura das páginas internas foi padronizada em 90% da área de conteúdo disponível, com centralização; a regra também se aplica a Contas a pagar, Relatórios e Histórico de movimentações.
+- O teste E2E verifica o formato circular do botão nas cinco páginas abertas pelo menu Mais.
