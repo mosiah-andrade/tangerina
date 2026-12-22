@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatLocalDateISO } from "@/lib/dates";
 import { FiRepeat, FiX } from "react-icons/fi";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
@@ -15,11 +16,6 @@ type Props = {
   onTransferida: () => void;
 };
 
-function dataLocalISO(): string {
-  const agora = new Date();
-  const local = new Date(agora.getTime() - agora.getTimezoneOffset() * 60_000);
-  return local.toISOString().slice(0, 10);
-}
 
 export function TransferirEntreContasModal({ contas, onClose, onTransferida }: Props) {
   const contasAtivas = useMemo(
@@ -30,7 +26,7 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
   const [destinoId, setDestinoId] = useState("");
   const [valor, setValor] = useState("0,00");
   const [descricao, setDescricao] = useState("Transferência entre contas");
-  const [dataMovimento, setDataMovimento] = useState(dataLocalISO);
+  const [dataMovimento, setDataMovimento] = useState(formatLocalDateISO);
   const [salvando, setSalvando] = useState(false);
   const dialogRef = useDialogFocus<HTMLElement>(true, () => {
     if (!salvando) onClose();
