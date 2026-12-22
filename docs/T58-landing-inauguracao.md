@@ -9,7 +9,8 @@ Criar uma experiência pública de inauguração em vídeo: o visitante inicia a
 - Rota pública `/inauguracao`, com o vídeo ocupando toda a viewport.
 - O vídeo não inicia automaticamente: a tela inicial apresenta uma ação de reprodução.
 - O vídeo começa após clique ou toque em qualquer dispositivo.
-- O elemento de vídeo usa `object-fit: cover` e enquadramento centralizado. Em telas de celular, as laterais do vídeo são cortadas para preencher a tela, sem deformar a imagem.
+- O elemento de vídeo usa `object-fit: cover` e enquadramento centralizado. Em telas de celular, as laterais do vídeo são cortadas para preencher a área disponível, sem deformar a imagem.
+- **Somente no mobile (até 600px), o vídeo deixa faixas verdes de 60px de altura no topo e na base da tela. No desktop, o vídeo continua ocupando toda a viewport, sem essas faixas.**
 - Ao terminar, o vídeo permanece pausado no último frame.
 - Somente após o evento `ended` aparece o botão para instalar o PWA.
 - Usa `beforeinstallprompt` quando o navegador oferece instalação nativa.
@@ -50,4 +51,4 @@ npm run lint
 npm run build
 ```
 
-Revisar visualmente em desktop e celular: tela inicial parada, reprodução iniciada por toque, corte lateral sem distorção em celular, último frame congelado ao terminar e CTA de instalação exibida apenas depois do término. Confirmar também que o navegador consegue carregar `/inauguracao/video.mp4`. Marcar como concluída somente após validação.
+Revisar visualmente em desktop e celular: tela inicial parada, reprodução iniciada por toque, faixas verdes de 60px somente no mobile, corte lateral sem distorção, último frame congelado ao terminar e CTA de instalação exibida apenas depois do término. Confirmar também que o navegador consegue carregar `/inauguracao/video.mp4`. Marcar como concluída somente após validação.
