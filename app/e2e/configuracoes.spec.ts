@@ -33,6 +33,7 @@ test("configurações permitem ajustar e persistir preferências locais", async 
 
 
 test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const pages = [
     { label: /Histórico de movimentações/, heading: /Movimentações/ },
     { label: /^Relatórios/, heading: /Seus relatórios/ },
