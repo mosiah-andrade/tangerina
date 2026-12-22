@@ -1,6 +1,6 @@
 # T57 — Configurações e preferências pessoais
 
-- **Status:** Em implementação
+- **Status:** Em implementação — validação automatizada pendente
 - **Branch:** `feat/t51-configuracoes`
 
 ## Objetivo
@@ -24,3 +24,11 @@ Disponibilizar uma página de configurações real, acessível pela seção Mais
 - [ ] Typecheck e lint
 - [ ] Build de produção
 - [ ] Validação manual em desktop e celular
+
+
+## Ajustes complementares de navegação e layout
+- Criado o componente compartilhado `BackNavigation`, com retorno ao menu Mais quando a rota foi aberta por esse menu e retorno ao histórico do navegador nos demais casos; inclui destino alternativo para abertura direta.
+- Padronizado o botão de retorno nas páginas Histórico de movimentações, Relatórios, Contas bancárias, Contas a pagar e Configurações.
+- Os links de Mais identificam a origem da navegação para que o botão retorne ao menu correto sem depender da navegação inferior.
+- Ajustada a largura e o alinhamento horizontal da página Contas a pagar, com espaçamento lateral simétrico e proteção contra overflow dos blocos.
+- Adicionado teste E2E cobrindo o retorno ao menu Mais nas cinco páginas.
