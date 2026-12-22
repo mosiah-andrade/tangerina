@@ -48,14 +48,14 @@ npm run start
 
 Execute os comandos a partir de `app/`:
 
-| Comando | Finalidade |
-|---|---|
-| `npm test` | Testes unitários e de persistência |
-| `npm run test:e2e` | Suíte ponta a ponta com Playwright |
-| `npm run typecheck` | Verificação TypeScript |
-| `npm run lint` | ESLint |
-| `npm run format:check` | Verificar formatação com Prettier |
-| `npm run build` | Build de produção |
+| Comando                | Finalidade                         |
+| ---------------------- | ---------------------------------- |
+| `npm test`             | Testes unitários e de persistência |
+| `npm run test:e2e`     | Suíte ponta a ponta com Playwright |
+| `npm run typecheck`    | Verificação TypeScript             |
+| `npm run lint`         | ESLint                             |
+| `npm run format:check` | Verificar formatação com Prettier  |
+| `npm run build`        | Build de produção                  |
 
 Para executar um teste E2E específico:
 
@@ -65,21 +65,21 @@ npx playwright test e2e/fluxo-mvp.spec.ts
 
 ## Documentação
 
-| Documento | Conteúdo |
-|---|---|
+| Documento                                                                          | Conteúdo                                                                                         |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | [Guia de instalação, uso e limitações](docs/T55-guia-instalacao-uso-limitacoes.md) | Primeiros passos, PWA/offline, armazenamento local, backup, decisões conhecidas e limites do MVP |
-| [T1 — Escopo do MVP](docs/requisitos/T1-escopo-mvp.md) | Público, escopo funcional e funcionalidades fora do MVP |
-| [T2 — Regras financeiras](docs/requisitos/T2-regras-financeiras.md) | Regras de negócio e integridade dos saldos |
-| [T3 — Critérios de aceitação](docs/requisitos/T3-criterio-aceitacao.md) | Comportamentos esperados e casos-limite |
-| [T4 — Navegação e fluxos](docs/ux/T4-mapa-navegacao-fluxos.md) | Organização das telas e jornadas |
-| [T5 — Modelo de dados](docs/arquitetura/T5-modelo-dados.md) | Entidades, relacionamentos e DER |
-| [ADR-001 — Stack tecnológica](docs/decisoes/ADR-001-stack.md) | Tecnologias e premissas arquiteturais |
-| [T46 — Exportação de backup](docs/T46-exportacao-dados.md) | Formato e exportação dos dados |
-| [T47 — Importação e restauração](docs/T47-importacao-backup.md) | Validação, prévia e restauração do backup |
-| [T48 — Testes de restauração](docs/T48-testes-restauracao.md) | Cobertura do ciclo de backup e recuperação |
-| [T50 — PWA e offline](docs/T50-pwa-offline.md) | Cache, instalação e comportamento offline |
-| [T51 — Privacidade local](docs/T51-privacidade-protecao-local.md) | Proteção dos dados e limites de segurança |
-| [Roadmap](tangerina_roadmap.html) | Etapas, tarefas e progresso do projeto |
+| [T1 — Escopo do MVP](docs/requisitos/T1-escopo-mvp.md)                             | Público, escopo funcional e funcionalidades fora do MVP                                          |
+| [T2 — Regras financeiras](docs/requisitos/T2-regras-financeiras.md)                | Regras de negócio e integridade dos saldos                                                       |
+| [T3 — Critérios de aceitação](docs/requisitos/T3-criterio-aceitacao.md)            | Comportamentos esperados e casos-limite                                                          |
+| [T4 — Navegação e fluxos](docs/ux/T4-mapa-navegacao-fluxos.md)                     | Organização das telas e jornadas                                                                 |
+| [T5 — Modelo de dados](docs/arquitetura/T5-modelo-dados.md)                        | Entidades, relacionamentos e DER                                                                 |
+| [ADR-001 — Stack tecnológica](docs/decisoes/ADR-001-stack.md)                      | Tecnologias e premissas arquiteturais                                                            |
+| [T46 — Exportação de backup](docs/T46-exportacao-dados.md)                         | Formato e exportação dos dados                                                                   |
+| [T47 — Importação e restauração](docs/T47-importacao-backup.md)                    | Validação, prévia e restauração do backup                                                        |
+| [T48 — Testes de restauração](docs/T48-testes-restauracao.md)                      | Cobertura do ciclo de backup e recuperação                                                       |
+| [T50 — PWA e offline](docs/T50-pwa-offline.md)                                     | Cache, instalação e comportamento offline                                                        |
+| [T51 — Privacidade local](docs/T51-privacidade-protecao-local.md)                  | Proteção dos dados e limites de segurança                                                        |
+| [Roadmap](tangerina_roadmap.html)                                                  | Etapas, tarefas e progresso do projeto                                                           |
 
 ## Estrutura do repositório
 
@@ -101,4 +101,3 @@ npx playwright test e2e/fluxo-mvp.spec.ts
 4. Execute os testes e verificações pertinentes.
 5. Atualize a documentação e o roadmap junto da entrega.
 6. Abra um pull request para revisão e integração.
-

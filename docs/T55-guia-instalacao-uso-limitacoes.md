@@ -135,17 +135,17 @@ Limpar os dados do site, perder o dispositivo ou trocar de navegador pode tornar
 
 ## 7. Decisões técnicas conhecidas
 
-| Tema | Decisão atual |
-|---|---|
-| Interface | Next.js, React e TypeScript |
-| Estilização | Tailwind CSS |
-| Persistência financeira | IndexedDB com Dexie.js |
-| PWA/offline | Manifesto e Service Worker com cache local |
-| Valores monetários | Inteiros em centavos |
-| Backup | Arquivo JSON versionado, exportado e importado manualmente |
-| Consistência | Operações financeiras relacionadas protegidas por transações e testes |
-| Hospedagem de produção | Vercel em https://tangerina-bay.vercel.app/ |
-| Sincronização | Não implementada; os dados permanecem no dispositivo |
+| Tema                    | Decisão atual                                                         |
+| ----------------------- | --------------------------------------------------------------------- |
+| Interface               | Next.js, React e TypeScript                                           |
+| Estilização             | Tailwind CSS                                                          |
+| Persistência financeira | IndexedDB com Dexie.js                                                |
+| PWA/offline             | Manifesto e Service Worker com cache local                            |
+| Valores monetários      | Inteiros em centavos                                                  |
+| Backup                  | Arquivo JSON versionado, exportado e importado manualmente            |
+| Consistência            | Operações financeiras relacionadas protegidas por transações e testes |
+| Hospedagem de produção  | Vercel em https://tangerina-bay.vercel.app/                           |
+| Sincronização           | Não implementada; os dados permanecem no dispositivo                  |
 
 As decisões arquiteturais de origem permanecem registradas em [ADR-001 — Stack tecnológica](decisoes/ADR-001-stack.md). As regras financeiras detalhadas estão em [T2 — Regras de negócio financeiras](requisitos/T2-regras-financeiras.md).
 
@@ -166,14 +166,14 @@ Essas funcionalidades exigem decisões de produto, arquitetura, segurança e pri
 
 ## 9. Solução de problemas
 
-| Situação | O que fazer |
-|---|---|
-| A aplicação não abre offline | Reconecte-se, abra o Tangerina e aguarde o carregamento para atualizar o cache. |
-| Uma página não abre sem internet | Acesse essa página ao menos uma vez com conexão; páginas não armazenadas podem exibir o fallback offline. |
-| Os dados não aparecem em outro dispositivo | Os dados são locais. Restaure nesse dispositivo um backup JSON compatível. |
-| O backup não é aceito | Confira se é um JSON exportado pelo Tangerina, se não excede 50 MB e se pertence a uma versão de schema compatível. |
-| O navegador foi limpo ou os dados sumiram | Procure um backup exportado anteriormente. Não há recuperação de conta ou sincronização em nuvem. |
-| A instalação não aparece | Verifique se está usando navegador compatível, com conexão e requisitos de instalação PWA atendidos. |
+| Situação                                   | O que fazer                                                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| A aplicação não abre offline               | Reconecte-se, abra o Tangerina e aguarde o carregamento para atualizar o cache.                                     |
+| Uma página não abre sem internet           | Acesse essa página ao menos uma vez com conexão; páginas não armazenadas podem exibir o fallback offline.           |
+| Os dados não aparecem em outro dispositivo | Os dados são locais. Restaure nesse dispositivo um backup JSON compatível.                                          |
+| O backup não é aceito                      | Confira se é um JSON exportado pelo Tangerina, se não excede 50 MB e se pertence a uma versão de schema compatível. |
+| O navegador foi limpo ou os dados sumiram  | Procure um backup exportado anteriormente. Não há recuperação de conta ou sincronização em nuvem.                   |
+| A instalação não aparece                   | Verifique se está usando navegador compatível, com conexão e requisitos de instalação PWA atendidos.                |
 
 ## 10. Referências de implementação
 
