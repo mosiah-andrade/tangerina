@@ -299,3 +299,65 @@ html[data-motion="reduced"] *::after {
     transition: none;
   }
 }
+
+/* Correção visual definitiva: largura consistente e retorno em bolha à esquerda. */
+.app-shell {
+  box-sizing: border-box !important;
+  width: 90% !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.app-shell > .app-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+
+.app-shell > .app-header > .page-back {
+  order: -1 !important;
+  margin-right: auto !important;
+}
+
+.page-back {
+  position: relative !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 50% !important;
+  background: var(--silk, #f9f8f3) !important;
+  color: var(--emerald, #0b3c2a) !important;
+  box-shadow: 0 4px 14px rgba(6, 38, 26, 0.09) !important;
+}
+
+.page-back > span {
+  display: none !important;
+}
+
+.contas-pagar-page > .contas-pagar-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+
+.contas-pagar-page > .contas-pagar-header > .page-back {
+  order: -1 !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: calc(100% - 32px) !important;
+  }
+}
