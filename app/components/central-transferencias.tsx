@@ -1,5 +1,7 @@
 "use client";
 
+import { formatLocalDateISO } from "@/lib/dates";
+
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FiArrowRight, FiClock, FiRepeat, FiPlus, FiX, FiMoreHorizontal } from "react-icons/fi";
@@ -36,7 +38,7 @@ export function CentralTransferencias() {
   const [origemId, setOrigemId] = useState("");
   const [destinoId, setDestinoId] = useState("");
   const [valor, setValor] = useState("0,00");
-  const [data, setData] = useState(new Date().toLocaleDateString("en-CA"));
+  const [data, setData] = useState(formatLocalDateISO());
   const [erroModal, setErroModal] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
   const [menuAbertoId, setMenuAbertoId] = useState<string | null>(null);
@@ -195,7 +197,7 @@ export function CentralTransferencias() {
     setOrigemId("");
     setDestinoId("");
     setValor("0,00");
-    setData(new Date().toLocaleDateString("en-CA"));
+    setData(formatLocalDateISO());
     try {
       const db = getDatabase();
       await db.open();
