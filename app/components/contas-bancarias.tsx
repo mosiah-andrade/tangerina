@@ -128,18 +128,7 @@ export function ContasBancarias() {
   return (
     <>
       <main className="app-shell contas-page">
-        <header className="welcome-brand" aria-label="Tangerina Financeiro">
-          <Image
-            src="/favicon.svg"
-            alt=""
-            width={56}
-            height={56}
-            priority
-            className="welcome-brand__icon"
-            unoptimized
-          />
-          <span className="welcome-brand__name">Tangerina</span>
-        </header>
+        <header className="app-header"><AppBrand /><BackNavigation /></header>
 
         <section className="dashboard-greeting contas-intro">
           <p>SEU DINHEIRO</p>
