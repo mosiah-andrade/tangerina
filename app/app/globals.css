@@ -17,6 +17,7 @@
 @import "./styles/metas.css";
 
 @import "./styles/layout-spacing.css";
+@import "./styles/pwa.css";
 
 /* Relatórios: permitir que o documento cresça e role normalmente. */
 body:has(.relatorios-page) { min-height: 100svh; height: auto; overflow-y: auto; }
