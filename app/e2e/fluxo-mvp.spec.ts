@@ -86,10 +86,14 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
     await expect(transferencia).toBeVisible();
     await transferencia
       .getByLabel("1. De qual caixinha?")
-      .selectOption({ label: new RegExp(reserva) });
+      .selectOption({
+        value: (await transferencia.locator("option").filter({ hasText: reserva }).first().getAttribute("value"))!,
+      });
     await transferencia
       .getByLabel("2. Para qual caixinha?")
-      .selectOption({ label: new RegExp(objetivos) });
+      .selectOption({
+        value: (await transferencia.locator("option").filter({ hasText: objetivos }).first().getAttribute("value"))!,
+      });
     await transferencia.getByLabel("Valor da transferência").fill("50,00");
     await transferencia.getByRole("button", { name: "Confirmar transferência" }).click();
     await expect(transferencia).toBeHidden();
