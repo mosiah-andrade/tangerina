@@ -659,8 +659,8 @@ export function Relatorios() {
       )}
       <main className="app-shell relatorios-page">
         <header className="app-header">
-          <AppBrand />
           <BackNavigation />
+          <AppBrand />
         </header>
         <section className="dashboard-greeting">
           <p>ANÁLISE FINANCEIRA</p>
