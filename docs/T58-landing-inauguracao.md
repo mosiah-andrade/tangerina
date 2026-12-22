@@ -39,8 +39,8 @@ A execução do GitHub Actions **App CI** no commit de integração `6b0d846aabf
 
 Execução: [GitHub Actions — App CI](https://github.com/mosiah-andrade/tangerina/actions/runs/51115631880).
 
-## Verificação manual pendente
+## Verificação manual
 
-Ainda é necessário conferir em um dispositivo/navegador real, tanto em desktop quanto em celular: tela inicial parada; reprodução iniciada por toque/clique; faixas verdes de 60px somente no mobile; corte lateral sem distorção; último frame congelado ao terminar; CTA de instalação exibida somente depois do término; e carregamento de `/inauguracao/video.mp4`.
+Validação visual e funcional em desktop e celular confirmada pelo usuário em 22/12/2026: tela inicial parada; reprodução iniciada por toque/clique; faixas verdes de 60px somente no mobile; corte lateral sem distorção; último frame congelado ao terminar; CTA de instalação exibida somente depois do término; e carregamento de `/inauguracao/video.mp4`.
 
-A T58 permanece em andamento no roadmap até essa conferência visual e funcional ser confirmada.
+Com a validação automatizada aprovada pelo GitHub Actions App CI e a conferência manual confirmada, a T58 está concluída.
