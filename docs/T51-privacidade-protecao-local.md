@@ -1,6 +1,6 @@
 # T51 — Privacidade e proteção local
 
-- **Status:** Implementação em validação
+- **Status:** CONCLUÍDA E VALIDADA em 22/12/2026
 - **Branch:** `feat/t51-configuracoes`
 
 ## Objetivo
@@ -27,11 +27,11 @@ Explicar com clareza onde os dados financeiros são armazenados, como protegê-l
 
 ## Validação
 
-- [ ] Prettier
-- [ ] E2E dos avisos de privacidade e dispositivo compartilhado
-- [ ] Typecheck e lint
-- [ ] Build de produção
-- [ ] Revisão manual do texto na página Configurações
+- [x] Prettier
+- [x] E2E dos avisos de privacidade e dispositivo compartilhado — 1 teste aprovado
+- [x] Typecheck e lint
+- [x] Build de produção
+- [x] Revisão manual do texto na página Configurações — aprovada pelo usuário
 
 ## Fora do escopo desta entrega
 
