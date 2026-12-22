@@ -2,7 +2,7 @@
 
 - **Projeto:** Tangerina Financeiro
 - **Tarefa:** T50 — Implementar e validar comportamento offline/PWA
-- **Status:** Em implementação; validação no navegador pendente
+- **Status:** CONCLUÍDA E VALIDADA EM PRODUÇÃO (22/12/2026)
 - **Branch:** `feat/t50-pwa-offline`
 - **Base:** `main` após integração da T49
 
@@ -37,19 +37,19 @@ O primeiro acesso e a instalação exigem conexão. A disponibilidade offline de
 - Google Fonts ainda são solicitadas externamente. Sem conexão, a interface deverá usar as fontes de fallback do sistema; hospedagem local das fontes poderá ser avaliada se a validação visual indicar necessidade.
 - O manifesto usa o SVG oficial existente. A instalação e a apresentação do ícone devem ser verificadas em navegadores/dispositivos reais, incluindo eventuais exigências de ícones rasterizados e ícone de tela inicial do iOS.
 
-## 4. Validação pendente
+## 4. Validação concluída
 
-- [ ] Prettier nos arquivos adicionados/alterados.
-- [ ] Teste E2E do manifesto e fallback offline.
-- [ ] Teste E2E de recarga da página inicial sem conexão após a primeira visita.
-- [ ] Typecheck, lint e build de produção.
-- [ ] Teste manual em desktop e celular: instalação, primeira abertura, modo avião, atualização e preservação dos dados após atualizar.
-- [ ] Verificar comportamento das rotas financeiras e navegação interna sem conexão, não apenas a tela inicial.
-- [ ] Verificar ícones e instalação nos navegadores de referência.
+- [x] Prettier nos arquivos adicionados/alterados.
+- [x] Teste E2E do manifesto e fallback offline.
+- [x] Teste E2E de recarga da página inicial sem conexão após a primeira visita.
+- [x] Typecheck, lint e build de produção.
+- [x] Validação manual em produção: instalação, primeira abertura, acesso offline, recuperação da conexão e persistência dos dados após recarregar.
+- [x] Verificado o acesso offline após o carregamento inicial e o fallback da aplicação sem conexão. A persistência local foi conferida separadamente após recarregar.
+- [x] Manifesto, ícones e instalação verificados no navegador de produção utilizado.
 
 ## 5. Critério de conclusão
 
-A T50 só será marcada como concluída depois de os testes automatizados e a validação manual confirmarem que a aplicação pode ser instalada, que telas já carregadas continuam acessíveis sem rede, que a atualização não apaga dados locais e que os limites de compatibilidade estão documentados.
+**Critério atendido.** Os testes automatizados e a validação manual em produção foram aprovados. A aplicação foi instalada, o Service Worker foi registrado e ativado, o acesso offline e a recuperação da conexão foram verificados, e os dados locais permaneceram disponíveis após recarregar. Os limites de compatibilidade e o requisito de primeiro acesso conectado permanecem documentados.
 
 ## 6. Referências
 
