@@ -1,12 +1,16 @@
 import { expect, test } from "@playwright/test";
 
-test("configurações permitem ajustar e persistir preferências locais", async ({ page }) => {
+test("configurações permitem ajustar e persistir preferências locais", async ({
+  page,
+}) => {
   await page.goto("/mais");
   const link = page.getByRole("link", { name: /Configurações/ });
   await expect(link).toBeVisible();
   await link.click();
 
-  await expect(page.getByRole("heading", { level: 1, name: "Configurações" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Configurações" }),
+  ).toBeVisible();
   const contraste = page.getByRole("switch", { name: "Ativar alto contraste" });
   const texto = page.getByRole("switch", { name: "Ativar texto ampliado" });
   const movimento = page.getByRole("switch", { name: "Reduzir animações" });
@@ -21,18 +25,27 @@ test("configurações permitem ajustar e persistir preferências locais", async 
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
 
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1, name: "Configurações" })).toBeVisible();
-  await expect(page.getByRole("switch", { name: "Ativar alto contraste" })).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByRole("switch", { name: "Ativar texto ampliado" })).toHaveAttribute("aria-checked", "true");
-  await expect(page.getByRole("switch", { name: "Reduzir animações" })).toHaveAttribute("aria-checked", "true");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Configurações" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("switch", { name: "Ativar alto contraste" }),
+  ).toHaveAttribute("aria-checked", "true");
+  await expect(
+    page.getByRole("switch", { name: "Ativar texto ampliado" }),
+  ).toHaveAttribute("aria-checked", "true");
+  await expect(
+    page.getByRole("switch", { name: "Reduzir animações" }),
+  ).toHaveAttribute("aria-checked", "true");
 
   await page.getByRole("switch", { name: "Ativar alto contraste" }).click();
   await page.getByRole("switch", { name: "Ativar texto ampliado" }).click();
   await page.getByRole("switch", { name: "Reduzir animações" }).click();
 });
 
-
-test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async ({ page }) => {
+test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const pages = [
     { label: /Histórico de movimentações/, heading: /Movimentações/ },
@@ -46,10 +59,16 @@ test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async 
     await page.goto("/mais");
     await expect(page.locator(".app-startup")).toBeHidden();
     await page.getByRole("link", { name: item.label }).click();
-    await expect(page.getByRole("heading", { level: 1, name: item.heading })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: item.heading }),
+    ).toBeVisible();
     await expect(page.locator(".app-startup")).toBeHidden();
-    await expect(page.getByRole("button", { name: "Voltar à página anterior" })).toBeVisible();
-    await page.getByRole("button", { name: "Voltar à página anterior" }).click();
+    await expect(
+      page.getByRole("button", { name: "Voltar à página anterior" }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Voltar à página anterior" })
+      .click();
     await expect(page).toHaveURL(/\/mais$/);
   }
 });
