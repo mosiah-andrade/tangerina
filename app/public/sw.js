@@ -3,10 +3,27 @@ const CACHE_VERSION = "v1";
 const STATIC_CACHE = `${CACHE_PREFIX}-static-${CACHE_VERSION}`;
 const PAGE_CACHE = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`;
 const PRECACHE_URLS = ["/offline.html", "/favicon.svg"];
+const PRECACHE_PAGES = ["/", "/dashboard"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)),
+    Promise.all([
+      caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS)),
+      caches.open(PAGE_CACHE).then((cache) =>
+        Promise.all(
+          PRECACHE_PAGES.map(async (url) => {
+            try {
+              const response = await fetch(url, { headers: { Accept: "text/html" } });
+              if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+                await cache.put(url, response);
+              }
+            } catch {
+              // O precache opcional não deve impedir a instalação do Service Worker.
+            }
+          }),
+        ),
+      ),
+    ]),
   );
 });
 
