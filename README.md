@@ -1,45 +1,33 @@
 # Tangerina Financeiro
-https://tangerina-bay.vercel.app/
-Aplicativo de organização financeira com foco em uso mobile, controle de contas e caixinhas, distribuição de recebimentos e acompanhamento de movimentações. O escopo e as regras do MVP estão registrados nos documentos do projeto.
 
-> **Estado atual:** fundação técnica da T7 integrada. A aplicação ainda está em desenvolvimento; a configuração do projeto não significa que as funcionalidades financeiras estejam implementadas.
+Aplicativo de organização financeira pessoal, com foco em uso mobile, controle de contas, receitas e despesas, distribuição de valores entre caixinhas e acompanhamento de movimentações.
 
-## Estrutura do repositório
+**Aplicação em produção:** https://tangerina-bay.vercel.app/
 
-- `app/` — aplicação Next.js.
-- `docs/requisitos/` — escopo do MVP, regras financeiras e critérios de aceitação.
-- `docs/ux/` — mapa de navegação e fluxos.
-- `docs/arquitetura/` — modelo de dados e documentação de arquitetura.
-- `docs/decisoes/` — decisões técnicas registradas em ADRs.
-- `docs/infra/` — registros de configuração e infraestrutura.
-- `briefing_app_financeiro.md` — briefing funcional em Markdown.
-- `briefing_app_financeiro.html` — versão navegável do briefing.
-- `tangerina_roadmap.html` — roadmap e acompanhamento das tarefas.
+O Tangerina é um aplicativo **local-first**: os dados financeiros ficam no armazenamento do navegador (IndexedDB). Não é necessário criar uma conta para usar a aplicação, e não há sincronização automática entre dispositivos. A disponibilidade offline depende do primeiro acesso conectado e do cache do Service Worker.
 
-## Documentação principal
+## Começar a usar
 
-| Documento | Conteúdo |
-|---|---|
-| [T1 — Escopo do MVP](docs/requisitos/T1-escopo-mvp.md) | Público, escopo e limites do produto |
-| [T2 — Regras financeiras](docs/requisitos/T2-regras-financeiras.md) | Regras de negócio e integridade dos saldos |
-| [T3 — Critérios de aceitação](docs/requisitos/T3-criterio-aceitacao.md) | Comportamentos esperados e casos-limite |
-| [T4 — Navegação e fluxos](docs/ux/T4-mapa-navegacao-fluxos.md) | Organização das telas e jornadas |
-| [T5 — Modelo de dados](docs/arquitetura/T5-modelo-dados.md) | Entidades, relacionamentos e DER |
-| [T12 — Modelagem de entidades](docs/arquitetura/T12-modelagem-entidades.md) | Identificadores, tipos e entidades persistidas |
-| [T14-12-02 — Validação estrutural](docs/arquitetura/T14-12-02-validacao-estrutural.md) | Contratos, validadores, cobertura, testes e limites da validação estrutural |
-| [T14-12-03 — Integridade referencial](docs/arquitetura/T14-12-03-integridade-referencial.md) | Existência e coerência das referências entre registros persistidos |
-| [ADR-001 — Stack tecnológica](docs/decisoes/ADR-001-stack.md) | Tecnologias aprovadas e premissas |
-| [T7 — Configuração do ambiente](docs/infra/T7-configuracao-ambiente.md) | Fundação técnica e validações registradas |
-| [T8 — Estrutura da aplicação](docs/infra/T8-estrutura-aplicacao.md) | Separação entre rotas, componentes, domínio, persistência e utilitários |
-| [T9 — Tokens da identidade](docs/infra/T9-tokens-identidade.md) | Tokens visuais, componentes-base e catálogo das variações oficiais de logo |
-| [Briefing funcional](briefing_app_financeiro.md) | Requisitos detalhados |
-| [Roadmap](tangerina_roadmap.html) | Etapas, tarefas e progresso |
+1. Abra a [aplicação do Tangerina](https://tangerina-bay.vercel.app/) em um navegador compatível.
+2. Configure suas contas bancárias e os saldos iniciais.
+3. Crie suas caixinhas e distribua os valores de acordo com sua organização financeira.
+4. Registre receitas, despesas e transferências conforme acontecerem.
+5. Consulte o dashboard, o histórico e os relatórios para acompanhar os resultados.
+6. Exporte backups regularmente e guarde os arquivos em local seguro.
+
+Para instalar como aplicativo, use a opção de instalação de PWA oferecida pelo navegador, quando disponível. O primeiro acesso e a instalação precisam de conexão. Consulte o [guia de instalação, uso e limitações](docs/T55-guia-instalacao-uso-limitacoes.md) antes de depender do uso offline ou migrar seus dados.
 
 ## Executar localmente
 
-Pré-requisitos: Node.js compatível com a versão do Next.js usada pelo projeto e npm.
+### Pré-requisitos
 
-No terminal:
+- Node.js 20.9 ou superior.
+- npm.
+- Git.
+
+### Instalação
+
+Na raiz do repositório:
 
 ```bash
 cd app
@@ -47,27 +35,70 @@ npm install
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Abra http://localhost:3000.
 
-## Verificações
-
-A partir de `app/`:
+Para gerar e executar a versão de produção localmente:
 
 ```bash
-npm run lint
-npm run format:check
 npm run build
+npm run start
 ```
 
-Os comandos acima estão configurados no projeto. Consulte o relatório da T7 para saber quais validações foram registradas na integração inicial.
+## Verificações de qualidade
 
-## Premissas técnicas
+Execute os comandos a partir de `app/`:
 
-A stack aprovada está documentada em [ADR-001](docs/decisoes/ADR-001-stack.md). Persistência local com IndexedDB/Dexie.js, PWA/offline, backup e funcionalidades financeiras são entregas planejadas e não devem ser consideradas implementadas apenas porque constam na arquitetura.
+| Comando | Finalidade |
+|---|---|
+| `npm test` | Testes unitários e de persistência |
+| `npm run test:e2e` | Suíte ponta a ponta com Playwright |
+| `npm run typecheck` | Verificação TypeScript |
+| `npm run lint` | ESLint |
+| `npm run format:check` | Verificar formatação com Prettier |
+| `npm run build` | Build de produção |
 
-## Fluxo de trabalho
+Para executar um teste E2E específico:
 
-1. Consulte o roadmap e os documentos de requisitos antes de iniciar uma tarefa.
-2. Preserve as decisões aprovadas e registre novas decisões relevantes.
-3. Trabalhe em uma branch por tarefa e valide as alterações antes de abrir um pull request.
-4. Atualize o roadmap e a documentação ao concluir cada entrega.
+```bash
+npx playwright test e2e/fluxo-mvp.spec.ts
+```
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [Guia de instalação, uso e limitações](docs/T55-guia-instalacao-uso-limitacoes.md) | Primeiros passos, PWA/offline, armazenamento local, backup, decisões conhecidas e limites do MVP |
+| [T1 — Escopo do MVP](docs/requisitos/T1-escopo-mvp.md) | Público, escopo funcional e funcionalidades fora do MVP |
+| [T2 — Regras financeiras](docs/requisitos/T2-regras-financeiras.md) | Regras de negócio e integridade dos saldos |
+| [T3 — Critérios de aceitação](docs/requisitos/T3-criterio-aceitacao.md) | Comportamentos esperados e casos-limite |
+| [T4 — Navegação e fluxos](docs/ux/T4-mapa-navegacao-fluxos.md) | Organização das telas e jornadas |
+| [T5 — Modelo de dados](docs/arquitetura/T5-modelo-dados.md) | Entidades, relacionamentos e DER |
+| [ADR-001 — Stack tecnológica](docs/decisoes/ADR-001-stack.md) | Tecnologias e premissas arquiteturais |
+| [T46 — Exportação de backup](docs/T46-exportacao-dados.md) | Formato e exportação dos dados |
+| [T47 — Importação e restauração](docs/T47-importacao-backup.md) | Validação, prévia e restauração do backup |
+| [T48 — Testes de restauração](docs/T48-testes-restauracao.md) | Cobertura do ciclo de backup e recuperação |
+| [T50 — PWA e offline](docs/T50-pwa-offline.md) | Cache, instalação e comportamento offline |
+| [T51 — Privacidade local](docs/T51-privacidade-protecao-local.md) | Proteção dos dados e limites de segurança |
+| [Roadmap](tangerina_roadmap.html) | Etapas, tarefas e progresso do projeto |
+
+## Estrutura do repositório
+
+- `app/` — aplicação Next.js.
+- `docs/requisitos/` — escopo do MVP, regras financeiras e critérios de aceitação.
+- `docs/ux/` — mapa de navegação e fluxos.
+- `docs/arquitetura/` — modelo de dados e arquitetura.
+- `docs/decisoes/` — decisões técnicas registradas em ADRs.
+- `docs/infra/` — configuração e infraestrutura.
+- `docs/` — registros das entregas e validações por tarefa.
+- `briefing_app_financeiro.md` — briefing funcional.
+- `tangerina_roadmap.html` — roadmap e acompanhamento das tarefas.
+
+## Fluxo de contribuição
+
+1. Consulte o roadmap, os requisitos e as decisões existentes antes de iniciar uma tarefa.
+2. Crie uma branch específica para a alteração.
+3. Preserve as regras financeiras e os limites de privacidade documentados.
+4. Execute os testes e verificações pertinentes.
+5. Atualize a documentação e o roadmap junto da entrega.
+6. Abra um pull request para revisão e integração.
+
