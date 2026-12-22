@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { AppStartup } from "@/components/app-startup";
 import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 import "./globals.css";
-import "./styles/mais.css";\nimport "./styles/configuracoes.css";
+import "./styles/mais.css";
+import "./styles/configuracoes.css";
 import "./styles/caixinhas.css";
 import "./styles/relatorios.css";
 
