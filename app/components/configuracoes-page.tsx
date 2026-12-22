@@ -127,8 +127,8 @@ export function ConfiguracoesPage() {
     <>
       <main className="app-shell settings-page">
         <header className="app-header">
-          <AppBrand />
           <BackNavigation />
+          <AppBrand />
         </header>
 
         <section className="dashboard-greeting settings-intro">
