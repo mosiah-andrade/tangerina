@@ -63,7 +63,6 @@ const initialForm: FormState = {
   metaModo: "saldo_atual",
 };
 
-
 export function Caixinhas({
   embedded = false,
   headerAddon,
@@ -81,7 +80,8 @@ export function Caixinhas({
   const [origemId, setOrigemId] = useState("");
   const [destinoId, setDestinoId] = useState("");
   const [valorTransferencia, setValorTransferencia] = useState("0,00");
-  const [dataTransferencia, setDataTransferencia] = useState(formatLocalDateISO());
+  const [dataTransferencia, setDataTransferencia] =
+    useState(formatLocalDateISO());
   const [erroTransferencia, setErroTransferencia] = useState<string | null>(
     null,
   );

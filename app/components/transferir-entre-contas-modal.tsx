@@ -16,10 +16,14 @@ type Props = {
   onTransferida: () => void;
 };
 
-
-export function TransferirEntreContasModal({ contas, onClose, onTransferida }: Props) {
+export function TransferirEntreContasModal({
+  contas,
+  onClose,
+  onTransferida,
+}: Props) {
   const contasAtivas = useMemo(
-    () => contas.filter(({ conta }) => conta.ativa && conta.tipo === "bancaria"),
+    () =>
+      contas.filter(({ conta }) => conta.ativa && conta.tipo === "bancaria"),
     [contas],
   );
   const [origemId, setOrigemId] = useState("");
@@ -42,12 +46,23 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
     valorCentavos = 0;
   }
   const valorValido = Number.isSafeInteger(valorCentavos) && valorCentavos > 0;
-  const saldoOrigemDepois = origem ? origem.saldoAtualCentavos - valorCentavos : 0;
-  const saldoDestinoDepois = destino ? destino.saldoAtualCentavos + valorCentavos : 0;
-  const saldoInsuficiente = !!origem && valorValido && valorCentavos > origem.saldoAtualCentavos;
-  const podeConfirmar = !!origem && !!destino && origemId !== destinoId &&
-    valorValido && !!descricao.trim() && /^\d{4}-\d{2}-\d{2}$/.test(dataMovimento) &&
-    !saldoInsuficiente && !salvando;
+  const saldoOrigemDepois = origem
+    ? origem.saldoAtualCentavos - valorCentavos
+    : 0;
+  const saldoDestinoDepois = destino
+    ? destino.saldoAtualCentavos + valorCentavos
+    : 0;
+  const saldoInsuficiente =
+    !!origem && valorValido && valorCentavos > origem.saldoAtualCentavos;
+  const podeConfirmar =
+    !!origem &&
+    !!destino &&
+    origemId !== destinoId &&
+    valorValido &&
+    !!descricao.trim() &&
+    /^\d{4}-\d{2}-\d{2}$/.test(dataMovimento) &&
+    !saldoInsuficiente &&
+    !salvando;
 
   async function confirmar(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,7 +83,11 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
       onTransferida();
       onClose();
     } catch (error) {
-      setErro(error instanceof Error ? error.message : "Não foi possível concluir a transferência.");
+      setErro(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível concluir a transferência.",
+      );
     } finally {
       setSalvando(false);
     }
@@ -76,63 +95,144 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
 
   return (
     <div className="caixinhas-modal-backdrop" role="presentation">
-      <section ref={dialogRef} tabIndex={-1} className="caixinhas-modal contas-transfer-modal" role="dialog" aria-modal="true" aria-labelledby="transferir-contas-title">
-        <button className="caixinhas-modal__close" type="button" onClick={onClose} aria-label="Fechar" disabled={salvando}>
+      <section
+        ref={dialogRef}
+        tabIndex={-1}
+        className="caixinhas-modal contas-transfer-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="transferir-contas-title"
+      >
+        <button
+          className="caixinhas-modal__close"
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar"
+          disabled={salvando}
+        >
           <FiX />
         </button>
         <p className="caixinhas-modal__eyebrow">MOVIMENTAÇÃO BANCÁRIA</p>
         <h2 id="transferir-contas-title">Transferir entre contas</h2>
-        <p className="contas-transfer-intro">O valor sai de uma conta e entra na outra. Esta operação não altera suas caixinhas nem registra receita ou despesa.</p>
+        <p className="contas-transfer-intro">
+          O valor sai de uma conta e entra na outra. Esta operação não altera
+          suas caixinhas nem registra receita ou despesa.
+        </p>
         {contasAtivas.length < 2 ? (
           <div className="contas-transfer-empty" role="status">
             <strong>Você precisa de pelo menos duas contas ativas.</strong>
-            <p>Cadastre outra conta bancária para realizar uma transferência.</p>
+            <p>
+              Cadastre outra conta bancária para realizar uma transferência.
+            </p>
           </div>
         ) : (
           <form onSubmit={confirmar}>
             <label className="field-group">
               <span className="field-label">1. Conta de origem</span>
-              <select className="text-input" value={origemId} onChange={(event) => setOrigemId(event.target.value)} required>
+              <select
+                className="text-input"
+                value={origemId}
+                onChange={(event) => setOrigemId(event.target.value)}
+                required
+              >
                 <option value="">Selecione de onde sai o dinheiro</option>
                 {contasAtivas.map(({ conta, saldoAtualCentavos }) => (
-                  <option key={conta.id} value={conta.id}>{conta.nome} · {formatMoneyFromCents(saldoAtualCentavos)}</option>
+                  <option key={conta.id} value={conta.id}>
+                    {conta.nome} · {formatMoneyFromCents(saldoAtualCentavos)}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="field-group">
               <span className="field-label">2. Conta de destino</span>
-              <select className="text-input" value={destinoId} onChange={(event) => setDestinoId(event.target.value)} required>
+              <select
+                className="text-input"
+                value={destinoId}
+                onChange={(event) => setDestinoId(event.target.value)}
+                required
+              >
                 <option value="">Selecione para onde vai o dinheiro</option>
-                {contasAtivas.filter(({ conta }) => conta.id !== origemId).map(({ conta, saldoAtualCentavos }) => (
-                  <option key={conta.id} value={conta.id}>{conta.nome} · {formatMoneyFromCents(saldoAtualCentavos)}</option>
-                ))}
+                {contasAtivas
+                  .filter(({ conta }) => conta.id !== origemId)
+                  .map(({ conta, saldoAtualCentavos }) => (
+                    <option key={conta.id} value={conta.id}>
+                      {conta.nome} · {formatMoneyFromCents(saldoAtualCentavos)}
+                    </option>
+                  ))}
               </select>
             </label>
             <label className="field-group">
               <span className="field-label">Valor da transferência</span>
-              <input className="text-input" inputMode="decimal" value={valor} onChange={(event) => setValor(event.target.value)} required />
-              {saldoInsuficiente && origem && <span className="field-hint contas-transfer-error">Saldo insuficiente. Disponível: {formatMoneyFromCents(origem.saldoAtualCentavos)}.</span>}
+              <input
+                className="text-input"
+                inputMode="decimal"
+                value={valor}
+                onChange={(event) => setValor(event.target.value)}
+                required
+              />
+              {saldoInsuficiente && origem && (
+                <span className="field-hint contas-transfer-error">
+                  Saldo insuficiente. Disponível:{" "}
+                  {formatMoneyFromCents(origem.saldoAtualCentavos)}.
+                </span>
+              )}
             </label>
             <label className="field-group">
               <span className="field-label">Descrição</span>
-              <input className="text-input" value={descricao} onChange={(event) => setDescricao(event.target.value)} maxLength={120} required />
+              <input
+                className="text-input"
+                value={descricao}
+                onChange={(event) => setDescricao(event.target.value)}
+                maxLength={120}
+                required
+              />
             </label>
             <label className="field-group">
               <span className="field-label">Data</span>
-              <input className="text-input" type="date" value={dataMovimento} onChange={(event) => setDataMovimento(event.target.value)} required />
+              <input
+                className="text-input"
+                type="date"
+                value={dataMovimento}
+                onChange={(event) => setDataMovimento(event.target.value)}
+                required
+              />
             </label>
             {origem && destino && valorValido && (
-              <section className="contas-transfer-preview" aria-label="Prévia dos saldos após a transferência">
+              <section
+                className="contas-transfer-preview"
+                aria-label="Prévia dos saldos após a transferência"
+              >
                 <strong>Prévia após a transferência</strong>
-                <div><span>{origem.conta.nome}</span><b>{formatMoneyFromCents(saldoOrigemDepois)}</b></div>
-                <div><span>{destino.conta.nome}</span><b>{formatMoneyFromCents(saldoDestinoDepois)}</b></div>
+                <div>
+                  <span>{origem.conta.nome}</span>
+                  <b>{formatMoneyFromCents(saldoOrigemDepois)}</b>
+                </div>
+                <div>
+                  <span>{destino.conta.nome}</span>
+                  <b>{formatMoneyFromCents(saldoDestinoDepois)}</b>
+                </div>
                 <p>O saldo bancário consolidado permanece igual.</p>
               </section>
             )}
-            {erro && <p className="contas-transfer-error" role="alert">{erro}</p>}
+            {erro && (
+              <p className="contas-transfer-error" role="alert">
+                {erro}
+              </p>
+            )}
             <div className="caixinhas-modal__actions">
-              <button className="button-secondary" type="button" onClick={onClose} disabled={salvando}>Cancelar</button>
-              <button className="button-primary" type="submit" disabled={!podeConfirmar}>
+              <button
+                className="button-secondary"
+                type="button"
+                onClick={onClose}
+                disabled={salvando}
+              >
+                Cancelar
+              </button>
+              <button
+                className="button-primary"
+                type="submit"
+                disabled={!podeConfirmar}
+              >
                 <FiRepeat aria-hidden="true" />
                 {salvando ? "Transferindo..." : "Confirmar transferência"}
               </button>
@@ -141,7 +241,13 @@ export function TransferirEntreContasModal({ contas, onClose, onTransferida }: P
         )}
         {contasAtivas.length < 2 && (
           <div className="caixinhas-modal__actions">
-            <button className="button-secondary" type="button" onClick={onClose}>Fechar</button>
+            <button
+              className="button-secondary"
+              type="button"
+              onClick={onClose}
+            >
+              Fechar
+            </button>
           </div>
         )}
       </section>
