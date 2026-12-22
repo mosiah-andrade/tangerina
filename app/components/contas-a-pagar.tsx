@@ -16,6 +16,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { BackNavigation } from "@/components/back-navigation";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { parseMoneyToCents } from "@/domain/finance/money";
