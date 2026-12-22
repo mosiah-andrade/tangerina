@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import { AppBrand } from "@/components/app-brand";
+import { BackNavigation } from "@/components/back-navigation";
 import { FiRepeat, FiCreditCard, FiPlus, FiRefreshCw, FiX } from "react-icons/fi";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
