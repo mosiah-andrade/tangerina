@@ -1,5 +1,7 @@
 "use client";
 
+import { formatLocalDateISO } from "@/lib/dates";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -149,7 +151,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
     setOrigemId("");
     setDestinoId("");
     setValorTransferencia("0,00");
-    setDataTransferencia(new Date().toLocaleDateString("en-CA"));
+    setDataTransferencia(formatLocalDateISO());
     setErroTransferencia(null);
     setMostrarTransferencia(true);
   }
