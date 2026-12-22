@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiArrowLeft, FiCheck, FiEye, FiHardDrive, FiMoon, FiShield, FiType } from "react-icons/fi";
+import { FiCheck, FiEye, FiHardDrive, FiMoon, FiShield, FiType } from "react-icons/fi";
+import { BackNavigation } from "@/components/back-navigation";
 import { AppBrand } from "@/components/app-brand";
 import { BottomNavigation } from "@/components/bottom-navigation";
 
@@ -80,7 +81,7 @@ export function ConfiguracoesPage() {
       <main className="app-shell settings-page">
         <header className="app-header">
           <AppBrand />
-          <Link className="settings-back" href="/mais" aria-label="Voltar para mais opções"><FiArrowLeft size={17} /> <span>Voltar</span></Link>
+          <BackNavigation />
         </header>
 
         <section className="dashboard-greeting settings-intro">
