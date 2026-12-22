@@ -29,9 +29,13 @@ test.describe("PWA e funcionamento offline", () => {
 
     const serviceWorkerResponse = await page.request.get("/sw.js");
     expect(serviceWorkerResponse.ok()).toBeTruthy();
-    expect(await serviceWorkerResponse.text()).toContain(
-      "tangerina-pwa-pages-v1",
+
+    const serviceWorkerSource = await serviceWorkerResponse.text();
+    expect(serviceWorkerSource).toContain(
+      'const CACHE_PREFIX = "tangerina-pwa";',
     );
+    expect(serviceWorkerSource).toContain('const CACHE_VERSION = "v1";');
+    expect(serviceWorkerSource).toContain("const PAGE_CACHE =");
 
     const offlineResponse = await page.request.get("/offline.html");
     expect(offlineResponse.ok()).toBeTruthy();
@@ -50,7 +54,9 @@ test.describe("PWA e funcionamento offline", () => {
     });
 
     await page.reload();
-    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    await page.waitForFunction(() =>
+      Boolean(navigator.serviceWorker.controller),
+    );
 
     await context.setOffline(true);
     await page.reload();
