@@ -30,3 +30,22 @@ test("configurações permitem ajustar e persistir preferências locais", async 
   await page.getByRole("switch", { name: "Ativar texto ampliado" }).click();
   await page.getByRole("switch", { name: "Reduzir animações" }).click();
 });
+
+
+test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async ({ page }) => {
+  const pages = [
+    { label: /Histórico de movimentações/, heading: /Movimentações/ },
+    { label: /^Relatórios/, heading: /Seus relatórios/ },
+    { label: /^Contas bancárias/, heading: /Contas bancárias/ },
+    { label: /^Contas a pagar/, heading: /Contas a pagar/ },
+    { label: /^Configurações/, heading: /Configurações/ },
+  ];
+
+  for (const item of pages) {
+    await page.goto("/mais");
+    await page.getByRole("link", { name: item.label }).click();
+    await expect(page.getByRole("button", { name: "Voltar à página anterior" })).toBeVisible();
+    await page.getByRole("button", { name: "Voltar à página anterior" }).click();
+    await expect(page).toHaveURL(/\/mais$/);
+  }
+});
