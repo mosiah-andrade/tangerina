@@ -36,3 +36,27 @@ html[data-text-size="large"] .settings-option__copy small,html[data-text-size="l
 html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 @media(max-width:560px) { .settings-section { padding:15px; } .settings-option { gap:9px; } .settings-option__symbol { width:32px; height:32px; } }
 @media(prefers-reduced-motion:reduce) { .settings-switch,.settings-switch span { transition:none; } }
+
+
+/* Navegação de retorno padronizada nas páginas secundárias */
+.page-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,.62);
+  color: var(--emerald);
+  font: 700 11px/1 var(--font-body);
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.page-back:hover { border-color: var(--gold); background: var(--cream); }
+.page-back:focus-visible { outline: 3px solid var(--color-focus, var(--gold-dark)); outline-offset: 3px; }
+.app-header .page-back { flex: 0 0 auto; }
+.contas-pagar-header .page-back { flex: 0 0 auto; }
+@media(max-width:420px) { .page-back { padding-inline: .6rem; } }
