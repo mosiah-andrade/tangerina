@@ -318,9 +318,7 @@ export function ContasAPagar() {
     <>
       <main className="app-shell contas-pagar-page">
         <header className="contas-pagar-header">
-          <Link className="receita-back" href="/dashboard" aria-label="Voltar ao início">
-            <FiArrowLeft />
-          </Link>
+          <BackNavigation />
           <div>
             <p className="receita-eyebrow">ORGANIZE SEUS COMPROMISSOS</p>
             <h1>Contas <em>a pagar</em></h1>
