@@ -63,12 +63,13 @@ test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async 
       page.getByRole("heading", { level: 1, name: item.heading }),
     ).toBeVisible();
     await expect(page.locator(".app-startup")).toBeHidden();
-    await expect(
-      page.getByRole("button", { name: "Voltar à página anterior" }),
-    ).toBeVisible();
-    await page
-      .getByRole("button", { name: "Voltar à página anterior" })
-      .click();
+    const voltar = page.getByRole("button", {
+      name: "Voltar à página anterior",
+    });
+    await expect(voltar).toBeVisible();
+    await expect(voltar).toHaveCSS("border-radius", "50%");
+    await expect(voltar).toHaveCSS("width", "46px");
+    await voltar.click();
     await expect(page).toHaveURL(/\/mais$/);
   }
 });
