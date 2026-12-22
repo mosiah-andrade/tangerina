@@ -38,7 +38,9 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
       await cadastro.getByLabel("Saldo inicial").fill("0,00");
       await cadastro.getByRole("button", { name: "Salvar caixinha" }).click();
       await expect(cadastro).toBeHidden();
-      await expect(page.locator(".caixinha-card__main").filter({ hasText: nome })).toBeVisible();
+      await expect(
+        page.locator(".caixinha-card__main").filter({ hasText: nome }),
+      ).toBeVisible();
     }
 
     // 2–3. Receber receita e distribuir manualmente entre as caixinhas.
@@ -63,11 +65,13 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
     await page.getByLabel("Descrição").fill("Despesa integrada T53");
     await page.getByLabel("Categoria").fill("Alimentação");
     await page.getByLabel("Valor gasto").fill("100,00");
-    await page.getByLabel("Conta ou carteira de origem").selectOption({ label: `${conta} (Conta bancária)` });
+    await page
+      .getByLabel("Conta ou carteira de origem")
+      .selectOption({ label: `${conta} (Conta bancária)` });
     await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
 
     await expect(page.getByRole("heading", { name: /Revise a distribuição/i })).toBeVisible();
-    await page.getByLabel(`Valor da despesa em ${reserva}`).fill("100,00");
+    await page.getByRole("textbox", { name: `Valor da despesa em ${reserva}` }).fill("100,00");
     await page.getByRole("button", { name: /Continuar para confirmação/i }).click();
     await expect(page.getByRole("heading", { name: "Confirmar despesa" })).toBeVisible();
     await page.getByRole("button", { name: /Confirmar/ }).click();
@@ -79,8 +83,12 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
     await page.getByRole("button", { name: "Nova transferência" }).click();
     const transferencia = page.getByRole("dialog", { name: "Transferir entre caixinhas" });
     await expect(transferencia).toBeVisible();
-    await transferencia.getByLabel("1. De qual caixinha?").selectOption({ label: new RegExp(reserva) });
-    await transferencia.getByLabel("2. Para qual caixinha?").selectOption({ label: new RegExp(objetivos) });
+    await transferencia
+      .getByLabel("1. De qual caixinha?")
+      .selectOption({ label: new RegExp(reserva) });
+    await transferencia
+      .getByLabel("2. Para qual caixinha?")
+      .selectOption({ label: new RegExp(objetivos) });
     await transferencia.getByLabel("Valor da transferência").fill("50,00");
     await transferencia.getByRole("button", { name: "Confirmar transferência" }).click();
     await expect(transferencia).toBeHidden();
