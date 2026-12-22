@@ -69,6 +69,7 @@ test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async 
     await expect(voltar).toBeVisible();
     await expect(voltar).toHaveCSS("border-radius", "50%");
     await expect(voltar).toHaveCSS("width", "46px");
+    await expect(voltar.locator("span")).toHaveCSS("display", "none");
     await voltar.click();
     await expect(page).toHaveURL(/\/mais$/);
   }
