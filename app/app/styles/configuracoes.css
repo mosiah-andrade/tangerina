@@ -361,3 +361,45 @@ html[data-motion="reduced"] *::after {
     width: calc(100% - 32px) !important;
   }
 }
+
+/* Cabeçalho de Movimentações alinhado ao padrão das demais páginas. */
+.app-shell.movimentacoes-page > .movimentacoes-header {
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) auto !important;
+  align-items: start !important;
+  justify-content: initial !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 0 26px !important;
+}
+
+.app-shell.movimentacoes-page > .movimentacoes-header > .page-back {
+  order: 0 !important;
+  margin: 0 !important;
+  align-self: start !important;
+}
+
+.movimentacoes-header-copy {
+  min-width: 0;
+  justify-self: start;
+  text-align: left;
+}
+
+.app-shell.movimentacoes-page > .movimentacoes-header > .brand-lockup {
+  order: 0 !important;
+  justify-self: end;
+  align-self: start;
+}
+
+@media (max-width: 640px) {
+  .app-shell.movimentacoes-page > .movimentacoes-header {
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .app-shell.movimentacoes-page > .movimentacoes-header > .brand-lockup {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}
