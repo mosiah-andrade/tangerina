@@ -1,5 +1,7 @@
 "use client";
 
+import { formatLocalDateISO } from "@/lib/dates";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppBrand } from "@/components/app-brand";
@@ -110,7 +112,7 @@ export function ContasBancarias() {
         nome,
         instituicao: instituicaoNovaConta.trim() || undefined,
         saldoInicialCentavos: parseMoneyToCents(saldoNovaConta.trim()),
-        dataSaldoInicial: new Date().toISOString().slice(0, 10),
+        dataSaldoInicial: formatLocalDateISO(),
       });
       setMostrarNovaConta(false);
       setNomeNovaConta("");
