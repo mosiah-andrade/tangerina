@@ -59,7 +59,7 @@ async function networkFirst(request, cacheName, fallbackUrl) {
   try {
     const response = await fetch(request);
     if (response.ok && response.type === "basic") {
-      await cache.put(request, response.clone());
+      await cache.put(request, response.clone()).catch(() => undefined);
     }
     return response;
   } catch {
@@ -82,7 +82,7 @@ async function cacheFirst(request) {
 
   const response = await fetch(request);
   if (response.ok && response.type === "basic") {
-    await cache.put(request, response.clone());
+    await cache.put(request, response.clone()).catch(() => undefined);
   }
   return response;
 }
