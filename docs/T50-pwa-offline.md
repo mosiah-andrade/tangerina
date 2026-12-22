@@ -44,7 +44,7 @@ O primeiro acesso e a instalação exigem conexão. A disponibilidade offline de
 - [x] Teste E2E de recarga da página inicial sem conexão após a primeira visita.
 - [x] Typecheck, lint e build de produção.
 - [x] Validação manual em produção: instalação, primeira abertura, acesso offline, recuperação da conexão e persistência dos dados após recarregar.
-- [x] Verificado o comportamento offline da aplicação após o carregamento inicial, incluindo navegação e persistência local.
+- [x] Verificado o acesso offline após o carregamento inicial e o fallback da aplicação sem conexão. A persistência local foi conferida separadamente após recarregar.
 - [x] Manifesto, ícones e instalação verificados no navegador de produção utilizado.
 
 ## 5. Critério de conclusão
