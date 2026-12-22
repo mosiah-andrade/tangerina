@@ -163,3 +163,11 @@
   .launch-button { transition: none; }
   .launch-hero, .launch-intro { scroll-behavior: auto; }
 }
+
+.launch-install-steps { display: grid; gap: 11px; max-width: 510px; margin: 24px 0 0; padding: 0; list-style: none; }
+.launch-install-steps li { display: grid; gap: 3px; padding-left: 13px; border-left: 2px solid #c59b27; }
+.launch-install-steps strong { color: #0b3c2a; font-size: 9px; }
+.launch-install-steps span { color: #707b72; font-size: 9px; line-height: 1.7; }
+@media (prefers-reduced-motion: reduce) {
+  .launch-install-steps { scroll-behavior: auto; }
+}
