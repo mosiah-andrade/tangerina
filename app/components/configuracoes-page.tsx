@@ -109,7 +109,9 @@ export function ConfiguracoesPage() {
         })
         .catch(() => setStorage("Informação indisponível neste navegador"));
     } else {
-      setStorage("Este navegador não informa o uso de armazenamento");
+      queueMicrotask(() =>
+        setStorage("Este navegador não informa o uso de armazenamento"),
+      );
     }
   }, []);
 
