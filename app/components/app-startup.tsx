@@ -20,9 +20,9 @@ export function AppStartup({ children }: { children: React.ReactNode }) {
     <>
       {children}
       {showIntro && (
-        <div className="app-startup" role="status" aria-label="Tangerina Financeiro está iniciando">
-          <div className="startup-scene">
-            <svg className="startup-flower" viewBox="0 0 200 200" aria-hidden="true">
+        <div className="app-startup" role="status" aria-label="Tangerina Financeiro está iniciando" style={{ position: "fixed", zIndex: 1000, inset: 0, display: "grid", placeItems: "center", width: "100%", minHeight: "100svh", overflow: "hidden", background: "#F9F8F3" }}>
+          <div className="startup-scene" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, width: "100%", minHeight: "100svh", padding: 24, boxSizing: "border-box" }}>
+            <svg className="startup-flower" viewBox="0 0 200 200" aria-hidden="true" style={{ display: "block", width: "clamp(180px, 52vw, 240px)", height: "auto", flex: "0 0 auto" }}>
               <defs>
                 <radialGradient id="startup-petal" cx="30%" cy="20%" r="85%">
                   <stop offset="0%" stopColor="#FFFEF8" />
