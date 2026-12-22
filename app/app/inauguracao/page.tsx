@@ -11,7 +11,9 @@ interface InstallPromptEvent extends Event {
 
 export default function InauguracaoPage() {
   const [cut, setCut] = useState(false);
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(
+    null,
+  );
   const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
@@ -44,7 +46,14 @@ export default function InauguracaoPage() {
     <main className={`launch-page ${cut ? "is-cut" : "is-uncut"}`}>
       <header className="launch-nav">
         <div className="launch-brand">
-          <Image src="/favicon.svg" alt="" width={38} height={38} priority unoptimized />
+          <Image
+            src="/favicon.svg"
+            alt=""
+            width={38}
+            height={38}
+            priority
+            unoptimized
+          />
           <span>Tangerina</span>
         </div>
         <span className="launch-edition">INAUGURAÇÃO · 2026</span>
@@ -58,7 +67,13 @@ export default function InauguracaoPage() {
           </p>
 
           <div className="launch-emblem" aria-hidden="true">
-            <Image src="/favicon.svg" alt="" width={68} height={68} unoptimized />
+            <Image
+              src="/favicon.svg"
+              alt=""
+              width={68}
+              height={68}
+              unoptimized
+            />
           </div>
 
           <div className="launch-reveal" aria-live="polite">
@@ -69,8 +84,9 @@ export default function InauguracaoPage() {
               <em>está inaugurado.</em>
             </h1>
             <p className="launch-description">
-              Clareza para cuidar do seu dinheiro. Leve sua organização financeira
-              com você: instale o Tangerina como aplicativo no seu dispositivo.
+              Clareza para cuidar do seu dinheiro. Leve sua organização
+              financeira com você: instale o Tangerina como aplicativo no seu
+              dispositivo.
             </p>
           </div>
 
@@ -88,18 +104,25 @@ export default function InauguracaoPage() {
               <FiScissors aria-hidden="true" />
               <span>{cut ? "Fita cortada" : "Cortar a fita"}</span>
             </button>
-            <span className="ribbon-spark ribbon-spark--one" aria-hidden="true">✦</span>
-            <span className="ribbon-spark ribbon-spark--two" aria-hidden="true">✧</span>
+            <span className="ribbon-spark ribbon-spark--one" aria-hidden="true">
+              ✦
+            </span>
+            <span className="ribbon-spark ribbon-spark--two" aria-hidden="true">
+              ✧
+            </span>
           </div>
 
           <p className="launch-instruction">
-            {cut ? "A inauguração começou. Agora, leve o Tangerina com você." : "A tesoura está em suas mãos. Corte a fita para inaugurar."}
+            {cut
+              ? "A inauguração começou. Agora, leve o Tangerina com você."
+              : "A tesoura está em suas mãos. Corte a fita para inaugurar."}
           </p>
 
           <div className="launch-install">
             {installed ? (
               <p className="launch-installed" role="status">
-                <FiCheck aria-hidden="true" /> Tangerina instalado neste dispositivo.
+                <FiCheck aria-hidden="true" /> Tangerina instalado neste
+                dispositivo.
               </p>
             ) : installPrompt ? (
               <button className="launch-install-button" onClick={installApp}>
@@ -119,7 +142,9 @@ export default function InauguracaoPage() {
             )}
           </div>
         </div>
-        <span className="launch-side-note" aria-hidden="true">CLAREZA PARA FLORESCER</span>
+        <span className="launch-side-note" aria-hidden="true">
+          CLAREZA PARA FLORESCER
+        </span>
       </section>
       <footer className="launch-footer">
         <Image src="/favicon.svg" alt="" width={25} height={25} unoptimized />
