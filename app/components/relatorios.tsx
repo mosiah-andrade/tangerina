@@ -7,6 +7,7 @@ import {
   FiTrendingDown, FiTrendingUp, FiPrinter, FiChevronLeft, FiChevronRight,
 } from "react-icons/fi";
 import { AppBrand } from "@/components/app-brand";
+import { BackNavigation } from "@/components/back-navigation";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
@@ -223,7 +224,7 @@ export function Relatorios() {
       <footer className="relatorio-documento__rodape"><span>TANGERINA FINANCEIRO</span><span>Documento gerado localmente · Dados privados do usuário</span></footer>
     </article>}
     <main className="app-shell relatorios-page">
-      <header className="app-header"><AppBrand /></header>
+      <header className="app-header"><AppBrand /><BackNavigation /></header>
       <section className="dashboard-greeting">
         <p>ANÁLISE FINANCEIRA</p>
         <h1>Seus <em>relatórios</em></h1>
