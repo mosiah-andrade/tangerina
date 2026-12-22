@@ -41,7 +41,7 @@ export function MaisOpcoes() {
               </>
             );
             return disponivel
-              ? <Link className="mais-item" href={href} key={label}>{content}</Link>
+              ? <Link className="mais-item" href={`${href}?origem=mais`} key={label}>{content}</Link>
               : <div className="mais-item mais-item--disabled" key={label} aria-disabled="true">{content}</div>;
           })}
         </section>
