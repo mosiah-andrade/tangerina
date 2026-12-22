@@ -79,6 +79,7 @@ npx playwright test e2e/fluxo-mvp.spec.ts
 | [T48 — Testes de restauração](docs/T48-testes-restauracao.md)                      | Cobertura do ciclo de backup e recuperação                                                       |
 | [T50 — PWA e offline](docs/T50-pwa-offline.md)                                     | Cache, instalação e comportamento offline                                                        |
 | [T51 — Privacidade local](docs/T51-privacidade-protecao-local.md)                  | Proteção dos dados e limites de segurança                                                        |
+| [T58 — Landing de inauguração](docs/T58-landing-inauguracao.md)                    | Página pública de lançamento, animação de inauguração e instalação PWA                           |
 | [Roadmap](tangerina_roadmap.html)                                                  | Etapas, tarefas e progresso do projeto                                                           |
 
 ## Estrutura do repositório

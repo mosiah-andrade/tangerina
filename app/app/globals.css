@@ -18,8 +18,19 @@
 
 @import "./styles/layout-spacing.css";
 @import "./styles/pwa.css";
+@import "./styles/inauguracao.css";
 
 /* Relatórios: permitir que o documento cresça e role normalmente. */
-body:has(.relatorios-page) { min-height: 100svh; height: auto; overflow-y: auto; }
-.relatorios-page { min-height: 100svh; height: auto; overflow: visible; }
-.relatorios-pagina-conteudo { overflow: visible; }
+body:has(.relatorios-page) {
+  min-height: 100svh;
+  height: auto;
+  overflow-y: auto;
+}
+.relatorios-page {
+  min-height: 100svh;
+  height: auto;
+  overflow: visible;
+}
+.relatorios-pagina-conteudo {
+  overflow: visible;
+}
