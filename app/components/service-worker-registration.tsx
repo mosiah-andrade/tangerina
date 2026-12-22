@@ -7,7 +7,10 @@ export function ServiceWorkerRegistration() {
   const refreshing = useRef(false);
 
   useEffect(() => {
-    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) {
+    if (
+      process.env.NODE_ENV !== "production" ||
+      !("serviceWorker" in navigator)
+    ) {
       return;
     }
 
@@ -60,7 +63,11 @@ export function ServiceWorkerRegistration() {
   if (!waitingWorker) return null;
 
   return (
-    <aside className="pwa-update-banner" aria-label="Atualização disponível" aria-live="polite">
+    <aside
+      className="pwa-update-banner"
+      aria-label="Atualização disponível"
+      aria-live="polite"
+    >
       <p>Uma nova versão do Tangerina está pronta.</p>
       <button
         type="button"
