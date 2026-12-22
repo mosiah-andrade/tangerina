@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { BottomNavigation } from "@/components/bottom-navigation";
+import { BackNavigation } from "@/components/back-navigation";
 import { formatMoneyFromCents } from "@/lib/format-money";
 import { getDatabase } from "@/lib/persistence/database";
 import type { Alocacao, Auditoria, Caixinha, Conta, EfeitoSaldo, Movimento, TipoMovimento } from "@/lib/persistence/entities";
@@ -167,6 +168,7 @@ export function MovimentacoesHistorico() {
     <>
       <main className="app-shell movimentacoes-page">
         <header className="app-header">
+          <BackNavigation />
           <div>
             <p className="movimentacoes-eyebrow">VISÃO COMPLETA DO SEU DINHEIRO</p>
             <h1>Movimentações</h1>
