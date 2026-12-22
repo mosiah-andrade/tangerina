@@ -1,348 +1,1826 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B3C2A">
-  <title>Tangerina — Roadmap do Produto</title>
-  <link rel="icon" type="image/svg+xml" href="./imagens/favicon.svg">
-  <link rel="apple-touch-icon" href="./imagens/Principal_icon_semFundo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--green:#0B3C2A;--green2:#1B523E;--deep:#06261A;--gold:#C59B27;--gold-light:#E5C05B;--paper:#FDFCF8;--bg:#F9F8F3;--soft:#F3F0E6;--ink:#1A1A1A;--muted:#626A63;--line:#E2DCCB;--white:#fff;--radius:18px;--shadow:0 12px 34px rgba(11,60,42,.06)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Plus Jakarta Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:0 26px}
-    .topbar{background:var(--paper);color:var(--green);border-bottom:1px solid var(--line)}.topbar-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.brand-mark{width:64px;height:64px;object-fit:contain;display:block;flex:0 0 auto}.brand-name{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:28px;letter-spacing:.2px}.brand-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.top-links{display:flex;gap:18px;align-items:center}.top-links a{font-size:12px;color:var(--green2);text-decoration:none}.top-links a:hover{color:var(--gold)}
-    .hero{padding:58px 0 36px;background:radial-gradient(ellipse at 88% 0%,rgba(197,155,39,.13),transparent 34%),linear-gradient(135deg,var(--paper),var(--bg));border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green2);font-weight:800;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:600 clamp(40px,6vw,66px)/.98 "Cormorant Garamond",serif;letter-spacing:-1.2px;color:var(--green);max-width:780px;margin:17px 0}.hero p{max-width:690px;color:var(--muted);font-size:15px}.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:28px;align-items:end}.hero-note{border:1px solid var(--line);background:rgba(255,255,255,.65);border-radius:var(--radius);padding:22px}.hero-note strong{display:block;color:var(--green);font-size:13px;margin-bottom:7px}.hero-note p{font-size:12px;margin:0}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);font-size:11px;color:var(--green);font-weight:700}
-    main{padding:30px 0 70px}.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px 20px;box-shadow:var(--shadow)}.stat-label{font-size:11px;color:var(--muted);font-weight:700}.stat-value{font-size:28px;font-weight:800;color:var(--green);margin:5px 0 2px;letter-spacing:-1px}.stat-note{font-size:10px;color:var(--muted)}.progress-track{height:5px;background:#e8e6dc;border-radius:20px;overflow:hidden;margin-top:10px}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .25s}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:34px 0 16px}.section-head h2{font:600 32px/1 "Cormorant Garamond",serif;color:var(--green);margin:0}.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.control{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;color:var(--ink);font-size:12px}.button{border:1px solid var(--green);background:var(--green);color:white;border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px}.button:hover{background:var(--green2)}.button.secondary{background:transparent;color:var(--green)}.button.gold{background:var(--gold);border-color:var(--gold);color:var(--deep)}
-    .milestones{display:grid;gap:13px}.milestone{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}.mile-head{display:grid;grid-template-columns:48px 1fr auto;gap:15px;align-items:center;padding:20px 22px;cursor:pointer}.mile-number{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;border:1px solid #d8c78e;background:#faf5e5;color:var(--green);font-size:12px;font-weight:800}.mile-title{font-size:15px;font-weight:800;color:var(--green);margin:0 0 4px}.mile-desc{font-size:12px;color:var(--muted);margin:0}.mile-side{display:flex;align-items:center;gap:15px}.mile-count{font-size:11px;color:var(--muted);white-space:nowrap}.status{font-size:10px;font-weight:800;letter-spacing:.4px;padding:5px 8px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--muted)}.status.in-progress{background:#e4eee8;color:var(--green)}.status.done{background:var(--green);color:white}.chevron{color:var(--gold);font-size:18px;transition:transform .2s}.milestone.open .chevron{transform:rotate(180deg)}.mile-body{display:none;padding:0 22px 22px 85px}.milestone.open .mile-body{display:block}.mile-outcome{font-size:11px;color:var(--green);background:#f5f3e9;padding:10px 12px;border-radius:9px;margin-bottom:12px}.task-list{display:grid;gap:6px}.task{display:grid;grid-template-columns:20px 1fr auto;align-items:start;gap:10px;padding:11px 12px;border:1px solid #ece9df;border-radius:10px;background:white}.task input{accent-color:var(--green);width:15px;height:15px;margin-top:4px}.task-title{font-size:12px;font-weight:700}.task-detail{font-size:11px;color:var(--muted);margin-top:3px}.task.done .task-title{text-decoration:line-through;color:#858b84}.task-meta{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}.tag{display:inline-block;padding:3px 6px;border-radius:5px;background:var(--soft);font-size:9px;font-weight:800;color:var(--green);margin-top:4px}
-    .planning-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel h3{font:600 25px "Cormorant Garamond",serif;color:var(--green);margin-bottom:12px}.panel p,.panel li{font-size:12px;color:var(--muted)}.panel ul{padding-left:18px;margin-bottom:0}.panel li{margin:7px 0}.weeks{display:grid;gap:12px}.week{display:grid;grid-template-columns:78px 1fr;gap:12px}.week-label{font-size:11px;font-weight:800;color:var(--green);padding-top:2px}.week-text{border-left:2px solid var(--gold);padding-left:13px;font-size:12px;color:var(--muted)}.week-text strong{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}
-    .risk-list{display:grid;gap:10px}.risk{display:grid;grid-template-columns:8px 1fr;gap:10px}.risk:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:7px}.risk strong{display:block;font-size:12px;color:var(--ink)}.risk span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer strong{color:var(--green)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.small-note{font-size:10px;color:var(--muted);margin-top:10px}
-    @media(max-width:760px){.shell{padding:0 16px}.topbar-inner{padding-top:12px;padding-bottom:12px;align-items:flex-start}.top-links{display:none}.hero{padding-top:38px}.hero-grid{grid-template-columns:1fr}.hero-note{max-width:none}.overview{grid-template-columns:repeat(2,1fr)}.stat{padding:15px}.stat-value{font-size:24px}.section-head{align-items:flex-start;flex-direction:column}.mile-head{grid-template-columns:38px 1fr auto;padding:15px;gap:10px}.mile-number{width:36px;height:36px}.mile-side{gap:7px}.mile-count{display:none}.mile-body{padding:0 15px 17px}.planning-grid{grid-template-columns:1fr}.task{grid-template-columns:18px 1fr}.task-meta{grid-column:2;text-align:left}.status{display:none}.brand-name{font-size:25px}.brand-mark{width:58px;height:58px}}
-    @media print{.topbar{background:white;color:var(--green);border-bottom:1px solid #ccc}.top-links,.toolbar,.button{display:none!important}.hero{padding:25px 0}.milestone,.panel,.stat{break-inside:avoid;box-shadow:none}.mile-body{display:block!important}.milestone .chevron{display:none}body{background:white}.shell{max-width:none;padding:0 10px}}
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <a class="brand" href="#">
-        <img class="brand-mark" src="./imagens/logo_semFundo.svg" alt="Logo Tangerina" onerror="this.onerror=null;this.src='https://mosiah-andrade.github.io/tangerina/imagens/logo_semFundo.svg'">
-        <span><span class="brand-sub">Product roadmap · v1.0</span><br><span class="brand-sub">Planejamento do MVP</span></span>
-      </a>
-      <nav class="top-links" aria-label="Navegação principal">
-        <a href="#roadmap">Milestones</a><a href="#planejamento">Planejamento</a><a href="#riscos">Riscos</a>
-        <a href="https://github.com/mosiah-andrade/tangerina" target="_blank" rel="noreferrer">Repositório ↗</a>
-      </nav>
-    </div>
-  </header>
-  <section class="hero">
-    <div class="shell hero-grid">
-      <div>
-        <div class="eyebrow">Plano de execução · Solo developer</div>
-        <h1>Do primeiro commit<br>ao primeiro saldo confiável.</h1>
-        <p>Um plano incremental para construir o MVP do Tangerina com foco em segurança dos dados, regras financeiras consistentes e entregas pequenas que possam ser testadas a cada etapa.</p>
-        <div class="meta"><span class="pill">◈ 1 desenvolvedor</span><span class="pill">◷ 10–14 semanas estimadas</span><span class="pill">◇ MVP offline-first</span><span class="pill">R$ · pt-BR</span></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B3C2A" />
+    <title>Tangerina — Roadmap do Produto</title>
+    <link rel="icon" type="image/svg+xml" href="./imagens/favicon.svg" />
+    <link rel="apple-touch-icon" href="./imagens/Principal_icon_semFundo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #0b3c2a;
+        --green2: #1b523e;
+        --deep: #06261a;
+        --gold: #c59b27;
+        --gold-light: #e5c05b;
+        --paper: #fdfcf8;
+        --bg: #f9f8f3;
+        --soft: #f3f0e6;
+        --ink: #1a1a1a;
+        --muted: #626a63;
+        --line: #e2dccb;
+        --white: #fff;
+        --radius: 18px;
+        --shadow: 0 12px 34px rgba(11, 60, 42, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.6 "Plus Jakarta Sans",
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .shell {
+        max-width: 1220px;
+        margin: auto;
+        padding: 0 26px;
+      }
+      .topbar {
+        background: var(--paper);
+        color: var(--green);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        display: block;
+        flex: 0 0 auto;
+      }
+      .brand-name {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.2px;
+      }
+      .brand-sub {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .top-links {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .top-links a {
+        font-size: 12px;
+        color: var(--green2);
+        text-decoration: none;
+      }
+      .top-links a:hover {
+        color: var(--gold);
+      }
+      .hero {
+        padding: 58px 0 36px;
+        background:
+          radial-gradient(
+            ellipse at 88% 0%,
+            rgba(197, 155, 39, 0.13),
+            transparent 34%
+          ),
+          linear-gradient(135deg, var(--paper), var(--bg));
+        border-bottom: 1px solid var(--line);
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        color: var(--green2);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--gold);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        font:
+          600 clamp(40px, 6vw, 66px)/0.98 "Cormorant Garamond",
+          serif;
+        letter-spacing: -1.2px;
+        color: var(--green);
+        max-width: 780px;
+        margin: 17px 0;
+      }
+      .hero p {
+        max-width: 690px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 28px;
+        align-items: end;
+      }
+      .hero-note {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.65);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .hero-note strong {
+        display: block;
+        color: var(--green);
+        font-size: 13px;
+        margin-bottom: 7px;
+      }
+      .hero-note p {
+        font-size: 12px;
+        margin: 0;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 99px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        font-size: 11px;
+        color: var(--green);
+        font-weight: 700;
+      }
+      main {
+        padding: 30px 0 70px;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      .stat {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 18px 20px;
+        box-shadow: var(--shadow);
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--green);
+        margin: 5px 0 2px;
+        letter-spacing: -1px;
+      }
+      .stat-note {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .progress-track {
+        height: 5px;
+        background: #e8e6dc;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: var(--gold);
+        transition: width 0.25s;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 34px 0 16px;
+      }
+      .section-head h2 {
+        font:
+          600 32px/1 "Cormorant Garamond",
+          serif;
+        color: var(--green);
+        margin: 0;
+      }
+      .section-head p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 7px 0 0;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .control {
+        border: 1px solid var(--line);
+        background: var(--paper);
+        border-radius: 10px;
+        padding: 9px 12px;
+        color: var(--ink);
+        font-size: 12px;
+      }
+      .button {
+        border: 1px solid var(--green);
+        background: var(--green);
+        color: white;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .button:hover {
+        background: var(--green2);
+      }
+      .button.secondary {
+        background: transparent;
+        color: var(--green);
+      }
+      .button.gold {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--deep);
+      }
+      .milestones {
+        display: grid;
+        gap: 13px;
+      }
+      .milestone {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .mile-head {
+        display: grid;
+        grid-template-columns: 48px 1fr auto;
+        gap: 15px;
+        align-items: center;
+        padding: 20px 22px;
+        cursor: pointer;
+      }
+      .mile-number {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        border: 1px solid #d8c78e;
+        background: #faf5e5;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .mile-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--green);
+        margin: 0 0 4px;
+      }
+      .mile-desc {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .mile-side {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .mile-count {
+        font-size: 11px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .status {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.4px;
+        padding: 5px 8px;
+        border-radius: 99px;
+        white-space: nowrap;
+        background: var(--soft);
+        color: var(--muted);
+      }
+      .status.in-progress {
+        background: #e4eee8;
+        color: var(--green);
+      }
+      .status.done {
+        background: var(--green);
+        color: white;
+      }
+      .chevron {
+        color: var(--gold);
+        font-size: 18px;
+        transition: transform 0.2s;
+      }
+      .milestone.open .chevron {
+        transform: rotate(180deg);
+      }
+      .mile-body {
+        display: none;
+        padding: 0 22px 22px 85px;
+      }
+      .milestone.open .mile-body {
+        display: block;
+      }
+      .mile-outcome {
+        font-size: 11px;
+        color: var(--green);
+        background: #f5f3e9;
+        padding: 10px 12px;
+        border-radius: 9px;
+        margin-bottom: 12px;
+      }
+      .task-list {
+        display: grid;
+        gap: 6px;
+      }
+      .task {
+        display: grid;
+        grid-template-columns: 20px 1fr auto;
+        align-items: start;
+        gap: 10px;
+        padding: 11px 12px;
+        border: 1px solid #ece9df;
+        border-radius: 10px;
+        background: white;
+      }
+      .task input {
+        accent-color: var(--green);
+        width: 15px;
+        height: 15px;
+        margin-top: 4px;
+      }
+      .task-title {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .task-detail {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .task.done .task-title {
+        text-decoration: line-through;
+        color: #858b84;
+      }
+      .task-meta {
+        font-size: 10px;
+        color: var(--muted);
+        text-align: right;
+        white-space: nowrap;
+      }
+      .tag {
+        display: inline-block;
+        padding: 3px 6px;
+        border-radius: 5px;
+        background: var(--soft);
+        font-size: 9px;
+        font-weight: 800;
+        color: var(--green);
+        margin-top: 4px;
+      }
+      .planning-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+      .panel h3 {
+        font:
+          600 25px "Cormorant Garamond",
+          serif;
+        color: var(--green);
+        margin-bottom: 12px;
+      }
+      .panel p,
+      .panel li {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .panel ul {
+        padding-left: 18px;
+        margin-bottom: 0;
+      }
+      .panel li {
+        margin: 7px 0;
+      }
+      .weeks {
+        display: grid;
+        gap: 12px;
+      }
+      .week {
+        display: grid;
+        grid-template-columns: 78px 1fr;
+        gap: 12px;
+      }
+      .week-label {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--green);
+        padding-top: 2px;
+      }
+      .week-text {
+        border-left: 2px solid var(--gold);
+        padding-left: 13px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .week-text strong {
+        display: block;
+        color: var(--ink);
+        font-size: 12px;
+        margin-bottom: 3px;
+      }
+      .risk-list {
+        display: grid;
+        gap: 10px;
+      }
+      .risk {
+        display: grid;
+        grid-template-columns: 8px 1fr;
+        gap: 10px;
+      }
+      .risk:before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        margin-top: 7px;
+      }
+      .risk strong {
+        display: block;
+        font-size: 12px;
+        color: var(--ink);
+      }
+      .risk span {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0 34px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .footer strong {
+        color: var(--green);
+      }
+      .empty {
+        padding: 25px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .small-note {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      @media (max-width: 760px) {
+        .shell {
+          padding: 0 16px;
+        }
+        .topbar-inner {
+          padding-top: 12px;
+          padding-bottom: 12px;
+          align-items: flex-start;
+        }
+        .top-links {
+          display: none;
+        }
+        .hero {
+          padding-top: 38px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-note {
+          max-width: none;
+        }
+        .overview {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat {
+          padding: 15px;
+        }
+        .stat-value {
+          font-size: 24px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .mile-head {
+          grid-template-columns: 38px 1fr auto;
+          padding: 15px;
+          gap: 10px;
+        }
+        .mile-number {
+          width: 36px;
+          height: 36px;
+        }
+        .mile-side {
+          gap: 7px;
+        }
+        .mile-count {
+          display: none;
+        }
+        .mile-body {
+          padding: 0 15px 17px;
+        }
+        .planning-grid {
+          grid-template-columns: 1fr;
+        }
+        .task {
+          grid-template-columns: 18px 1fr;
+        }
+        .task-meta {
+          grid-column: 2;
+          text-align: left;
+        }
+        .status {
+          display: none;
+        }
+        .brand-name {
+          font-size: 25px;
+        }
+        .brand-mark {
+          width: 58px;
+          height: 58px;
+        }
+      }
+      @media print {
+        .topbar {
+          background: white;
+          color: var(--green);
+          border-bottom: 1px solid #ccc;
+        }
+        .top-links,
+        .toolbar,
+        .button {
+          display: none !important;
+        }
+        .hero {
+          padding: 25px 0;
+        }
+        .milestone,
+        .panel,
+        .stat {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+        .mile-body {
+          display: block !important;
+        }
+        .milestone .chevron {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+        .shell {
+          max-width: none;
+          padding: 0 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#">
+          <img
+            class="brand-mark"
+            src="./imagens/logo_semFundo.svg"
+            alt="Logo Tangerina"
+            onerror="
+              this.onerror = null;
+              this.src =
+                'https://mosiah-andrade.github.io/tangerina/imagens/logo_semFundo.svg';
+            "
+          />
+          <span
+            ><span class="brand-sub">Product roadmap · v1.0</span><br /><span
+              class="brand-sub"
+              >Planejamento do MVP</span
+            ></span
+          >
+        </a>
+        <nav class="top-links" aria-label="Navegação principal">
+          <a href="#roadmap">Milestones</a
+          ><a href="#planejamento">Planejamento</a><a href="#riscos">Riscos</a>
+          <a
+            href="https://github.com/mosiah-andrade/tangerina"
+            target="_blank"
+            rel="noreferrer"
+            >Repositório ↗</a
+          >
+        </nav>
       </div>
-      <aside class="hero-note">
-        <strong>Princípio do projeto</strong>
-        <p>Primeiro garantir que cada lançamento, transferência e saldo esteja correto. Depois ampliar relatórios, conveniência e acabamento. O prazo é uma estimativa para trabalho parcial/solo, não uma promessa; ajuste conforme sua disponibilidade e aprendizado.</p>
-      </aside>
-    </div>
-  </section>
-  <main class="shell">
-    <section class="overview" aria-label="Resumo do progresso">
-      <div class="stat"><div class="stat-label">Progresso geral</div><div class="stat-value" id="progressPercent">0%</div><div class="stat-note" id="progressCaption">0 de 0 tasks concluídas</div><div class="progress-track"><div class="progress-fill" id="progressBar"></div></div></div>
-      <div class="stat"><div class="stat-label">Milestones</div><div class="stat-value" id="mileDone">0/8</div><div class="stat-note">Etapas concluídas</div></div>
-      <div class="stat"><div class="stat-label">Esforço planejado</div><div class="stat-value" id="totalHours">~180h</div><div class="stat-note">Estimativa inicial, pode variar</div></div>
-      <div class="stat"><div class="stat-label">Próxima ação</div><div class="stat-value" style="font-size:19px" id="nextTask">M1 · T1</div><div class="stat-note" id="nextTaskName">Validar escopo e prioridades</div></div>
-    </section>
-
-    <section id="roadmap">
-      <div class="section-head">
-        <div><h2>Milestones & tasks</h2><p>Marque as tarefas conforme concluir. O progresso fica salvo neste navegador.</p></div>
-        <div class="toolbar">
-          <select class="control" id="filterStatus" aria-label="Filtrar tarefas"><option value="all">Todas as tasks</option><option value="pending">Pendentes</option><option value="done">Concluídas</option></select>
-          <button class="button secondary" id="expandAll">Expandir etapas</button>
-          <button class="button secondary" id="resetProgress">Zerar progresso</button>
+    </header>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Plano de execução · Solo developer</div>
+          <h1>Do primeiro commit<br />ao primeiro saldo confiável.</h1>
+          <p>
+            Um plano incremental para construir o MVP do Tangerina com foco em
+            segurança dos dados, regras financeiras consistentes e entregas
+            pequenas que possam ser testadas a cada etapa.
+          </p>
+          <div class="meta">
+            <span class="pill">◈ 1 desenvolvedor</span
+            ><span class="pill">◷ 10–14 semanas estimadas</span
+            ><span class="pill">◇ MVP offline-first</span
+            ><span class="pill">R$ · pt-BR</span>
+          </div>
         </div>
+        <aside class="hero-note">
+          <strong>Princípio do projeto</strong>
+          <p>
+            Primeiro garantir que cada lançamento, transferência e saldo esteja
+            correto. Depois ampliar relatórios, conveniência e acabamento. O
+            prazo é uma estimativa para trabalho parcial/solo, não uma promessa;
+            ajuste conforme sua disponibilidade e aprendizado.
+          </p>
+        </aside>
       </div>
-      <div class="milestones" id="milestones"></div>
-      <p class="small-note">Estimativas incluem desenvolvimento e testes básicos, não incluem tempo de espera, pesquisa extensa, suporte ou funcionalidades fora do MVP. Status e progresso são armazenados no localStorage deste navegador.</p>
     </section>
+    <main class="shell">
+      <section class="overview" aria-label="Resumo do progresso">
+        <div class="stat">
+          <div class="stat-label">Progresso geral</div>
+          <div class="stat-value" id="progressPercent">0%</div>
+          <div class="stat-note" id="progressCaption">
+            0 de 0 tasks concluídas
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Milestones</div>
+          <div class="stat-value" id="mileDone">0/8</div>
+          <div class="stat-note">Etapas concluídas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Esforço planejado</div>
+          <div class="stat-value" id="totalHours">~180h</div>
+          <div class="stat-note">Estimativa inicial, pode variar</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Próxima ação</div>
+          <div class="stat-value" style="font-size: 19px" id="nextTask">
+            M1 · T1
+          </div>
+          <div class="stat-note" id="nextTaskName">
+            Validar escopo e prioridades
+          </div>
+        </div>
+      </section>
 
-    <section id="planejamento">
-      <div class="section-head"><div><h2>Como executar sozinho</h2><p>Trabalhe em fatias verticais: uma funcionalidade utilizável por vez.</p></div></div>
-      <div class="planning-grid">
-        <article class="panel">
-          <h3>Sequência sugerida</h3>
-          <div class="weeks">
-            <div class="week"><div class="week-label">Semanas 1–2</div><div class="week-text"><strong>Descoberta e fundação</strong>Fechar escopo, mapear regras monetárias, definir arquitetura, configurar projeto, Git e testes.</div></div>
-            <div class="week"><div class="week-label">Semanas 3–4</div><div class="week-text"><strong>Base financeira</strong>Modelos, persistência local, contas bancárias, caixinhas e cálculos de saldo.</div></div>
-            <div class="week"><div class="week-label">Semanas 5–7</div><div class="week-text"><strong>Fluxo principal</strong>Receitas, regras de distribuição, despesas, transferências e validações.</div></div>
-            <div class="week"><div class="week-label">Semanas 8–9</div><div class="week-text"><strong>Rotina financeira</strong>Contas a pagar, recorrência, metas e histórico.</div></div>
-            <div class="week"><div class="week-label">Semanas 10–11</div><div class="week-text"><strong>Confiança e visibilidade</strong>Conciliação, relatórios, importação/exportação e recuperação.</div></div>
-            <div class="week"><div class="week-label">Semanas 12–14</div><div class="week-text"><strong>Polimento e release</strong>Acessibilidade, responsividade, testes reais, PWA, documentação e publicação.</div></div>
+      <section id="roadmap">
+        <div class="section-head">
+          <div>
+            <h2>Milestones & tasks</h2>
+            <p>
+              Marque as tarefas conforme concluir. O progresso fica salvo neste
+              navegador.
+            </p>
           </div>
-          <p class="small-note">Premissa: cerca de 12–16 horas focadas por semana. Com dedicação integral, algumas etapas podem encurtar; com poucas horas livres, estenda o calendário sem comprimir os testes.</p>
-        </article>
-        <article class="panel">
-          <h3>Definição de pronto</h3>
-          <ul>
-            <li>Fluxo principal testado manualmente e com testes automatizados nas regras críticas.</li>
-            <li>Valores monetários armazenados em centavos inteiros; nenhum arredondamento silencioso.</li>
-            <li>Estados vazios, erros, confirmações e cancelamentos tratados.</li>
-            <li>Dados persistem após recarregar e há exportação/backup testado antes do release.</li>
-            <li>Layout funcional em celular e desktop, com teclado e foco visível.</li>
-            <li>README atualizado com instalação, limitações, decisões e instruções de recuperação.</li>
-            <li>Uma task só é concluída quando o critério de aceite dela for atendido, não apenas quando o código compilar.</li>
-          </ul>
-        </article>
-        <article class="panel" id="riscos">
-          <h3>Riscos a controlar cedo</h3>
-          <div class="risk-list">
-            <div class="risk"><div><strong>Perda de dados locais</strong><span>Deixar claro que não há sincronização na nuvem; implementar exportação/importação e testar restauração antes de lançar.</span></div></div>
-            <div class="risk"><div><strong>Dupla contagem de saldo</strong><span>Caixinhas são divisões virtuais do dinheiro bancário, não ativos adicionais. Transferências internas não são receitas/despesas.</span></div></div>
-            <div class="risk"><div><strong>Escopo crescendo</strong><span>Não incluir login, multiusuário, Open Finance ou sincronização no MVP sem replanejar prazo e arquitetura.</span></div></div>
-            <div class="risk"><div><strong>Recorrências e arredondamento</strong><span>Definir previamente datas como dia 31, base e ordem de regras percentuais, centavos e saldos insuficientes.</span></div></div>
-            <div class="risk"><div><strong>Dependência de dispositivo</strong><span>Offline/PWA deve ser testado em navegador e celular reais; cache não substitui backup e restauração.</span></div></div>
+          <div class="toolbar">
+            <select
+              class="control"
+              id="filterStatus"
+              aria-label="Filtrar tarefas"
+            >
+              <option value="all">Todas as tasks</option>
+              <option value="pending">Pendentes</option>
+              <option value="done">Concluídas</option>
+            </select>
+            <button class="button secondary" id="expandAll">
+              Expandir etapas
+            </button>
+            <button class="button secondary" id="resetProgress">
+              Zerar progresso
+            </button>
           </div>
-        </article>
-        <article class="panel">
-          <h3>Fora do MVP</h3>
-          <p>Para manter o projeto viável para uma pessoa, deixar explicitamente para depois:</p>
-          <ul>
-            <li>Login, contas de usuário e sincronização entre dispositivos.</li>
-            <li>Integração bancária/Open Finance e importação automática de extratos.</li>
-            <li>Notificações push e automações em segundo plano.</li>
-            <li>Contabilidade avançada, impostos e funcionalidades fiscais.</li>
-            <li>Planos pagos, assinaturas, múltiplos usuários e painel administrativo.</li>
-          </ul>
-          <p class="small-note">Reavalie esses itens após usar o MVP com dados fictícios e validar a experiência básica.</p>
-        </article>
+        </div>
+        <div class="milestones" id="milestones"></div>
+        <p class="small-note">
+          Estimativas incluem desenvolvimento e testes básicos, não incluem
+          tempo de espera, pesquisa extensa, suporte ou funcionalidades fora do
+          MVP. Status e progresso são armazenados no localStorage deste
+          navegador.
+        </p>
+      </section>
+
+      <section id="planejamento">
+        <div class="section-head">
+          <div>
+            <h2>Como executar sozinho</h2>
+            <p>
+              Trabalhe em fatias verticais: uma funcionalidade utilizável por
+              vez.
+            </p>
+          </div>
+        </div>
+        <div class="planning-grid">
+          <article class="panel">
+            <h3>Sequência sugerida</h3>
+            <div class="weeks">
+              <div class="week">
+                <div class="week-label">Semanas 1–2</div>
+                <div class="week-text">
+                  <strong>Descoberta e fundação</strong>Fechar escopo, mapear
+                  regras monetárias, definir arquitetura, configurar projeto,
+                  Git e testes.
+                </div>
+              </div>
+              <div class="week">
+                <div class="week-label">Semanas 3–4</div>
+                <div class="week-text">
+                  <strong>Base financeira</strong>Modelos, persistência local,
+                  contas bancárias, caixinhas e cálculos de saldo.
+                </div>
+              </div>
+              <div class="week">
+                <div class="week-label">Semanas 5–7</div>
+                <div class="week-text">
+                  <strong>Fluxo principal</strong>Receitas, regras de
+                  distribuição, despesas, transferências e validações.
+                </div>
+              </div>
+              <div class="week">
+                <div class="week-label">Semanas 8–9</div>
+                <div class="week-text">
+                  <strong>Rotina financeira</strong>Contas a pagar, recorrência,
+                  metas e histórico.
+                </div>
+              </div>
+              <div class="week">
+                <div class="week-label">Semanas 10–11</div>
+                <div class="week-text">
+                  <strong>Confiança e visibilidade</strong>Conciliação,
+                  relatórios, importação/exportação e recuperação.
+                </div>
+              </div>
+              <div class="week">
+                <div class="week-label">Semanas 12–14</div>
+                <div class="week-text">
+                  <strong>Polimento e release</strong>Acessibilidade,
+                  responsividade, testes reais, PWA, documentação e publicação.
+                </div>
+              </div>
+            </div>
+            <p class="small-note">
+              Premissa: cerca de 12–16 horas focadas por semana. Com dedicação
+              integral, algumas etapas podem encurtar; com poucas horas livres,
+              estenda o calendário sem comprimir os testes.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Definição de pronto</h3>
+            <ul>
+              <li>
+                Fluxo principal testado manualmente e com testes automatizados
+                nas regras críticas.
+              </li>
+              <li>
+                Valores monetários armazenados em centavos inteiros; nenhum
+                arredondamento silencioso.
+              </li>
+              <li>
+                Estados vazios, erros, confirmações e cancelamentos tratados.
+              </li>
+              <li>
+                Dados persistem após recarregar e há exportação/backup testado
+                antes do release.
+              </li>
+              <li>
+                Layout funcional em celular e desktop, com teclado e foco
+                visível.
+              </li>
+              <li>
+                README atualizado com instalação, limitações, decisões e
+                instruções de recuperação.
+              </li>
+              <li>
+                Uma task só é concluída quando o critério de aceite dela for
+                atendido, não apenas quando o código compilar.
+              </li>
+            </ul>
+          </article>
+          <article class="panel" id="riscos">
+            <h3>Riscos a controlar cedo</h3>
+            <div class="risk-list">
+              <div class="risk">
+                <div>
+                  <strong>Perda de dados locais</strong
+                  ><span
+                    >Deixar claro que não há sincronização na nuvem; implementar
+                    exportação/importação e testar restauração antes de
+                    lançar.</span
+                  >
+                </div>
+              </div>
+              <div class="risk">
+                <div>
+                  <strong>Dupla contagem de saldo</strong
+                  ><span
+                    >Caixinhas são divisões virtuais do dinheiro bancário, não
+                    ativos adicionais. Transferências internas não são
+                    receitas/despesas.</span
+                  >
+                </div>
+              </div>
+              <div class="risk">
+                <div>
+                  <strong>Escopo crescendo</strong
+                  ><span
+                    >Não incluir login, multiusuário, Open Finance ou
+                    sincronização no MVP sem replanejar prazo e
+                    arquitetura.</span
+                  >
+                </div>
+              </div>
+              <div class="risk">
+                <div>
+                  <strong>Recorrências e arredondamento</strong
+                  ><span
+                    >Definir previamente datas como dia 31, base e ordem de
+                    regras percentuais, centavos e saldos insuficientes.</span
+                  >
+                </div>
+              </div>
+              <div class="risk">
+                <div>
+                  <strong>Dependência de dispositivo</strong
+                  ><span
+                    >Offline/PWA deve ser testado em navegador e celular reais;
+                    cache não substitui backup e restauração.</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Fora do MVP</h3>
+            <p>
+              Para manter o projeto viável para uma pessoa, deixar
+              explicitamente para depois:
+            </p>
+            <ul>
+              <li>
+                Login, contas de usuário e sincronização entre dispositivos.
+              </li>
+              <li>
+                Integração bancária/Open Finance e importação automática de
+                extratos.
+              </li>
+              <li>Notificações push e automações em segundo plano.</li>
+              <li>
+                Contabilidade avançada, impostos e funcionalidades fiscais.
+              </li>
+              <li>
+                Planos pagos, assinaturas, múltiplos usuários e painel
+                administrativo.
+              </li>
+            </ul>
+            <p class="small-note">
+              Reavalie esses itens após usar o MVP com dados fictícios e validar
+              a experiência básica.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span><strong>Tangerina</strong> · Planejamento de produto v1.0</span
+        ><span
+          >Documento vivo · estimativas revisáveis · desenvolvido por uma
+          pessoa</span
+        >
       </div>
-    </section>
-  </main>
-  <footer class="footer"><div class="shell footer-inner"><span><strong>Tangerina</strong> · Planejamento de produto v1.0</span><span>Documento vivo · estimativas revisáveis · desenvolvido por uma pessoa</span></div></footer>
-<script>
-const milestones = [
- {id:"M1",title:"Escopo e decisões do produto",desc:"Transformar o briefing em requisitos verificáveis antes de codificar.",weeks:"Semana 1",hours:12,outcome:"Saída: escopo do MVP fechado, regras financeiras documentadas e backlog priorizado.",tasks:[
-  ["T1","Validar escopo do MVP","CONCLUÍDA E APROVADA: público inicial = pessoas físicas e empreendedores individuais; manter todas as funcionalidades do briefing no MVP; prioridade para celular (mobile-first); proteção local por PIN/senha será avaliada após o MVP. Pesquisa de apoio realizada sobre educação financeira (Banco Central), PWA/offline e armazenamento local (MDN), segurança (OWASP), acessibilidade (WCAG 2.2) e precisão monetária. Decisões documentadas e aprovadas; ver documentação T1 nos documentos do projeto.","Produto",2],
-  ["T2","Definir regras de negócio financeiras","CONCLUÍDA: caixinhas globais; na configuração inicial, bloquear conclusão se o total alocado superar o saldo bancário e mostrar a diferença. Definir saldo bancário consolidado, alocações virtuais e saldo não alocado (banco menos caixinhas), sem dupla contagem. Receitas: regras ordenadas de valor fixo, percentual da receita bruta ou percentual do saldo restante; permitir revisão, manter sobra não alocada e bloquear excesso. Arredondar para o centavo mais próximo (meio centavo para cima), armazenar em centavos inteiros e nunca ultrapassar o disponível. Despesas: permitir caixinha negativa apenas após confirmação; bloquear conta bancária insuficiente por padrão. Caixinhas globais não se vinculam exclusivamente a contas. Transferências entre caixinhas ou contas não são receitas/despesas; bloquear auto-transferência e exceder saldo da origem. Saque é transferência da conta bancária para carteira física; gastos posteriores reduzem a carteira e são despesas únicas. Conciliação exige diferença, motivo, prévia e registro de ajuste, sem reescrever histórico. Edição direta de movimentação confirmada mantém auditoria de valores anteriores/novos e recalcula efeitos sem duplicar; cancelamentos preservam rastreabilidade. Operações financeiras devem ser atômicas, identificadas e protegidas contra duplicidade. Testar centavos, arredondamento, excesso de distribuição, saldos insuficientes, transferências, carteira, conciliação, edição, cancelamento, reenvio e importação de backup.","Produto",3],
-  ["T3","Definir critérios de aceitação e casos-limite","CONCLUÍDA: critérios de aceitação e casos-limite documentados, incluindo centavos, percentuais, recorrência no dia 31, cancelamentos e dados vazios.","Qualidade",3],
-  ["T4","Desenhar mapa de navegação e fluxos","CONCLUÍDA: mapa de navegação e fluxos documentado em docs/ux/T4-mapa-navegacao-fluxos.md; inclui configuração inicial, recebimentos, despesas, transferências, contas a pagar, conciliação e backup.","UX",2],
-  ["T5","Definir o modelo de dados (DER)","CONCLUÍDA: modelo documentado e seis decisões aprovadas em docs/arquitetura/T5-modelo-dados.md. Implementação do banco, migrações e testes continuam pendentes em tarefas posteriores.","Arquitetura",3]
- ]},
- {id:"M2",title:"Fundação técnica e interface",desc:"Preparar o projeto para crescer sem complicar a manutenção solo.",weeks:"Semanas 1–3",hours:31,outcome:"Saída: aplicação executando, protótipo visual validado, estrutura consistente, identidade aplicada e validação básica automatizada.",tasks:[
-  ["T6","Escolher e registrar a stack","CONCLUÍDA: stack escolhida e aprovada, registrada em docs/decisoes/ADR-001-stack.md. Implementação, testes de funcionamento offline, persistência/migrações e validação da hospedagem permanecem pendentes em tarefas posteriores.","Arquitetura",3],
-  ["T7","Configurar repositório e ambiente","CONCLUÍDA E INTEGRADA À MAIN. Next.js, TypeScript, Tailwind CSS, App Router, ESLint, Prettier e scripts de desenvolvimento/build/checagem configurados. Validações registradas no PR #1: format:check, lint, build e git diff --check. Relatório: docs/infra/T7-configuracao-ambiente.md. Integração: PR #1; SHA registrado: d19f97b988150f725e07d91024e86ab4f34286a3.","Infra",3, true],
-  ["UX1","Inventariar telas e estados do MVP","CONCLUÍDA: inventário documentado em docs/ux/UX1-inventario-telas-estados.md. Abrange 23 telas/fluxos, estados transversais, validações financeiras críticas, acessibilidade e pendências que devem permanecer em aberto. Base: briefing, T1–T4 e ADR-001.","UX",2],
-  ["UX2","Criar protótipo de baixa fidelidade no Figma","CONCLUÍDA: protótipo inicial com 23 frames mobile editáveis (390 × 844 px), Auto Layout e interface low-fi em português BR. Relatório: docs/ux/UX2-prototipo-baixa-fidelidade.md. Figma: https://www.figma.com/design/3g1tk0uRUD3cNv96U0gXeN. Conexões navegáveis e validação permanecem na UX3.","UX",6],
-  ["UX3","Validar e aprovar os fluxos do protótipo","CONCLUÍDA — aprovação explícita registrada em 29/10/2026. Escopo limitado à prototipação no Figma: responsável informou ter concluído a revisão dos fluxos de receita/distribuição, despesas/caixinhas, transferências/conciliação, pagamentos/backup e estados gerais. Saldo não alocado ilustrativo corrigido para R$ 2.150,00. Matriz documentada RN-001–RN-044, CT-001–CT-018 e CA01–CA27. A UX3 não certifica cálculos, persistência, auditoria, pagamentos ou backup reais; estes pertencem à implementação. Próxima etapa: planejar a implementação em separado. Relatório: docs/ux/UX3-validacao-fluxos.md.","UX",3],
-  ["T8","Criar estrutura de pastas e rotas","CONCLUÍDA: responsabilidades separadas e documentadas para rotas/páginas, componentes reutilizáveis, domínio financeiro, persistência local e utilitários. Criados READMEs arquiteturais nas camadas e atualizado app/README.md. As pastas de domínio e persistência são apenas fronteiras arquiteturais; regras financeiras e banco funcional permanecem nas tarefas seguintes. Relatório: docs/infra/T8-estrutura-aplicacao.md.","Arquitetura",3],
-  ["T9","Implementar tokens da identidade Tangerina","CONCLUÍDA (validação estática): definidos tokens semânticos de cores oficiais, tipografia, escala de espaçamento, raios, sombras, movimento e layout; adicionados estilos-base para campos, botões secundários/de perigo, cards e foco. Catálogo de variações de logo e relatório em docs/infra/T9-tokens-identidade.md. Criado workflow .github/workflows/app-ci.yml para executar lint e build em pushes e pull requests. A validação visual no navegador continua pendente; o status do workflow deve ser confirmado antes do merge.","UI",4],
-  ["T10","Construir layout responsivo base","CONCLUÍDA E INTEGRADA À MAIN. Layout mobile-first validado em 390 × 844 px e desktop: navegação inferior no celular, navegação lateral a partir de 900 px, área de conteúdo responsiva e navegação compartilhada nas páginas internas. Tela de boas-vindas e animação inicial preservadas. CI aprovada: ESLint e build de produção. PR #15: https://github.com/mosiah-andrade/tangerina/pull/15. Merge squash: f53db246305554fcab70bd514d0de54e73990819.","UI",4],
-  ["T11","Configurar testes e checagens","Teste de unidade inicial, build, lint e checklist de verificação manual.","Qualidade",3]
- ]},
- {id:"M3",title:"Modelo de dados e persistência local",desc:"Construir a base confiável para todo lançamento financeiro.",weeks:"Semanas 3–4",hours:25,outcome:"Saída: dados estruturados, salvos localmente e recuperados após recarregar.",tasks:[
-  ["T12","Modelar entidades e identificadores","CONCLUÍDA — ESPECIFICAÇÃO DOCUMENTAL APROVADA E INTEGRADA À MAIN. Documento: docs/arquitetura/T12-modelagem-entidades.md. Define UUIDs locais para todas as entidades, tipos fundamentais (Id, Centavos, DataISO, DateTimeISO e PontosBase), tipos específicos, relações por ID e invariantes financeiros. Registra como pendências antes da implementação: validar frequências de recorrência contra T3, detalhar relação Alocacao/EfeitoSaldo e testar cancelamento idempotente. A conclusão é documental; implementação, migrações e testes permanecem pendentes. PR #17 integrado via squash; commit 70202ed91445f087d74ff5736d61b650066115c0.","Dados",4],
-  ["T13","Criar utilitários monetários","CONCLUÍDA E INTEGRADA À MAIN. Implementados app/domain/finance/money.ts e app/tests/money.test.mjs. Inclui parsing exato de valores no padrão brasileiro, validação de centavos seguros, soma, subtração, comparação e multiplicação por pontos-base com BigInt, arredondamento comercial para longe de zero e testes automatizados. CI aprovada no PR #19. Merge squash: 7e30a04fd60fe14b7c1d1150a88b3967891c9870.","Financeiro",4],
-  ["T14","Implementar camada de persistência","T14-12-02 — CONCLUÍDA E INTEGRADA À MAIN (merge do PR #27 confirmado). Validação estrutural runtime das 12 entidades persistidas; relatório: docs/arquitetura/T14-12-02-validacao-estrutural.md. T14-12-03 — CONCLUÍDA E INTEGRADA À MAIN (merge do PR #28 confirmado em 03/11/2026). Implementada validação assíncrona de integridade referencial: existência das referências, compatibilidade do alvo, coerência entre alocação e regra de distribuição e resolução de auditoria por tipo. Testes locais: 80 aprovados; typecheck, lint e build aprovados. Arquivos e relatório: docs/arquitetura/T14-12-03-integridade-referencial.md. T14-13 — CONCLUÍDA E INTEGRADA À MAIN (merge squash do PR #29 confirmado em 03/11/2026). Integração das validações estruturais e referenciais às operações de inserção, atualização e arquivamento dos oito repositórios com chave id; mapa central de validadores cobre as 12 tabelas. Testes locais: 82 aprovados; typecheck, lint e build aprovados; Prettier direcionado aos arquivos alterados aprovado. Relatório: docs/arquitetura/T14-13-integracao-validacoes.md. T14-14 — CONCLUÍDA E INTEGRADA À MAIN (merge squash do PR #30 confirmado em 03/11/2026). CRUD protegido por transações Dexie, com validações estruturais e referenciais na mesma transação, suporte à operação multi-tabela e rollback em caso de falha. Testes locais: 85 aprovados; typecheck, lint e build aprovados; Prettier aprovado. Relatório: docs/arquitetura/T14-14-transacoes-atomicidade.md. Correção textual complementar publicada em `fe4ea31`. A camada de persistência T14 está concluída; as funcionalidades de domínio e interface dependentes da persistência continuam nas tarefas seguintes.","Dados",5],
-  ["T15","Criar dados de demonstração e reset seguro","CONCLUÍDA E INTEGRADA À MAIN (PR #34, merge confirmado). Implementado cenário de demonstração persistido com carregamento e reset atômicos, rollback em falhas, metadados de estado e controles na seção Mais. O dashboard passou a calcular os valores diretamente dos dados persistidos e a se atualizar após carregar/resetar por meio do evento `tangerina:dados-financeiros-atualizados`. Validação final: Prettier, typecheck, ESLint, build e 89 testes automatizados aprovados. Documentação: docs/arquitetura/T15-dados-demonstracao-reset.md.","DevEx",2],
-  ["T16","Implementar contas bancárias","CONCLUÍDA E INTEGRADA À MAIN. Implementados cadastro e edição de contas bancárias, instituição opcional, saldo inicial em centavos, cálculo do saldo atual a partir dos efeitos de saldo ativos e listagem com navegação para edição. A edição preserva os campos financeiros e suporta remoção da instituição. A navegação mobile foi refinada após revisão visual para seguir padrões cognitivos de aplicativos conhecidos: cinco ações na mesma linha, destaque hierárquico para a ação central Registrar, curva integrada à barra, estado ativo correto e comportamento responsivo preservado em telas maiores. Validação final da T16: ESLint, typecheck, build e 102 testes automatizados aprovados; Prettier aprovado nos arquivos alterados. Documentação: docs/arquitetura/T16-contas-bancarias.md.","Funcionalidade",4],
-  ["T17","Implementar caixinhas","CONCLUÍDA E INTEGRADA À MAIN (PR #48). Implementados criação, edição e arquivamento de caixinhas, persistência local e cálculo de saldo por caixinha sem dupla contagem do patrimônio. Interface responsiva validada em mobile e desktop, com composição Bento em telas maiores e navegação desktop integrada ao layout sem sobreposição do conteúdo. Validação final: ESLint sem erros ou warnings, typecheck aprovado, build de produção aprovado e 104/104 testes automatizados aprovados.","Funcionalidade",4],
-  ["T18","Testar persistência e cálculos-base","CONCLUÍDA E VALIDADA MANUALMENTE. Testados recarregamento e persistência de contas e caixinhas, edição e arquivamento, saldo consolidado e saldo não alocado sem dupla contagem. A validação final incluiu 107/107 testes automatizados aprovados, ESLint, typecheck e build de produção aprovados, além de testes manuais dos fluxos principais e correções de regressões de navegação, criação de contas e carregamento global de estilos.","Qualidade",2]
- ]},
- {id:"M4",title:"Receitas e distribuição por caixinhas",desc:"Entregar o fluxo central que diferencia o Tangerina.",weeks:"Semanas 5–6",hours:28,outcome:"Saída: registrar uma receita, sugerir distribuição, revisar e confirmar sem perda de valores.",tasks:[
-  ["T19","Criar cadastro de regras de distribuição","CONCLUÍDA E INTEGRADA À MAIN. Implementado cadastro persistido de regras de distribuição vinculadas às caixinhas, com valor fixo, percentual da receita bruta e percentual do saldo restante, ordem explícita e ativação/desativação. Interface visual em /regras-distribuicao seguindo a identidade Tangerina e Bento Design, com criação por modal responsivo e mensagens de erro exibidas dentro do modal. Validação automatizada: ESLint, typecheck, build e 108/108 testes aprovados; validação manual dos fluxos de criação e responsividade concluída.","Financeiro",5],
-  ["T20","Implementar motor de distribuição","CONCLUÍDA E INTEGRADA À MAIN. Implementado motor determinístico de distribuição em centavos, sem persistir dados ou gerar efeitos financeiros. Aplica regras por ordem: valor fixo, percentual da receita bruta e percentual do saldo restante, respeitando a ordem explícita dentro de cada categoria. Mantém valor não alocado, ignora regras inativas e detecta excedentes para bloquear confirmação inconsistente. Critérios de integridade e testes documentados em docs/t20-motor-distribuicao.md.","Financeiro",6],
-  ["T21","Criar formulário de receita","CONCLUÍDA E INTEGRADA À MAIN. Implementado formulário de receita com descrição, valor e data, validações amigáveis e conversão do valor para centavos com a função oficial do domínio. O rascunho temporário é mantido no navegador e o fluxo segue para /receitas/revisar sem persistir movimentação, saldo ou alocações nesta etapa. Layout responsivo alinhado à identidade visual Tangerina e composição Bento no desktop. Corrigidos hydration mismatch e regras de lint relacionadas à data inicial e à navegação interna. Validação manual aprovada e checks automatizados aprovados antes do merge.","UI",4],
-  ["T22","Construir etapa de revisão da distribuição","CONCLUÍDA E INTEGRADA À MAIN (PR #55). Implementada rota de revisão da receita, leitura do rascunho temporário, cálculo pelo motor da T20, sugestões por caixinha, edição manual, resumo de receita/distribuído/não alocado e bloqueio de confirmação inconsistente. A T22 não persiste receita, saldo ou alocações definitivas; essa responsabilidade permanece para a T23. Testes manuais aprovados.","UI",4],
-  ["T23","Confirmar e persistir receita e alocações","CONCLUÍDA E VALIDADA. Receita atualiza a conta bancária e caixinhas permanecem como alocações virtuais, sem dupla contagem do patrimônio. A revisão permite selecionar caixinhas participantes e editar regras individualmente, inclusive múltiplas regras na mesma caixinha. Persistência agrupa regras da mesma caixinha em uma única alocação final. Data inicia no dia atual. Cenários manuais e checks automatizados finais aprovados.","Funcionalidade",3],
-  ["T24","Permitir alocação manual e exceção pontual","CONCLUÍDA E VALIDADA. Exceções pontuais e alocações manuais afetam apenas a receita em revisão e não modificam as regras padrão salvas. Caixinhas podem ser selecionadas ou ignoradas por lançamento; múltiplas regras permanecem editáveis individualmente. Cenários automatizados e manuais validados, garantindo que uma nova receita volte a usar as regras originais.","Funcionalidade",2],
-  ["T25","Testar cenários de distribuição","CONCLUÍDA E VALIDADA. Cenários de distribuição foram validados ao longo das T23 e T24: distribuição inferior ao total com cálculo de não alocado, múltiplas caixinhas, múltiplas regras na mesma caixinha, regra fixa, edição pontual por lançamento, alocação manual, bloqueio de excedente acima do disponível, persistência após recarregar e proteção contra dupla contagem. Checks automatizados e manuais aprovados.","Qualidade",4]
- ]},
- {id:"M5",title:"Despesas e transferências",desc:"Manter o histórico e os saldos coerentes em todos os movimentos.",weeks:"Semanas 6–7",hours:24,outcome:"Saída: despesas e transferências afetam os saldos corretos e não contam como receita indevida.",tasks:[
-  ["T26","Criar fluxo de registro de despesa","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN. Fluxo de despesas implementado com origem em conta/carteira ativa, revisão de distribuição por múltiplas caixinhas, seleção individual das participantes, recálculo das regras selecionadas, edição pontual sem alterar regras salvas, confirmação de saldo negativo por caixinha, persistência atômica e idempotente, sem dupla contagem. Testes manuais aprovados pelo usuário em 22/11/2026; checks automatizados e Vercel aprovados. Integrada à main.","Funcionalidade",4],
-  ["T27","Definir tratamento de saldo insuficiente","CONCLUÍDA — decisões aprovadas e documentadas em 24/11/2026. Despesas bancárias podem gerar saldo negativo mediante confirmação explícita; conta e caixinha negativas exigem autorizações independentes; edição exige nova confirmação; cancelamento reverte efeitos com auditoria. Carteira física, transferências entre contas e saques permanecem bloqueados quando excedem o saldo disponível. Regras: RN-023, RN-047 a RN-049; testes CT-007 e CT-021 a CT-029 em docs/requisitos/T2-regras-financeiras.md. Fluxo atualizado em docs/ux/T4-mapa-navegacao-fluxos.md.","Financeiro",3],
-  ["T28","Implementar transferências entre caixinhas","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #61). Implementada central de transferências entre caixinhas, com seleção de origem antes do destino, preenchimento de todo o saldo disponível, registros vinculados, edição e cancelamento sincronizados, confirmação para operações que podem deixar saldo negativo e atualização do progresso das metas. Histórico financeiro e de auditoria disponível nos detalhes de cada caixinha. Interface revisada para responsividade, clareza de ações e prevenção de sobreposição. Validação local: lint sem erros (1 warning preexistente de FiInfo não utilizado), typecheck, testes automatizados e build aprovados. Merge realizado pelo usuário em 30/11/2026.","Financeiro",4],
-  ["T52","Implementar retirada manual de caixinha","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #62, merge confirmado em 30/11/2026). Implementada retirada parcial ou total de caixinha ativa, com retorno ao saldo não alocado, sem alterar conta/carteira e sem gerar receita, despesa ou distribuição automática. Operação transacional e idempotente, com validação de valor, data, saldo disponível e estado da caixinha; movimento, alocação e auditoria registrados. Interface com modal de retirada e atualização do histórico. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.","Financeiro",3],
-  ["T29","Implementar transferências entre contas bancárias","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #63, merge confirmado em 01/12/2026). Implementada transferência entre contas bancárias com débito na origem e crédito no destino na mesma operação atômica. Valida contas ativas e distintas, saldo disponível, valor e data; inclui idempotência, auditoria, modal responsivo e prévia dos saldos. Não gera receita/despesa nem altera caixinhas. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.","Financeiro",4],
-  ["T30","Criar histórico unificado de movimentos","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #64, merge confirmado em 01/12/2026). Implementado histórico unificado com busca, filtros por tipo/status/período, detalhes de origem/destino, valores, efeitos e auditoria, além de acesso pelo dashboard e menu Mais. Interface revisada com botão de detalhes alinhado ao design system, modal opaco e rolagem responsiva. Validação: testes automatizados e visuais aprovados pelo usuário.","UI",4],
-  ["T31","Testar invariantes de saldo","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #65, merge confirmado em 01/12/2026). Adicionados seis cenários automatizados para invariantes de despesas, transferências entre contas e caixinhas, edição/cancelamento de transferências e retirada manual. Validação local: 155/155 testes aprovados, typecheck, ESLint sem avisos e build de produção concluídos com sucesso.","Qualidade",5]
- ]},
- {id:"M6",title:"Contas a pagar, recorrências e metas",desc:"Apoiar planejamento financeiro sem automatizações arriscadas.",weeks:"Semanas 8–9",hours:24,outcome:"Saída: compromissos futuros e metas visíveis, com baixa manual e histórico preservado.",tasks:[
-  ["T32","Criar cadastro de contas a pagar","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #66, merge squash confirmado em 02/12/2026). Implementados cadastro, listagem e resumo de contas a pagar, filtros por status, edição e cancelamento de pendências, categorias e auditoria geral das alterações. As contas pendentes não alteram saldos nem geram movimentações; a baixa financeira permanece na T35. Recorrências permanecem na T33. Interface revisada com espaçamento e auditoria consolidada. Validação final automatizada e visual aprovada pelo usuário; typecheck, lint e build aprovados.","Funcionalidade",4],
-  ["T33","Implementar recorrência","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #67, merge squash confirmado em 02/12/2026). Repetição configurável na própria conta a pagar, com frequências semanal, mensal, anual e personalizada, data final opcional e geração idempotente de ocorrências independentes vinculadas à conta de origem. Lista principal agrupa visualmente as ocorrências e permite expandir vencimentos e status; quando há total definido, exibe progresso calculado pelas parcelas efetivamente pagas. Migração remove a entidade separada de recorrência. Validação automatizada da CI aprovada; interface revisada e aprovada pelo usuário.","Financeiro",5],
-  ["T34","Criar visão de vencimentos","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #68, merge squash em 07/12/2026; commit db3a0f5). Dashboard separa contas vencidas dos próximos vencimentos, exibe até três itens por seção e links para a lista completa, mantém totais pendentes/vencidos e destaca vencimentos de hoje, amanhã e próximos dias, sem notificações push. Cadastro e gestão permanecem em Contas a pagar. Revisão visual desktop e mobile e cenários funcionais aprovados pelo usuário; App CI e deployment Vercel concluídos com sucesso.","UI",3],
-  ["T35","Implementar confirmação manual de pagamento","CONCLUÍDA E INTEGRADA À MAIN (PR #69, merge squash em 07/12/2026; commit 55e74ff). Pagamento iniciado pela lista de contas a pagar ou diretamente pelos itens da página inicial, inclusive ocorrências recorrentes. Reutiliza o fluxo de despesas com dados pré-preenchidos; somente a confirmação final cria a movimentação, aplica efeitos nos saldos, vincula movimentoPagamentoId, baixa a conta e registra auditoria na mesma transação. Proteção contra duplicidade e falha por saldo insuficiente. Dashboard com botão Registrar pagamento em cada conta vencida/próxima; cards sem cursor ou hover que sugiram clique. Espaçamento superior da página de contas a pagar reduzido e detalhes em pop-up. App CI (testes, typecheck, lint e build) e deployment Vercel aprovados; validação visual do usuário concluída.","Financeiro",4],
-  ["T36","Integrar metas às caixinhas","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #72, merge confirmado em 17/12/2026). Metas configuráveis dentro da própria caixinha, com escolha entre progresso por saldo atual ou aportes acumulados e preservação do modo ao editar. Resumo exibe modo, progresso e prazo; cards da aba Caixinhas destacam objetivos alcançados com selo visual reforçado e check alinhado ao texto. Meta permanece ativa após atingir 100%, sem conclusão automática; progresso real acima de 100% é preservado. Typecheck, lint, testes automatizados e build aprovados; revisão visual validada pelo usuário.","Funcionalidade",4],
-  ["T37","Ampliar testes de regressão de recorrência, metas e histórico","CONCLUÍDA, INTEGRADA E VALIDADA EM 17/12/2026. PR #71 (merge em 09/12/2026). Testes para recorrência mensal nos dias 29/30/31 com ajuste em fevereiro e retorno ao dia original; recorrência anual em ano bissexto; data final inclusiva; progresso de meta acima de 100%; retirada manual da caixinha com cálculo por saldo atual; ordenação determinística do histórico e vínculo correto de auditorias. Testes existentes de pagamento cancelado, preservação de ocorrências pagas, idempotência e vínculo obrigatório de metas mantidos. Typecheck, lint, testes automatizados e build aprovados na main em 17/12/2026.","Qualidade",4]
- ]},
- {id:"M7",title:"Conciliação, relatórios e portabilidade",desc:"Conferir saldos, analisar comportamento financeiro e proteger os dados do usuário.",weeks:"Semanas 10–12",hours:37,outcome:"Saída: saldos conciliados, relatórios analíticos comparáveis, evolução financeira compreensível e PDF compartilhável, além de exportação/importação segura dos dados.",tasks:[
-  ["T38","Criar conciliação manual","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #73, merge em 17/12/2026; commit dd93865). Implementada conciliação manual de contas bancárias: compara o saldo calculado com o saldo observado; se forem iguais, não cria movimento nem auditoria; se houver diferença, registra ajuste novo com justificativa, efeito no saldo e auditoria, preservando os movimentos anteriores. Proteção por chave de idempotência, rejeitando reutilização com dados diferentes. Acesso pelo card da conta; cards em duas colunas no desktop e uma no mobile, com status junto aos detalhes. Interface e fluxo validados pelo usuário. Correções finais nas validações de idempotência e justificativa incluídas antes do merge.","Financeiro",4],
-  ["T39","Criar painel e indicadores essenciais","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #74, merge squash em 18/12/2026; commit 432506e). Dashboard com patrimônio acompanhado, entradas e saídas confirmadas por período, saldo bancário, valor em caixinhas e não alocado, sem dupla contagem. Inclui seleção de mês atual, mês anterior e período personalizado; indicadores calculados apenas com movimentos confirmados, excluindo transferências, ajustes e rascunhos. Layout revisado em desktop e mobile, com saldo bancário em largura total no mobile, caixinhas e não alocado em duas colunas, navegação inferior com espaço seguro e ícone landmark. Build, 183 testes, typecheck, lint e validação visual/funcional aprovados.","Relatórios",4],
-  ["T40","Implementar filtros e consultas","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #75, merge squash em 18/12/2026; commit 8edbb41). Preservados busca textual e filtros por tipo, status e período; adicionados filtros por conta e caixinha, com combinação de critérios e limpeza. Painel de filtros reorganizado e responsivo. Build, 183 testes, typecheck, lint e validação funcional aprovados pelo usuário.","Funcionalidade",4],
-  ["T41","Criar relatórios financeiros e comparação entre períodos","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #76, merge confirmado em 18/12/2026; commit e6aaca9). Implementada a primeira versão dos relatórios: resumo de entradas, saídas e resultado; despesas por categoria; movimentações por caixinha; filtros de período. Considera somente movimentos confirmados, mantém transferências internas fora dos totais de receitas/despesas e utiliza valores em centavos. Testes, typecheck, lint, build e validação visual/funcional aprovados.","Relatórios",4],
-  ["T42","Analisar despesas e tendências de consumo","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #77, merge squash em 18/12/2026; CSS corrigido e importação integrada no PR #78, merge squash; commit ae7bf77). Implementada comparação de despesas por categoria entre períodos equivalentes, com variações absolutas e percentuais; destaque de aumentos, reduções e maiores despesas; histórico mensal de entradas, saídas e resultado. Considera somente movimentos confirmados, exclui transferências internas e trata períodos sem base suficiente. Comparação geral de períodos prevista na T41 conferida na interface. Testes (189), typecheck, lint, build e validação visual aprovados pelo usuário.","Relatórios",3],
-  ["T43","Apresentar evolução histórica das caixinhas","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #79, merge confirmado em 18/12/2026; commit d2d8164). Implementada evolução histórica por caixinha com filtros de período, reconstrução dos saldos inicial e final, entradas, saídas, transferências e ajustes separados, comparação com período anterior e progresso da meta conforme o modo configurado. Meses sem movimentação são preservados; transferências entre caixinhas não são tratadas como renda/despesa global nem geram dupla contagem. Validação: 194 testes, typecheck, lint, build e interface desktop/mobile aprovados.","Financeiro",3],
-  ["T44","Implementar indicadores de saúde financeira","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (18/12/2026). Implementados comprometimento da renda, percentual poupado, relação entre entradas e saídas e evolução mensal do patrimônio em gráfico responsivo. Relatórios reorganizados com filtro padrão dos últimos seis meses, comparação de despesas por categoria e período, despesas de destaque e movimentações por caixinha. Cenário de demonstração ampliado para seis meses, com 47 movimentações e 57 alocações. Regras: somente movimentos confirmados; transferências internas não são renda/despesa; caixinhas não são somadas novamente ao patrimônio; percentuais sem base são apresentados como indisponíveis; períodos parciais não projetam valores. Aumento de despesas em vermelho e redução em verde. Validação: 200 testes aprovados, typecheck, lint e build de produção aprovados; interface revisada em desktop e mobile.","Financeiro",3],
-  ["T45","Exportar relatórios em PDF","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #81, merge squash em 18/12/2026; commit 3275700). Dashboard de relatórios reorganizado em Bento responsivo, com evolução do patrimônio como elemento central, indicadores padronizados, saúde financeira e seções de despesas e histórico/caixinhas. Navegação paginada e interativa entre áreas, filtros de período e exportação em PDF preservada com estilos de impressão. Corrigido o carregamento da folha de estilos pelo layout raiz. Validação: 200 testes aprovados, typecheck e build de produção aprovados; lint sem erros, com um aviso de uso de <img> em relatorios.tsx. Interface revisada e aprovada pelo usuário.","Relatórios",3],
-  ["T46","Implementar exportação de dados","CONCLUÍDA E INTEGRADA À MAIN (PR #82; correção dos testes integrada pelo PR #83). Exportação local em JSON com envelope versionado (formatVersion 1), schemaVersion, data/hora ISO 8601 e as 11 tabelas do banco, preservando IDs e histórico. Geração e download no navegador, sem envio dos dados financeiros a servidor. Documentação: docs/T46-exportacao-dados.md. Validação funcional reportada: 204 testes aprovados, typecheck e build aprovados; lint sem erros e um aviso conhecido em relatorios.tsx.","Dados",3],
-  ["T47","Implementar importação validada","CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #84, merge squash em 18/12/2026; commit e3c42ba). Importação e restauração de backup JSON com validação do envelope, versão exata do schema, 11 tabelas, campos obrigatórios, enums, valores em centavos, IDs/chaves duplicados e integridade referencial. Prévia com arquivo, data, versão e contagens; confirmação explícita e cancelamento. Restauração integral em transação Dexie com rollback e revalidação antes da gravação. Sem migração automática entre schemas; limite de 50 MB. Testes: 210 aprovados, typecheck e build aprovados; lint sem erros e um aviso conhecido em relatorios.tsx. Restauração manual concluída com sucesso. Fallback CSS da animação de abertura testado pelo usuário, comportamento aparentemente normal. Documentação: docs/T47-importacao-backup.md.","Dados",4],
-  ["T48","Testar restauração de backup","CONCLUÍDA, VALIDADA EM 18/12/2026. Teste round-trip exporta, limpa e restaura o IndexedDB, preservando as 11 tabelas, contagens, conteúdo, vínculos, saldo bancário, evolução da caixinha, metas, aportes, auditorias e metadados. Validação: 211 testes aprovados, typecheck e build aprovados; lint sem erros e um warning conhecido em relatorios.tsx. Recuperação manual com backup real concluída com sucesso pelo usuário. Documentação: docs/T48-testes-restauracao.md.","Qualidade",3]
- ]},
- {id:"M8",title:"Qualidade, PWA e lançamento do MVP",desc:"Preparar uma versão que possa ser usada e avaliada com segurança.",weeks:"Semanas 13–15",hours:22,outcome:"Saída: MVP publicado, documentado, testado em dispositivos reais e com limitações transparentes.",tasks:[
-  ["T49","Revisar acessibilidade e responsividade","CONCLUÍDA EM 21/12/2026. Implementadas melhorias de acessibilidade, previsibilidade e responsividade com foco neuroinclusivo: foco visível e gerenciado, navegação por teclado, retorno de foco, labels e mensagens de erro associadas, regiões de status para estados dinâmicos, contraste, tipografia legível, alvos de toque, redução de movimento e ausência de overflow nas larguras testadas. Indicadores dos relatórios reescritos em linguagem direta; controles e diálogos revisados semanticamente. Validação confirmada pelo usuário: testes unitários, typecheck, lint e build aprovados; suíte E2E integrada final aprovada; validação manual aprovada. A avaliação participativa com pessoas autistas não foi realizada e fica como melhoria futura; não declarar certificação universal nem validação com o público-alvo. Documentação: docs/T49-acessibilidade-responsividade.md.", "Qualidade",3],
-  ["T50","Implementar e validar comportamento offline/PWA","CONCLUÍDA E VALIDADA EM PRODUÇÃO (22/12/2026). Manifesto e ícones verificados; Service Worker registrado e ativo; instalação, carregamento offline e recuperação da conexão aprovados. Persistência dos dados locais confirmada após recarregar. Primeiro acesso/instalação exige conexão e rotas não visitadas podem depender de cache; limites documentados em docs/T50-pwa-offline.md.","PWA",4],
-  ["T51","Revisar privacidade e proteção local","Aviso claro sobre dados locais, exportação, uso em dispositivo compartilhado e ausência de sincronização.","Segurança",2],
-  ["T53","Executar testes ponta a ponta do MVP","Fluxo: configurar conta → receber → distribuir → gastar → transferir → conciliar → exportar/importar.","Qualidade",4],
-  ["T54","Corrigir bugs e revisar experiência","Priorizar bloqueadores, inconsistências financeiras, erros de persistência e problemas móveis.","Qualidade",4],
-  ["T55","Documentar instalação, uso e limitações","README, decisões conhecidas, backup/restauração e funcionalidades fora do MVP.","Documentação",2],
-  ["T56","Publicar e validar release","Build de produção, smoke test no link publicado e checklist final de lançamento.","Release",3],
-  ["T57","Implementar página de configurações","Página funcional com preferências locais de acessibilidade, leitura e movimento, além de transparência sobre armazenamento e acesso ao backup. Validação automatizada e manual pendente. Documentação: docs/T57-configuracoes.md.","Experiência",3]
- ]}
-];
-const STORAGE_KEY="tangerina-roadmap-v1";
-let completed = {T46:true,T1:true,T2:true,T3:true,T4:true,T5:true,T6:true,T7:true,T8:true,T9:true,T10:true,UX1:true,UX2:true,UX3:true,T11:true,T12:true,T13:true,T14:true,T15:true,T16:true,T17:true,T18:true,T19:true,T20:true,T21:true,T22:true,T23:true,T24:true,T25:true,T27:true};
-try { const saved = localStorage.getItem(STORAGE_KEY); completed = saved ? {...{T1:true,T2:true,T3:true,T4:true,T5:true,T6:true,T7:true,T8:true,T9:true,T10:true,UX1:true,UX2:true,UX3:true,T11:true,T12:true,T13:true,T14:true,T15:true,T16:true,T17:true,T18:true,T19:true,T20:true,T21:true,T22:true,T23:true,T24:true,T25:true,T27:true}, ...(JSON.parse(saved) || {})} : {T1:true,T2:true,T3:true,T4:true,T5:true,T6:true,T7:true,T8:true,T9:true,T10:true,UX1:true,UX2:true,UX3:true,T11:true,T12:true,T13:true,T14:true,T15:true,T16:true,T17:true,T19:true,T20:true,T21:true}; } catch(e) { completed = {T1:true,T2:true,T3:true,T4:true,T5:true,T6:true,T7:true,T8:true,T9:true,T10:true,UX1:true,UX2:true,UX3:true,T11:true,T12:true,T13:true,T14:true,T15:true,T16:true,T17:true}; }
-// T10 e T15 foram concluídas e integradas à main; preservar o status oficial mesmo se houver progresso antigo salvo neste navegador.
-completed.T10 = true;
-completed.T15 = true;
-completed.T24 = true;
-// T25 concluída e validada nos cenários de distribuição.
-completed.T25 = true;
-// T26 concluída, validada e integrada à main.
-completed.T26 = true;
-// T28 concluída, validada e integrada à main (PR #61).
-completed.T28 = true;
-// T29 concluída, validada e integrada à main (PR #63).
-completed.T29 = true;
-// T30 concluída, validada e integrada à main (PR #64).
-completed.T30 = true;
-// T31 concluída, validada e integrada à main (PR #65).
-completed.T31 = true;
-// T32 concluída, validada e integrada à main (PR #66).
-completed.T32 = true;
- // T33 concluída, validada e integrada à main (PR #67).
-completed.T33 = true;
-// T34 concluída, validada em desktop/mobile e funcionalmente, integrada à main (PR #68).
-completed.T34 = true;
-// T35 concluída, validada e integrada à main (PR #69).
-completed.T35 = true;
-// T36 concluída, validada e integrada à main (PR #72, merge em 17/12/2026).
-completed.T36 = true;
-// T37 concluída e integrada à main (PR #71).
-completed.T37 = true;
-// T38 concluída, validada e integrada à main (PR #73, merge em 17/12/2026).
-completed.T38 = true;
-// T39 concluída, validada e integrada à main (PR #74, merge squash em 18/12/2026; commit 432506e).
-completed.T39 = true;
-// Status oficiais de conclusão persistem mesmo quando o navegador possui progresso antigo.
-completed.T10 = true;
-completed.T15 = true;
-completed.T16 = true;
-completed.T17 = true;
-completed.T18 = true;
-completed.T19 = true;
-completed.T20 = true;
-completed.T21 = true;
-completed.T22 = true;
-completed.T23 = true;
-completed.T24 = true;
-completed.T25 = true;
-completed.T26 = true;
-completed.T28 = true;
-completed.T29 = true;
-completed.T30 = true;
-completed.T31 = true;
-completed.T32 = true;
-completed.T33 = true;
-completed.T34 = true;
-completed.T35 = true;
-completed.T36 = true;
-completed.T37 = true;
-completed.T38 = true;
-completed.T39 = true;
-// T40 concluída, validada e integrada à main (PR #75, merge squash em 18/12/2026; commit 8edbb41).
-completed.T40 = true;
-// T41 concluída, validada e integrada à main (PR #76, merge em 18/12/2026).
-completed.T41 = true;
-// T42 concluída, validada e integrada à main (PR #77, merge squash em 18/12/2026; commit 103f4ee).
-completed.T43 = true; // T43 concluída, validada e integrada à main (PR #79, merge em 18/12/2026; commit d2d8164).
-// T44 concluída, validada e integrada à main em 18/12/2026.
-completed.T44 = true;
-// T45 concluída, validada e integrada à main (PR #81, merge squash em 18/12/2026; commit 3275700).
-completed.T45 = true;
-// T46 concluída, documentada e integrada à main (PR #82; correção dos testes integrada pelo PR #83).
-completed.T46 = true;
-// T47 concluída, validada e integrada à main (PR #84, merge squash em 18/12/2026; commit e3c42ba).
-completed.T47 = true;
-// T48 concluída, validada automaticamente e manualmente em 18/12/2026.
-completed.T48 = true;
-// T49 concluída, validada manualmente e integrada à main (PR #86, merge squash em 21/12/2026; commit b99857a).
-completed.T49 = true;
-// T50 concluída e validada em produção em 22/12/2026.
-completed.T50 = true;
-// T51 concluída, validada automaticamente e visualmente em 22/12/2026.
-completed.T51 = true;
-completed.T42 = true;
-completed.T52 = true;
-// T52 concluída, validada e integrada à main (PR #62).
-completed.T52 = true;
-const allTasks = () => milestones.flatMap(m => m.tasks.map(t => ({m,t})));
-// T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.
-completed.T16 = true;
-completed.T17 = true;
-completed.T18 = true;
-// T19, T20, T21 e T22 concluídas e integradas à main; preservar o status oficial mesmo com localStorage antigo.
-completed.T19 = true;
-completed.T20 = true;
-completed.T21 = true;
-completed.T22 = true;
-// T23 concluída e validada; preservar o status oficial.
-completed.T23 = true;
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(completed));}catch(e){}}
-function render(){
- const filter=document.getElementById("filterStatus").value;
- const root=document.getElementById("milestones");
- root.innerHTML="";
- milestones.forEach((m,index)=>{
-  const tasks=m.tasks.filter(t=>filter==="all"||(filter==="done"?!!completed[t[0]]:!completed[t[0]]));
-  if(!tasks.length && filter!=="all") return;
-  const done=m.tasks.filter(t=>completed[t[0]]).length;
-  const isDone=done===m.tasks.length;
-  const el=document.createElement("article");el.className="milestone"+(index===0||m.tasks.some(t=>!completed[t[0]])&&index===milestones.findIndex(x=>x.tasks.some(t=>!completed[t[0]]))?" open":"");el.id=m.id;
-  const status=isDone?"Concluído":done?"Em andamento":"Pendente";
-  const statusClass=isDone?"done":done?"in-progress":"";
-  el.innerHTML=`<div class="mile-head" role="button" tabindex="0" aria-expanded="${el.classList.contains("open")}">
-    <div class="mile-number">${m.id}</div><div><div class="mile-title">${m.title}</div><p class="mile-desc">${m.desc}</p><div class="progress-track"><div class="progress-fill" style="width:${done/m.tasks.length*100}%"></div></div></div>
+    </footer>
+    <script>
+      const milestones = [
+        {
+          id: "M1",
+          title: "Escopo e decisões do produto",
+          desc: "Transformar o briefing em requisitos verificáveis antes de codificar.",
+          weeks: "Semana 1",
+          hours: 12,
+          outcome:
+            "Saída: escopo do MVP fechado, regras financeiras documentadas e backlog priorizado.",
+          tasks: [
+            [
+              "T1",
+              "Validar escopo do MVP",
+              "CONCLUÍDA E APROVADA: público inicial = pessoas físicas e empreendedores individuais; manter todas as funcionalidades do briefing no MVP; prioridade para celular (mobile-first); proteção local por PIN/senha será avaliada após o MVP. Pesquisa de apoio realizada sobre educação financeira (Banco Central), PWA/offline e armazenamento local (MDN), segurança (OWASP), acessibilidade (WCAG 2.2) e precisão monetária. Decisões documentadas e aprovadas; ver documentação T1 nos documentos do projeto.",
+              "Produto",
+              2,
+            ],
+            [
+              "T2",
+              "Definir regras de negócio financeiras",
+              "CONCLUÍDA: caixinhas globais; na configuração inicial, bloquear conclusão se o total alocado superar o saldo bancário e mostrar a diferença. Definir saldo bancário consolidado, alocações virtuais e saldo não alocado (banco menos caixinhas), sem dupla contagem. Receitas: regras ordenadas de valor fixo, percentual da receita bruta ou percentual do saldo restante; permitir revisão, manter sobra não alocada e bloquear excesso. Arredondar para o centavo mais próximo (meio centavo para cima), armazenar em centavos inteiros e nunca ultrapassar o disponível. Despesas: permitir caixinha negativa apenas após confirmação; bloquear conta bancária insuficiente por padrão. Caixinhas globais não se vinculam exclusivamente a contas. Transferências entre caixinhas ou contas não são receitas/despesas; bloquear auto-transferência e exceder saldo da origem. Saque é transferência da conta bancária para carteira física; gastos posteriores reduzem a carteira e são despesas únicas. Conciliação exige diferença, motivo, prévia e registro de ajuste, sem reescrever histórico. Edição direta de movimentação confirmada mantém auditoria de valores anteriores/novos e recalcula efeitos sem duplicar; cancelamentos preservam rastreabilidade. Operações financeiras devem ser atômicas, identificadas e protegidas contra duplicidade. Testar centavos, arredondamento, excesso de distribuição, saldos insuficientes, transferências, carteira, conciliação, edição, cancelamento, reenvio e importação de backup.",
+              "Produto",
+              3,
+            ],
+            [
+              "T3",
+              "Definir critérios de aceitação e casos-limite",
+              "CONCLUÍDA: critérios de aceitação e casos-limite documentados, incluindo centavos, percentuais, recorrência no dia 31, cancelamentos e dados vazios.",
+              "Qualidade",
+              3,
+            ],
+            [
+              "T4",
+              "Desenhar mapa de navegação e fluxos",
+              "CONCLUÍDA: mapa de navegação e fluxos documentado em docs/ux/T4-mapa-navegacao-fluxos.md; inclui configuração inicial, recebimentos, despesas, transferências, contas a pagar, conciliação e backup.",
+              "UX",
+              2,
+            ],
+            [
+              "T5",
+              "Definir o modelo de dados (DER)",
+              "CONCLUÍDA: modelo documentado e seis decisões aprovadas em docs/arquitetura/T5-modelo-dados.md. Implementação do banco, migrações e testes continuam pendentes em tarefas posteriores.",
+              "Arquitetura",
+              3,
+            ],
+          ],
+        },
+        {
+          id: "M2",
+          title: "Fundação técnica e interface",
+          desc: "Preparar o projeto para crescer sem complicar a manutenção solo.",
+          weeks: "Semanas 1–3",
+          hours: 31,
+          outcome:
+            "Saída: aplicação executando, protótipo visual validado, estrutura consistente, identidade aplicada e validação básica automatizada.",
+          tasks: [
+            [
+              "T6",
+              "Escolher e registrar a stack",
+              "CONCLUÍDA: stack escolhida e aprovada, registrada em docs/decisoes/ADR-001-stack.md. Implementação, testes de funcionamento offline, persistência/migrações e validação da hospedagem permanecem pendentes em tarefas posteriores.",
+              "Arquitetura",
+              3,
+            ],
+            [
+              "T7",
+              "Configurar repositório e ambiente",
+              "CONCLUÍDA E INTEGRADA À MAIN. Next.js, TypeScript, Tailwind CSS, App Router, ESLint, Prettier e scripts de desenvolvimento/build/checagem configurados. Validações registradas no PR #1: format:check, lint, build e git diff --check. Relatório: docs/infra/T7-configuracao-ambiente.md. Integração: PR #1; SHA registrado: d19f97b988150f725e07d91024e86ab4f34286a3.",
+              "Infra",
+              3,
+              true,
+            ],
+            [
+              "UX1",
+              "Inventariar telas e estados do MVP",
+              "CONCLUÍDA: inventário documentado em docs/ux/UX1-inventario-telas-estados.md. Abrange 23 telas/fluxos, estados transversais, validações financeiras críticas, acessibilidade e pendências que devem permanecer em aberto. Base: briefing, T1–T4 e ADR-001.",
+              "UX",
+              2,
+            ],
+            [
+              "UX2",
+              "Criar protótipo de baixa fidelidade no Figma",
+              "CONCLUÍDA: protótipo inicial com 23 frames mobile editáveis (390 × 844 px), Auto Layout e interface low-fi em português BR. Relatório: docs/ux/UX2-prototipo-baixa-fidelidade.md. Figma: https://www.figma.com/design/3g1tk0uRUD3cNv96U0gXeN. Conexões navegáveis e validação permanecem na UX3.",
+              "UX",
+              6,
+            ],
+            [
+              "UX3",
+              "Validar e aprovar os fluxos do protótipo",
+              "CONCLUÍDA — aprovação explícita registrada em 29/10/2026. Escopo limitado à prototipação no Figma: responsável informou ter concluído a revisão dos fluxos de receita/distribuição, despesas/caixinhas, transferências/conciliação, pagamentos/backup e estados gerais. Saldo não alocado ilustrativo corrigido para R$ 2.150,00. Matriz documentada RN-001–RN-044, CT-001–CT-018 e CA01–CA27. A UX3 não certifica cálculos, persistência, auditoria, pagamentos ou backup reais; estes pertencem à implementação. Próxima etapa: planejar a implementação em separado. Relatório: docs/ux/UX3-validacao-fluxos.md.",
+              "UX",
+              3,
+            ],
+            [
+              "T8",
+              "Criar estrutura de pastas e rotas",
+              "CONCLUÍDA: responsabilidades separadas e documentadas para rotas/páginas, componentes reutilizáveis, domínio financeiro, persistência local e utilitários. Criados READMEs arquiteturais nas camadas e atualizado app/README.md. As pastas de domínio e persistência são apenas fronteiras arquiteturais; regras financeiras e banco funcional permanecem nas tarefas seguintes. Relatório: docs/infra/T8-estrutura-aplicacao.md.",
+              "Arquitetura",
+              3,
+            ],
+            [
+              "T9",
+              "Implementar tokens da identidade Tangerina",
+              "CONCLUÍDA (validação estática): definidos tokens semânticos de cores oficiais, tipografia, escala de espaçamento, raios, sombras, movimento e layout; adicionados estilos-base para campos, botões secundários/de perigo, cards e foco. Catálogo de variações de logo e relatório em docs/infra/T9-tokens-identidade.md. Criado workflow .github/workflows/app-ci.yml para executar lint e build em pushes e pull requests. A validação visual no navegador continua pendente; o status do workflow deve ser confirmado antes do merge.",
+              "UI",
+              4,
+            ],
+            [
+              "T10",
+              "Construir layout responsivo base",
+              "CONCLUÍDA E INTEGRADA À MAIN. Layout mobile-first validado em 390 × 844 px e desktop: navegação inferior no celular, navegação lateral a partir de 900 px, área de conteúdo responsiva e navegação compartilhada nas páginas internas. Tela de boas-vindas e animação inicial preservadas. CI aprovada: ESLint e build de produção. PR #15: https://github.com/mosiah-andrade/tangerina/pull/15. Merge squash: f53db246305554fcab70bd514d0de54e73990819.",
+              "UI",
+              4,
+            ],
+            [
+              "T11",
+              "Configurar testes e checagens",
+              "Teste de unidade inicial, build, lint e checklist de verificação manual.",
+              "Qualidade",
+              3,
+            ],
+          ],
+        },
+        {
+          id: "M3",
+          title: "Modelo de dados e persistência local",
+          desc: "Construir a base confiável para todo lançamento financeiro.",
+          weeks: "Semanas 3–4",
+          hours: 25,
+          outcome:
+            "Saída: dados estruturados, salvos localmente e recuperados após recarregar.",
+          tasks: [
+            [
+              "T12",
+              "Modelar entidades e identificadores",
+              "CONCLUÍDA — ESPECIFICAÇÃO DOCUMENTAL APROVADA E INTEGRADA À MAIN. Documento: docs/arquitetura/T12-modelagem-entidades.md. Define UUIDs locais para todas as entidades, tipos fundamentais (Id, Centavos, DataISO, DateTimeISO e PontosBase), tipos específicos, relações por ID e invariantes financeiros. Registra como pendências antes da implementação: validar frequências de recorrência contra T3, detalhar relação Alocacao/EfeitoSaldo e testar cancelamento idempotente. A conclusão é documental; implementação, migrações e testes permanecem pendentes. PR #17 integrado via squash; commit 70202ed91445f087d74ff5736d61b650066115c0.",
+              "Dados",
+              4,
+            ],
+            [
+              "T13",
+              "Criar utilitários monetários",
+              "CONCLUÍDA E INTEGRADA À MAIN. Implementados app/domain/finance/money.ts e app/tests/money.test.mjs. Inclui parsing exato de valores no padrão brasileiro, validação de centavos seguros, soma, subtração, comparação e multiplicação por pontos-base com BigInt, arredondamento comercial para longe de zero e testes automatizados. CI aprovada no PR #19. Merge squash: 7e30a04fd60fe14b7c1d1150a88b3967891c9870.",
+              "Financeiro",
+              4,
+            ],
+            [
+              "T14",
+              "Implementar camada de persistência",
+              "T14-12-02 — CONCLUÍDA E INTEGRADA À MAIN (merge do PR #27 confirmado). Validação estrutural runtime das 12 entidades persistidas; relatório: docs/arquitetura/T14-12-02-validacao-estrutural.md. T14-12-03 — CONCLUÍDA E INTEGRADA À MAIN (merge do PR #28 confirmado em 03/11/2026). Implementada validação assíncrona de integridade referencial: existência das referências, compatibilidade do alvo, coerência entre alocação e regra de distribuição e resolução de auditoria por tipo. Testes locais: 80 aprovados; typecheck, lint e build aprovados. Arquivos e relatório: docs/arquitetura/T14-12-03-integridade-referencial.md. T14-13 — CONCLUÍDA E INTEGRADA À MAIN (merge squash do PR #29 confirmado em 03/11/2026). Integração das validações estruturais e referenciais às operações de inserção, atualização e arquivamento dos oito repositórios com chave id; mapa central de validadores cobre as 12 tabelas. Testes locais: 82 aprovados; typecheck, lint e build aprovados; Prettier direcionado aos arquivos alterados aprovado. Relatório: docs/arquitetura/T14-13-integracao-validacoes.md. T14-14 — CONCLUÍDA E INTEGRADA À MAIN (merge squash do PR #30 confirmado em 03/11/2026). CRUD protegido por transações Dexie, com validações estruturais e referenciais na mesma transação, suporte à operação multi-tabela e rollback em caso de falha. Testes locais: 85 aprovados; typecheck, lint e build aprovados; Prettier aprovado. Relatório: docs/arquitetura/T14-14-transacoes-atomicidade.md. Correção textual complementar publicada em `fe4ea31`. A camada de persistência T14 está concluída; as funcionalidades de domínio e interface dependentes da persistência continuam nas tarefas seguintes.",
+              "Dados",
+              5,
+            ],
+            [
+              "T15",
+              "Criar dados de demonstração e reset seguro",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #34, merge confirmado). Implementado cenário de demonstração persistido com carregamento e reset atômicos, rollback em falhas, metadados de estado e controles na seção Mais. O dashboard passou a calcular os valores diretamente dos dados persistidos e a se atualizar após carregar/resetar por meio do evento `tangerina:dados-financeiros-atualizados`. Validação final: Prettier, typecheck, ESLint, build e 89 testes automatizados aprovados. Documentação: docs/arquitetura/T15-dados-demonstracao-reset.md.",
+              "DevEx",
+              2,
+            ],
+            [
+              "T16",
+              "Implementar contas bancárias",
+              "CONCLUÍDA E INTEGRADA À MAIN. Implementados cadastro e edição de contas bancárias, instituição opcional, saldo inicial em centavos, cálculo do saldo atual a partir dos efeitos de saldo ativos e listagem com navegação para edição. A edição preserva os campos financeiros e suporta remoção da instituição. A navegação mobile foi refinada após revisão visual para seguir padrões cognitivos de aplicativos conhecidos: cinco ações na mesma linha, destaque hierárquico para a ação central Registrar, curva integrada à barra, estado ativo correto e comportamento responsivo preservado em telas maiores. Validação final da T16: ESLint, typecheck, build e 102 testes automatizados aprovados; Prettier aprovado nos arquivos alterados. Documentação: docs/arquitetura/T16-contas-bancarias.md.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T17",
+              "Implementar caixinhas",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #48). Implementados criação, edição e arquivamento de caixinhas, persistência local e cálculo de saldo por caixinha sem dupla contagem do patrimônio. Interface responsiva validada em mobile e desktop, com composição Bento em telas maiores e navegação desktop integrada ao layout sem sobreposição do conteúdo. Validação final: ESLint sem erros ou warnings, typecheck aprovado, build de produção aprovado e 104/104 testes automatizados aprovados.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T18",
+              "Testar persistência e cálculos-base",
+              "CONCLUÍDA E VALIDADA MANUALMENTE. Testados recarregamento e persistência de contas e caixinhas, edição e arquivamento, saldo consolidado e saldo não alocado sem dupla contagem. A validação final incluiu 107/107 testes automatizados aprovados, ESLint, typecheck e build de produção aprovados, além de testes manuais dos fluxos principais e correções de regressões de navegação, criação de contas e carregamento global de estilos.",
+              "Qualidade",
+              2,
+            ],
+          ],
+        },
+        {
+          id: "M4",
+          title: "Receitas e distribuição por caixinhas",
+          desc: "Entregar o fluxo central que diferencia o Tangerina.",
+          weeks: "Semanas 5–6",
+          hours: 28,
+          outcome:
+            "Saída: registrar uma receita, sugerir distribuição, revisar e confirmar sem perda de valores.",
+          tasks: [
+            [
+              "T19",
+              "Criar cadastro de regras de distribuição",
+              "CONCLUÍDA E INTEGRADA À MAIN. Implementado cadastro persistido de regras de distribuição vinculadas às caixinhas, com valor fixo, percentual da receita bruta e percentual do saldo restante, ordem explícita e ativação/desativação. Interface visual em /regras-distribuicao seguindo a identidade Tangerina e Bento Design, com criação por modal responsivo e mensagens de erro exibidas dentro do modal. Validação automatizada: ESLint, typecheck, build e 108/108 testes aprovados; validação manual dos fluxos de criação e responsividade concluída.",
+              "Financeiro",
+              5,
+            ],
+            [
+              "T20",
+              "Implementar motor de distribuição",
+              "CONCLUÍDA E INTEGRADA À MAIN. Implementado motor determinístico de distribuição em centavos, sem persistir dados ou gerar efeitos financeiros. Aplica regras por ordem: valor fixo, percentual da receita bruta e percentual do saldo restante, respeitando a ordem explícita dentro de cada categoria. Mantém valor não alocado, ignora regras inativas e detecta excedentes para bloquear confirmação inconsistente. Critérios de integridade e testes documentados em docs/t20-motor-distribuicao.md.",
+              "Financeiro",
+              6,
+            ],
+            [
+              "T21",
+              "Criar formulário de receita",
+              "CONCLUÍDA E INTEGRADA À MAIN. Implementado formulário de receita com descrição, valor e data, validações amigáveis e conversão do valor para centavos com a função oficial do domínio. O rascunho temporário é mantido no navegador e o fluxo segue para /receitas/revisar sem persistir movimentação, saldo ou alocações nesta etapa. Layout responsivo alinhado à identidade visual Tangerina e composição Bento no desktop. Corrigidos hydration mismatch e regras de lint relacionadas à data inicial e à navegação interna. Validação manual aprovada e checks automatizados aprovados antes do merge.",
+              "UI",
+              4,
+            ],
+            [
+              "T22",
+              "Construir etapa de revisão da distribuição",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #55). Implementada rota de revisão da receita, leitura do rascunho temporário, cálculo pelo motor da T20, sugestões por caixinha, edição manual, resumo de receita/distribuído/não alocado e bloqueio de confirmação inconsistente. A T22 não persiste receita, saldo ou alocações definitivas; essa responsabilidade permanece para a T23. Testes manuais aprovados.",
+              "UI",
+              4,
+            ],
+            [
+              "T23",
+              "Confirmar e persistir receita e alocações",
+              "CONCLUÍDA E VALIDADA. Receita atualiza a conta bancária e caixinhas permanecem como alocações virtuais, sem dupla contagem do patrimônio. A revisão permite selecionar caixinhas participantes e editar regras individualmente, inclusive múltiplas regras na mesma caixinha. Persistência agrupa regras da mesma caixinha em uma única alocação final. Data inicia no dia atual. Cenários manuais e checks automatizados finais aprovados.",
+              "Funcionalidade",
+              3,
+            ],
+            [
+              "T24",
+              "Permitir alocação manual e exceção pontual",
+              "CONCLUÍDA E VALIDADA. Exceções pontuais e alocações manuais afetam apenas a receita em revisão e não modificam as regras padrão salvas. Caixinhas podem ser selecionadas ou ignoradas por lançamento; múltiplas regras permanecem editáveis individualmente. Cenários automatizados e manuais validados, garantindo que uma nova receita volte a usar as regras originais.",
+              "Funcionalidade",
+              2,
+            ],
+            [
+              "T25",
+              "Testar cenários de distribuição",
+              "CONCLUÍDA E VALIDADA. Cenários de distribuição foram validados ao longo das T23 e T24: distribuição inferior ao total com cálculo de não alocado, múltiplas caixinhas, múltiplas regras na mesma caixinha, regra fixa, edição pontual por lançamento, alocação manual, bloqueio de excedente acima do disponível, persistência após recarregar e proteção contra dupla contagem. Checks automatizados e manuais aprovados.",
+              "Qualidade",
+              4,
+            ],
+          ],
+        },
+        {
+          id: "M5",
+          title: "Despesas e transferências",
+          desc: "Manter o histórico e os saldos coerentes em todos os movimentos.",
+          weeks: "Semanas 6–7",
+          hours: 24,
+          outcome:
+            "Saída: despesas e transferências afetam os saldos corretos e não contam como receita indevida.",
+          tasks: [
+            [
+              "T26",
+              "Criar fluxo de registro de despesa",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN. Fluxo de despesas implementado com origem em conta/carteira ativa, revisão de distribuição por múltiplas caixinhas, seleção individual das participantes, recálculo das regras selecionadas, edição pontual sem alterar regras salvas, confirmação de saldo negativo por caixinha, persistência atômica e idempotente, sem dupla contagem. Testes manuais aprovados pelo usuário em 22/11/2026; checks automatizados e Vercel aprovados. Integrada à main.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T27",
+              "Definir tratamento de saldo insuficiente",
+              "CONCLUÍDA — decisões aprovadas e documentadas em 24/11/2026. Despesas bancárias podem gerar saldo negativo mediante confirmação explícita; conta e caixinha negativas exigem autorizações independentes; edição exige nova confirmação; cancelamento reverte efeitos com auditoria. Carteira física, transferências entre contas e saques permanecem bloqueados quando excedem o saldo disponível. Regras: RN-023, RN-047 a RN-049; testes CT-007 e CT-021 a CT-029 em docs/requisitos/T2-regras-financeiras.md. Fluxo atualizado em docs/ux/T4-mapa-navegacao-fluxos.md.",
+              "Financeiro",
+              3,
+            ],
+            [
+              "T28",
+              "Implementar transferências entre caixinhas",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #61). Implementada central de transferências entre caixinhas, com seleção de origem antes do destino, preenchimento de todo o saldo disponível, registros vinculados, edição e cancelamento sincronizados, confirmação para operações que podem deixar saldo negativo e atualização do progresso das metas. Histórico financeiro e de auditoria disponível nos detalhes de cada caixinha. Interface revisada para responsividade, clareza de ações e prevenção de sobreposição. Validação local: lint sem erros (1 warning preexistente de FiInfo não utilizado), typecheck, testes automatizados e build aprovados. Merge realizado pelo usuário em 30/11/2026.",
+              "Financeiro",
+              4,
+            ],
+            [
+              "T52",
+              "Implementar retirada manual de caixinha",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #62, merge confirmado em 30/11/2026). Implementada retirada parcial ou total de caixinha ativa, com retorno ao saldo não alocado, sem alterar conta/carteira e sem gerar receita, despesa ou distribuição automática. Operação transacional e idempotente, com validação de valor, data, saldo disponível e estado da caixinha; movimento, alocação e auditoria registrados. Interface com modal de retirada e atualização do histórico. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.",
+              "Financeiro",
+              3,
+            ],
+            [
+              "T29",
+              "Implementar transferências entre contas bancárias",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #63, merge confirmado em 01/12/2026). Implementada transferência entre contas bancárias com débito na origem e crédito no destino na mesma operação atômica. Valida contas ativas e distintas, saldo disponível, valor e data; inclui idempotência, auditoria, modal responsivo e prévia dos saldos. Não gera receita/despesa nem altera caixinhas. Validação: testes automatizados, teste visual, ESLint, typecheck e build aprovados.",
+              "Financeiro",
+              4,
+            ],
+            [
+              "T30",
+              "Criar histórico unificado de movimentos",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #64, merge confirmado em 01/12/2026). Implementado histórico unificado com busca, filtros por tipo/status/período, detalhes de origem/destino, valores, efeitos e auditoria, além de acesso pelo dashboard e menu Mais. Interface revisada com botão de detalhes alinhado ao design system, modal opaco e rolagem responsiva. Validação: testes automatizados e visuais aprovados pelo usuário.",
+              "UI",
+              4,
+            ],
+            [
+              "T31",
+              "Testar invariantes de saldo",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #65, merge confirmado em 01/12/2026). Adicionados seis cenários automatizados para invariantes de despesas, transferências entre contas e caixinhas, edição/cancelamento de transferências e retirada manual. Validação local: 155/155 testes aprovados, typecheck, ESLint sem avisos e build de produção concluídos com sucesso.",
+              "Qualidade",
+              5,
+            ],
+          ],
+        },
+        {
+          id: "M6",
+          title: "Contas a pagar, recorrências e metas",
+          desc: "Apoiar planejamento financeiro sem automatizações arriscadas.",
+          weeks: "Semanas 8–9",
+          hours: 24,
+          outcome:
+            "Saída: compromissos futuros e metas visíveis, com baixa manual e histórico preservado.",
+          tasks: [
+            [
+              "T32",
+              "Criar cadastro de contas a pagar",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #66, merge squash confirmado em 02/12/2026). Implementados cadastro, listagem e resumo de contas a pagar, filtros por status, edição e cancelamento de pendências, categorias e auditoria geral das alterações. As contas pendentes não alteram saldos nem geram movimentações; a baixa financeira permanece na T35. Recorrências permanecem na T33. Interface revisada com espaçamento e auditoria consolidada. Validação final automatizada e visual aprovada pelo usuário; typecheck, lint e build aprovados.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T33",
+              "Implementar recorrência",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #67, merge squash confirmado em 02/12/2026). Repetição configurável na própria conta a pagar, com frequências semanal, mensal, anual e personalizada, data final opcional e geração idempotente de ocorrências independentes vinculadas à conta de origem. Lista principal agrupa visualmente as ocorrências e permite expandir vencimentos e status; quando há total definido, exibe progresso calculado pelas parcelas efetivamente pagas. Migração remove a entidade separada de recorrência. Validação automatizada da CI aprovada; interface revisada e aprovada pelo usuário.",
+              "Financeiro",
+              5,
+            ],
+            [
+              "T34",
+              "Criar visão de vencimentos",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #68, merge squash em 07/12/2026; commit db3a0f5). Dashboard separa contas vencidas dos próximos vencimentos, exibe até três itens por seção e links para a lista completa, mantém totais pendentes/vencidos e destaca vencimentos de hoje, amanhã e próximos dias, sem notificações push. Cadastro e gestão permanecem em Contas a pagar. Revisão visual desktop e mobile e cenários funcionais aprovados pelo usuário; App CI e deployment Vercel concluídos com sucesso.",
+              "UI",
+              3,
+            ],
+            [
+              "T35",
+              "Implementar confirmação manual de pagamento",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #69, merge squash em 07/12/2026; commit 55e74ff). Pagamento iniciado pela lista de contas a pagar ou diretamente pelos itens da página inicial, inclusive ocorrências recorrentes. Reutiliza o fluxo de despesas com dados pré-preenchidos; somente a confirmação final cria a movimentação, aplica efeitos nos saldos, vincula movimentoPagamentoId, baixa a conta e registra auditoria na mesma transação. Proteção contra duplicidade e falha por saldo insuficiente. Dashboard com botão Registrar pagamento em cada conta vencida/próxima; cards sem cursor ou hover que sugiram clique. Espaçamento superior da página de contas a pagar reduzido e detalhes em pop-up. App CI (testes, typecheck, lint e build) e deployment Vercel aprovados; validação visual do usuário concluída.",
+              "Financeiro",
+              4,
+            ],
+            [
+              "T36",
+              "Integrar metas às caixinhas",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #72, merge confirmado em 17/12/2026). Metas configuráveis dentro da própria caixinha, com escolha entre progresso por saldo atual ou aportes acumulados e preservação do modo ao editar. Resumo exibe modo, progresso e prazo; cards da aba Caixinhas destacam objetivos alcançados com selo visual reforçado e check alinhado ao texto. Meta permanece ativa após atingir 100%, sem conclusão automática; progresso real acima de 100% é preservado. Typecheck, lint, testes automatizados e build aprovados; revisão visual validada pelo usuário.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T37",
+              "Ampliar testes de regressão de recorrência, metas e histórico",
+              "CONCLUÍDA, INTEGRADA E VALIDADA EM 17/12/2026. PR #71 (merge em 09/12/2026). Testes para recorrência mensal nos dias 29/30/31 com ajuste em fevereiro e retorno ao dia original; recorrência anual em ano bissexto; data final inclusiva; progresso de meta acima de 100%; retirada manual da caixinha com cálculo por saldo atual; ordenação determinística do histórico e vínculo correto de auditorias. Testes existentes de pagamento cancelado, preservação de ocorrências pagas, idempotência e vínculo obrigatório de metas mantidos. Typecheck, lint, testes automatizados e build aprovados na main em 17/12/2026.",
+              "Qualidade",
+              4,
+            ],
+          ],
+        },
+        {
+          id: "M7",
+          title: "Conciliação, relatórios e portabilidade",
+          desc: "Conferir saldos, analisar comportamento financeiro e proteger os dados do usuário.",
+          weeks: "Semanas 10–12",
+          hours: 37,
+          outcome:
+            "Saída: saldos conciliados, relatórios analíticos comparáveis, evolução financeira compreensível e PDF compartilhável, além de exportação/importação segura dos dados.",
+          tasks: [
+            [
+              "T38",
+              "Criar conciliação manual",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #73, merge em 17/12/2026; commit dd93865). Implementada conciliação manual de contas bancárias: compara o saldo calculado com o saldo observado; se forem iguais, não cria movimento nem auditoria; se houver diferença, registra ajuste novo com justificativa, efeito no saldo e auditoria, preservando os movimentos anteriores. Proteção por chave de idempotência, rejeitando reutilização com dados diferentes. Acesso pelo card da conta; cards em duas colunas no desktop e uma no mobile, com status junto aos detalhes. Interface e fluxo validados pelo usuário. Correções finais nas validações de idempotência e justificativa incluídas antes do merge.",
+              "Financeiro",
+              4,
+            ],
+            [
+              "T39",
+              "Criar painel e indicadores essenciais",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #74, merge squash em 18/12/2026; commit 432506e). Dashboard com patrimônio acompanhado, entradas e saídas confirmadas por período, saldo bancário, valor em caixinhas e não alocado, sem dupla contagem. Inclui seleção de mês atual, mês anterior e período personalizado; indicadores calculados apenas com movimentos confirmados, excluindo transferências, ajustes e rascunhos. Layout revisado em desktop e mobile, com saldo bancário em largura total no mobile, caixinhas e não alocado em duas colunas, navegação inferior com espaço seguro e ícone landmark. Build, 183 testes, typecheck, lint e validação visual/funcional aprovados.",
+              "Relatórios",
+              4,
+            ],
+            [
+              "T40",
+              "Implementar filtros e consultas",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #75, merge squash em 18/12/2026; commit 8edbb41). Preservados busca textual e filtros por tipo, status e período; adicionados filtros por conta e caixinha, com combinação de critérios e limpeza. Painel de filtros reorganizado e responsivo. Build, 183 testes, typecheck, lint e validação funcional aprovados pelo usuário.",
+              "Funcionalidade",
+              4,
+            ],
+            [
+              "T41",
+              "Criar relatórios financeiros e comparação entre períodos",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #76, merge confirmado em 18/12/2026; commit e6aaca9). Implementada a primeira versão dos relatórios: resumo de entradas, saídas e resultado; despesas por categoria; movimentações por caixinha; filtros de período. Considera somente movimentos confirmados, mantém transferências internas fora dos totais de receitas/despesas e utiliza valores em centavos. Testes, typecheck, lint, build e validação visual/funcional aprovados.",
+              "Relatórios",
+              4,
+            ],
+            [
+              "T42",
+              "Analisar despesas e tendências de consumo",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #77, merge squash em 18/12/2026; CSS corrigido e importação integrada no PR #78, merge squash; commit ae7bf77). Implementada comparação de despesas por categoria entre períodos equivalentes, com variações absolutas e percentuais; destaque de aumentos, reduções e maiores despesas; histórico mensal de entradas, saídas e resultado. Considera somente movimentos confirmados, exclui transferências internas e trata períodos sem base suficiente. Comparação geral de períodos prevista na T41 conferida na interface. Testes (189), typecheck, lint, build e validação visual aprovados pelo usuário.",
+              "Relatórios",
+              3,
+            ],
+            [
+              "T43",
+              "Apresentar evolução histórica das caixinhas",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #79, merge confirmado em 18/12/2026; commit d2d8164). Implementada evolução histórica por caixinha com filtros de período, reconstrução dos saldos inicial e final, entradas, saídas, transferências e ajustes separados, comparação com período anterior e progresso da meta conforme o modo configurado. Meses sem movimentação são preservados; transferências entre caixinhas não são tratadas como renda/despesa global nem geram dupla contagem. Validação: 194 testes, typecheck, lint, build e interface desktop/mobile aprovados.",
+              "Financeiro",
+              3,
+            ],
+            [
+              "T44",
+              "Implementar indicadores de saúde financeira",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (18/12/2026). Implementados comprometimento da renda, percentual poupado, relação entre entradas e saídas e evolução mensal do patrimônio em gráfico responsivo. Relatórios reorganizados com filtro padrão dos últimos seis meses, comparação de despesas por categoria e período, despesas de destaque e movimentações por caixinha. Cenário de demonstração ampliado para seis meses, com 47 movimentações e 57 alocações. Regras: somente movimentos confirmados; transferências internas não são renda/despesa; caixinhas não são somadas novamente ao patrimônio; percentuais sem base são apresentados como indisponíveis; períodos parciais não projetam valores. Aumento de despesas em vermelho e redução em verde. Validação: 200 testes aprovados, typecheck, lint e build de produção aprovados; interface revisada em desktop e mobile.",
+              "Financeiro",
+              3,
+            ],
+            [
+              "T45",
+              "Exportar relatórios em PDF",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #81, merge squash em 18/12/2026; commit 3275700). Dashboard de relatórios reorganizado em Bento responsivo, com evolução do patrimônio como elemento central, indicadores padronizados, saúde financeira e seções de despesas e histórico/caixinhas. Navegação paginada e interativa entre áreas, filtros de período e exportação em PDF preservada com estilos de impressão. Corrigido o carregamento da folha de estilos pelo layout raiz. Validação: 200 testes aprovados, typecheck e build de produção aprovados; lint sem erros, com um aviso de uso de <img> em relatorios.tsx. Interface revisada e aprovada pelo usuário.",
+              "Relatórios",
+              3,
+            ],
+            [
+              "T46",
+              "Implementar exportação de dados",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #82; correção dos testes integrada pelo PR #83). Exportação local em JSON com envelope versionado (formatVersion 1), schemaVersion, data/hora ISO 8601 e as 11 tabelas do banco, preservando IDs e histórico. Geração e download no navegador, sem envio dos dados financeiros a servidor. Documentação: docs/T46-exportacao-dados.md. Validação funcional reportada: 204 testes aprovados, typecheck e build aprovados; lint sem erros e um aviso conhecido em relatorios.tsx.",
+              "Dados",
+              3,
+            ],
+            [
+              "T47",
+              "Implementar importação validada",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #84, merge squash em 18/12/2026; commit e3c42ba). Importação e restauração de backup JSON com validação do envelope, versão exata do schema, 11 tabelas, campos obrigatórios, enums, valores em centavos, IDs/chaves duplicados e integridade referencial. Prévia com arquivo, data, versão e contagens; confirmação explícita e cancelamento. Restauração integral em transação Dexie com rollback e revalidação antes da gravação. Sem migração automática entre schemas; limite de 50 MB. Testes: 210 aprovados, typecheck e build aprovados; lint sem erros e um aviso conhecido em relatorios.tsx. Restauração manual concluída com sucesso. Fallback CSS da animação de abertura testado pelo usuário, comportamento aparentemente normal. Documentação: docs/T47-importacao-backup.md.",
+              "Dados",
+              4,
+            ],
+            [
+              "T48",
+              "Testar restauração de backup",
+              "CONCLUÍDA, VALIDADA EM 18/12/2026. Teste round-trip exporta, limpa e restaura o IndexedDB, preservando as 11 tabelas, contagens, conteúdo, vínculos, saldo bancário, evolução da caixinha, metas, aportes, auditorias e metadados. Validação: 211 testes aprovados, typecheck e build aprovados; lint sem erros e um warning conhecido em relatorios.tsx. Recuperação manual com backup real concluída com sucesso pelo usuário. Documentação: docs/T48-testes-restauracao.md.",
+              "Qualidade",
+              3,
+            ],
+          ],
+        },
+        {
+          id: "M8",
+          title: "Qualidade, PWA e lançamento do MVP",
+          desc: "Preparar uma versão que possa ser usada e avaliada com segurança.",
+          weeks: "Semanas 13–15",
+          hours: 22,
+          outcome:
+            "Saída: MVP publicado, documentado, testado em dispositivos reais e com limitações transparentes.",
+          tasks: [
+            [
+              "T49",
+              "Revisar acessibilidade e responsividade",
+              "CONCLUÍDA EM 21/12/2026. Implementadas melhorias de acessibilidade, previsibilidade e responsividade com foco neuroinclusivo: foco visível e gerenciado, navegação por teclado, retorno de foco, labels e mensagens de erro associadas, regiões de status para estados dinâmicos, contraste, tipografia legível, alvos de toque, redução de movimento e ausência de overflow nas larguras testadas. Indicadores dos relatórios reescritos em linguagem direta; controles e diálogos revisados semanticamente. Validação confirmada pelo usuário: testes unitários, typecheck, lint e build aprovados; suíte E2E integrada final aprovada; validação manual aprovada. A avaliação participativa com pessoas autistas não foi realizada e fica como melhoria futura; não declarar certificação universal nem validação com o público-alvo. Documentação: docs/T49-acessibilidade-responsividade.md.",
+              "Qualidade",
+              3,
+            ],
+            [
+              "T50",
+              "Implementar e validar comportamento offline/PWA",
+              "CONCLUÍDA E VALIDADA EM PRODUÇÃO (22/12/2026). Manifesto e ícones verificados; Service Worker registrado e ativo; instalação, carregamento offline e recuperação da conexão aprovados. Persistência dos dados locais confirmada após recarregar. Primeiro acesso/instalação exige conexão e rotas não visitadas podem depender de cache; limites documentados em docs/T50-pwa-offline.md.",
+              "PWA",
+              4,
+            ],
+            [
+              "T51",
+              "Revisar privacidade e proteção local",
+              "Aviso claro sobre dados locais, exportação, uso em dispositivo compartilhado e ausência de sincronização.",
+              "Segurança",
+              2,
+            ],
+            [
+              "T53",
+              "Executar testes ponta a ponta do MVP",
+              "Fluxo: configurar conta → receber → distribuir → gastar → transferir → conciliar → exportar/importar.",
+              "Qualidade",
+              4,
+            ],
+            [
+              "T54",
+              "Corrigir bugs e revisar experiência",
+              "Priorizar bloqueadores, inconsistências financeiras, erros de persistência e problemas móveis.",
+              "Qualidade",
+              4,
+            ],
+            [
+              "T55",
+              "Documentar instalação, uso e limitações",
+              "README, decisões conhecidas, backup/restauração e funcionalidades fora do MVP.",
+              "Documentação",
+              2,
+            ],
+            [
+              "T56",
+              "Publicar e validar release",
+              "Build de produção, smoke test no link publicado e checklist final de lançamento.",
+              "Release",
+              3,
+            ],
+            [
+              "T57",
+              "Implementar página de configurações",
+              "Página funcional com preferências locais de acessibilidade, leitura e movimento, além de transparência sobre armazenamento e acesso ao backup. Validação automatizada e manual pendente. Documentação: docs/T57-configuracoes.md.",
+              "Experiência",
+              3,
+            ],
+          ],
+        },
+      ];
+      const STORAGE_KEY = "tangerina-roadmap-v1";
+      let completed = {
+        T46: true,
+        T1: true,
+        T2: true,
+        T3: true,
+        T4: true,
+        T5: true,
+        T6: true,
+        T7: true,
+        T8: true,
+        T9: true,
+        T10: true,
+        UX1: true,
+        UX2: true,
+        UX3: true,
+        T11: true,
+        T12: true,
+        T13: true,
+        T14: true,
+        T15: true,
+        T16: true,
+        T17: true,
+        T18: true,
+        T19: true,
+        T20: true,
+        T21: true,
+        T22: true,
+        T23: true,
+        T24: true,
+        T25: true,
+        T27: true,
+      };
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        completed = saved
+          ? {
+              ...{
+                T1: true,
+                T2: true,
+                T3: true,
+                T4: true,
+                T5: true,
+                T6: true,
+                T7: true,
+                T8: true,
+                T9: true,
+                T10: true,
+                UX1: true,
+                UX2: true,
+                UX3: true,
+                T11: true,
+                T12: true,
+                T13: true,
+                T14: true,
+                T15: true,
+                T16: true,
+                T17: true,
+                T18: true,
+                T19: true,
+                T20: true,
+                T21: true,
+                T22: true,
+                T23: true,
+                T24: true,
+                T25: true,
+                T27: true,
+              },
+              ...(JSON.parse(saved) || {}),
+            }
+          : {
+              T1: true,
+              T2: true,
+              T3: true,
+              T4: true,
+              T5: true,
+              T6: true,
+              T7: true,
+              T8: true,
+              T9: true,
+              T10: true,
+              UX1: true,
+              UX2: true,
+              UX3: true,
+              T11: true,
+              T12: true,
+              T13: true,
+              T14: true,
+              T15: true,
+              T16: true,
+              T17: true,
+              T19: true,
+              T20: true,
+              T21: true,
+            };
+      } catch (e) {
+        completed = {
+          T1: true,
+          T2: true,
+          T3: true,
+          T4: true,
+          T5: true,
+          T6: true,
+          T7: true,
+          T8: true,
+          T9: true,
+          T10: true,
+          UX1: true,
+          UX2: true,
+          UX3: true,
+          T11: true,
+          T12: true,
+          T13: true,
+          T14: true,
+          T15: true,
+          T16: true,
+          T17: true,
+        };
+      }
+      // T10 e T15 foram concluídas e integradas à main; preservar o status oficial mesmo se houver progresso antigo salvo neste navegador.
+      completed.T10 = true;
+      completed.T15 = true;
+      completed.T24 = true;
+      // T25 concluída e validada nos cenários de distribuição.
+      completed.T25 = true;
+      // T26 concluída, validada e integrada à main.
+      completed.T26 = true;
+      // T28 concluída, validada e integrada à main (PR #61).
+      completed.T28 = true;
+      // T29 concluída, validada e integrada à main (PR #63).
+      completed.T29 = true;
+      // T30 concluída, validada e integrada à main (PR #64).
+      completed.T30 = true;
+      // T31 concluída, validada e integrada à main (PR #65).
+      completed.T31 = true;
+      // T32 concluída, validada e integrada à main (PR #66).
+      completed.T32 = true;
+      // T33 concluída, validada e integrada à main (PR #67).
+      completed.T33 = true;
+      // T34 concluída, validada em desktop/mobile e funcionalmente, integrada à main (PR #68).
+      completed.T34 = true;
+      // T35 concluída, validada e integrada à main (PR #69).
+      completed.T35 = true;
+      // T36 concluída, validada e integrada à main (PR #72, merge em 17/12/2026).
+      completed.T36 = true;
+      // T37 concluída e integrada à main (PR #71).
+      completed.T37 = true;
+      // T38 concluída, validada e integrada à main (PR #73, merge em 17/12/2026).
+      completed.T38 = true;
+      // T39 concluída, validada e integrada à main (PR #74, merge squash em 18/12/2026; commit 432506e).
+      completed.T39 = true;
+      // Status oficiais de conclusão persistem mesmo quando o navegador possui progresso antigo.
+      completed.T10 = true;
+      completed.T15 = true;
+      completed.T16 = true;
+      completed.T17 = true;
+      completed.T18 = true;
+      completed.T19 = true;
+      completed.T20 = true;
+      completed.T21 = true;
+      completed.T22 = true;
+      completed.T23 = true;
+      completed.T24 = true;
+      completed.T25 = true;
+      completed.T26 = true;
+      completed.T28 = true;
+      completed.T29 = true;
+      completed.T30 = true;
+      completed.T31 = true;
+      completed.T32 = true;
+      completed.T33 = true;
+      completed.T34 = true;
+      completed.T35 = true;
+      completed.T36 = true;
+      completed.T37 = true;
+      completed.T38 = true;
+      completed.T39 = true;
+      // T40 concluída, validada e integrada à main (PR #75, merge squash em 18/12/2026; commit 8edbb41).
+      completed.T40 = true;
+      // T41 concluída, validada e integrada à main (PR #76, merge em 18/12/2026).
+      completed.T41 = true;
+      // T42 concluída, validada e integrada à main (PR #77, merge squash em 18/12/2026; commit 103f4ee).
+      completed.T43 = true; // T43 concluída, validada e integrada à main (PR #79, merge em 18/12/2026; commit d2d8164).
+      // T44 concluída, validada e integrada à main em 18/12/2026.
+      completed.T44 = true;
+      // T45 concluída, validada e integrada à main (PR #81, merge squash em 18/12/2026; commit 3275700).
+      completed.T45 = true;
+      // T46 concluída, documentada e integrada à main (PR #82; correção dos testes integrada pelo PR #83).
+      completed.T46 = true;
+      // T47 concluída, validada e integrada à main (PR #84, merge squash em 18/12/2026; commit e3c42ba).
+      completed.T47 = true;
+      // T48 concluída, validada automaticamente e manualmente em 18/12/2026.
+      completed.T48 = true;
+      // T49 concluída, validada manualmente e integrada à main (PR #86, merge squash em 21/12/2026; commit b99857a).
+      completed.T49 = true;
+      // T50 concluída e validada em produção em 22/12/2026.
+      completed.T50 = true;
+      // T51 concluída, validada automaticamente e visualmente em 22/12/2026.
+      completed.T51 = true;
+      completed.T42 = true;
+      completed.T52 = true;
+      // T52 concluída, validada e integrada à main (PR #62).
+      completed.T52 = true;
+      // T53 concluída e validada: fluxo financeiro integrado e suíte E2E completa (62 testes aprovados; docs/T53-e2e-mvp.md).
+      completed.T53 = true;
+      const allTasks = () =>
+        milestones.flatMap((m) => m.tasks.map((t) => ({ m, t })));
+      // T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.
+      completed.T16 = true;
+      completed.T17 = true;
+      completed.T18 = true;
+      // T19, T20, T21 e T22 concluídas e integradas à main; preservar o status oficial mesmo com localStorage antigo.
+      completed.T19 = true;
+      completed.T20 = true;
+      completed.T21 = true;
+      completed.T22 = true;
+      // T23 concluída e validada; preservar o status oficial.
+      completed.T23 = true;
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+        } catch (e) {}
+      }
+      function render() {
+        const filter = document.getElementById("filterStatus").value;
+        const root = document.getElementById("milestones");
+        root.innerHTML = "";
+        milestones.forEach((m, index) => {
+          const tasks = m.tasks.filter(
+            (t) =>
+              filter === "all" ||
+              (filter === "done" ? !!completed[t[0]] : !completed[t[0]]),
+          );
+          if (!tasks.length && filter !== "all") return;
+          const done = m.tasks.filter((t) => completed[t[0]]).length;
+          const isDone = done === m.tasks.length;
+          const el = document.createElement("article");
+          el.className =
+            "milestone" +
+            (index === 0 ||
+            (m.tasks.some((t) => !completed[t[0]]) &&
+              index ===
+                milestones.findIndex((x) =>
+                  x.tasks.some((t) => !completed[t[0]]),
+                ))
+              ? " open"
+              : "");
+          el.id = m.id;
+          const status = isDone
+            ? "Concluído"
+            : done
+              ? "Em andamento"
+              : "Pendente";
+          const statusClass = isDone ? "done" : done ? "in-progress" : "";
+          el.innerHTML = `<div class="mile-head" role="button" tabindex="0" aria-expanded="${el.classList.contains("open")}">
+    <div class="mile-number">${m.id}</div><div><div class="mile-title">${m.title}</div><p class="mile-desc">${m.desc}</p><div class="progress-track"><div class="progress-fill" style="width:${(done / m.tasks.length) * 100}%"></div></div></div>
     <div class="mile-side"><span class="status ${statusClass}">${status}</span><span class="mile-count">${done}/${m.tasks.length} · ${m.hours}h</span><span class="chevron">⌄</span></div></div>
     <div class="mile-body"><div class="mile-outcome"><strong>Entrega:</strong> ${m.outcome}<br><strong>Janela:</strong> ${m.weeks}</div><div class="task-list"></div></div>`;
-  const head=el.querySelector(".mile-head");const toggle=()=>{el.classList.toggle("open");head.setAttribute("aria-expanded",el.classList.contains("open"));};head.addEventListener("click",toggle);head.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
-  const list=el.querySelector(".task-list");
-  tasks.forEach(t=>{
-   const task=document.createElement("label");task.className="task"+(completed[t[0]]?" done":"");
-   task.innerHTML=`<input type="checkbox" ${completed[t[0]]?"checked":""} aria-label="Concluir ${t[1]}"><span><span class="task-title">${t[0]} · ${t[1]}</span><div class="task-detail">${t[2]}</div><span class="tag">${t[3]}</span></span><span class="task-meta">${t[4]}h estimadas</span>`;
-   task.querySelector("input").addEventListener("change",e=>{completed[t[0]]=e.target.checked;save();render();});
-   list.appendChild(task);
-  });
-  root.appendChild(el);
- });
- updateStats();
-}
-function updateStats(){
- const tasks=allTasks();const done=tasks.filter(x=>completed[x.t[0]]).length;const percent=Math.round(done/tasks.length*100);
- document.getElementById("progressPercent").textContent=percent+"%";document.getElementById("progressCaption").textContent=`${done} de ${tasks.length} tasks concluídas`;document.getElementById("progressBar").style.width=percent+"%";
- const doneM=milestones.filter(m=>m.tasks.every(t=>completed[t[0]])).length;document.getElementById("mileDone").textContent=`${doneM}/${milestones.length}`;
- const hours=tasks.reduce((s,x)=>s+x.t[4],0);document.getElementById("totalHours").textContent="~"+hours+"h";
- const next=tasks.find(x=>!completed[x.t[0]]);document.getElementById("nextTask").textContent=next?`${next.m.id} · ${next.t[0]}`:"Tudo concluído";document.getElementById("nextTaskName").textContent=next?next.t[1]:"MVP planejado concluído";
-}
-document.getElementById("filterStatus").addEventListener("change",render);
-document.getElementById("expandAll").addEventListener("click",()=>{const items=[...document.querySelectorAll(".milestone")];const expand=items.some(x=>!x.classList.contains("open"));items.forEach(x=>{x.classList.toggle("open",expand);x.querySelector(".mile-head").setAttribute("aria-expanded",expand);});document.getElementById("expandAll").textContent=expand?"Recolher etapas":"Expandir etapas";});
-document.getElementById("resetProgress").addEventListener("click",()=>{if(confirm("Tem certeza de que deseja zerar todas as tarefas concluídas neste navegador?")){completed={};save();render();}});
-render();
-</script>
-</body>
+          const head = el.querySelector(".mile-head");
+          const toggle = () => {
+            el.classList.toggle("open");
+            head.setAttribute("aria-expanded", el.classList.contains("open"));
+          };
+          head.addEventListener("click", toggle);
+          head.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggle();
+            }
+          });
+          const list = el.querySelector(".task-list");
+          tasks.forEach((t) => {
+            const task = document.createElement("label");
+            task.className = "task" + (completed[t[0]] ? " done" : "");
+            task.innerHTML = `<input type="checkbox" ${completed[t[0]] ? "checked" : ""} aria-label="Concluir ${t[1]}"><span><span class="task-title">${t[0]} · ${t[1]}</span><div class="task-detail">${t[2]}</div><span class="tag">${t[3]}</span></span><span class="task-meta">${t[4]}h estimadas</span>`;
+            task.querySelector("input").addEventListener("change", (e) => {
+              completed[t[0]] = e.target.checked;
+              save();
+              render();
+            });
+            list.appendChild(task);
+          });
+          root.appendChild(el);
+        });
+        updateStats();
+      }
+      function updateStats() {
+        const tasks = allTasks();
+        const done = tasks.filter((x) => completed[x.t[0]]).length;
+        const percent = Math.round((done / tasks.length) * 100);
+        document.getElementById("progressPercent").textContent = percent + "%";
+        document.getElementById("progressCaption").textContent =
+          `${done} de ${tasks.length} tasks concluídas`;
+        document.getElementById("progressBar").style.width = percent + "%";
+        const doneM = milestones.filter((m) =>
+          m.tasks.every((t) => completed[t[0]]),
+        ).length;
+        document.getElementById("mileDone").textContent =
+          `${doneM}/${milestones.length}`;
+        const hours = tasks.reduce((s, x) => s + x.t[4], 0);
+        document.getElementById("totalHours").textContent = "~" + hours + "h";
+        const next = tasks.find((x) => !completed[x.t[0]]);
+        document.getElementById("nextTask").textContent = next
+          ? `${next.m.id} · ${next.t[0]}`
+          : "Tudo concluído";
+        document.getElementById("nextTaskName").textContent = next
+          ? next.t[1]
+          : "MVP planejado concluído";
+      }
+      document
+        .getElementById("filterStatus")
+        .addEventListener("change", render);
+      document.getElementById("expandAll").addEventListener("click", () => {
+        const items = [...document.querySelectorAll(".milestone")];
+        const expand = items.some((x) => !x.classList.contains("open"));
+        items.forEach((x) => {
+          x.classList.toggle("open", expand);
+          x.querySelector(".mile-head").setAttribute("aria-expanded", expand);
+        });
+        document.getElementById("expandAll").textContent = expand
+          ? "Recolher etapas"
+          : "Expandir etapas";
+      });
+      document.getElementById("resetProgress").addEventListener("click", () => {
+        if (
+          confirm(
+            "Tem certeza de que deseja zerar todas as tarefas concluídas neste navegador?",
+          )
+        ) {
+          completed = {};
+          save();
+          render();
+        }
+      });
+      render();
+    </script>
+  </body>
 </html>
