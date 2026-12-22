@@ -146,6 +146,11 @@ export default function InauguracaoPage() {
             )}
             <a className="launch-text-link" href="https://tangerina-bay.vercel.app/" target="_blank" rel="noreferrer">Abrir em nova aba <FiArrowUpRight aria-hidden="true" /></a>
           </div>
+          <ul className="launch-install-steps">
+            <li><strong>Android / Chrome</strong><span>Abra o Tangerina e use “Instalar aplicativo” ou “Adicionar à tela inicial” no menu do navegador.</span></li>
+            <li><strong>iPhone / Safari</strong><span>Toque em Compartilhar e escolha “Adicionar à Tela de Início”.</span></li>
+            <li><strong>Computador</strong><span>No Chrome ou Edge, use o ícone de instalação na barra de endereço, quando disponível.</span></li>
+          </ul>
         </div>
         <div className="launch-device-card">
           <div className="launch-device-top"><span /><span /><span /></div>
