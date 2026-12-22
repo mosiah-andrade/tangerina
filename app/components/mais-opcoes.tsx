@@ -18,7 +18,7 @@ const opcoes = [
   { href: "/relatorios", label: "Relatórios", description: "Acompanhe resultados, categorias e caixinhas.", Icon: FiBarChart2, disponivel: true },
   { href: "/contas", label: "Contas bancárias", description: "Gerencie onde seu dinheiro está guardado.", Icon: FiCreditCard, disponivel: true },
   { href: "/contas-a-pagar", label: "Contas a pagar", description: "Acompanhe vencimentos e compromissos financeiros.", Icon: FiCalendar, disponivel: true },
-  { href: "#", label: "Configurações", description: "Personalize sua experiência no Tangerina.", Icon: FiSettings, disponivel: false },
+  { href: "/configuracoes", label: "Configurações", description: "Personalize sua experiência no Tangerina.", Icon: FiSettings, disponivel: true },
 ];
 
 export function MaisOpcoes() {
