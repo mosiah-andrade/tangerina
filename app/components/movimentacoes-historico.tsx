@@ -241,19 +241,20 @@ export function MovimentacoesHistorico() {
   return (
     <>
       <main className="app-shell movimentacoes-page">
-        <header className="app-header movimentacoes-header">
+        <header className="app-header">
           <BackNavigation />
-          <div className="movimentacoes-header-copy">
-            <p className="movimentacoes-eyebrow">
-              VISÃO COMPLETA DO SEU DINHEIRO
-            </p>
-            <h1>Movimentações</h1>
-            <p className="movimentacoes-subtitle">
-              Receitas, despesas e transferências em um só lugar.
-            </p>
-          </div>
           <AppBrand />
         </header>
+
+        <section className="dashboard-greeting movimentacoes-intro">
+          <p className="movimentacoes-eyebrow">
+            VISÃO COMPLETA DO SEU DINHEIRO
+          </p>
+          <h1>Movimentações</h1>
+          <span className="movimentacoes-subtitle">
+            Receitas, despesas e transferências em um só lugar.
+          </span>
+        </section>
 
         <section
           className="movimentacoes-toolbar"
