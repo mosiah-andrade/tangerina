@@ -43,6 +43,7 @@ npm run build
 ```
 
 Depois, validar visualmente em viewport móvel e desktop:
+
 - corte da fita e leitura do conteúdo;
 - CTA para `/dashboard`;
 - instruções de instalação em navegadores sem `beforeinstallprompt`;
