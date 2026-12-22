@@ -11,8 +11,6 @@ export function ServiceWorkerRegistration() {
       return;
     }
 
-    let registration: ServiceWorkerRegistration | undefined;
-
     const handleControllerChange = () => {
       if (!refreshing.current) return;
       refreshing.current = false;
@@ -27,8 +25,6 @@ export function ServiceWorkerRegistration() {
     void navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((result) => {
-        registration = result;
-
         if (result.waiting && navigator.serviceWorker.controller) {
           setWaitingWorker(result.waiting);
         }
@@ -47,7 +43,7 @@ export function ServiceWorkerRegistration() {
           });
         });
 
-        void result.update();
+        void result.update().catch(() => undefined);
       })
       .catch(() => {
         // A aplicação continua utilizável mesmo quando o registro da PWA falha.
@@ -58,14 +54,13 @@ export function ServiceWorkerRegistration() {
         "controllerchange",
         handleControllerChange,
       );
-      registration = undefined;
     };
   }, []);
 
   if (!waitingWorker) return null;
 
   return (
-    <aside className="pwa-update-banner" role="status" aria-live="polite">
+    <aside className="pwa-update-banner" aria-label="Atualização disponível" aria-live="polite">
       <p>Uma nova versão do Tangerina está pronta.</p>
       <button
         type="button"
