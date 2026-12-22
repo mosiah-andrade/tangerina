@@ -43,6 +43,21 @@ test("configurações permitem ajustar e persistir preferências locais", async 
   await page.getByRole("switch", { name: "Reduzir animações" }).click();
 });
 
+test("configurações explicam riscos de privacidade e uso em dispositivo compartilhado", async ({
+  page,
+}) => {
+  await page.goto("/configuracoes");
+  await expect(
+    page.getByText(/não sincroniza seus dados entre dispositivos/i),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/outras pessoas com acesso ao seu perfil do navegador/i),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/não oferece bloqueio por PIN ou senha/i),
+  ).toBeVisible();
+});
+
 test("páginas abertas em Mais retornam ao menu pelo botão padronizado", async ({
   page,
 }) => {
