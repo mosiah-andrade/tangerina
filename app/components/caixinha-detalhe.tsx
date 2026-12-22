@@ -1,5 +1,7 @@
 "use client";
 
+import { formatLocalDateISO } from "@/lib/dates";
+
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -47,7 +49,7 @@ export function CaixinhaDetalhe(){
  const [salvando,setSalvando]=useState(false);
  const [retiradaAberta,setRetiradaAberta]=useState(false);
  const [valorRetirada,setValorRetirada]=useState("");
- const [dataRetirada,setDataRetirada]=useState(new Date().toLocaleDateString("en-CA"));
+ const [dataRetirada,setDataRetirada]=useState(formatLocalDateISO());
  const [retirando,setRetirando]=useState(false);
  const [erroRetirada,setErroRetirada]=useState<string|null>(null);
 
@@ -142,7 +144,7 @@ export function CaixinhaDetalhe(){
   </section>
   {erro&&<p className="caixinhas-error" role="alert">{erro}</p>}
   <section className="caixinha-historico" aria-labelledby="caixinha-historico-title">
-   <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2><button className="button-secondary caixinhas-retirar-button" type="button" onClick={()=>{setErroRetirada(null);setValorRetirada("");setDataRetirada(new Date().toLocaleDateString("en-CA"));setRetiradaAberta(true);}} disabled={!item.caixinha.ativa||item.saldoAtualCentavos<=0}>Retirar valor</button></div>
+   <div className="caixinhas-section-heading"><h2 id="caixinha-historico-title"><FiClock/> Histórico</h2><button className="button-secondary caixinhas-retirar-button" type="button" onClick={()=>{setErroRetirada(null);setValorRetirada("");setDataRetirada(formatLocalDateISO());setRetiradaAberta(true);}} disabled={!item.caixinha.ativa||item.saldoAtualCentavos<=0}>Retirar valor</button></div>
    {historico.length===0?<p className="caixinha-historico__empty">As movimentações desta caixinha aparecerão aqui.</p>:<ol className="caixinha-historico__lista">{historico.map(({alocacao,movimento,auditorias:logs})=>{
     const entrada=alocacao.tipo==="credito_receita"||alocacao.tipo==="transferencia_entrada"||(alocacao.tipo==="ajuste"&&alocacao.valorCentavos>0);
     const transferencia=movimento.tipo==="transferencia_caixinhas";
