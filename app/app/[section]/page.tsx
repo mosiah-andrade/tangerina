@@ -34,7 +34,11 @@ const sections: Record<string, { title: string; description: string }> = {
     description:
       "A gestão de caixinhas e seus saldos será implementada nas próximas etapas.",
   },
-  configuracoes: {\n    title: "Configurações",\n    description: "Personalize sua experiência no Tangerina.",\n  },\n  mais: {
+  configuracoes: {
+    title: "Configurações",
+    description: "Personalize sua experiência no Tangerina.",
+  },
+  mais: {
     title: "Mais opções",
     description:
       "Contas, regras de distribuição, backup e configurações serão adicionados gradualmente.",
@@ -51,6 +55,9 @@ async function SectionContent({
   if (!item) notFound();
   if (section === "mais") {
     return <MaisOpcoes />;
+  }
+  if (section === "configuracoes") {
+    return <ConfiguracoesPage />;
   }
 
   const activeNavigation =
