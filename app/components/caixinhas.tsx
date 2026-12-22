@@ -27,13 +27,6 @@ type CaixinhaTela = CaixinhaComSaldo & { meta?: Meta; progressoMeta?: ProgressoM
 
 const initialForm: FormState = { nome: "", descricao: "", saldo: "0,00", metaAtiva: false, metaNome: "", metaAlvo: "", metaPrazo: "", metaModo: "saldo_atual" };
 
-function dataLocalISO() {
-  const hoje = new Date();
-  const ano = hoje.getFullYear();
-  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-  const dia = String(hoje.getDate()).padStart(2, "0");
-  return `${ano}-${mes}-${dia}`;
-}
 
 export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolean; headerAddon?: React.ReactNode }) {
   const [itens, setItens] = useState<CaixinhaTela[] | null>(null);
@@ -46,7 +39,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
   const [origemId, setOrigemId] = useState("");
   const [destinoId, setDestinoId] = useState("");
   const [valorTransferencia, setValorTransferencia] = useState("0,00");
-  const [dataTransferencia, setDataTransferencia] = useState(dataLocalISO());
+  const [dataTransferencia, setDataTransferencia] = useState(formatLocalDateISO());
   const [erroTransferencia, setErroTransferencia] = useState<string | null>(null);
   const [transferindo, setTransferindo] = useState(false);
 
@@ -128,7 +121,7 @@ export function Caixinhas({ embedded = false, headerAddon }: { embedded?: boolea
         await editarCaixinha(db, editando, { nome: form.nome.trim(), descricao: form.descricao.trim() || null });
       } else {
         const saldoInicialCentavos = parseMoneyToCents(form.saldo.trim());
-        const criada = await criarCaixinha(db, { nome: form.nome.trim(), descricao: form.descricao.trim() || undefined, saldoInicialCentavos, dataSaldoInicial: new Date().toISOString().slice(0, 10) });
+        const criada = await criarCaixinha(db, { nome: form.nome.trim(), descricao: form.descricao.trim() || undefined, saldoInicialCentavos, dataSaldoInicial: formatLocalDateISO() });
         caixinhaId = criada.id;
       }
       const metaExistente = caixinhaId ? await db.metas.where("caixinhaId").equals(caixinhaId).filter((m) => m.ativa).first() : undefined;
