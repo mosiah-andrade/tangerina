@@ -19,13 +19,7 @@ Criar uma experiência pública de inauguração em vídeo: o visitante inicia a
 
 ## Arquivo de vídeo
 
-O vídeo original está em `app/app/inauguracao/video.mp4`. Para que o Next.js o sirva como arquivo estático, mova-o para:
-
-```text
-app/public/inauguracao/video.mp4
-```
-
-A página consome o vídeo pela URL pública `/inauguracao/video.mp4`.
+O vídeo está versionado em `app/public/inauguracao/video.mp4` e é servido pelo Next.js na URL pública `/inauguracao/video.mp4`.
 
 ## Fora do escopo
 
@@ -39,16 +33,14 @@ A página consome o vídeo pela URL pública `/inauguracao/video.mp4`.
 - `app/app/globals.css`
 - `app/public/inauguracao/video.mp4` (asset a mover para o diretório público)
 
-## Validação pendente
+## Validação automatizada
 
-A partir de `app/`:
+A execução do GitHub Actions **App CI** no commit de integração `6b0d846aabfe1ff1bda2d4e214b1abf70e7ed0ea` foi concluída com sucesso em 22/12/2026. O job confirmou aprovação de testes unitários, verificação de tipos TypeScript, ESLint e build de produção.
 
-```bash
-npx prettier --write app/inauguracao/page.tsx app/styles/inauguracao.css ../docs/T58-landing-inauguracao.md
-npx prettier --check app/inauguracao/page.tsx app/styles/inauguracao.css ../docs/T58-landing-inauguracao.md
-npx tsc --noEmit
-npm run lint
-npm run build
-```
+Execução: [GitHub Actions — App CI](https://github.com/mosiah-andrade/tangerina/actions/runs/51115631880).
 
-Revisar visualmente em desktop e celular: tela inicial parada, reprodução iniciada por toque, faixas verdes de 60px somente no mobile, corte lateral sem distorção, último frame congelado ao terminar e CTA de instalação exibida apenas depois do término. Confirmar também que o navegador consegue carregar `/inauguracao/video.mp4`. Marcar como concluída somente após validação.
+## Verificação manual pendente
+
+Ainda é necessário conferir em um dispositivo/navegador real, tanto em desktop quanto em celular: tela inicial parada; reprodução iniciada por toque/clique; faixas verdes de 60px somente no mobile; corte lateral sem distorção; último frame congelado ao terminar; CTA de instalação exibida somente depois do término; e carregamento de `/inauguracao/video.mp4`.
+
+A T58 permanece em andamento no roadmap até essa conferência visual e funcional ser confirmada.
