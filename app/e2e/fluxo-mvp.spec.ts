@@ -184,9 +184,15 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
     ).toBeVisible();
 
     page.once("dialog", (dialog) => void dialog.accept());
+    const recarregamento = page.waitForEvent(
+      "framenavigated",
+      (frame) => frame === page.mainFrame(),
+    );
     await page
       .getByRole("button", { name: "Restaurar e substituir dados" })
       .click();
+    await recarregamento;
+    await page.waitForLoadState("load");
     await expect(page).toHaveURL(/\/mais(?:\?|$)/, { timeout: 15000 });
 
     await page.goto("/contas");
