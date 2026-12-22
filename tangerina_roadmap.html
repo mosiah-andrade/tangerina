@@ -672,7 +672,7 @@
           <span
             ><span class="brand-sub">Product roadmap · v1.0</span><br /><span
               class="brand-sub"
-              >Planejamento do MVP</span
+              >MVP concluído · histórico de execução</span
             ></span
           >
         </a>
@@ -694,9 +694,10 @@
           <div class="eyebrow">Plano de execução · Solo developer</div>
           <h1>Do primeiro commit<br />ao primeiro saldo confiável.</h1>
           <p>
-            Um plano incremental para construir o MVP do Tangerina com foco em
-            segurança dos dados, regras financeiras consistentes e entregas
-            pequenas que possam ser testadas a cada etapa.
+            Registro consolidado das decisões, entregas e validações do MVP do
+            Tangerina. As tarefas T1–T58 estão concluídas; novas funcionalidades
+            deverão ser planejadas em um próximo ciclo, com escopo e critérios
+            de aceite próprios.
           </p>
           <div class="meta">
             <span class="pill">◈ 1 desenvolvedor</span
@@ -1091,7 +1092,7 @@
             [
               "T11",
               "Configurar testes e checagens",
-              "Teste de unidade inicial, build, lint e checklist de verificação manual.",
+              "CONCLUÍDA E INTEGRADA À MAIN (PR #16, merge em 29/10/2026). Configurados npm test com node:test, typecheck, CI para testes, TypeScript, ESLint, Prettier e build de produção; formatador BRL coberto por testes unitários e checklist manual concluído pelo usuário. CI aprovada no commit 8018e59. Naquele estágio, o dashboard ainda usava dados demonstrativos; persistência e regras financeiras foram entregues em tarefas posteriores.",
               "Qualidade",
               3,
             ],
@@ -1444,14 +1445,14 @@
             [
               "T51",
               "Revisar privacidade e proteção local",
-              "Aviso claro sobre dados locais, exportação, uso em dispositivo compartilhado e ausência de sincronização.",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #89, merge em 22/12/2026). A documentação e a página Configurações esclarecem armazenamento no IndexedDB, ausência de conta/sincronização, riscos em dispositivos compartilhados, recomendações de proteção e backup, além da inexistência de PIN/senha e criptografia adicional pelo aplicativo. E2E de privacidade (1/1), TypeScript, ESLint, build e revisão manual aprovados. Documentação: docs/T51-privacidade-protecao-local.md.",
               "Segurança",
               2,
             ],
             [
               "T53",
               "Executar testes ponta a ponta do MVP",
-              "Fluxo: configurar conta → receber → distribuir → gastar → transferir → conciliar → exportar/importar.",
+              "CONCLUÍDA, VALIDADA E INTEGRADA À MAIN (PR #90, merge em 22/12/2026). Criado fluxo E2E integrado: conta, caixinhas, receita, distribuição, despesa, transferência entre caixinhas, conciliação e exportação/restauração do backup, com conferência dos saldos após a restauração. Suíte Playwright completa: 62 testes aprovados, 0 falhas; TypeScript, ESLint, build e Prettier aprovados. Documentação: docs/T53-e2e-mvp.md.",
               "Qualidade",
               4,
             ],
@@ -1612,8 +1613,9 @@
           T17: true,
         };
       }
-      // T10 e T15 foram concluídas e integradas à main; preservar o status oficial mesmo se houver progresso antigo salvo neste navegador.
+      // Conclusões oficiais: preservar o status mesmo se houver progresso antigo salvo neste navegador.
       completed.T10 = true;
+      completed.T11 = true;
       completed.T15 = true;
       completed.T24 = true;
       // T25 concluída e validada nos cenários de distribuição.
@@ -1706,6 +1708,8 @@
       completed.T56 = true;
       // T57 concluída, validada automaticamente e manualmente em desktop/celular em 22/12/2026.
       completed.T57 = true;
+      // T58 concluída, validada em desktop e celular e integrada à main (PRs #94, #97, #98 e #99).
+      completed.T58 = true;
       const allTasks = () =>
         milestones.flatMap((m) => m.tasks.map((t) => ({ m, t })));
       // T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.
