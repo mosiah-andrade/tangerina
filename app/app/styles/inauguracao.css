@@ -145,7 +145,10 @@
 
 @media (max-width: 600px) {
   .launch-video {
-    object-fit: contain;
+    inset: 30px 0;
+    width: 100%;
+    height: calc(100% - 60px);
+    object-fit: cover;
     object-position: center center;
   }
 
