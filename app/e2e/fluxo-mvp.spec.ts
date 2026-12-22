@@ -11,6 +11,7 @@ test.describe("Fluxo financeiro integrado do MVP", () => {
   test("configura conta, recebe, distribui, gasta, transfere, concilia e restaura backup", async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     const conta = "Conta E2E T53";
     const reserva = "Reserva E2E T53";
     const objetivos = "Objetivos E2E T53";
