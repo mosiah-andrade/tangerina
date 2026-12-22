@@ -262,6 +262,18 @@ export function ConfiguracoesPage() {
               Faça backups periódicos e guarde o arquivo em um local seguro. A
               exportação e a restauração ficam em <strong>Mais opções</strong>.
             </p>
+            <p>
+              O Tangerina não sincroniza seus dados entre dispositivos e não
+              exige uma conta online. Em dispositivos compartilhados, outras
+              pessoas com acesso ao seu perfil do navegador podem acessar os
+              dados do aplicativo. Use um perfil protegido e bloqueie o
+              dispositivo quando não estiver utilizando.
+            </p>
+            <p>
+              Esta versão não oferece bloqueio por PIN ou senha nem criptografia
+              adicional dos registros no navegador. O armazenamento local não
+              deve ser considerado um cofre de segurança.
+            </p>
           </div>
         </section>
 
