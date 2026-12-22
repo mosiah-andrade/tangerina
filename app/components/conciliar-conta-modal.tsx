@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { formatLocalDateISO } from "@/lib/dates";
 import { FiCheckCircle, FiRefreshCw, FiX } from "react-icons/fi";
 import { parseMoneyToCents } from "@/domain/finance/money";
 import { formatMoneyFromCents } from "@/lib/format-money";
@@ -15,15 +16,10 @@ type Props = {
   onConciliada: () => void;
 };
 
-function dataLocalISO(): string {
-  const agora = new Date();
-  const local = new Date(agora.getTime() - agora.getTimezoneOffset() * 60_000);
-  return local.toISOString().slice(0, 10);
-}
 
 export function ConciliarContaModal({ conta, onClose, onConciliada }: Props) {
   const [saldoObservado, setSaldoObservado] = useState(formatMoneyFromCents(conta.saldoAtualCentavos).replace(/[^\d,.-]/g, ""));
-  const [dataMovimento, setDataMovimento] = useState(dataLocalISO);
+  const [dataMovimento, setDataMovimento] = useState(formatLocalDateISO);
   const [justificativa, setJustificativa] = useState("");
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
