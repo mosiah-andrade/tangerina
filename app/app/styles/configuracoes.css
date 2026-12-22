@@ -1,0 +1,382 @@
+/* T51 — configurações */
+.settings-page {
+  padding-bottom: calc(var(--navigation-height) + var(--space-8));
+}
+.settings-intro {
+  margin-bottom: var(--space-6);
+}
+.settings-intro > span {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.settings-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--emerald);
+  font-size: 12px;
+  font-weight: 700;
+}
+.settings-section {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: var(--shadow-card);
+}
+.settings-section__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.settings-section__icon,
+.settings-option__symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--mint);
+  color: var(--emerald);
+}
+.settings-section__heading h2 {
+  margin: 0;
+  color: var(--emerald);
+  font-size: 14px;
+}
+.settings-section__heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.settings-options {
+  display: grid;
+}
+.settings-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.settings-option__symbol {
+  width: 34px;
+  height: 34px;
+  background: var(--cream);
+}
+.settings-option__copy {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.settings-option__copy strong {
+  color: var(--charcoal);
+  font-size: 12px;
+}
+.settings-option__copy small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.settings-switch {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 28px;
+  padding: 3px;
+  border: 1px solid #9b9d92;
+  border-radius: 99px;
+  background: #e8e6dc;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.settings-switch span {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 0.15s ease;
+}
+.settings-switch.is-on {
+  justify-content: flex-start;
+  border-color: var(--emerald);
+  background: var(--emerald);
+}
+.settings-switch.is-on span {
+  transform: translateX(20px);
+}
+.settings-switch:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.settings-footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.settings-info-card {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(249, 248, 243, 0.75);
+}
+.settings-info-card > div {
+  display: grid;
+  gap: 4px;
+}
+.settings-info-card strong,
+.settings-privacy-title {
+  color: var(--emerald);
+  font-size: 12px;
+}
+.settings-info-card span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.settings-info-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.settings-info-card p strong {
+  font-size: inherit;
+}
+.settings-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  min-height: 40px;
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+.settings-privacy-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  color: var(--emerald);
+  font-size: 10px;
+}
+html[data-contrast="high"] {
+  --color-muted: #41443e;
+  --color-border: rgba(6, 38, 26, 0.48);
+  --color-focus: #06261a;
+}
+html[data-contrast="high"] .settings-section,
+html[data-contrast="high"] .settings-info-card {
+  border-width: 2px;
+}
+html[data-text-size="large"] {
+  font-size: 106%;
+}
+html[data-text-size="large"] .settings-option__copy small,
+html[data-text-size="large"] .settings-info-card p {
+  font-size: 12px;
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+@media (max-width: 560px) {
+  .settings-section {
+    padding: 15px;
+  }
+  .settings-option {
+    gap: 9px;
+  }
+  .settings-option__symbol {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings-switch,
+  .settings-switch span {
+    transition: none;
+  }
+}
+
+/* Padrão global de largura e navegação das páginas internas. */
+.app-shell {
+  width: 90% !important;
+  margin-inline: auto !important;
+}
+
+/* Botão voltar em bolha circular, sempre no início do cabeçalho. */
+.page-back {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--emerald);
+  box-shadow: 0 4px 14px rgba(6, 38, 26, 0.07);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.page-back span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.page-back:hover {
+  border-color: var(--gold);
+  background: var(--cream);
+  box-shadow: 0 6px 18px rgba(6, 38, 26, 0.12);
+  transform: translateX(-2px);
+}
+.page-back:focus-visible {
+  outline: 3px solid var(--color-focus, var(--gold-dark));
+  outline-offset: 3px;
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.contas-pagar-header .page-back {
+  align-self: flex-start;
+}
+@media (max-width: 420px) {
+  .page-back {
+    flex-basis: 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-back {
+    transition: none;
+  }
+}
+
+/* Correção visual definitiva: largura consistente e retorno em bolha à esquerda. */
+.app-shell {
+  box-sizing: border-box !important;
+  width: 90% !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.app-shell > .app-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+
+.app-shell > .app-header > .page-back {
+  order: -1 !important;
+  margin-right: auto !important;
+}
+
+.page-back {
+  position: relative !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 50% !important;
+  background: var(--silk, #f9f8f3) !important;
+  color: var(--emerald, #0b3c2a) !important;
+  box-shadow: 0 4px 14px rgba(6, 38, 26, 0.09) !important;
+}
+
+.page-back > span {
+  display: none !important;
+}
+
+.contas-pagar-page > .contas-pagar-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+}
+
+.contas-pagar-page > .contas-pagar-header > .page-back {
+  order: -1 !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: calc(100% - 32px) !important;
+  }
+}
+
+/* Movimentações reutiliza o mesmo cabeçalho e bloco de apresentação das demais páginas. */
+.app-shell.movimentacoes-page > .movimentacoes-intro {
+  margin-top: 12px;
+  margin-bottom: 26px;
+}
+
+.app-shell.movimentacoes-page .movimentacoes-eyebrow {
+  margin: 0 0 8px;
+}
+
+.app-shell.movimentacoes-page .movimentacoes-intro h1 {
+  margin: 0;
+}
+
+.app-shell.movimentacoes-page .movimentacoes-subtitle {
+  display: block;
+  margin-top: 8px;
+}

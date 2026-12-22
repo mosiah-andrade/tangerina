@@ -6,6 +6,7 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import { SeedLoading } from "@/components/seed-loading";
 import { DemoDataControls } from "@/components/demo-data-controls";
 import { MaisOpcoes } from "@/components/mais-opcoes";
+import { ConfiguracoesPage } from "@/components/configuracoes-page";
 
 const sections: Record<string, { title: string; description: string }> = {
   receitas: {
@@ -33,6 +34,10 @@ const sections: Record<string, { title: string; description: string }> = {
     description:
       "A gestão de caixinhas e seus saldos será implementada nas próximas etapas.",
   },
+  configuracoes: {
+    title: "Configurações",
+    description: "Personalize sua experiência no Tangerina.",
+  },
   mais: {
     title: "Mais opções",
     description:
@@ -50,6 +55,9 @@ async function SectionContent({
   if (!item) notFound();
   if (section === "mais") {
     return <MaisOpcoes />;
+  }
+  if (section === "configuracoes") {
+    return <ConfiguracoesPage />;
   }
 
   const activeNavigation =
