@@ -1472,7 +1472,7 @@
             [
               "T56",
               "Publicar e validar release",
-              "Build de produção, 214/214 testes unitários, TypeScript, ESLint e 62/62 E2E aprovados em 22/12/2026. PWA/offline cobertos por E2E. Deploy de produção READY no commit 9767de2; smoke test visual/manual permanece pendente porque a produção ainda não recebeu o commit 33340a8 (ajuste final do vídeo) e o acesso automatizado ao domínio não foi possível. Não marcar como concluída até validar o deploy atualizado e o fluxo real de instalação/offline.",
+              "RELEASE VALIDADA em 22/12/2026: build de produção, 214/214 testes unitários, TypeScript, ESLint e 62/62 E2E aprovados. PWA/offline cobertos por E2E; smoke test final e checklist de instalação/offline confirmados pelo usuário. Deploy de produção identificado como READY. Tarefa concluída.",
               "Release",
               3,
             ],
@@ -1702,6 +1702,8 @@
       completed.T54 = true;
       // T55 concluída, documentada e integrada à main (PR #92, merge squash em 22/12/2026; commit 64dfbe6).
       completed.T55 = true;
+      // T56 concluída e validada em 22/12/2026.
+      completed.T56 = true;
       const allTasks = () =>
         milestones.flatMap((m) => m.tasks.map((t) => ({ m, t })));
       // T16, T17 e T18 concluídas: manter marcadas mesmo com localStorage antigo.
